@@ -322,6 +322,7 @@ class Handler(SimpleHTTPRequestHandler):
         ".apk": "application/vnd.android.package-archive",
         ".dmg": "application/x-apple-diskimage",
         ".zip": "application/zip",
+        ".exe": "application/vnd.microsoft.portable-executable",
     }
 
     def serve_download_index(self):

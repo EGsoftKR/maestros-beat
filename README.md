@@ -26,11 +26,11 @@
 
 빌드된 실행 바이너리는 **[GitHub Releases](https://github.com/yunch0315/linkbeat/releases/latest)** 에서 즉시 다운로드할 수 있습니다.
 
-| 플랫폼 | 파일명 | 대상 환경 | 다운로드 및 설치 가이드 |
+| 플랫폼 | 실행 파일 / 패키지 | 대상 환경 | 다운로드 및 설치 가이드 |
 |---|---|---|---|
 | **Android** | [`LINKBEAT.apk`](https://github.com/yunch0315/linkbeat/releases/latest/download/LINKBEAT.apk) | Android 9.0+ (arm64-v8a)<br>Galaxy S / Z Fold 최적화 | • APK 파일 다운로드 후 설치<br>• 브라우저의 '출처를 알 수 없는 앱 설치' 허용 |
 | **macOS** | [`LINKBEAT-mac-arm64.dmg`](https://github.com/yunch0315/linkbeat/releases/latest/download/LINKBEAT-mac-arm64.dmg) | macOS 12+ (Apple Silicon M1~M4) | • DMG 마운트 후 `Applications` 폴더로 드래그<br>• 첫 실행 시 보안 경고 발생 시: 우클릭 → `열기` |
-| **Windows** | [`LINKBEAT-win-x64-portable.zip`](https://github.com/yunch0315/linkbeat/releases/latest/download/LINKBEAT-win-x64-portable.zip) | Windows 10 / 11 (64-bit) | • ZIP 압축 해제 후 `LINKBEAT.exe` 바로 실행 (무설치 포터블) |
+| **Windows** | **[`LINKBEAT.exe` (무설치 포터블)](https://github.com/yunch0315/linkbeat/releases/latest/download/LINKBEAT-win-x64-portable.zip)** | Windows 10 / 11 (64-bit) | • ZIP 다운로드 후 압축 해제 → **`LINKBEAT.exe`** 즉시 실행 (별도 설치 불필요) |
 
 ### 💡 간편 다운로드 방법
 1. **GitHub Releases 직속 다운로드**: 위 표의 링크를 클릭하여 다운로드합니다.
