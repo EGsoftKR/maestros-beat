@@ -1,0 +1,46 @@
+# OS Files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Logs & Runtime
+*.log
+server.log
+*.tmp
+*.bak
+
+# Node & Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Desktop / Electron builds
+desktop/release/
+desktop/dist/
+
+# Android toolchain & build artifacts
+android/.toolchain/
+android/.gradle/
+android/.kotlin/
+android/app/build/
+android/build/
+android/local.properties
+android/keystore/*.jks
+android/keystore/*.properties
+!android/keystore/keystore.properties.example
+
+# Runtime Cache & Local User Data
+cache/*
+!cache/.gitkeep
+data/*
+!data/.gitkeep
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Distribution builds (Published via GitHub Releases)
+dist/*
+!dist/.gitkeep

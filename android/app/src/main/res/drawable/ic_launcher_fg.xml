@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- pulse line inside the 66dp safe zone -->
+    <path
+        android:pathData="M28,58 L38,58 L44,38 L53,70 L61,44 L66,56 L80,56"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear"
+                android:startX="28" android:startY="54" android:endX="80" android:endY="54">
+                <item android:offset="0" android:color="#FF3EF0FF" />
+                <item android:offset="0.55" android:color="#FF8B5CFF" />
+                <item android:offset="1" android:color="#FFFF4FA8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

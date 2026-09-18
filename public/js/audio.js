@@ -1,0 +1,151 @@
+// Audio context, decoding, precise clock and synthesized sounds.
+import { SR } from './analyzer.js';
+
+let ctx = null;
+let musicGain = null, fxGain = null;
+
+export function getCtx() {
+  if (!ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC({ latencyHint: 'interactive' });
+    musicGain = ctx.createGain();
+    fxGain = ctx.createGain();
+    musicGain.connect(ctx.destination);
+    fxGain.connect(ctx.destination);
+  }
+  return ctx;
+}
+
+export async function unlockAudio() {
+  const c = getCtx();
+  if (c.state !== 'running') { try { await c.resume(); } catch { /* resumes on next gesture */ } }
+  return c;
+}
+
+export function setVolumes(music, fx) {
+  getCtx();
+  musicGain.gain.value = music;
+  fxGain.gain.value = fx;
+}
+
+export const musicOut = () => (getCtx(), musicGain);
+
+export async function decodeAudio(bytes) {
+  const c = getCtx();
+  const copy = bytes.slice(0);
+  return await new Promise((resolve, reject) => {
+    const p = c.decodeAudioData(copy, resolve, reject);
+    if (p && p.then) p.then(resolve, reject);
+  });
+}
+
+// Mono, 22.05 kHz copy for the analyzer (the game plays the original buffer).
+export async function toAnalysisSamples(buffer) {
+  const len = Math.max(1, Math.ceil(buffer.duration * SR));
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const off = new OAC(1, len, SR);
+  const src = off.createBufferSource();
+  src.buffer = buffer;
+  src.connect(off.destination);
+  src.start(0);
+  const out = await off.startRendering();
+  return out.getChannelData(0);
+}
+
+export function waveformPeaks(buffer, n = 480) {
+  const ch = buffer.getChannelData(0);
+  const ch2 = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : ch;
+  const step = Math.max(1, Math.floor(ch.length / n));
+  const peaks = new Float32Array(n);
+  let max = 1e-6;
+  for (let i = 0; i < n; i++) {
+    let s = 0;
+    const start = i * step;
+    for (let j = start; j < Math.min(ch.length, start + step); j += 16) s += Math.abs(ch[j]) + Math.abs(ch2[j]);
+    peaks[i] = s;
+    if (s > max) max = s;
+  }
+  for (let i = 0; i < n; i++) peaks[i] /= max;
+  return peaks;
+}
+
+// ---------------------------------------------------------------- clock
+// Maps performance.now() (the time base of input events and rAF) onto the audio
+// output timeline: "which sample is leaving the speaker right now". Uses
+// getOutputTimestamp (accounts for output latency) with a low-pass filtered offset
+// so the mapping is both precise and jitter-free.
+export class AudioClock {
+  constructor() { this.off = null; }
+  reset() { this.off = null; }
+  sample() {
+    const c = getCtx();
+    let raw;
+    const ts = c.getOutputTimestamp ? c.getOutputTimestamp() : null;
+    if (ts && ts.performanceTime > 0 && ts.contextTime > 0) {
+      raw = ts.contextTime - ts.performanceTime / 1000;
+    } else {
+      const lat = (c.outputLatency || 0) + (c.baseLatency || 0);
+      raw = c.currentTime - lat - performance.now() / 1000;
+    }
+    if (this.off === null || Math.abs(raw - this.off) > 0.04) this.off = raw;
+    else this.off += 0.08 * (raw - this.off);
+  }
+  // audio-context time corresponding to a performance.now() timestamp
+  at(perfMs) {
+    if (this.off === null) this.sample();
+    return perfMs / 1000 + this.off;
+  }
+  now() { this.sample(); return this.at(performance.now()); }
+}
+
+// ---------------------------------------------------------------- sounds
+
+let hitBuf = null, clickHi = null, clickLo = null;
+
+function synth(len, fn) {
+  const c = getCtx();
+  const b = c.createBuffer(1, Math.floor(c.sampleRate * len), c.sampleRate);
+  const d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = fn(i / c.sampleRate);
+  return b;
+}
+
+function ensureSounds() {
+  if (hitBuf) return;
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+  hitBuf = synth(0.06, t => (Math.sin(2 * Math.PI * 1850 * t) * 0.5 + rnd() * 0.35) * Math.exp(-t * 90));
+  clickHi = synth(0.05, t => Math.sin(2 * Math.PI * 1760 * t) * Math.exp(-t * 110));
+  clickLo = synth(0.05, t => Math.sin(2 * Math.PI * 1175 * t) * Math.exp(-t * 110));
+}
+
+// ---------------------------------------------------------------- haptics
+// In the Android app this goes through the native vibrator (crisp, strength-controlled);
+// in a browser it falls back to the coarse Vibration API.
+let nativeHaptic = null;
+let hapticSupported = 'vibrate' in navigator;
+export function setHapticBridge(fn, supported) { nativeHaptic = fn; if (supported !== undefined) hapticSupported = supported; }
+export const hasHaptics = () => !!nativeHaptic || ('vibrate' in navigator && hapticSupported);
+export function haptic(strength = 2) {
+  if (nativeHaptic) { try { nativeHaptic(strength); } catch { /* ignore */ } return; }
+  try { navigator.vibrate?.([strength >= 3 ? 16 : strength === 2 ? 10 : 6]); } catch { /* blocked */ }
+}
+
+export function playHit() {
+  const c = getCtx();
+  ensureSounds();
+  const s = c.createBufferSource();
+  s.buffer = hitBuf;
+  s.connect(fxGain);
+  s.start();
+}
+
+export function scheduleClick(when, accent) {
+  const c = getCtx();
+  ensureSounds();
+  const s = c.createBufferSource();
+  s.buffer = accent ? clickHi : clickLo;
+  s.connect(fxGain);
+  s.start(when);
+  return s;
+}

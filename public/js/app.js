@@ -1,0 +1,1131 @@
+// LINKBEAT app controller: screens, import pipeline, library, modes, results, ranking, settings.
+import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, generateChart } from './analyzer.js';
+import { unlockAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic } from './audio.js';
+import { Game, JUDGE, laneColors, keyLabel } from './game.js';
+import { loadSettings, saveSettings, defaultLevelSettings, loadBests, saveBest, putSong, getSong, deleteSong, listSongs } from './store.js';
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const fmtScore = (n) => n.toLocaleString('en-US');
+const LEVEL_TAG = { 1: 'EASY', 2: 'HARD', 3: 'INSANE' };
+
+const S = {
+  settings: loadSettings(),
+  song: null,        // { id, title, source, analysis, buffer, peaks }
+  mode: 'rank',
+  level: 1,
+  startFrac: 0,
+  game: null,
+  lastRun: null,
+  lastResult: null,
+  server: { ok: false, ytdlp: false, ffmpeg: false },
+  chartCache: new Map(),
+};
+
+// ================================================================ utilities
+
+let toastTimer = 0;
+function toast(msg, err = false) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.toggle('err', err);
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function show(id) {
+  $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  document.body.classList.toggle('playing', id === 'play');
+  window.scrollTo(0, 0);
+}
+
+const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
+const isPortrait = () => window.innerHeight > window.innerWidth;
+
+// Lanes need ~64 px each (+ margins). Phones rotate to landscape for 5K/7K; a Fold's inner screen is
+// wide enough in any orientation, so it stays free.
+const lanesNeedWidth = (level) => LEVELS[level].lanes * 64 + 96;
+const needsLandscape = (level) => isTouch() && Math.min(window.innerWidth, window.innerHeight) < lanesNeedWidth(level);
+
+function enterPlayMode(level) {
+  if (!isTouch()) return;
+  if (NATIVE) { try { NATIVE.setOrientation(needsLandscape(level) ? 'landscape' : 'auto'); } catch { /* old app */ } return; }
+  try {
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    const p = req && !document.fullscreenElement ? req.call(el, { navigationUI: 'hide' }) : null;
+    Promise.resolve(p).then(() => needsLandscape(level) && screen.orientation?.lock?.('landscape')).catch(() => {});
+  } catch { /* not supported */ }
+}
+function exitPlayMode() {
+  if (NATIVE) { try { NATIVE.setOrientation('auto'); } catch { /* noop */ } return; }
+  try { screen.orientation?.unlock?.(); } catch { /* noop */ }
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+}
+
+function openModal(id) { $('#' + id).hidden = false; }
+function closeModal(id) { $('#' + id).hidden = true; }
+
+function fillRange(r) {
+  const p = ((r.value - r.min) / (r.max - r.min)) * 100;
+  r.style.setProperty('--p', p + '%');
+}
+
+function persist() { saveSettings(S.settings); }
+
+function applyVolumes() {
+  try { setVolumes(S.settings.musicVolume, S.settings.hitSound ? S.settings.hitVolume : 0); } catch { /* audio not ready */ }
+}
+
+async function sha(bytes) {
+  try {
+    const h = await crypto.subtle.digest('SHA-256', bytes);
+    return [...new Uint8Array(h)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch {
+    // FNV-1a fallback for non-secure contexts
+    const u = new Uint8Array(bytes);
+    let h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (let i = 0; i < u.length; i++) { h1 = Math.imul(h1 ^ u[i], 16777619); h2 = Math.imul(h2 ^ u[i], 2246822519); }
+    return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0')).repeat(2);
+  }
+}
+
+// Inside the Android app the local server is replaced by a native bridge with the same API.
+const NATIVE = window.LinkbeatNative || null;
+
+async function api(path, body) {
+  if (NATIVE) {
+    const res = JSON.parse(NATIVE.request(body ? 'POST' : 'GET', path, body ? JSON.stringify(body) : ''));
+    if (res.status >= 400) throw new Error(res.body?.error || `HTTP ${res.status}`);
+    return res.body;
+  }
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+  return j;
+}
+
+if (NATIVE && NATIVE.haptic) setHapticBridge((s) => NATIVE.haptic(s));
+
+// ================================================================ server status
+
+async function checkServer() {
+  const el = $('#toolStatus');
+  try {
+    const st = await api('/api/status');
+    S.server = { ok: true, ...st };
+    if (st.native) {
+      el.innerHTML = `
+      <span class="chip ok"><span class="dot"></span>앱 내장 엔진</span>
+      <span class="chip ${st.ready ? 'ok' : 'warn'}"><span class="dot"></span>${st.ready ? '영상 링크 추출 가능' : '추출 엔진 준비 중…'}</span>
+      <span class="chip ok"><span class="dot"></span>오프라인 플레이 가능</span>`;
+      if (!st.ready) setTimeout(checkServer, 1500);
+      if (NATIVE && NATIVE.haptic) setHapticBridge((s) => NATIVE.haptic(s), st.haptics !== false);
+      $('#engineField').hidden = false;
+      $('#engineVer').textContent = st.version || '';
+      return;
+    }
+    el.innerHTML = `
+      <span class="chip ok"><span class="dot"></span>로컬 서버 연결됨</span>
+      <span class="chip ${st.ytdlp ? 'ok' : 'warn'}"><span class="dot"></span>${st.ytdlp ? '영상 링크 추출 가능' : '직접 오디오 링크만 가능 (yt-dlp 없음)'}</span>
+      <span class="chip ${st.ffmpeg ? 'ok' : 'warn'}"><span class="dot"></span>${st.ffmpeg ? 'MP3 변환 가능' : '원본 오디오 포맷 사용 (ffmpeg 없음)'}</span>`;
+  } catch {
+    S.server = { ok: false };
+    el.innerHTML = '<span class="chip bad"><span class="dot"></span>서버 없음 — 파일만 사용 가능 (python3 server.py 로 실행하세요)</span>';
+  }
+}
+
+// ================================================================ import pipeline
+
+let job = null; // { cancelled, worker }
+
+function loadingStart(title, withDownload) {
+  $('#loadTitle').textContent = title;
+  $$('#loadSteps li').forEach(li => { li.className = ''; if (li.dataset.step === 'download' && !withDownload) li.classList.add('skip'); });
+  setLoad('', 0, '');
+  openModal('loadingModal');
+}
+function setLoad(step, p, detail) {
+  const order = ['download', 'decode', 'spectrum', 'beats', 'chart'];
+  const idx = order.indexOf(step);
+  $$('#loadSteps li').forEach(li => {
+    const i = order.indexOf(li.dataset.step);
+    if (li.classList.contains('skip')) return;
+    li.classList.toggle('done', idx > i);
+    li.classList.toggle('cur', idx === i);
+  });
+  $('#loadBar').style.width = `${Math.round(Math.max(0, Math.min(1, p)) * 100)}%`;
+  if (detail !== undefined) $('#loadDetail').textContent = detail;
+}
+function loadingEnd() { closeModal('loadingModal'); job = null; }
+
+$('#loadCancel').addEventListener('click', () => {
+  if (job) { job.cancelled = true; job.worker?.terminate(); }
+  loadingEnd();
+});
+
+async function importFromLink(url) {
+  if (!S.server.ok) { toast('로컬 서버가 없어 링크를 처리할 수 없습니다. 파일을 끌어다 놓아 주세요.', true); return; }
+  const my = job = { cancelled: false };
+  loadingStart('링크에서 음원 추출 중', true);
+  setLoad('download', 0.02, '다운로드 준비 중…');
+  try {
+    const { job: id } = await api('/api/extract', { url });
+    let st;
+    for (;;) {
+      await new Promise(r => setTimeout(r, 400));
+      if (my.cancelled) return;
+      st = await api('/api/jobs/' + id);
+      if (st.status === 'error') throw new Error(st.error);
+      if (st.status === 'done') break;
+      setLoad('download', st.progress * 0.95, st.stage === 'convert' ? 'MP3로 변환 중…' : `다운로드 ${Math.round(st.progress * 100)}%`);
+    }
+    $('#loadTitle').textContent = st.title;
+    const bytes = await (await fetch(st.file)).arrayBuffer();
+    if (NATIVE) api('/api/media-release', { file: st.file }).catch(() => {}); // library keeps its own copy
+    if (my.cancelled) return;
+    await processBytes(bytes, { title: st.title, source: url }, my);
+  } catch (e) {
+    if (!my.cancelled) { loadingEnd(); toast('추출 실패: ' + e.message, true); }
+  }
+}
+
+async function importFromFile(file) {
+  const my = job = { cancelled: false };
+  const title = file.name.replace(/\.[^.]+$/, '');
+  loadingStart(title, false);
+  try {
+    const bytes = await file.arrayBuffer();
+    await processBytes(bytes, { title, source: 'file' }, my);
+  } catch (e) {
+    if (!my.cancelled) { loadingEnd(); toast('불러오기 실패: ' + e.message, true); }
+  }
+}
+
+function runAnalysis(samples, my) {
+  return new Promise((resolve, reject) => {
+    const w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+    my.worker = w;
+    w.onmessage = (e) => {
+      const m = e.data;
+      if (m.type === 'progress') {
+        const step = m.stage === 'spectrum' ? 'spectrum' : 'beats';
+        setLoad(step, 0.15 + m.p * 0.8, m.stage === 'spectrum' ? '주파수 대역별 에너지 변화 계산 중…' : m.stage === 'tempo' ? 'BPM 추정 중…' : m.stage === 'beats' ? '박자 격자 정밀 보정 중…' : '온셋 검출 · 격자 스냅 중…');
+      } else if (m.type === 'done') { w.terminate(); resolve(m.result); }
+      else { w.terminate(); reject(new Error(m.message)); }
+    };
+    w.onerror = (e) => { w.terminate(); reject(new Error(e.message || 'worker error')); };
+    w.postMessage({ samples }, [samples.buffer]);
+  });
+}
+
+async function processBytes(bytes, meta, my) {
+  await unlockAudio();
+  applyVolumes();
+  setLoad('decode', 0.08, '오디오 디코딩 중…');
+  const id = await sha(bytes);
+  const existing = await getSong(id);
+  const buffer = await decodeAudio(bytes);
+  if (my.cancelled) return;
+  let analysis = existing?.analysis?.version === ANALYZER_VERSION ? existing.analysis : null;
+  if (!analysis) {
+    setLoad('spectrum', 0.12, '분석용 신호 준비 중…');
+    const samples = await toAnalysisSamples(buffer);
+    if (my.cancelled) return;
+    // copy: the resampled buffer may be backed by memory we must not detach
+    analysis = await runAnalysis(new Float32Array(samples), my);
+    if (my.cancelled) return;
+  }
+  setLoad('chart', 0.97, '레벨별 채보 생성 중…');
+  const peaks = Array.from(waveformPeaks(buffer, 480), v => Math.round(v * 1000) / 1000);
+  const song = {
+    id, title: existing?.title || meta.title, source: existing?.source || meta.source,
+    bytes, analysis, peaks, addedAt: existing?.addedAt || Date.now(), lastPlayed: Date.now(),
+  };
+  await putSong(song);
+  loadingEnd();
+  openSong({ ...song, buffer });
+  renderLibrary();
+}
+
+// ================================================================ library
+
+async function renderLibrary() {
+  const songs = await listSongs();
+  const grid = $('#libGrid');
+  const bests = loadBests();
+  $('#libCount').textContent = songs.length ? `${songs.length}곡` : '';
+  $('#libEmpty').hidden = songs.length > 0;
+  grid.innerHTML = songs.map(s => {
+    const b = bests[s.id] || {};
+    const minis = [1, 2, 3].map(l => `<span class="mini-grade ${b[l] ? 'has' : ''}">Lv.${l} ${b[l] ? b[l].grade : '—'}</span>`).join('');
+    return `<button class="song-card" data-id="${s.id}">
+      <canvas width="520" height="88" data-peaks="${s.id}"></canvas>
+      <h4 title="${esc(s.title)}">${esc(s.title)}</h4>
+      <div class="meta"><span>${s.analysis?.bpm ?? '?'} BPM</span><span>${fmtTime(s.analysis?.duration || 0)}</span></div>
+      <div class="bests">${minis}</div>
+      <span class="del" role="button" tabindex="0" data-del="${s.id}" aria-label="삭제"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></span>
+    </button>`;
+  }).join('');
+  for (const s of songs) {
+    const c = grid.querySelector(`canvas[data-peaks="${s.id}"]`);
+    if (c && s.peaks) drawPeaks(c, s.peaks, 0.6);
+  }
+}
+
+$('#libGrid').addEventListener('click', async (e) => {
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    e.stopPropagation();
+    const id = del.dataset.del;
+    const card = del.closest('.song-card');
+    if (card.dataset.confirm !== '1') { card.dataset.confirm = '1'; toast('한 번 더 누르면 라이브러리에서 삭제됩니다'); setTimeout(() => { card.dataset.confirm = ''; }, 2500); return; }
+    await deleteSong(id);
+    renderLibrary();
+    return;
+  }
+  const card = e.target.closest('.song-card');
+  if (!card) return;
+  const my = job = { cancelled: false };
+  const song = await getSong(card.dataset.id);
+  if (!song) return;
+  loadingStart(song.title, false);
+  try { await processBytes(song.bytes, { title: song.title, source: song.source }, my); }
+  catch (err) { loadingEnd(); toast('불러오기 실패: ' + err.message, true); }
+});
+
+function drawPeaks(canvas, peaks, alpha = 1, startFrac = -1) {
+  const g = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  g.clearRect(0, 0, W, H);
+  const grad = g.createLinearGradient(0, 0, W, 0);
+  grad.addColorStop(0, '#3ef0ff'); grad.addColorStop(0.55, '#8b5cff'); grad.addColorStop(1, '#ff4fa8');
+  // aggregate to bars of ~5 device px with 2 px gaps for a clean, crisp look
+  const bars = Math.max(20, Math.min(peaks.length, Math.floor(W / 7)));
+  const bw = W / bars;
+  g.globalAlpha = alpha;
+  for (let i = 0; i < bars; i++) {
+    const a = Math.floor(i * peaks.length / bars), b = Math.max(a + 1, Math.floor((i + 1) * peaks.length / bars));
+    let v = 0;
+    for (let j = a; j < b; j++) v = Math.max(v, peaks[j]);
+    const h = Math.max(3, Math.pow(v, 0.8) * H * 0.86);
+    g.fillStyle = startFrac >= 0 && i / bars < startFrac ? 'rgba(255,255,255,0.14)' : grad;
+    const x = i * bw + 1, w = Math.max(1, bw - 2), y = (H - h) / 2, r = Math.min(w / 2, 3);
+    g.beginPath();
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r);
+    g.fill();
+  }
+  g.globalAlpha = 1;
+}
+
+// ================================================================ song screen
+
+function levelCfg(l) { return S.settings.levels[l]; }
+
+function chartFor(level, mode = S.mode) {
+  const a = S.song.analysis;
+  const cfg = levelCfg(level);
+  const opts = mode === 'rank' ? {} : { density: cfg.density, chords: cfg.chords, holds: cfg.holds, slides: cfg.slides, sixteenths: cfg.sixteenths };
+  const key = `${S.song.id}|${level}|${JSON.stringify(opts)}`;
+  if (!S.chartCache.has(key)) S.chartCache.set(key, generateChart(a, level, opts));
+  return S.chartCache.get(key);
+}
+
+function openSong(song) {
+  S.song = song;
+  try { localStorage.setItem('linkbeat.lastSong', song.id); } catch { /* storage unavailable */ }
+  S.startFrac = 0;
+  $('#songTitle').textContent = song.title;
+  const a = song.analysis;
+  $('#songMeta').innerHTML = `
+    <span class="chip">${a.bpm} BPM</span>
+    <span class="chip">${fmtTime(a.duration)}</span>
+    <span class="chip">${a.constantTempo ? '고정 템포 · 정밀 격자' : '가변 템포 · 적응형 박자'}</span>
+    ${song.source && song.source !== 'file' ? `<span class="chip" title="${esc(song.source)}">링크</span>` : '<span class="chip">로컬 파일</span>'}`;
+  show('song');
+  renderSong();
+}
+
+function renderSong() {
+  if (!S.song) return;
+  const bests = loadBests()[S.song.id] || {};
+  $$('.mode-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === S.mode)));
+  const ratings = [1, 2, 3].map(l => chartFor(l).rating);
+  const maxR = 30;
+  $('#levelCards').innerHTML = [1, 2, 3].map((l, i) => {
+    const ch = chartFor(l);
+    const b = bests[l];
+    return `<button class="lv ${S.level === l ? 'on' : ''}" data-level="${l}">
+      <div class="lv-top"><span class="lv-name">LV.${l} ${LEVELS[l].name}</span><span class="lv-keys">${LEVELS[l].lanes}K</span></div>
+      <div class="lv-num">${ratings[i]}<small>/ ${maxR}</small></div>
+      <div class="lv-bar"><i style="width:${Math.min(100, ratings[i] / maxR * 100)}%"></i></div>
+      <div class="lv-stats"><span>${ch.notes.length} notes</span><span>${ch.nps} NPS</span><span>${ch.notes.filter(n => n.d > 0 && n.slideFrom === undefined).length} LN</span></div>
+      <div class="lv-best">${b ? `최고 <b>${b.grade}</b> · <b>${fmtScore(b.score)}</b>${b.fc ? ' · FC' : ''}` : '랭크 기록 없음'}</div>
+    </button>`;
+  }).join('');
+
+  const isRank = S.mode === 'rank';
+  $('#mobileTip').hidden = !isTouch();
+  $('#mobileTipText').innerHTML = needsLandscape(S.level)
+    ? `${LEVELS[S.level].lanes}키는 플레이할 때 <b>가로 화면</b>으로 전환됩니다. 레인 아무 곳이나 손가락으로 탭하세요.`
+    : '레인 아무 곳이나 손가락으로 탭하세요. 여러 손가락 동시 입력을 지원합니다.';
+  $('#practicePanel').hidden = isRank;
+  $('#rankPanel').hidden = !isRank;
+  $('#waveStart').hidden = isRank;
+  const cfg = levelCfg(S.level);
+  const tag = `Lv.${S.level} ${LEVELS[S.level].name}`;
+  $('#practiceLevelLabel').textContent = tag;
+  $('#rankLevelLabel').textContent = tag;
+
+  // practice controls
+  const pr = S.settings.practice;
+  setRange('#pRate', pr.rate, v => `${Number(v).toFixed(2)}×`);
+  setRange('#pStart', S.startFrac, v => fmtTime(v * S.song.analysis.duration));
+  setRange('#pDensity', cfg.density, v => `${v}%`);
+  segSet('#pJudge', cfg.judge);
+  $('#pChords').checked = cfg.chords;
+  $('#pHolds').checked = cfg.holds;
+  $('#pSlides').checked = cfg.slides;
+  $('#pSixteenths').checked = cfg.sixteenths;
+  $('#pAuto').checked = pr.autoplay;
+
+  // speed
+  setRange('#speedRange', cfg.speed, v => `${Number(v).toFixed(1)}×`);
+  updateSpeedHint();
+
+  const colors = laneColors(LEVELS[S.level].lanes);
+  $('#keysPreview').innerHTML = cfg.keys.map((k, i) => `<span style="--kc:${colors[i]}">${esc(keyLabel(k))}</span>`).join('');
+  drawWave();
+  if (isRank) loadSongBoard();
+}
+
+function updateSpeedHint() {
+  const cfg = levelCfg(S.level);
+  const bpm = S.song.analysis.bpm;
+  const beatsVisible = 1 / (0.45 * cfg.speed); // must match Game.pxPerSec()
+  $('#speedHint').textContent = `${bpm} BPM × ${cfg.speed.toFixed(1)} — 노트가 약 ${(beatsVisible * 60 / bpm).toFixed(2)}초 (${beatsVisible.toFixed(1)}박) 동안 내려옵니다`;
+}
+
+function drawWave() {
+  const c = $('#waveCanvas');
+  const r = c.getBoundingClientRect();
+  if (r.width < 10) { requestAnimationFrame(() => { if (r.width < 10 && $('#song').classList.contains('active')) drawWave(); }); return; }
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  c.width = Math.max(100, Math.round(r.width * dpr));
+  c.height = Math.max(40, Math.round(r.height * dpr));
+  drawPeaks(c, S.song.peaks, 0.95, S.mode === 'practice' ? S.startFrac : -1);
+  const m = $('#waveStart');
+  m.style.left = `${S.startFrac * 100}%`;
+}
+
+function setRange(sel, value, fmt) {
+  const r = $(sel);
+  r.value = value;
+  fillRange(r);
+  const out = $(sel + 'Out');
+  if (out && fmt) out.textContent = fmt(r.value);
+}
+
+function segSet(sel, v) { $$(sel + ' button').forEach(b => b.classList.toggle('on', b.dataset.v === String(v))); }
+
+async function loadSongBoard() {
+  const ol = $('#songBoard');
+  if (!S.server.ok) { ol.innerHTML = '<span class="none">랭킹 서버에 연결되지 않았습니다.</span>'; return; }
+  const want = `${S.song.id}|${S.level}`;
+  ol.dataset.want = want;
+  ol.innerHTML = '<span class="none">불러오는 중…</span>';
+  try {
+    const { rows } = await api(`/api/scores?song=${S.song.id}&level=${S.level}`);
+    if (ol.dataset.want !== want) return;
+    renderBoard(ol, rows.slice(0, 10), S.settings.player);
+  } catch { ol.innerHTML = '<span class="none">순위를 불러오지 못했습니다.</span>'; }
+}
+
+function renderBoard(ol, rows, me, meId) {
+  if (!rows.length) { ol.innerHTML = '<span class="none">아직 기록이 없습니다. 첫 번째 주인공이 되어 보세요!</span>'; return; }
+  ol.innerHTML = rows.map((r, i) => `<li class="${(meId ? r.id === meId : r.name === me) ? 'me' : ''}">
+    <span class="rk">${i + 1}</span><span class="nm">${esc(r.name)}</span>
+    <span class="sc">${fmtScore(r.score)}</span><span class="gr" style="color:${gradeColor(r.grade)}">${esc(r.grade)}</span></li>`).join('');
+}
+
+function gradeColor(g) {
+  return { SSS: '#ffe27a', SS: '#7df9ff', S: '#3ef0ff', A: '#8dff9a', B: '#b8a6ff', C: '#ffb86b', D: '#ff6b83' }[g] || '#fff';
+}
+
+// song screen events
+$('#songBack').addEventListener('click', () => { try { localStorage.removeItem('linkbeat.lastSong'); } catch { /* ignore */ } show('home'); renderLibrary(); });
+$$('.mode-tab').forEach(b => b.addEventListener('click', () => { S.mode = b.dataset.mode; renderSong(); }));
+$('#levelCards').addEventListener('click', (e) => {
+  const c = e.target.closest('.lv');
+  if (!c) return;
+  S.level = Number(c.dataset.level);
+  renderSong();
+});
+$('#pRate').addEventListener('input', (e) => { S.settings.practice.rate = Number(e.target.value); persist(); setRange('#pRate', e.target.value, v => `${Number(v).toFixed(2)}×`); });
+$('#pStart').addEventListener('input', (e) => { S.startFrac = Number(e.target.value); setRange('#pStart', e.target.value, v => fmtTime(v * S.song.analysis.duration)); drawWave(); });
+$('#pDensity').addEventListener('input', (e) => { levelCfg(S.level).density = Number(e.target.value); setRange('#pDensity', e.target.value, v => `${v}%`); });
+$('#pDensity').addEventListener('change', () => { persist(); renderSong(); });
+$('#pJudge').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; levelCfg(S.level).judge = b.dataset.v; persist(); segSet('#pJudge', b.dataset.v); });
+for (const [id, key] of [['#pChords', 'chords'], ['#pHolds', 'holds'], ['#pSlides', 'slides'], ['#pSixteenths', 'sixteenths']]) {
+  $(id).addEventListener('change', (e) => { levelCfg(S.level)[key] = e.target.checked; persist(); renderSong(); });
+}
+$('#pAuto').addEventListener('change', (e) => { S.settings.practice.autoplay = e.target.checked; persist(); });
+$('#speedRange').addEventListener('input', (e) => {
+  levelCfg(S.level).speed = Math.round(Number(e.target.value) * 10) / 10;
+  persist();
+  setRange('#speedRange', e.target.value, v => `${Number(v).toFixed(1)}×`);
+  updateSpeedHint();
+});
+$('#playBtn').addEventListener('click', () => startGame());
+window.addEventListener('resize', () => { if ($('#song').classList.contains('active')) drawWave(); });
+
+// ================================================================ play
+
+async function startGame(run) {
+  if (!S.song) return;
+  enterPlayMode(run?.level ?? S.level);
+  await unlockAudio();
+  applyVolumes();
+  if (!S.song.buffer) {
+    const full = await getSong(S.song.id);
+    S.song.buffer = await decodeAudio(full.bytes);
+  }
+  const mode = run?.mode ?? S.mode;
+  const level = run?.level ?? S.level;
+  const cfg = levelCfg(level);
+  const rank = mode === 'rank';
+  const chart = chartFor(level, mode);
+  if (!chart.notes.length) { toast('이 곡에서 노트를 만들 수 있는 박자를 찾지 못했습니다.', true); return; }
+  const r = {
+    mode, level,
+    rate: rank ? 1 : S.settings.practice.rate,
+    startAt: rank ? 0 : (run?.startAt ?? S.startFrac * S.song.analysis.duration),
+    judge: rank ? LEVEL_DEFAULTS[level].judge : cfg.judge,
+    autoplay: rank ? false : S.settings.practice.autoplay,
+  };
+  S.lastRun = r;
+
+  $('#hudTitle').textContent = S.song.title;
+  $('#hudBadges').innerHTML = `<span class="badge ${mode}">${rank ? 'RANK' : 'PRACTICE'}</span><span class="badge">LV.${level} ${LEVELS[level].name}</span>`
+    + (r.rate !== 1 ? `<span class="badge">${r.rate.toFixed(2)}×</span>` : '')
+    + (r.autoplay ? '<span class="badge">AUTO</span>' : '')
+    + (!rank ? `<span class="badge">${{ lenient: '관대', normal: '보통', strict: '엄격' }[r.judge]}</span>` : '');
+  $('#hudScore').textContent = '0';
+  $('#hudAcc').textContent = '100.00%';
+  $('#hudProgress').style.width = '0';
+  $('#pauseOverlay').hidden = true;
+  show('play');
+
+  S.game?.destroy();
+  let lastScore = -1, lastAcc = -1, lastProg = -1;
+  const g = new Game($('#gameCanvas'), {
+    buffer: S.song.buffer, chart, analysis: S.song.analysis,
+    levelCfg: cfg, global: S.settings, ...r,
+    onFrame: (game, t) => {
+      if (game.score !== lastScore) { lastScore = game.score; $('#hudScore').textContent = fmtScore(lastScore); }
+      const acc = Math.round(game.acc * 100);
+      if (acc !== lastAcc) { lastAcc = acc; $('#hudAcc').textContent = (acc / 100).toFixed(2) + '%'; }
+      const p = Math.max(0, Math.min(1, (t - game.startAt) / Math.max(1, game.lastT - game.startAt)));
+      const pr = Math.round(p * 400);
+      if (pr !== lastProg) { lastProg = pr; $('#hudProgress').style.width = (p * 100).toFixed(2) + '%'; }
+    },
+    onPause: () => { $('#pauseOverlay').hidden = false; },
+    onEscapeWhilePaused: () => resumeGame(),
+    onFail: () => { $('#pauseBtn').hidden = true; },
+    onFinish: (res) => { S.game = null; $('#pauseBtn').hidden = false; showResult(res); },
+  });
+  S.game = g;
+  $('#pauseBtn').hidden = false;
+  S.portraitOK = false;
+  await waitForLandscape(level);
+  if (S.game !== g) return; // quit while waiting
+  g.start();
+  putSong({ ...(await getSong(S.song.id)), lastPlayed: Date.now() });
+}
+
+// On touch devices in portrait, hold the game until the phone is rotated (or the player insists).
+function waitForLandscape(level) {
+  if (!needsLandscape(level) || !isPortrait()) return Promise.resolve();
+  const hint = $('#rotateHint');
+  $('#rotateMsg').textContent = level === 3
+    ? '7키(INSANE)는 세로 화면에서 레인이 너무 좁습니다. 가로 모드를 강력히 권장합니다.'
+    : `${LEVELS[level].lanes}키 채보는 가로 화면에서 훨씬 치기 쉽습니다.`;
+  $('#rotateSkip').textContent = level === 3 ? '그래도 세로로 하기' : '세로로 계속하기';
+  hint.hidden = false;
+  return new Promise((resolve) => {
+    const done = () => { window.removeEventListener('resize', check); $('#rotateSkip').onclick = null; hint.hidden = true; resolve(); };
+    const check = () => { if (!isPortrait()) setTimeout(done, 350); };
+    window.addEventListener('resize', check);
+    $('#rotateSkip').onclick = () => { S.portraitOK = true; done(); };
+  });
+}
+$('#rotateQuit').addEventListener('click', () => {
+  $('#rotateHint').hidden = true;
+  S.game?.destroy(); S.game = null;
+  exitPlayMode();
+  show('song'); renderSong();
+});
+// rotating to portrait mid-song pauses the game and shows the hint
+window.addEventListener('resize', () => {
+  const g = S.game;
+  if (!g || !needsLandscape(S.lastRun?.level ?? S.level) || S.portraitOK) return;
+  if (isPortrait() && g.state === 'playing') { g.pause(); $('#rotateHint').hidden = false; $('#rotateSkip').onclick = () => { S.portraitOK = true; $('#rotateHint').hidden = true; }; }
+  else if (!isPortrait() && g.state === 'paused') $('#rotateHint').hidden = true;
+});
+
+function resumeGame() { $('#pauseOverlay').hidden = true; S.game?.resume(); }
+$('#pauseBtn').addEventListener('click', () => S.game?.pause());
+$('#resumeBtn').addEventListener('click', resumeGame);
+$('#restartBtn').addEventListener('click', () => { S.game?.destroy(); S.game = null; startGame(S.lastRun); });
+$('#quitBtn').addEventListener('click', () => { S.game?.destroy(); S.game = null; exitPlayMode(); show('song'); renderSong(); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) return;
+  if (S.game?.state === 'playing') S.game.pause();
+  // A big renderer is the first thing a phone kills in the background. Outside of a game the decoded
+  // buffer is not needed: drop it (the compressed bytes stay in IndexedDB, startGame() decodes again).
+  if (!S.game && S.song) S.song.buffer = null;
+});
+
+// ================================================================ results
+
+function showResult(res) {
+  exitPlayMode();
+  S.lastResult = res;
+  const run = S.lastRun;
+  const rank = run.mode === 'rank';
+  const failed = !!res.failed;
+  const gradeEl = $('#resGrade');
+  gradeEl.textContent = failed ? 'FAILED' : res.grade;
+  gradeEl.className = 'grade' + (failed ? ' fail' : '');
+  gradeEl.style.animation = 'none'; void gradeEl.offsetWidth; gradeEl.style.animation = '';
+  $('#resTitle').textContent = S.song.title;
+  $('#resTags').innerHTML = `<span class="badge ${run.mode}">${rank ? 'RANK' : 'PRACTICE'}</span><span class="badge">LV.${run.level} ${LEVELS[run.level].name}</span>`
+    + (!failed && res.counts.miss === 0 ? `<span class="badge" style="color:var(--gold);border-color:rgba(255,201,77,.5)">${res.grade === 'SSS' ? 'ALL PERFECT' : 'FULL COMBO'}</span>` : '')
+    + (run.autoplay ? '<span class="badge">AUTO</span>' : '');
+  countUp($('#resScore'), res.score);
+  $('#resSub').innerHTML = failed
+    ? `<span>전체 정확도 <b>${res.overallAcc.toFixed(2)}%</b></span><span>판정된 노트 정확도 <b>${res.acc.toFixed(2)}%</b></span><span>최대 콤보 <b>${res.maxCombo}</b></span>`
+    : `<span>정확도 <b>${res.acc.toFixed(2)}%</b></span><span>최대 콤보 <b>${res.maxCombo}</b> / ${res.units}</span>`;
+  const c = res.counts;
+  $('#resCounts').innerHTML = [['PERFECT', c.perfect, '#7df9ff'], ['GREAT', c.great, '#8dff9a'], ['GOOD', c.good, '#ffd166'], ['MISS', c.miss, '#ff5c7a']]
+    .map(([n, v, col]) => `<div><span style="color:${col}">${n}</span><span>${v}</span></div>`).join('');
+  $('#resFastSlow').innerHTML = `<span style="color:#6ecbff">FAST ${res.fast}</span><span>평균 ${res.meanErr >= 0 ? '+' : ''}${res.meanErr.toFixed(1)}ms · 편차 ${res.sdErr.toFixed(1)}ms</span><span style="color:#ff9d6e">SLOW ${res.slow}</span>`;
+  show('result');
+  requestAnimationFrame(() => drawHistogram(res));
+  offsetSuggestion(res);
+
+  // ranking
+  const panel = $('#resRankPanel');
+  const form = $('#submitForm');
+  const msg = $('#submitMsg');
+  $('#resBoard').innerHTML = '';
+  if (!rank) {
+    panel.hidden = false; form.hidden = true;
+    msg.textContent = '연습 모드 기록은 순위에 반영되지 않습니다. 랭크 모드로 도전해 보세요.';
+  } else if (failed) {
+    panel.hidden = false; form.hidden = true;
+    msg.textContent = '탈락한 기록은 순위에 등록되지 않습니다.';
+    loadResultBoard();
+  } else {
+    const newBest = saveBest(S.song.id, run.level, res);
+    panel.hidden = false; form.hidden = false;
+    msg.textContent = newBest ? '개인 최고 기록입니다! 이름을 입력해 순위에 등록하세요.' : '이름을 입력해 순위에 등록하세요.';
+    $('#playerName').value = S.settings.player || '';
+    form.dataset.submitted = '';
+    loadResultBoard();
+    if (!S.server.ok) { form.hidden = true; msg.textContent = '랭킹 서버에 연결되지 않아 등록할 수 없습니다.'; }
+  }
+}
+
+async function loadResultBoard() {
+  if (!S.server.ok) return;
+  try {
+    const { rows } = await api(`/api/scores?song=${S.song.id}&level=${S.lastRun.level}`);
+    renderBoard($('#resBoard'), rows.slice(0, 10), S.settings.player);
+  } catch { /* ignore */ }
+}
+
+$('#submitForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  if (form.dataset.submitted === '1') return;
+  const name = $('#playerName').value.trim();
+  if (!name) return;
+  const res = S.lastResult, run = S.lastRun;
+  form.dataset.submitted = '1';
+  try {
+    const out = await api('/api/scores', {
+      song: S.song.id, songTitle: S.song.title, level: run.level, name,
+      score: res.score, acc: res.acc, maxCombo: res.maxCombo, grade: res.grade, fc: res.fc, counts: res.counts,
+    });
+    S.settings.player = name; persist();
+    form.hidden = true;
+    $('#submitMsg').innerHTML = out.personalBest
+      ? `<b style="color:var(--gold)">${out.rank}위</b> / ${out.total}명 — 등록 완료!`
+      : `등록 완료. 이 곡의 내 최고 순위는 <b>${out.rank}위</b>입니다.`;
+    const mine = out.rows.find(r => r.name === name);
+    renderBoard($('#resBoard'), out.rows.slice(0, 10), name, mine?.id);
+    toast(`랭킹 ${out.rank}위!`);
+  } catch (err) {
+    form.dataset.submitted = '';
+    toast('등록 실패: ' + err.message, true);
+  }
+});
+
+function countUp(el, target) {
+  const t0 = performance.now(), dur = 900;
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    el.textContent = fmtScore(Math.round(target * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function drawHistogram(res) {
+  const c = $('#histCanvas');
+  const r = c.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+  const g = c.getContext('2d');
+  g.scale(dpr, dpr);
+  const W = r.width, H = r.height;
+  const win = JUDGE[S.lastRun.judge] || JUDGE.normal;
+  const range = win.good * 1000;
+  const bins = 41, counts = new Array(bins).fill(0);
+  for (const e of res.errors) {
+    const i = Math.round(((e + range) / (2 * range)) * (bins - 1));
+    if (i >= 0 && i < bins) counts[i]++;
+  }
+  const max = Math.max(1, ...counts);
+  // judgement zones
+  const zx = (ms) => W / 2 + (ms / range) * (W / 2);
+  g.fillStyle = 'rgba(255,209,102,0.06)'; g.fillRect(0, 0, W, H - 16);
+  g.fillStyle = 'rgba(141,255,154,0.07)'; g.fillRect(zx(-win.great * 1000), 0, zx(win.great * 1000) - zx(-win.great * 1000), H - 16);
+  g.fillStyle = 'rgba(125,249,255,0.09)'; g.fillRect(zx(-win.perfect * 1000), 0, zx(win.perfect * 1000) - zx(-win.perfect * 1000), H - 16);
+  const bw = W / bins;
+  for (let i = 0; i < bins; i++) {
+    const h = (counts[i] / max) * (H - 24);
+    const ms = (i / (bins - 1)) * 2 * range - range;
+    g.fillStyle = Math.abs(ms) <= win.perfect * 1000 ? '#7df9ff' : Math.abs(ms) <= win.great * 1000 ? '#8dff9a' : '#ffd166';
+    g.fillRect(i * bw + 1, H - 16 - h, bw - 2, h);
+  }
+  g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(W / 2 - 0.5, 0, 1, H - 16);
+  g.fillStyle = '#ff4fa8'; g.fillRect(zx(res.meanErr) - 1, 0, 2, H - 16);
+  g.fillStyle = 'rgba(255,255,255,0.45)';
+  g.font = '11px "Chakra Petch", sans-serif';
+  g.textAlign = 'left'; g.fillText(`-${Math.round(range)}ms`, 2, H - 3);
+  g.textAlign = 'center'; g.fillText('0', W / 2, H - 3);
+  g.textAlign = 'right'; g.fillText(`+${Math.round(range)}ms`, W - 2, H - 3);
+}
+
+function offsetSuggestion(res) {
+  const el = $('#offsetSuggest');
+  if (res.autoplay || res.errors.length < 20 || Math.abs(res.meanErr) < 4) {
+    el.innerHTML = res.errors.length >= 20 ? '타이밍이 잘 맞고 있습니다. 싱크 보정이 필요 없습니다.' : '';
+    return;
+  }
+  // trimmed mean is robust against a few wild hits
+  const s = [...res.errors].sort((a, b) => a - b);
+  const cut = Math.floor(s.length * 0.1);
+  const core = s.slice(cut, s.length - cut);
+  const m = core.reduce((a, b) => a + b, 0) / core.length;
+  const delta = Math.round(m);
+  if (Math.abs(delta) < 4) { el.innerHTML = '타이밍이 잘 맞고 있습니다.'; return; }
+  const next = Math.max(-250, Math.min(250, (S.settings.offset || 0) + delta));
+  el.innerHTML = `평균적으로 <b>${Math.abs(delta)}ms ${delta > 0 ? '늦게' : '빠르게'}</b> 쳤습니다.
+    <button class="btn small" id="applyOffset">오프셋 ${S.settings.offset}ms → ${next}ms 적용</button>`;
+  $('#applyOffset').addEventListener('click', () => {
+    S.settings.offset = next; persist();
+    el.innerHTML = `오프셋을 <b>${next}ms</b>로 적용했습니다. 다음 플레이부터 반영됩니다.`;
+  });
+}
+
+$('#retryBtn').addEventListener('click', () => startGame(S.lastRun));
+$('#backSongBtn').addEventListener('click', () => { show('song'); renderSong(); });
+
+// ================================================================ ranking modal
+
+let rkLevel = 1;
+async function openRanking() {
+  openModal('rankingModal');
+  rkTab('overall');
+  const songs = await listSongs();
+  const sel = $('#rkSongSel');
+  sel.innerHTML = songs.map(s => `<option value="${s.id}">${esc(s.title)}</option>`).join('') || '<option value="">라이브러리가 비어 있습니다</option>';
+  if (S.song) sel.value = S.song.id;
+  rkLevel = S.level;
+  segSet('#rkLevelSeg', rkLevel);
+  loadOverall();
+}
+
+function rkTab(t) {
+  $$('[data-rtab]').forEach(b => b.classList.toggle('active', b.dataset.rtab === t));
+  $('#rkOverall').hidden = t !== 'overall';
+  $('#rkSong').hidden = t !== 'song';
+  if (t === 'song') loadRkSong();
+}
+
+async function loadOverall() {
+  const tb = $('#rkOverallBody');
+  if (!S.server.ok) { tb.innerHTML = '<tr class="empty-row"><td colspan="6">랭킹 서버에 연결되지 않았습니다.</td></tr>'; return; }
+  try {
+    const { rows } = await api('/api/ranking');
+    tb.innerHTML = rows.length ? rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${fmtScore(r.total)}</td><td>${r.charts}</td><td>${r.avgAcc.toFixed(2)}%</td><td>${r.fc}</td></tr>`).join('')
+      : '<tr class="empty-row"><td colspan="6">아직 등록된 기록이 없습니다.</td></tr>';
+  } catch { tb.innerHTML = '<tr class="empty-row"><td colspan="6">불러오지 못했습니다.</td></tr>'; }
+}
+
+async function loadRkSong() {
+  const tb = $('#rkSongBody');
+  const id = $('#rkSongSel').value;
+  if (!id || !S.server.ok) { tb.innerHTML = '<tr class="empty-row"><td colspan="6">표시할 곡이 없습니다.</td></tr>'; return; }
+  try {
+    const { rows } = await api(`/api/scores?song=${id}&level=${rkLevel}`);
+    tb.innerHTML = rows.length ? rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${fmtScore(r.score)}</td><td>${r.acc.toFixed(2)}%</td><td>${r.maxCombo}${r.fc ? ' FC' : ''}</td><td style="color:${gradeColor(r.grade)}">${esc(r.grade)}</td></tr>`).join('')
+      : '<tr class="empty-row"><td colspan="6">이 레벨에는 아직 기록이 없습니다.</td></tr>';
+  } catch { tb.innerHTML = '<tr class="empty-row"><td colspan="6">불러오지 못했습니다.</td></tr>'; }
+}
+
+$$('[data-rtab]').forEach(b => b.addEventListener('click', () => rkTab(b.dataset.rtab)));
+$('#rkSongSel').addEventListener('change', loadRkSong);
+$('#rkLevelSeg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; rkLevel = Number(b.dataset.v); segSet('#rkLevelSeg', rkLevel); loadRkSong(); });
+
+// ================================================================ settings modal
+
+let setTab = 'general';
+let listening = -1;
+
+function openSettings() {
+  openModal('settingsModal');
+  renderSettings();
+}
+
+function renderSettings() {
+  $$('#settingsModal .tab').forEach(b => b.classList.toggle('active', b.dataset.tab === String(setTab)));
+  $('#tabGeneral').hidden = setTab !== 'general';
+  $('#tabLevel').hidden = setTab === 'general';
+  const s = S.settings;
+  if (setTab === 'general') {
+    $('#sName').value = s.player;
+    setRange('#sOffset', s.offset, v => `${v > 0 ? '+' : ''}${v}ms`);
+    setRange('#sMusic', s.musicVolume, v => `${Math.round(v * 100)}%`);
+    setRange('#sHit', s.hitVolume, v => `${Math.round(v * 100)}%`);
+    setRange('#sDim', s.bgDim, v => `${Math.round(v * 100)}%`);
+    setRange('#sCover', s.laneCover, v => `${Math.round(v * 100)}%`);
+    $('#sHitOn').checked = s.hitSound;
+    const canBuzz = hasHaptics();
+    $('#hapticField').hidden = !(isTouch() || NATIVE);
+    $('#hapticNote').textContent = canBuzz ? '' : '이 기기는 진동을 지원하지 않습니다';
+    $('#sHaptic').checked = s.haptics && canBuzz;
+    $('#sHaptic').disabled = !canBuzz;
+    segSet('#sHapticStrength', s.hapticStrength);
+    $('#sFx').checked = s.effects === 'high';
+    $('#sFS').checked = s.fastSlow;
+  } else {
+    const l = Number(setTab), cfg = levelCfg(l);
+    const colors = laneColors(LEVELS[l].lanes);
+    $('#keybind').innerHTML = cfg.keys.map((k, i) => `<button data-lane="${i}" style="--kc:${colors[i]}" class="${listening === i ? 'listen' : ''}">${listening === i ? '…' : esc(keyLabel(k))}<small>${i + 1}번 칸</small></button>`).join('');
+    setRange('#lSpeed', cfg.speed, v => `${Number(v).toFixed(1)}×`);
+    setRange('#lDensity', cfg.density, v => `${v}%`);
+    segSet('#lJudge', cfg.judge);
+    $('#lChords').checked = cfg.chords;
+    $('#lHolds').checked = cfg.holds;
+    $('#lSlides').checked = cfg.slides;
+    $('#lSixteenths').checked = cfg.sixteenths;
+  }
+}
+
+$$('#settingsModal .tab').forEach(b => b.addEventListener('click', () => { setTab = b.dataset.tab === 'general' ? 'general' : Number(b.dataset.tab); listening = -1; renderSettings(); }));
+const bindRange = (sel, key, fmt, cast = Number) => $(sel).addEventListener('input', (e) => {
+  S.settings[key] = cast(e.target.value); persist(); setRange(sel, e.target.value, fmt); applyVolumes();
+});
+$('#sName').addEventListener('input', (e) => { S.settings.player = e.target.value.trim().slice(0, 16); persist(); });
+bindRange('#sOffset', 'offset', v => `${v > 0 ? '+' : ''}${v}ms`);
+bindRange('#sMusic', 'musicVolume', v => `${Math.round(v * 100)}%`);
+bindRange('#sHit', 'hitVolume', v => `${Math.round(v * 100)}%`);
+bindRange('#sDim', 'bgDim', v => `${Math.round(v * 100)}%`);
+bindRange('#sCover', 'laneCover', v => `${Math.round(v * 100)}%`);
+$('#sHitOn').addEventListener('change', (e) => { S.settings.hitSound = e.target.checked; persist(); applyVolumes(); });
+$('#sHaptic').addEventListener('change', (e) => { S.settings.haptics = e.target.checked; persist(); if (e.target.checked) haptic(S.settings.hapticStrength); });
+$('#sHapticStrength').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  S.settings.hapticStrength = Number(b.dataset.v);
+  persist();
+  segSet('#sHapticStrength', S.settings.hapticStrength);
+  haptic(S.settings.hapticStrength); // preview
+});
+$('#sFx').addEventListener('change', (e) => { S.settings.effects = e.target.checked ? 'high' : 'low'; persist(); });
+$('#sFS').addEventListener('change', (e) => { S.settings.fastSlow = e.target.checked; persist(); });
+
+const levelChanged = () => { persist(); if (S.song) renderSong(); };
+$('#keybind').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; listening = Number(b.dataset.lane); renderSettings(); });
+window.addEventListener('keydown', (e) => {
+  if (listening < 0 || $('#settingsModal').hidden) return;
+  e.preventDefault(); e.stopPropagation();
+  if (e.code === 'Escape') { listening = -1; renderSettings(); return; }
+  const cfg = levelCfg(Number(setTab));
+  const other = cfg.keys.indexOf(e.code);
+  if (other >= 0 && other !== listening) cfg.keys[other] = cfg.keys[listening]; // swap
+  cfg.keys[listening] = e.code;
+  listening = listening + 1 < cfg.keys.length ? listening + 1 : -1; // advance to the next lane
+  levelChanged();
+  renderSettings();
+}, true);
+$('#lSpeed').addEventListener('input', (e) => { levelCfg(Number(setTab)).speed = Math.round(Number(e.target.value) * 10) / 10; setRange('#lSpeed', e.target.value, v => `${Number(v).toFixed(1)}×`); levelChanged(); });
+$('#lDensity').addEventListener('input', (e) => { levelCfg(Number(setTab)).density = Number(e.target.value); setRange('#lDensity', e.target.value, v => `${v}%`); });
+$('#lDensity').addEventListener('change', levelChanged);
+$('#lJudge').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; levelCfg(Number(setTab)).judge = b.dataset.v; segSet('#lJudge', b.dataset.v); levelChanged(); });
+for (const [id, key] of [['#lChords', 'chords'], ['#lHolds', 'holds'], ['#lSlides', 'slides'], ['#lSixteenths', 'sixteenths']]) {
+  $(id).addEventListener('change', (e) => { levelCfg(Number(setTab))[key] = e.target.checked; levelChanged(); });
+}
+$('#lReset').addEventListener('click', () => { S.settings.levels[setTab] = defaultLevelSettings(Number(setTab)); levelChanged(); renderSettings(); toast(`Lv.${setTab} 설정을 기본값으로 되돌렸습니다`); });
+
+// ================================================================ calibration
+
+const calib = { running: false, clicks: [], taps: [], timer: 0, sources: [], clock: new AudioClock() };
+
+function openCalib() {
+  openModal('calibModal');
+  calibReset();
+}
+function calibReset() {
+  calib.running = false;
+  calib.taps = [];
+  calib.sources.forEach(s => { try { s.stop(); } catch { /* noop */ } });
+  calib.sources = [];
+  cancelAnimationFrame(calib.timer);
+  $('#calibCount').textContent = '0 / 16';
+  $('#calibDots').innerHTML = '';
+  $('#calibResult').textContent = '';
+  $('#calibApply').disabled = true;
+  $('#calibStart').textContent = '시작';
+}
+async function calibStart() {
+  calibReset();
+  await unlockAudio();
+  applyVolumes();
+  const c = getCtx();
+  const P = 0.5; // 120 BPM
+  const t0 = c.currentTime + 0.6;
+  calib.clicks = [];
+  for (let i = 0; i < 28; i++) { calib.clicks.push(t0 + i * P); calib.sources.push(scheduleClick(t0 + i * P, i % 4 === 0)); }
+  calib.running = true;
+  calib.clock.reset();
+  $('#calibStart').textContent = '다시 시작';
+  const ring = $('#calibRing');
+  const loop = () => {
+    if (!calib.running) return;
+    const now = calib.clock.now();
+    const near = calib.clicks.some(t => now >= t && now - t < 0.09);
+    ring.classList.toggle('beat', near);
+    if (now > calib.clicks[calib.clicks.length - 1] + 0.6) { calibFinish(); return; }
+    calib.timer = requestAnimationFrame(loop);
+  };
+  loop();
+}
+function calibTap(stamp) {
+  if (!calib.running) return;
+  const t = calib.clock.at(stamp);
+  let best = calib.clicks[0];
+  for (const c of calib.clicks) if (Math.abs(c - t) < Math.abs(best - t)) best = c;
+  const d = (t - best) * 1000;
+  if (Math.abs(d) > 220) return;
+  calib.taps.push(d);
+  $('#calibCount').textContent = `${calib.taps.length} / 16`;
+  const dot = document.createElement('i');
+  dot.style.left = `${50 + Math.max(-48, Math.min(48, d / 4))}%`;
+  $('#calibDots').appendChild(dot);
+  if (calib.taps.length >= 16) calibFinish();
+}
+function calibFinish() {
+  calib.running = false;
+  calib.sources.forEach(s => { try { s.stop(); } catch { /* noop */ } });
+  $('#calibRing').classList.remove('beat');
+  if (calib.taps.length < 8) { $('#calibResult').textContent = '탭이 부족합니다. 다시 시도해 주세요.'; return; }
+  const s = calib.taps.slice(2).sort((a, b) => a - b);
+  const cut = Math.floor(s.length * 0.15);
+  const core = s.slice(cut, s.length - cut);
+  const m = Math.round(core.reduce((a, b) => a + b, 0) / core.length);
+  const sd = Math.sqrt(core.reduce((a, b) => a + (b - m) ** 2, 0) / core.length);
+  calib.result = m;
+  $('#calibResult').innerHTML = `측정 오프셋 <b style="color:var(--cyan)">${m > 0 ? '+' : ''}${m}ms</b> <span class="muted">(편차 ±${sd.toFixed(0)}ms)</span>`;
+  $('#calibApply').disabled = false;
+}
+$('#calibStart').addEventListener('click', calibStart);
+$('#calibApply').addEventListener('click', () => {
+  S.settings.offset = Math.max(-250, Math.min(250, calib.result));
+  persist();
+  renderSettings();
+  closeModal('calibModal');
+  toast(`싱크 오프셋 ${S.settings.offset}ms 적용`);
+});
+$('#calibBtn').addEventListener('click', openCalib);
+window.addEventListener('keydown', (e) => {
+  if ($('#calibModal').hidden || !calib.running || e.repeat) return;
+  if (e.code === 'Escape') return;
+  e.preventDefault();
+  calibTap(e.timeStamp);
+}, true);
+$('#calibRing').addEventListener('pointerdown', (e) => calibTap(e.timeStamp));
+
+// ================================================================ global wiring
+
+$$('[data-open]').forEach(b => b.addEventListener('click', () => (b.dataset.open === 'ranking' ? openRanking() : openSettings())));
+$$('.modal [data-close]').forEach(b => b.addEventListener('click', () => {
+  const m = b.closest('.modal');
+  if (m.id === 'calibModal') calibReset();
+  m.hidden = true;
+  listening = -1;
+}));
+$$('.modal').forEach(m => m.addEventListener('pointerdown', (e) => {
+  if (e.target === m && m.id !== 'loadingModal') { if (m.id === 'calibModal') calibReset(); m.hidden = true; listening = -1; }
+}));
+
+$('#linkForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const url = $('#linkInput').value.trim();
+  if (url) importFromLink(url);
+});
+$('#fileInput').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) importFromFile(f); e.target.value = ''; });
+const dz = $('#dropZone');
+['dragenter', 'dragover'].forEach(t => window.addEventListener(t, (e) => { e.preventDefault(); dz.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => window.addEventListener(t, (e) => { e.preventDefault(); if (t === 'drop' || e.target === document.documentElement) dz.classList.remove('over'); }));
+window.addEventListener('drop', (e) => {
+  const f = e.dataTransfer?.files?.[0];
+  if (f && $('#home').classList.contains('active')) importFromFile(f);
+});
+
+// keyboard shortcuts outside of gameplay
+window.addEventListener('keydown', (e) => {
+  if (listening >= 0 || !$('#calibModal').hidden) return;
+  const openM = $$('.modal').find(m => !m.hidden);
+  if (openM) {
+    if (e.code === 'Escape' && openM.id !== 'loadingModal') { openM.hidden = true; listening = -1; }
+    return;
+  }
+  if (e.target instanceof Element && e.target.matches('input, select, textarea')) return;
+  if ($('#song').classList.contains('active')) {
+    if (e.code === 'Enter') { e.preventDefault(); startGame(); }
+    else if (e.code === 'Escape') { show('home'); renderLibrary(); }
+    else if (['Digit1', 'Digit2', 'Digit3'].includes(e.code)) { S.level = Number(e.code.slice(5)); renderSong(); }
+    else if (e.code === 'KeyR' || e.code === 'KeyP') { S.mode = e.code === 'KeyR' ? 'rank' : 'practice'; renderSong(); }
+  } else if ($('#result').classList.contains('active')) {
+    if (e.code === 'Enter') { e.preventDefault(); startGame(S.lastRun); }
+    else if (e.code === 'Escape') { show('song'); renderSong(); }
+  }
+});
+
+async function restoreAfterRecovery() {
+  if (!new URLSearchParams(location.search).has('restored')) return;
+  history.replaceState(null, '', location.pathname);
+  let id = null;
+  try { id = localStorage.getItem('linkbeat.lastSong'); } catch { /* ignore */ }
+  const song = id && await getSong(id);
+  if (!song || job) return;
+  const my = job = { cancelled: false };
+  loadingStart(song.title, false);
+  try {
+    await processBytes(song.bytes, { title: song.title, source: song.source }, my);
+    toast('메모리 정리 후 화면을 복구했습니다');
+  } catch { loadingEnd(); }
+}
+
+// initial
+restoreAfterRecovery();
+$$('input[type=range]').forEach(r => r.addEventListener('input', () => fillRange(r)));
+applyVolumes();
+checkServer();
+renderLibrary();
+
+// ================================================================ Android app integration
+
+$('#engineUpdate').addEventListener('click', async () => {
+  const btn = $('#engineUpdate');
+  btn.disabled = true;
+  btn.lastChild.textContent = '업데이트 중…';
+  try {
+    const { job: id } = await api('/api/engine-update', {});
+    let st;
+    for (;;) { await new Promise(r => setTimeout(r, 700)); st = await api('/api/jobs/' + id); if (st.status !== 'running') break; }
+    if (st.status === 'error') throw new Error(st.error);
+    toast(st.title || '추출 엔진이 최신입니다');
+    checkServer();
+  } catch (e) { toast('업데이트 실패: ' + e.message, true); }
+  btn.disabled = false;
+  btn.lastChild.textContent = '엔진 업데이트';
+});
+
+// Tracks the background service already downloaded: import them without any extra tap.
+let pendingBusy = false;
+async function importPending() {
+  if (!NATIVE || pendingBusy || job) return;
+  pendingBusy = true;
+  try {
+    const { rows } = await api('/api/pending');
+    for (const row of rows || []) {
+      if (!$('#home').classList.contains('active') && !$('#song').classList.contains('active')) break;
+      const my = job = { cancelled: false };
+      loadingStart(row.title || '가져온 음원', false);
+      try {
+        const bytes = await (await fetch(row.file)).arrayBuffer();
+        api('/api/media-release', { file: row.file }).catch(() => {});
+        await processBytes(bytes, { title: row.title, source: row.source || 'link' }, my);
+      } catch (e) {
+        loadingEnd();
+        toast('가져오기 실패: ' + e.message, true);
+      }
+    }
+  } catch { /* no bridge */ }
+  pendingBusy = false;
+}
+window.__lbCheckPending = importPending;
+if (NATIVE) {
+  setInterval(() => { if (!document.hidden && !S.game) importPending(); }, 2500);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) importPending(); });
+  importPending();
+}
+
+if (NATIVE && NATIVE.diagLog) {
+  $('#diagField').hidden = false;
+  $('#buildInfo').textContent = NATIVE.buildInfo();
+  const text = () => `LINKBEAT ${NATIVE.buildInfo()}\n${NATIVE.diagLog()}`;
+  $('#diagShow').addEventListener('click', () => { const t = $('#diagText'); t.hidden = !t.hidden; t.value = text(); t.scrollTop = t.scrollHeight; });
+  $('#diagCopy').addEventListener('click', () => { NATIVE.copyText(text()); toast('진단 로그를 복사했습니다'); });
+  $('#diagShare').addEventListener('click', () => NATIVE.shareText(text()));
+  document.addEventListener('visibilitychange', () => NATIVE.diagNote(`visibility=${document.visibilityState} screen=${document.querySelector('.screen.active')?.id} game=${S.game?.state || '-'}`));
+  window.addEventListener('error', (e) => NATIVE.diagNote(`JS error: ${e.message} @${(e.filename || '').split('/').pop()}:${e.lineno}`));
+  window.addEventListener('unhandledrejection', (e) => NATIVE.diagNote(`JS rejection: ${e.reason?.message || e.reason}`));
+}
+
+// Android back button: returns true when handled, false lets the app close.
+window.__lbBack = () => {
+  const openM = $$('.modal').find(m => !m.hidden);
+  if (openM) { if (openM.id !== 'loadingModal') { if (openM.id === 'calibModal') calibReset(); openM.hidden = true; listening = -1; } return true; }
+  if ($('#play').classList.contains('active')) {
+    const g = S.game;
+    if (g && g.state === 'playing') { g.pause(); return true; }
+    if (g && g.state === 'paused') { $('#quitBtn').click(); return true; }
+    return true;
+  }
+  if ($('#result').classList.contains('active')) { show('song'); renderSong(); return true; }
+  if ($('#song').classList.contains('active')) { show('home'); renderLibrary(); return true; }
+  return false;
+};
+
+// "Share → LINKBEAT" from the YouTube app (or any app) lands here.
+window.__lbShared = (url) => { // legacy path (pre-background-service builds)
+  $$('.modal').forEach(m => { if (m.id !== 'loadingModal') m.hidden = true; });
+  if (S.game) { S.game.destroy(); S.game = null; }
+  show('home');
+  $('#linkInput').value = url;
+  if (job) return; // already importing something
+  importFromLink(url);
+};
+
+// debug handle (read-only use from devtools)
+window.__linkbeat = S;

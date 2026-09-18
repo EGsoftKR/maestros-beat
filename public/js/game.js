@@ -1,0 +1,848 @@
+// LINKBEAT game engine: canvas renderer, input judgement, scoring.
+import { getCtx, musicOut, AudioClock, playHit, haptic } from './audio.js';
+
+export const JUDGE = {
+  strict: { perfect: 0.045, great: 0.085, good: 0.125 },
+  normal: { perfect: 0.062, great: 0.115, good: 0.165 },
+  lenient: { perfect: 0.08, great: 0.145, good: 0.205 },
+};
+const WEIGHT = { perfect: 1, great: 0.7, good: 0.35, miss: 0 };
+const JUDGE_COLOR = { perfect: '#7df9ff', great: '#8dff9a', good: '#ffd166', miss: '#ff5c7a' };
+const JUDGE_TEXT = { perfect: 'PERFECT', great: 'GREAT', good: 'GOOD', miss: 'MISS' };
+
+export function gradeOf(acc, counts) {
+  if (counts && counts.great + counts.good + counts.miss === 0 && counts.perfect > 0) return 'SSS';
+  if (acc >= 99) return 'SS';
+  if (acc >= 95) return 'S';
+  if (acc >= 90) return 'A';
+  if (acc >= 80) return 'B';
+  if (acc >= 70) return 'C';
+  return 'D';
+}
+
+export function laneColors(K) {
+  const cyan = '#3ef0ff', pink = '#ff4fa8', gold = '#ffc94d';
+  const c = (K - 1) / 2;
+  return Array.from({ length: K }, (_, i) => {
+    const d = Math.abs(i - c);
+    if (d === 0) return gold;
+    return Math.round(d) % 2 === 1 ? pink : cyan;
+  });
+}
+
+export function keyLabel(code) {
+  if (!code) return '?';
+  if (code === 'Space') return 'SPACE';
+  if (code.startsWith('Key')) return code.slice(3);
+  if (code.startsWith('Digit')) return code.slice(5);
+  if (code.startsWith('Numpad')) return 'N' + code.slice(6);
+  const map = { Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', BracketLeft: '[', BracketRight: ']', Backslash: '\\', Minus: '-', Equal: '=', Backquote: '`', ShiftLeft: 'LSHIFT', ShiftRight: 'RSHIFT', ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', ControlLeft: 'LCTRL', ControlRight: 'RCTRL', AltLeft: 'LALT', AltRight: 'RALT', Enter: 'ENTER', Tab: 'TAB', CapsLock: 'CAPS' };
+  return map[code] || code;
+}
+
+function hexA(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+export class Game {
+  constructor(canvas, o) {
+    this.canvas = canvas;
+    this.g = canvas.getContext('2d');
+    this.o = o;
+    this.buffer = o.buffer;
+    this.K = o.chart.lanes;
+    this.cfg = o.levelCfg;
+    this.global = o.global;
+    this.mode = o.mode || 'practice';
+    this.rate = o.rate || 1;
+    // judgement windows are defined in real time; song time runs `rate` times as fast
+    const w = JUDGE[o.judge] || JUDGE.normal;
+    this.win = { perfect: w.perfect * this.rate, great: w.great * this.rate, good: w.good * this.rate };
+    this.judgeName = o.judge;
+    this.offset = (o.global.offset || 0) / 1000 * this.rate;
+    this.bpm = o.analysis.bpm;
+    this.beats = o.analysis.beats;
+    this.downbeat = o.analysis.downbeat || 0;
+    this.energy = o.analysis.energy;
+    this.energyRate = o.analysis.energyRate;
+    this.colors = laneColors(this.K);
+    this.keys = this.cfg.keys;
+    this.clock = new AudioClock();
+    this.autoplay = !!o.autoplay;
+
+    // notes: per-lane queues, each note carries its judgement state
+    const from = o.startAt || 0;
+    this.startAt = from;
+    this.notes = o.chart.notes.filter(n => n.t >= from + (from > 0 ? 0.4 : 0))
+      .map((n, i) => ({ ...n, id: i, head: null, tail: null, holding: false, done: false, seed: Math.sin(i * 12.9898) * 43758.5453 % 1 }));
+    this.lanes = Array.from({ length: this.K }, () => []);
+    for (const n of this.notes) this.lanes[n.lane].push(n);
+    this.ptr = new Array(this.K).fill(0);
+    this.units = this.notes.reduce((s, n) => s + (n.d > 0 ? 2 : 1), 0);
+    this.lastT = this.notes.reduce((m, n) => Math.max(m, n.t + n.d), 0);
+
+    this.failLimit = 0.35 * this.units; // rank mode: whole-chart accuracy < 65% → game over
+    this.failT0 = 0;
+    this.counts = { perfect: 0, great: 0, good: 0, miss: 0 };
+    this.fast = 0; this.slow = 0;
+    this.combo = 0; this.maxCombo = 0; this.weightSum = 0; this.judged = 0;
+    this.errors = [];
+    this.pressed = new Array(this.K).fill(false);
+    this.pressFx = new Array(this.K).fill(-9);
+    this.holdLane = new Array(this.K).fill(null);
+    this.fx = []; this.particles = [];
+    this.judgeFx = null; this.comboFx = -9;
+    this.state = 'idle';
+    this.source = null;
+    this.audioStart = 0;
+    this.pausedAt = 0;
+    this.drawFrom = 0;
+
+    this.onKeyDown = this.onKeyDown.bind(this);
+    this.onKeyUp = this.onKeyUp.bind(this);
+    this.onPointerDown = this.onPointerDown.bind(this);
+    this.onPointerUp = this.onPointerUp.bind(this);
+    this.onPointerMove = this.onPointerMove.bind(this);
+    this.onResize = this.onResize.bind(this);
+    this.frame = this.frame.bind(this);
+    this.pointerLane = new Map();
+  }
+
+  // ------------------------------------------------------------ lifecycle
+
+  start() {
+    window.addEventListener('keydown', this.onKeyDown, true);
+    window.addEventListener('keyup', this.onKeyUp, true);
+    this.canvas.addEventListener('pointerdown', this.onPointerDown);
+    window.addEventListener('pointermove', this.onPointerMove);
+    // a long touch would otherwise start the browser's long-press gesture (context menu + its own haptic buzz)
+    this.noLongPress = (e) => e.preventDefault();
+    this.canvas.addEventListener('touchstart', this.noLongPress, { passive: false });
+    this.canvas.addEventListener('contextmenu', this.noLongPress);
+    window.addEventListener('pointerup', this.onPointerUp);
+    window.addEventListener('pointercancel', this.onPointerUp);
+    window.addEventListener('resize', this.onResize);
+    this.onResize();
+    const first = this.notes.length ? this.notes[0].t : this.startAt;
+    const lead = Math.max(2.0 * this.rate, this.visibleTime() + 0.6 * this.rate - (first - this.startAt));
+    this.playFrom(this.startAt - lead);
+    this.state = 'playing';
+    this.raf = requestAnimationFrame(this.frame);
+  }
+
+  playFrom(pos) {
+    const c = getCtx();
+    if (this.source) { try { this.source.onended = null; this.source.stop(); } catch { /* already stopped */ } }
+    if (!this.gain) { this.gain = c.createGain(); this.gain.connect(musicOut()); }
+    this.gain.gain.cancelScheduledValues(0);
+    this.gain.gain.value = 1;
+    const src = c.createBufferSource();
+    src.buffer = this.buffer;
+    src.playbackRate.value = this.rate;
+    src.connect(this.gain);
+    const when = c.currentTime + 0.08;
+    // song position = anchorPos + (ctxTime - anchorCtx) * rate
+    this.anchorCtx = when;
+    this.anchorPos = pos;
+    if (pos < this.buffer.duration) src.start(when + Math.max(0, -pos) / this.rate, Math.max(0, pos));
+    this.source = src;
+    this.clock.reset();
+  }
+
+  destroy() {
+    cancelAnimationFrame(this.raf);
+    window.removeEventListener('keydown', this.onKeyDown, true);
+    window.removeEventListener('keyup', this.onKeyUp, true);
+    this.canvas.removeEventListener('pointerdown', this.onPointerDown);
+    window.removeEventListener('pointermove', this.onPointerMove);
+    this.canvas.removeEventListener('touchstart', this.noLongPress);
+    this.canvas.removeEventListener('contextmenu', this.noLongPress);
+    window.removeEventListener('pointerup', this.onPointerUp);
+    window.removeEventListener('pointercancel', this.onPointerUp);
+    window.removeEventListener('resize', this.onResize);
+    if (this.source) { try { this.source.stop(); } catch { /* noop */ } this.source = null; }
+    if (this.gain) { try { this.gain.disconnect(); } catch { /* noop */ } }
+    this.state = 'dead';
+  }
+
+  pause() {
+    if (this.state !== 'playing') return;
+    this.pausedAt = this.songTime();
+    if (this.source) { try { this.source.stop(); } catch { /* noop */ } this.source = null; }
+    this.state = 'paused';
+    this.pressed.fill(false);
+    this.o.onPause && this.o.onPause();
+  }
+
+  resume() {
+    if (this.state !== 'paused') return;
+    // replay the last 2 s so the player can find the groove again
+    this.playFrom(Math.max(this.pausedAt - 2 * this.rate, this.startAt - 3));
+    for (let l = 0; l < this.K; l++) {
+      const h = this.holdLane[l];
+      if (h) { h.holding = false; this.holdLane[l] = null; this.judgeTail(h, 'miss'); }
+    }
+    this.state = 'playing';
+  }
+
+  // ------------------------------------------------------------ time
+
+  songTime(perfMs) {
+    if (this.state === 'paused') return this.pausedAt;
+    if (this.state === 'failed') return this.failAt;
+    const ctxT = perfMs === undefined ? this.clock.now() : this.clock.at(perfMs);
+    return this.anchorPos + (ctxT - this.anchorCtx) * this.rate;
+  }
+  gameTime(perfMs) { return this.songTime(perfMs) - this.offset; }
+
+  pxPerSec() {
+    // scroll speed is proportional to BPM: one beat always spans the same distance
+    return (this.bpm / 60) * this.hitY * 0.45 * (this.cfg.speed || 1);
+  }
+  visibleTime() { return (this.hitY || 600) / this.pxPerSec(); }
+
+  // ------------------------------------------------------------ input
+
+  laneOfKey(code) { return this.keys.indexOf(code); }
+
+  onKeyDown(e) {
+    if (e.code === 'Escape') {
+      e.preventDefault();
+      if (this.state === 'failed' || this.state === 'finished') return;
+      if (this.state === 'playing') this.pause();
+      else if (this.state === 'paused') this.o.onEscapeWhilePaused ? this.o.onEscapeWhilePaused() : this.resume();
+      return;
+    }
+    const lane = this.laneOfKey(e.code);
+    if (lane < 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.repeat || this.state !== 'playing' || this.autoplay) return;
+    this.press(lane, e.timeStamp);
+  }
+
+  onKeyUp(e) {
+    const lane = this.laneOfKey(e.code);
+    if (lane < 0) return;
+    e.preventDefault();
+    if (this.state !== 'playing' || this.autoplay) return;
+    this.release(lane, e.timeStamp);
+  }
+
+  onPointerDown(e) {
+    if (this.state !== 'playing' || this.autoplay) return;
+    const rect = this.canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const lane = Math.floor((x - this.hwX) / this.laneW);
+    if (lane < 0 || lane >= this.K) return;
+    e.preventDefault();
+    this.pointerLane.set(e.pointerId, lane);
+    this.press(lane, e.timeStamp);
+  }
+
+  // Sliding a finger into another lane releases the old lane and presses the new one, so slide holds
+  // can be followed without lifting. A margin past the lane border avoids flapping on a jittery finger.
+  onPointerMove(e) {
+    const cur = this.pointerLane.get(e.pointerId);
+    if (cur === undefined || this.state !== 'playing' || this.autoplay) return;
+    const rect = this.canvas.getBoundingClientRect();
+    const pos = (e.clientX - rect.left - this.hwX) / this.laneW; // in lanes
+    const lane = Math.floor(pos);
+    if (lane === cur || lane < 0 || lane >= this.K) return;
+    const border = lane > cur ? cur + 1 : cur;
+    if (Math.abs(pos - border) < 0.18) return;
+    this.pointerLane.set(e.pointerId, lane);
+    let shared = false;
+    for (const [id, l] of this.pointerLane) if (id !== e.pointerId && l === cur) shared = true;
+    if (!shared) this.release(cur, e.timeStamp);
+    this.press(lane, e.timeStamp, true);
+  }
+
+  onPointerUp(e) {
+    const lane = this.pointerLane.get(e.pointerId);
+    if (lane === undefined) return;
+    this.pointerLane.delete(e.pointerId);
+    if (this.state === 'playing') this.release(lane, e.timeStamp);
+  }
+
+  feedback() {
+    if (this.global.hitSound) playHit();
+    if (this.global.haptics) haptic(this.global.hapticStrength || 2);
+  }
+
+  press(lane, stamp, sliding = false) {
+    this.pressed[lane] = true;
+    this.pressFx[lane] = performance.now();
+    if (!sliding) this.feedback();
+    const t = this.gameTime(stamp);
+    const q = this.lanes[lane];
+    let i = this.ptr[lane];
+    while (i < q.length && q[i].head) i++;
+    const n = q[i];
+    if (!n) return;
+    const d = t - n.t;
+    if (d < -this.win.good) return; // too early: ignored, no penalty
+    if (d > this.win.good) return; // already handled as a miss by update()
+    const ad = Math.abs(d);
+    const j = ad <= this.win.perfect ? 'perfect' : ad <= this.win.great ? 'great' : 'good';
+    if (sliding) this.feedback();
+    this.judgeHead(n, j, d);
+    if (n.d > 0) { n.holding = true; this.holdLane[lane] = n; }
+  }
+
+  release(lane, stamp) {
+    this.pressed[lane] = false;
+    const n = this.holdLane[lane];
+    if (!n) return;
+    this.holdLane[lane] = null;
+    n.holding = false;
+    const t = this.gameTime(stamp);
+    const end = n.t + n.d;
+    this.judgeTail(n, end - t <= this.win.good * 1.4 ? 'perfect' : 'miss');
+  }
+
+  // ------------------------------------------------------------ judgement
+
+  judgeHead(n, j, d) {
+    n.head = j;
+    if (n.d === 0) n.done = true;
+    this.applyJudge(j, n.lane);
+    if (j !== 'miss') {
+      this.errors.push(d * 1000 / this.rate); // real-time milliseconds
+      if (j !== 'perfect') { if (d < 0) this.fast++; else this.slow++; }
+      this.judgeFx = { j, t0: performance.now(), fs: j === 'perfect' ? '' : d < 0 ? 'FAST' : 'SLOW' };
+      this.burst(n.lane, j);
+    } else {
+      this.judgeFx = { j, t0: performance.now(), fs: '' };
+    }
+  }
+
+  judgeTail(n, j) {
+    if (n.tail) return;
+    n.tail = j;
+    n.done = true;
+    this.applyJudge(j, n.lane);
+    if (j === 'miss') this.judgeFx = { j, t0: performance.now(), fs: '' };
+    else this.burst(n.lane, 'perfect', true);
+  }
+
+  applyJudge(j, lane) {
+    this.counts[j]++;
+    this.judged++;
+    this.weightSum += WEIGHT[j];
+    if (j === 'miss') this.combo = 0;
+    else { this.combo++; this.comboFx = performance.now(); if (this.combo > this.maxCombo) this.maxCombo = this.combo; }
+    void lane;
+    if (this.mode === 'rank' && this.lost > this.failLimit && this.state === 'playing') this.fail();
+  }
+
+  get lost() { return this.judged - this.weightSum; }
+  // 1 → untouched, 0 → the whole-chart accuracy can no longer reach 65 %
+  get life() { return this.failLimit > 0 ? Math.max(0, 1 - this.lost / this.failLimit) : 1; }
+
+  fail() {
+    this.failAt = this.songTime();
+    this.state = 'failed';
+    this.failT0 = performance.now();
+    this.pressed.fill(false);
+    const c = getCtx();
+    // tape-stop: pitch and volume slide down together
+    if (this.source) {
+      const now = c.currentTime;
+      this.source.playbackRate.cancelScheduledValues(now);
+      this.source.playbackRate.setValueAtTime(this.rate, now);
+      this.source.playbackRate.exponentialRampToValueAtTime(0.06, now + 1.6);
+      this.gain.gain.setValueAtTime(1, now);
+      this.gain.gain.linearRampToValueAtTime(0, now + 1.7);
+      const src = this.source;
+      setTimeout(() => { try { src.stop(); } catch { /* noop */ } }, 1800);
+    }
+    this.o.onFail && this.o.onFail();
+    const res = { ...this.results(), failed: true };
+    setTimeout(() => { if (this.state === 'failed') { this.destroy(); this.o.onFinish(res); } }, 3600);
+  }
+
+  get score() {
+    if (!this.units) return 0;
+    return Math.round(900000 * this.weightSum / this.units + 100000 * this.maxCombo / this.units);
+  }
+  get acc() { return this.judged ? (100 * this.weightSum / this.judged) : 100; }
+
+  update(t) {
+    // misses + automatic hold completion
+    for (let l = 0; l < this.K; l++) {
+      const q = this.lanes[l];
+      let i = this.ptr[l];
+      while (i < q.length) {
+        const n = q[i];
+        if (!n.head) {
+          if (this.autoplay && t >= n.t) { this.pressFx[l] = performance.now(); this.judgeHead(n, 'perfect', 0); if (n.d > 0) { n.holding = true; this.holdLane[l] = n; this.pressed[l] = true; } continue; }
+          if (t - n.t > this.win.good) { this.judgeHead(n, 'miss', 0); if (n.d > 0) this.judgeTail(n, 'miss'); i++; continue; }
+          break;
+        }
+        if (n.d > 0 && !n.tail) {
+          if (n.holding && t >= n.t + n.d) { n.holding = false; this.holdLane[l] = null; if (this.autoplay) this.pressed[l] = false; this.judgeTail(n, 'perfect'); i++; continue; }
+          if (!n.holding && !n.tail) { this.judgeTail(n, 'miss'); i++; continue; }
+          break; // still holding
+        }
+        i++;
+      }
+      this.ptr[l] = i;
+    }
+    if (t > this.lastT + 1.2 && t > Math.min(this.buffer.duration, this.lastT + 4) && this.state === 'playing') this.finish();
+  }
+
+  finish() {
+    this.state = 'finished';
+    const res = this.results();
+    setTimeout(() => { this.destroy(); this.o.onFinish(res); }, 900);
+  }
+
+  results() {
+    const acc = Math.round(this.acc * 100) / 100;
+    const overall = this.units ? Math.round(10000 * this.weightSum / this.units) / 100 : 0;
+    const errs = this.errors;
+    const mean = errs.length ? errs.reduce((a, b) => a + b, 0) / errs.length : 0;
+    const sd = errs.length ? Math.sqrt(errs.reduce((a, b) => a + (b - mean) ** 2, 0) / errs.length) : 0;
+    return {
+      score: this.score, acc, grade: gradeOf(acc, this.counts), counts: { ...this.counts },
+      maxCombo: this.maxCombo, units: this.units, fc: this.counts.miss === 0,
+      fast: this.fast, slow: this.slow, errors: errs.slice(), meanErr: mean, sdErr: sd,
+      window: this.win, autoplay: this.autoplay, mode: this.mode, rate: this.rate, judge: this.judgeName,
+      overallAcc: overall, life: this.life, failed: false, startAt: this.startAt,
+    };
+  }
+
+  // ------------------------------------------------------------ rendering
+
+  onResize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = this.canvas.getBoundingClientRect();
+    this.W = r.width; this.H = r.height;
+    this.canvas.width = Math.round(r.width * dpr);
+    this.canvas.height = Math.round(r.height * dpr);
+    this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.touch = window.matchMedia('(pointer: coarse)').matches;
+    // landscape phones: use most of the width so fingers have room; desktop: compact highway
+    const css = getComputedStyle(document.documentElement);
+    const inset = Math.max(parseFloat(css.getPropertyValue('--n-left')) || 0, parseFloat(css.getPropertyValue('--n-right')) || 0);
+    const perLane = this.touch ? Math.min(120, (this.W - 96 - 2 * inset) / this.K) : 96; // side margins for LIFE + pause (+ punch-hole)
+    const maxW = Math.min(this.W - 24, this.K * perLane);
+    this.laneW = Math.max(34, Math.floor(maxW / this.K));
+    this.hwW = this.laneW * this.K;
+    this.hwX = Math.round((this.W - this.hwW) / 2);
+    this.hitY = Math.round(this.H * (this.touch ? 0.76 : 0.83));
+  }
+
+  burst(lane, j, soft) {
+    const now = performance.now();
+    const x = this.hwX + (lane + 0.5) * this.laneW;
+    const col = j === 'perfect' ? this.colors[lane] : JUDGE_COLOR[j];
+    this.fx.push({ x, y: this.hitY, t0: now, col, soft });
+    if (this.global.effects === 'high' && !soft) {
+      const n = j === 'perfect' ? 14 : 8;
+      for (let i = 0; i < n; i++) {
+        const a = -Math.PI * (0.1 + 0.8 * Math.random());
+        const v = 220 + Math.random() * 420;
+        this.particles.push({ x, y: this.hitY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t0: now, life: 380 + Math.random() * 260, col });
+      }
+    }
+  }
+
+  energyAt(t) {
+    const i = Math.round(t * this.energyRate);
+    return this.energy[Math.max(0, Math.min(this.energy.length - 1, i))] || 0;
+  }
+
+  beatPhase(t) {
+    const b = this.beats;
+    let lo = 0, hi = b.length - 1;
+    if (!b.length || t < b[0]) return { k: -1, since: 9 };
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (b[m] <= t) lo = m; else hi = m - 1; }
+    return { k: lo, since: t - b[lo] };
+  }
+
+  frame(now) {
+    if (this.state === 'dead') return;
+    this.raf = requestAnimationFrame(this.frame);
+    let t = this.gameTime();
+    // never let displayed time run backwards (clock filter jitter)
+    if (this.state === 'playing') { if (this.lastDrawT !== undefined && t < this.lastDrawT && this.lastDrawT - t < 0.03) t = this.lastDrawT; this.lastDrawT = t; }
+    if (this.state === 'playing') this.update(t);
+    this.draw(t, now);
+    this.o.onFrame && this.o.onFrame(this, t);
+  }
+
+  draw(t, now) {
+    const g = this.g, W = this.W, H = this.H, K = this.K;
+    const { hwX, hwW, laneW, hitY } = this;
+    const pps = this.pxPerSec();
+    const hi = this.global.effects === 'high';
+    g.clearRect(0, 0, W, H);
+
+    // ---- beat pulse background
+    const bp = this.beatPhase(t);
+    const e = this.energyAt(t);
+    const pulse = bp.k >= 0 ? Math.exp(-bp.since * 7) * (0.35 + 0.65 * e) : 0;
+    const isDown = bp.k >= 0 && ((bp.k - this.downbeat) % 4 + 4) % 4 === 0;
+    const bgA = (1 - this.global.bgDim) * (0.1 + 0.25 * pulse * (isDown ? 1.3 : 1));
+    const rg = g.createRadialGradient(W / 2, hitY, 10, W / 2, hitY, Math.max(W, H) * 0.8);
+    rg.addColorStop(0, `rgba(139,92,255,${bgA})`);
+    rg.addColorStop(0.45, `rgba(255,79,168,${bgA * 0.35})`);
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg;
+    g.fillRect(0, 0, W, H);
+
+    // side spectrum bars driven by energy
+    if (hi) {
+      const bars = 18;
+      for (let i = 0; i < bars; i++) {
+        const v = this.energyAt(t - i * 0.03);
+        const h = (0.15 + 0.85 * v) * (H * 0.035 + pulse * H * 0.03);
+        const y = hitY - i * (H * 0.045);
+        g.fillStyle = `rgba(62,240,255,${0.05 + 0.18 * v * (1 - i / bars)})`;
+        g.fillRect(hwX - 16 - h * 3, y, h * 3, 3);
+        g.fillStyle = `rgba(255,79,168,${0.05 + 0.18 * v * (1 - i / bars)})`;
+        g.fillRect(hwX + hwW + 16, y, h * 3, 3);
+      }
+    }
+
+    // ---- highway
+    const hwGrad = g.createLinearGradient(0, 0, 0, H);
+    hwGrad.addColorStop(0, 'rgba(10,10,20,0.0)');
+    hwGrad.addColorStop(0.25, 'rgba(12,12,24,0.78)');
+    hwGrad.addColorStop(1, 'rgba(14,14,28,0.94)');
+    g.fillStyle = hwGrad;
+    g.fillRect(hwX, 0, hwW, H);
+
+    // lane press beams
+    for (let l = 0; l < K; l++) {
+      const x = hwX + l * laneW;
+      const age = (now - this.pressFx[l]) / 1000;
+      const a = this.pressed[l] ? 0.34 : Math.max(0, 0.34 - age * 1.8);
+      if (a > 0) {
+        const bg = g.createLinearGradient(0, hitY, 0, hitY - H * 0.55);
+        bg.addColorStop(0, hexA(this.colors[l], a));
+        bg.addColorStop(1, hexA(this.colors[l], 0));
+        g.fillStyle = bg;
+        g.fillRect(x + 1, hitY - H * 0.55, laneW - 2, H * 0.55);
+      }
+    }
+    // lane separators
+    g.fillStyle = 'rgba(255,255,255,0.06)';
+    for (let l = 0; l <= K; l++) g.fillRect(hwX + l * laneW - (l === 0 || l === K ? 1 : 0.5), 0, l === 0 || l === K ? 2 : 1, H);
+
+    // measure / beat lines
+    const b = this.beats;
+    const tTop = t + hitY / pps;
+    let k0 = Math.max(0, bp.k);
+    for (let k = k0; k < b.length && b[k] <= tTop; k++) {
+      const y = hitY - (b[k] - t) * pps;
+      if (y > hitY) continue;
+      const down = ((k - this.downbeat) % 4 + 4) % 4 === 0;
+      g.fillStyle = down ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.05)';
+      g.fillRect(hwX, Math.round(y), hwW, down ? 2 : 1);
+    }
+
+    // ---- notes
+    const nh = Math.max(9, Math.min(15, laneW * 0.16));
+    const notes = this.notes;
+    while (this.drawFrom < notes.length && notes[this.drawFrom].t + notes[this.drawFrom].d < t - 1) this.drawFrom++;
+    const cover = (this.global.laneCover || 0) * hitY;
+    for (let i = this.drawFrom; i < notes.length; i++) {
+      const n = notes[i];
+      if (n.t > tTop + 0.1) break;
+      if (n.done && !(n.d > 0 && n.holding)) continue;
+      let x = hwX + n.lane * laneW;
+      const col = this.colors[n.lane];
+      let yHead = hitY - (n.t - t) * pps;
+      if (this.failT0) {
+        const age = (now - this.failT0) / 1000;
+        const drop = 1100 * age * age * (0.5 + Math.abs(n.seed));
+        yHead += drop;
+        x += Math.sin(n.seed * 40) * 90 * age;
+      }
+      if (n.d > 0) {
+        const yEnd = hitY - (n.t + n.d - t) * pps + (yHead - (hitY - (n.t - t) * pps));
+        if (n.holding) yHead = hitY;
+        const missed = n.head === 'miss' || n.tail === 'miss';
+        const top = Math.max(yEnd, -20), bot = Math.min(yHead, H + 20);
+        if (bot > top) {
+          const bodyG = g.createLinearGradient(0, top, 0, bot);
+          const a = missed ? 0.1 : n.holding ? 0.5 : 0.32;
+          bodyG.addColorStop(0, hexA(col, a * 0.55));
+          bodyG.addColorStop(1, hexA(col, a));
+          g.fillStyle = bodyG;
+          const bw = laneW * 0.52, bx = x + (laneW - bw) / 2;
+          g.fillRect(bx, top, bw, bot - top);
+          g.strokeStyle = hexA(col, missed ? 0.15 : 0.45);
+          g.lineWidth = 1;
+          g.strokeRect(bx + 0.5, top, bw - 1, bot - top);
+          if (n.holding && hi) {
+            g.fillStyle = hexA('#ffffff', 0.22 + 0.15 * Math.sin(now / 60));
+            g.fillRect(bx, top, bw, 2);
+          }
+          if (n.slideTo !== undefined) {
+            // hand-over bar to the next lane, with chevrons pointing the way
+            const x2 = hwX + n.slideTo * laneW + (x - (hwX + n.lane * laneW));
+            const dir = n.slideTo > n.lane ? 1 : -1;
+            const cx1 = x + laneW / 2, cx2 = x2 + laneW / 2;
+            const left = Math.min(cx1, cx2) - bw / 2, right = Math.max(cx1, cx2) + bw / 2;
+            const col2 = this.colors[n.slideTo];
+            const lg2 = g.createLinearGradient(cx1, 0, cx2, 0);
+            lg2.addColorStop(0, hexA(col, missed ? 0.15 : 0.75));
+            lg2.addColorStop(1, hexA(col2, missed ? 0.15 : 0.75));
+            g.fillStyle = lg2;
+            roundRect(g, left, yEnd - nh * 0.4, right - left, nh * 0.8, nh * 0.4);
+            g.fill();
+            g.strokeStyle = 'rgba(255,255,255,0.85)';
+            g.lineWidth = 1.6;
+            const mid = (cx1 + cx2) / 2;
+            for (const off of [-7, 0, 7]) {
+              const ax = mid + off * dir;
+              g.beginPath();
+              g.moveTo(ax - 3 * dir, yEnd - nh * 0.24); g.lineTo(ax + 1.5 * dir, yEnd); g.lineTo(ax - 3 * dir, yEnd + nh * 0.24);
+              g.stroke();
+            }
+          } else {
+            // tail cap
+            this.noteRect(x, yEnd, laneW, nh * 0.55, col, missed ? 0.3 : 0.85, false);
+          }
+        }
+        if (n.slideFrom === undefined) {
+          if (!n.holding && !n.head) this.noteRect(x, yHead, laneW, nh, col, 1, hi);
+          else if (n.head === 'miss') this.noteRect(x, yHead, laneW, nh, col, 0.25, false);
+        }
+      } else {
+        if (yHead < -nh || yHead > H + nh) continue;
+        this.noteRect(x, yHead, laneW, nh, col, 1, hi);
+      }
+    }
+
+    // lane cover (sudden)
+    if (cover > 0) {
+      const cg = g.createLinearGradient(0, 0, 0, cover);
+      cg.addColorStop(0, 'rgba(7,6,13,1)');
+      cg.addColorStop(0.9, 'rgba(7,6,13,1)');
+      cg.addColorStop(1, 'rgba(7,6,13,0)');
+      g.fillStyle = cg;
+      g.fillRect(hwX, 0, hwW, cover);
+    }
+
+    // ---- judgement line
+    const lineGlow = 0.55 + 0.45 * pulse;
+    const lg = g.createLinearGradient(hwX, 0, hwX + hwW, 0);
+    lg.addColorStop(0, `rgba(62,240,255,${lineGlow})`);
+    lg.addColorStop(0.5, `rgba(255,255,255,${0.7 + 0.3 * pulse})`);
+    lg.addColorStop(1, `rgba(255,79,168,${lineGlow})`);
+    if (hi) { g.shadowColor = 'rgba(160,120,255,0.9)'; g.shadowBlur = 14 + 16 * pulse; }
+    g.fillStyle = lg;
+    g.fillRect(hwX, hitY - 2, hwW, 4);
+    g.shadowBlur = 0;
+
+    // key caps
+    const capY = hitY + (this.touch ? 8 : 14), capH = this.touch ? H - hitY - 16 : Math.min(46, H - hitY - 24);
+    for (let l = 0; l < K; l++) {
+      const x = hwX + l * laneW + 4, w = laneW - 8;
+      const p = this.pressed[l];
+      g.fillStyle = p ? hexA(this.colors[l], 0.9) : 'rgba(255,255,255,0.06)';
+      roundRect(g, x, capY, w, capH, 8); g.fill();
+      g.strokeStyle = hexA(this.colors[l], p ? 1 : 0.35);
+      g.lineWidth = 1.5; g.stroke();
+      g.fillStyle = p ? '#0b0a14' : 'rgba(255,255,255,0.75)';
+      const label = this.touch ? '' : keyLabel(this.keys[l]);
+      g.font = `600 ${label.length > 3 ? 10 : 14}px "Chakra Petch", system-ui, sans-serif`;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(label, x + w / 2, capY + capH / 2 + 1);
+    }
+
+    // ---- life gauge (rank mode)
+    if (this.mode === 'rank') {
+      const life = this.life;
+      const gx = hwX + hwW + 18 < W ? hwX + hwW + 10 : hwX + hwW - 12, gh = hitY * 0.62, gy = hitY - gh;
+      g.fillStyle = 'rgba(255,255,255,0.07)';
+      roundRect(g, gx, gy, 8, gh, 4); g.fill();
+      const col = life > 0.5 ? '#5dffa8' : life > 0.25 ? '#ffd166' : '#ff4f6d';
+      const fh = gh * life;
+      if (hi) { g.shadowColor = col; g.shadowBlur = life < 0.25 ? 10 + 8 * Math.sin(now / 90) : 8; }
+      g.fillStyle = col;
+      if (fh > 1) { roundRect(g, gx, gy + gh - fh, 8, fh, 4); g.fill(); }
+      g.shadowBlur = 0;
+      g.save();
+      g.translate(gx + 4, gy - 10);
+      g.font = '600 10px "Chakra Petch", system-ui, sans-serif';
+      g.textAlign = 'center';
+      g.fillStyle = 'rgba(255,255,255,0.5)';
+      g.fillText('LIFE', 0, 0);
+      g.restore();
+    }
+
+    // ---- hit effects
+    this.fx = this.fx.filter(f => now - f.t0 < 420);
+    for (const f of this.fx) {
+      const p = (now - f.t0) / 420;
+      g.strokeStyle = hexA(f.col, (1 - p) * (f.soft ? 0.5 : 0.95));
+      g.lineWidth = 3 * (1 - p) + 1;
+      g.beginPath();
+      g.ellipse(f.x, f.y, laneW * (0.35 + p * 0.55), laneW * (0.18 + p * 0.3), 0, 0, Math.PI * 2);
+      g.stroke();
+      if (!f.soft && p < 0.3) {
+        g.fillStyle = hexA('#ffffff', 0.3 * (1 - p / 0.3));
+        g.fillRect(f.x - laneW / 2 + 3, f.y - 46 * (1 - p), laneW - 6, 46 * (1 - p));
+      }
+    }
+    if (hi) {
+      const dt = 1 / 60;
+      this.particles = this.particles.filter(p => now - p.t0 < p.life);
+      for (const p of this.particles) {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; p.vx *= 0.97;
+        const a = 1 - (now - p.t0) / p.life;
+        g.fillStyle = hexA(p.col, a);
+        g.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
+      }
+    }
+
+    // ---- combo + judgement text
+    const cx = hwX + hwW / 2;
+    if (this.combo >= 3) {
+      const age = (now - this.comboFx) / 1000;
+      const s = 1 + Math.max(0, 0.18 - age * 1.2);
+      g.save();
+      g.translate(cx, H * 0.36);
+      g.scale(s, s);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = `700 ${Math.round(Math.min(64, hwW * 0.2))}px "Chakra Petch", system-ui, sans-serif`;
+      g.fillStyle = 'rgba(255,255,255,0.92)';
+      g.fillText(String(this.combo), 0, 0);
+      g.font = '600 12px "Chakra Petch", system-ui, sans-serif';
+      g.fillStyle = 'rgba(255,255,255,0.45)';
+      g.fillText('COMBO', 0, Math.min(64, hwW * 0.2) * 0.62);
+      g.restore();
+    }
+    if (this.judgeFx) {
+      const age = (now - this.judgeFx.t0) / 1000;
+      if (age < 0.55) {
+        const j = this.judgeFx.j;
+        const s = 1 + Math.max(0, 0.25 - age * 2.2);
+        g.save();
+        g.translate(cx, H * 0.5);
+        g.scale(s, s);
+        g.globalAlpha = Math.min(1, (0.55 - age) / 0.2);
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.font = `700 ${Math.round(Math.min(34, hwW * 0.11))}px "Chakra Petch", system-ui, sans-serif`;
+        if (hi) { g.shadowColor = JUDGE_COLOR[j]; g.shadowBlur = 18; }
+        g.fillStyle = JUDGE_COLOR[j];
+        g.fillText(JUDGE_TEXT[j], 0, 0);
+        g.shadowBlur = 0;
+        if (this.global.fastSlow && this.judgeFx.fs) {
+          g.font = '600 12px "Chakra Petch", system-ui, sans-serif';
+          g.fillStyle = this.judgeFx.fs === 'FAST' ? '#6ecbff' : '#ff9d6e';
+          g.fillText(this.judgeFx.fs, 0, 26);
+        }
+        g.restore();
+      }
+    }
+
+    if (this.state === 'failed') this.drawGameOver(now);
+
+    // ---- ready countdown
+    if (this.notes.length && t < this.notes[0].t - 0.3 && this.state === 'playing') {
+      const left = this.notes[0].t - t;
+      if (left < 4) {
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.font = '700 22px "Chakra Petch", system-ui, sans-serif';
+        g.fillStyle = `rgba(255,255,255,${0.35 + 0.4 * pulse})`;
+        g.fillText(left > 1.2 ? 'READY' : 'GO!', cx, H * 0.5);
+      }
+    }
+  }
+
+  drawGameOver(now) {
+    const g = this.g, W = this.W, H = this.H;
+    const age = (now - this.failT0) / 1000;
+    // red vignette + desaturating veil
+    const v = Math.min(1, age / 0.6);
+    const rg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.2, W / 2, H / 2, Math.max(W, H) * 0.75);
+    rg.addColorStop(0, `rgba(20,0,8,${0.35 * v})`);
+    rg.addColorStop(1, `rgba(120,0,30,${0.75 * v})`);
+    g.fillStyle = rg;
+    g.fillRect(0, 0, W, H);
+    // flash
+    if (age < 0.18) { g.fillStyle = `rgba(255,60,90,${0.45 * (1 - age / 0.18)})`; g.fillRect(0, 0, W, H); }
+    // scanlines
+    g.fillStyle = `rgba(0,0,0,${0.25 * v})`;
+    for (let y = (now / 20) % 4; y < H; y += 4) g.fillRect(0, y, W, 1);
+    // glitching title
+    const appear = Math.min(1, Math.max(0, (age - 0.35) / 0.5));
+    if (appear > 0) {
+      const size = Math.round(Math.min(W * 0.14, 110));
+      const cy = H * 0.42;
+      const shake = age < 1.3 ? (1.3 - age) * 10 : 0;
+      const jx = (Math.random() - 0.5) * shake, jy = (Math.random() - 0.5) * shake;
+      const glitch = Math.random() < (age < 1.6 ? 0.35 : 0.06);
+      g.save();
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = `700 ${size}px "Chakra Petch", system-ui, sans-serif`;
+      const sc = 1 + (1 - appear) * 0.6;
+      g.translate(W / 2 + jx, cy + jy);
+      g.scale(sc, sc);
+      g.globalAlpha = appear;
+      g.globalCompositeOperation = 'lighter';
+      const split = glitch ? 10 : 3;
+      g.fillStyle = 'rgba(255,40,80,0.9)'; g.fillText('GAME OVER', -split, 0);
+      g.fillStyle = 'rgba(40,220,255,0.8)'; g.fillText('GAME OVER', split, 0);
+      g.globalCompositeOperation = 'source-over';
+      g.fillStyle = '#fff'; g.fillText('GAME OVER', 0, 0);
+      if (glitch) {
+        const sliceY = (Math.random() - 0.5) * size * 0.8, sliceH = 4 + Math.random() * 14;
+        g.fillStyle = 'rgba(255,255,255,0.85)';
+        g.fillRect(-W * 0.4 + Math.random() * 30, sliceY, W * 0.8, sliceH * 0.25);
+      }
+      g.restore();
+      const sub = Math.min(1, Math.max(0, (age - 0.9) / 0.5));
+      if (sub > 0) {
+        g.globalAlpha = sub;
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.font = '600 15px "Chakra Petch", Pretendard, system-ui, sans-serif';
+        g.fillStyle = 'rgba(255,200,210,0.9)';
+        g.fillText('곡 전체 정확도 65% 달성 불가 — 탈락', W / 2, cy + size * 0.75);
+        g.globalAlpha = 1;
+      }
+    }
+  }
+
+  noteRect(x, y, laneW, h, col, alpha, glow) {
+    const g = this.g;
+    const pad = Math.max(4, laneW * 0.1);
+    const w = laneW - pad * 2;
+    const r = Math.min(4, h / 2);
+    g.globalAlpha = alpha;
+    if (glow) { g.shadowColor = hexA(col, 0.85); g.shadowBlur = 6; }
+    const ng = g.createLinearGradient(0, y - h / 2, 0, y + h / 2);
+    ng.addColorStop(0, col);
+    ng.addColorStop(1, hexA(col, 0.82));
+    g.fillStyle = ng;
+    roundRect(g, x + pad, y - h / 2, w, h, r);
+    g.fill();
+    g.shadowBlur = 0;
+    // one crisp highlight edge instead of an inner white bar
+    g.strokeStyle = 'rgba(255,255,255,0.75)';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(x + pad + r, y - h / 2 + 0.5);
+    g.lineTo(x + pad + w - r, y - h / 2 + 0.5);
+    g.stroke();
+    g.globalAlpha = 1;
+  }
+}
+
+function roundRect(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}

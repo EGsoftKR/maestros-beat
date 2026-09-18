@@ -1,0 +1,129 @@
+// Settings (localStorage) and song library (IndexedDB). Every access is guarded:
+// private windows / blocked storage must never break the game.
+import { LEVEL_DEFAULTS } from './analyzer.js';
+
+export const DEFAULT_KEYS = {
+  1: ['KeyF', 'Space', 'KeyJ'],
+  2: ['KeyD', 'KeyF', 'Space', 'KeyJ', 'KeyK'],
+  3: ['KeyS', 'KeyD', 'KeyF', 'Space', 'KeyJ', 'KeyK', 'KeyL'],
+};
+
+export function defaultLevelSettings(level) {
+  const d = LEVEL_DEFAULTS[level];
+  return {
+    keys: [...DEFAULT_KEYS[level]],
+    speed: 1.0,
+    // practice-mode chart options (rank mode always uses the LEVEL_DEFAULTS)
+    judge: d.judge,
+    density: d.density,
+    chords: d.chords,
+    holds: d.holds,
+    slides: d.slides,
+    sixteenths: d.sixteenths,
+  };
+}
+
+export function defaultSettings() {
+  return {
+    player: '',
+    offset: 0,
+    musicVolume: 0.85,
+    hitSound: true,
+    hitVolume: 0.35,
+    haptics: true,
+    hapticStrength: 2,
+    effects: 'high',
+    bgDim: 0.35,
+    fastSlow: true,
+    laneCover: 0,
+    practice: { rate: 1, autoplay: false },
+    levels: { 1: defaultLevelSettings(1), 2: defaultLevelSettings(2), 3: defaultLevelSettings(3) },
+  };
+}
+
+const SKEY = 'linkbeat.settings.v1';
+
+export function loadSettings() {
+  const def = defaultSettings();
+  try {
+    const raw = JSON.parse(localStorage.getItem(SKEY) || 'null');
+    if (!raw) return def;
+    const s = { ...def, ...raw, practice: { ...def.practice, ...(raw.practice || {}) }, levels: { ...def.levels } };
+    for (const l of [1, 2, 3]) {
+      s.levels[l] = { ...def.levels[l], ...(raw.levels?.[l] || {}) };
+      if (!Array.isArray(s.levels[l].keys) || s.levels[l].keys.length !== DEFAULT_KEYS[l].length) s.levels[l].keys = [...DEFAULT_KEYS[l]];
+    }
+    return s;
+  } catch { return def; }
+}
+
+export function saveSettings(s) {
+  try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch { /* storage unavailable */ }
+}
+
+// ---------------------------------------------------------------- personal bests
+
+const BKEY = 'linkbeat.best.v1';
+export function loadBests() {
+  try { return JSON.parse(localStorage.getItem(BKEY) || '{}'); } catch { return {}; }
+}
+export function saveBest(songId, level, res) {
+  const all = loadBests();
+  const cur = all[songId]?.[level];
+  if (cur && cur.score >= res.score) return false;
+  all[songId] = { ...(all[songId] || {}), [level]: { score: res.score, grade: res.grade, acc: res.acc, fc: res.fc } };
+  try { localStorage.setItem(BKEY, JSON.stringify(all)); } catch { /* ignore */ }
+  return true;
+}
+
+// ---------------------------------------------------------------- library (IndexedDB)
+
+let dbp = null;
+function db() {
+  if (!dbp) {
+    dbp = new Promise((resolve) => {
+      try {
+        const req = indexedDB.open('linkbeat', 1);
+        req.onupgradeneeded = () => { req.result.createObjectStore('songs', { keyPath: 'id' }); };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch { resolve(null); }
+    });
+  }
+  return dbp;
+}
+
+async function tx(mode, fn) {
+  const d = await db();
+  if (!d) return null;
+  return new Promise((resolve) => {
+    try {
+      const t = d.transaction('songs', mode);
+      const store = t.objectStore('songs');
+      const r = fn(store);
+      t.oncomplete = () => resolve(r && 'result' in r ? r.result : true);
+      t.onerror = () => resolve(null);
+    } catch { resolve(null); }
+  });
+}
+
+export const putSong = (song) => tx('readwrite', s => s.put(song));
+export const getSong = (id) => tx('readonly', s => s.get(id));
+export const deleteSong = (id) => tx('readwrite', s => s.delete(id));
+export async function listSongs() {
+  const d = await db();
+  if (!d) return [];
+  return new Promise((resolve) => {
+    try {
+      const out = [];
+      const t = d.transaction('songs', 'readonly');
+      const req = t.objectStore('songs').openCursor();
+      req.onsuccess = () => {
+        const c = req.result;
+        if (c) { const { bytes, ...meta } = c.value; out.push(meta); c.continue(); }
+      };
+      t.oncomplete = () => resolve(out.sort((a, b) => (b.lastPlayed || b.addedAt) - (a.lastPlayed || a.addedAt)));
+      t.onerror = () => resolve([]);
+    } catch { resolve([]); }
+  });
+}

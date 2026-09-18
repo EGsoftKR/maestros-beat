@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LINKBEAT">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>LINKBEAT</title>
+<meta name="description" content="링크 하나로 그 곡이 리듬게임이 된다">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%233ef0ff'/%3E%3Cstop offset='1' stop-color='%23ff4fa8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2307060d'/%3E%3Cpath d='M10 40h8l5-18 7 26 6-20 4 12h14' stroke='url(%23g)' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid-floor"></div></div>
+
+<!-- ============================================================ HOME -->
+<section id="home" class="screen active">
+  <header class="topbar">
+    <div class="logo" aria-label="LINKBEAT">
+      <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#3ef0ff"/><stop offset="1" stop-color="#ff4fa8"/></linearGradient></defs><path d="M6 38h9l5-18 8 28 7-22 5 12h18" stroke="url(#lg)" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>LINK<b>BEAT</b></span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn" data-open="ranking"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>랭킹</span></button>
+      <button class="nav-btn" data-open="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>설정</span></button>
+    </nav>
+  </header>
+
+  <main class="home-main">
+    <div class="hero">
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h1>링크 하나면,<br><span class="grad">그 곡이 리듬게임이 됩니다</span></h1>
+      <p class="lead">음원을 분석해 BPM과 박자를 찾아내고, 비트에 정확히 맞춘 채보를 자동으로 만듭니다.</p>
+
+      <form id="linkForm" class="link-form" autocomplete="off">
+        <div class="link-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+          <input id="linkInput" type="url" inputmode="url" placeholder="음원 또는 영상 링크를 붙여넣으세요" required>
+          <button class="btn primary" type="submit">추출 &amp; 분석<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="tool-status" id="toolStatus"><span class="chip">서버 확인 중…</span></div>
+      </form>
+
+      <label class="drop" id="dropZone">
+        <input type="file" id="fileInput" accept="audio/*,video/mp4,.mp3,.m4a,.ogg,.wav,.flac,.opus,.webm" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span><b>오디오 파일</b>을 끌어다 놓거나 <u>선택</u>하세요 <em>mp3 · m4a · wav · ogg · flac</em></span>
+      </label>
+    </div>
+
+    <section class="library">
+      <div class="section-head">
+        <h2>내 라이브러리</h2>
+        <span class="muted" id="libCount"></span>
+      </div>
+      <div class="lib-grid" id="libGrid"></div>
+      <div class="empty" id="libEmpty" hidden>
+        <p>아직 추가한 곡이 없습니다. 링크나 파일로 첫 곡을 만들어 보세요.</p>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ============================================================ SONG -->
+<section id="song" class="screen">
+  <header class="topbar">
+    <button class="icon-btn" id="songBack" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="song-head">
+      <h2 id="songTitle">—</h2>
+      <div class="chips" id="songMeta"></div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn" data-open="ranking"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>랭킹</span></button>
+      <button class="nav-btn" data-open="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>설정</span></button>
+    </nav>
+  </header>
+
+  <main class="song-main">
+    <div class="wave-card">
+      <canvas id="waveCanvas" aria-label="파형"></canvas>
+      <div class="wave-start" id="waveStart" hidden></div>
+    </div>
+
+    <div class="mobile-tip" id="mobileTip" hidden>
+      <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h.01"/></svg>
+      <span id="mobileTipText"></span>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="모드">
+      <button role="tab" class="mode-tab" data-mode="rank" aria-selected="true">
+        <b>랭크 모드</b><span>표준 채보 · 순위 기록 · 정확도 65% 미만 탈락</span>
+      </button>
+      <button role="tab" class="mode-tab" data-mode="practice" aria-selected="false">
+        <b>연습 모드</b><span>채보·판정·속도 자유 설정 · 기록 없음</span>
+      </button>
+    </div>
+
+    <div class="levels" id="levelCards"></div>
+
+    <div class="song-cols">
+      <div class="panel" id="practicePanel" hidden>
+        <h3>연습 설정 <small id="practiceLevelLabel"></small></h3>
+        <div class="field">
+          <label for="pRate">재생 속도 <output id="pRateOut"></output></label>
+          <input type="range" id="pRate" min="0.5" max="1.5" step="0.05">
+        </div>
+        <div class="field">
+          <label for="pStart">시작 위치 <output id="pStartOut"></output></label>
+          <input type="range" id="pStart" min="0" max="0.95" step="0.01" value="0">
+        </div>
+        <div class="field">
+          <label for="pDensity">노트 밀도 <output id="pDensityOut"></output></label>
+          <input type="range" id="pDensity" min="25" max="200" step="5">
+        </div>
+        <div class="field row">
+          <label>판정</label>
+          <div class="seg" id="pJudge">
+            <button data-v="lenient">관대</button><button data-v="normal">보통</button><button data-v="strict">엄격</button>
+          </div>
+        </div>
+        <div class="toggles">
+          <label class="tg"><input type="checkbox" id="pChords"><i></i>동시치기</label>
+          <label class="tg"><input type="checkbox" id="pHolds"><i></i>롱노트</label>
+          <label class="tg"><input type="checkbox" id="pSlides"><i></i>슬라이드 롱노트</label>
+          <label class="tg"><input type="checkbox" id="pSixteenths"><i></i>16분·셋잇단</label>
+          <label class="tg"><input type="checkbox" id="pAuto"><i></i>자동 플레이</label>
+        </div>
+      </div>
+
+      <div class="panel" id="rankPanel">
+        <h3>순위표 <small id="rankLevelLabel"></small></h3>
+        <ol class="board" id="songBoard"></ol>
+        <p class="rule"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>곡 전체 정확도가 65%에 못 미치게 되는 순간 탈락합니다. 판정·채보는 표준으로 고정됩니다.</p>
+      </div>
+
+      <div class="panel play-panel">
+        <div class="field">
+          <label for="speedRange">스크롤 속도 <output id="speedOut"></output></label>
+          <input type="range" id="speedRange" min="0.5" max="3" step="0.1">
+          <p class="hint" id="speedHint"></p>
+        </div>
+        <div class="keys-preview" id="keysPreview"></div>
+        <button class="btn primary big" id="playBtn"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><span>플레이</span><kbd>Enter</kbd></button>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ============================================================ PLAY -->
+<section id="play" class="screen">
+  <canvas id="gameCanvas"></canvas>
+  <div class="hud">
+    <div class="hud-left">
+      <div class="hud-title" id="hudTitle"></div>
+      <div class="hud-badges" id="hudBadges"></div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-score" id="hudScore">0</div>
+      <div class="hud-acc" id="hudAcc">100.00%</div>
+    </div>
+    <div class="hud-progress"><i id="hudProgress"></i></div>
+  </div>
+  <button class="pause-btn" id="pauseBtn" aria-label="일시정지"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <div class="rotate-hint" id="rotateHint" hidden>
+    <div class="rotate-card">
+      <div class="phone-anim" aria-hidden="true"><i></i></div>
+      <h2>가로 모드로 돌려주세요</h2>
+      <p id="rotateMsg">레인이 많은 리듬게임은 가로 화면에서 훨씬 치기 쉽습니다.</p>
+      <button class="btn ghost small" id="rotateSkip">세로로 계속하기</button>
+      <button class="btn ghost small" id="rotateQuit">곡 선택으로</button>
+    </div>
+  </div>
+  <div class="pause-overlay" id="pauseOverlay" hidden>
+    <div class="pause-card">
+      <h2>PAUSED</h2>
+      <button class="btn primary" id="resumeBtn">계속하기 <kbd>Esc</kbd></button>
+      <button class="btn" id="restartBtn">다시 시작</button>
+      <button class="btn ghost" id="quitBtn">곡 선택으로</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ RESULT -->
+<section id="result" class="screen">
+  <main class="result-main">
+    <div class="result-hero">
+      <div class="grade" id="resGrade">S</div>
+      <div class="res-head">
+        <div class="res-tags" id="resTags"></div>
+        <h2 id="resTitle"></h2>
+        <div class="res-score" id="resScore">0</div>
+        <div class="res-sub" id="resSub"></div>
+      </div>
+    </div>
+    <div class="res-grid">
+      <div class="panel">
+        <h3>판정</h3>
+        <div class="counts" id="resCounts"></div>
+        <div class="fs" id="resFastSlow"></div>
+      </div>
+      <div class="panel">
+        <h3>타이밍 분포 <small>빠름 ← → 느림</small></h3>
+        <canvas id="histCanvas" height="120"></canvas>
+        <div class="offset-suggest" id="offsetSuggest"></div>
+      </div>
+      <div class="panel" id="resRankPanel">
+        <h3>순위 등록</h3>
+        <form class="submit-row" id="submitForm">
+          <input id="playerName" maxlength="16" placeholder="플레이어 이름" required>
+          <button class="btn primary" type="submit">등록</button>
+        </form>
+        <p class="muted small" id="submitMsg"></p>
+        <ol class="board" id="resBoard"></ol>
+      </div>
+    </div>
+    <div class="res-actions">
+      <button class="btn primary" id="retryBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>다시 하기</button>
+      <button class="btn" id="backSongBtn">곡 선택</button>
+    </div>
+  </main>
+</section>
+
+<!-- ============================================================ MODALS -->
+<div class="modal" id="loadingModal" hidden>
+  <div class="modal-card loading-card">
+    <div class="spinner-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <h3 id="loadTitle">준비 중</h3>
+    <ol class="steps" id="loadSteps">
+      <li data-step="download">음원 추출</li>
+      <li data-step="decode">디코딩</li>
+      <li data-step="spectrum">스펙트럼 분석</li>
+      <li data-step="beats">템포 · 박자 추적</li>
+      <li data-step="chart">채보 생성</li>
+    </ol>
+    <div class="bar"><i id="loadBar"></i></div>
+    <p class="muted small" id="loadDetail"></p>
+    <button class="btn ghost" id="loadCancel">취소</button>
+  </div>
+</div>
+
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-card wide">
+    <header class="modal-head">
+      <h3>설정</h3>
+      <button class="icon-btn" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </header>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="general">일반</button>
+      <button class="tab" data-tab="1">Lv.1 <small>3K</small></button>
+      <button class="tab" data-tab="2">Lv.2 <small>5K</small></button>
+      <button class="tab" data-tab="3">Lv.3 <small>7K</small></button>
+    </div>
+    <div class="tab-body" id="tabGeneral">
+      <div class="field"><label for="sName">플레이어 이름</label><input id="sName" maxlength="16" placeholder="랭킹에 표시될 이름"></div>
+      <div class="field">
+        <label for="sOffset">싱크 오프셋 <output id="sOffsetOut"></output></label>
+        <input type="range" id="sOffset" min="-250" max="250" step="1">
+        <p class="hint">노트가 소리보다 먼저 오면 <b>+</b>, 늦게 오면 <b>−</b>. 블루투스 이어폰은 보통 +150~250ms.</p>
+        <button class="btn small" id="calibBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>싱크 보정 테스트</button>
+      </div>
+      <div class="field"><label for="sMusic">음악 볼륨 <output id="sMusicOut"></output></label><input type="range" id="sMusic" min="0" max="1" step="0.05"></div>
+      <div class="field"><label for="sHit">타격음 볼륨 <output id="sHitOut"></output></label><input type="range" id="sHit" min="0" max="1" step="0.05"></div>
+      <div class="field"><label for="sDim">배경 어둡게 <output id="sDimOut"></output></label><input type="range" id="sDim" min="0" max="1" step="0.05"></div>
+      <div class="field"><label for="sCover">레인 커버 (위쪽 가림) <output id="sCoverOut"></output></label><input type="range" id="sCover" min="0" max="0.6" step="0.02"></div>
+      <div class="field" id="engineField" hidden>
+        <label>추출 엔진 <output id="engineVer"></output></label>
+        <p class="hint">YouTube 추출이 실패하면 엔진을 최신으로 업데이트하세요. 앱 내부 폴더에만 저장됩니다.</p>
+        <button class="btn small" id="engineUpdate"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>엔진 업데이트</button>
+      </div>
+      <div class="field" id="diagField" hidden>
+        <label>앱 정보 <output id="buildInfo"></output></label>
+        <p class="hint">앱이 멈추거나 복귀가 안 될 때, 아래 진단 로그를 보내 주시면 원인을 찾을 수 있습니다. 기기 안에만 저장됩니다.</p>
+        <div class="row-btns" style="justify-content:flex-start">
+          <button class="btn small" id="diagShow">진단 로그 보기</button>
+          <button class="btn small" id="diagCopy">복사</button>
+          <button class="btn small" id="diagShare">보내기</button>
+        </div>
+        <textarea id="diagText" readonly hidden></textarea>
+      </div>
+      <div class="field" id="hapticField" hidden>
+        <label>진동 피드백 <small class="muted" id="hapticNote"></small></label>
+        <div class="field row">
+          <label class="tg" for="sHaptic"><input type="checkbox" id="sHaptic"><i></i>키를 누를 때 진동</label>
+          <div class="seg" id="sHapticStrength"><button data-v="1">약</button><button data-v="2">중</button><button data-v="3">강</button></div>
+        </div>
+      </div>
+      <div class="toggles">
+        <label class="tg"><input type="checkbox" id="sHitOn"><i></i>타격음 (소리 피드백)</label>
+        <label class="tg"><input type="checkbox" id="sFx"><i></i>고품질 이펙트</label>
+        <label class="tg"><input type="checkbox" id="sFS"><i></i>FAST / SLOW 표시</label>
+      </div>
+    </div>
+    <div class="tab-body" id="tabLevel" hidden>
+      <div class="field">
+        <label>키 배치 <small class="muted">칸을 누른 뒤 원하는 키를 누르세요</small></label>
+        <div class="keybind" id="keybind"></div>
+      </div>
+      <div class="field"><label for="lSpeed">스크롤 속도 배율 <output id="lSpeedOut"></output></label><input type="range" id="lSpeed" min="0.5" max="3" step="0.1">
+        <p class="hint">실제 속도 = 곡 BPM × 배율. 빠른 곡일수록 빠르게 내려옵니다.</p></div>
+      <h4>연습 모드 채보 옵션 <small class="muted">랭크 모드는 표준값 고정</small></h4>
+      <div class="field"><label for="lDensity">노트 밀도 <output id="lDensityOut"></output></label><input type="range" id="lDensity" min="25" max="200" step="5"></div>
+      <div class="field row"><label>판정 폭</label>
+        <div class="seg" id="lJudge"><button data-v="lenient">관대</button><button data-v="normal">보통</button><button data-v="strict">엄격</button></div>
+      </div>
+      <div class="toggles">
+        <label class="tg"><input type="checkbox" id="lChords"><i></i>동시치기</label>
+        <label class="tg"><input type="checkbox" id="lHolds"><i></i>롱노트</label>
+        <label class="tg"><input type="checkbox" id="lSlides"><i></i>슬라이드 롱노트</label>
+        <label class="tg"><input type="checkbox" id="lSixteenths"><i></i>16분·셋잇단</label>
+      </div>
+      <button class="btn ghost small" id="lReset">이 레벨 기본값으로</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="rankingModal" hidden>
+  <div class="modal-card wide">
+    <header class="modal-head">
+      <h3>랭킹</h3>
+      <button class="icon-btn" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </header>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-rtab="overall">전체 플레이어</button>
+      <button class="tab" data-rtab="song">곡별</button>
+    </div>
+    <div id="rkOverall">
+      <p class="hint">레벨 가중치(Lv.1 ×1.0 · Lv.2 ×1.25 · Lv.3 ×1.5)를 곱한 곡·레벨별 최고 점수의 합계</p>
+      <table class="rank-table"><thead><tr><th>#</th><th>플레이어</th><th>총점</th><th>차트</th><th>평균 정확도</th><th>FC</th></tr></thead><tbody id="rkOverallBody"></tbody></table>
+    </div>
+    <div id="rkSong" hidden>
+      <div class="rk-filters">
+        <select id="rkSongSel"></select>
+        <div class="seg" id="rkLevelSeg"><button data-v="1">Lv.1</button><button data-v="2">Lv.2</button><button data-v="3">Lv.3</button></div>
+      </div>
+      <table class="rank-table"><thead><tr><th>#</th><th>플레이어</th><th>점수</th><th>정확도</th><th>콤보</th><th>등급</th></tr></thead><tbody id="rkSongBody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="calibModal" hidden>
+  <div class="modal-card calib-card">
+    <header class="modal-head">
+      <h3>싱크 보정</h3>
+      <button class="icon-btn" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </header>
+    <p class="hint">실제 플레이할 이어폰/스피커로 들으면서, 박자 소리에 맞춰 <b>아무 키</b>나 탭하세요. 16번 탭하면 자동으로 계산됩니다.</p>
+    <div class="calib-ring" id="calibRing"><span id="calibCount">0 / 16</span></div>
+    <div class="calib-dots" id="calibDots"></div>
+    <p class="calib-result" id="calibResult"></p>
+    <div class="row-btns">
+      <button class="btn primary" id="calibStart">시작</button>
+      <button class="btn" id="calibApply" disabled>적용</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
