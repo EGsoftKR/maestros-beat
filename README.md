@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="public/icon-512.png" width="128" height="128" alt="LINKBEAT Logo" /><br>
-  <strong>오디오 파일이나 링크만으로 즉시 채보를 생성하는 오토차트 리듬게임</strong><br>
+  <strong>내 오디오 파일만으로 즉시 채보를 생성하는 오토차트 리듬게임</strong><br>
   <em>Cross-Platform: Web · Desktop (macOS / Windows) · Mobile (Android)</em>
 </p>
 
@@ -16,7 +16,7 @@
 
 ## 📌 프로젝트 소개 (Overview)
 
-**LINKBEAT**는 로컬 오디오 파일(MP3, WAV 등) 또는 영상/음원 링크를 입력받아, 실시간 디지털 신호 처리(DSP) 및 음원 분석을 통해 **BPM과 비트 격자를 정밀하게 추출하고 자동으로 리듬게임 채보를 생성**하는 하이퍼 쾌감 리듬게임입니다.
+**LINKBEAT**는 사용자가 불러온 로컬 오디오 파일(MP3, WAV 등)이나 기본 수록곡을, 실시간 디지털 신호 처리(DSP) 및 음원 분석을 통해 **BPM과 비트 격자를 정밀하게 추출하고 자동으로 리듬게임 채보를 생성**하는 하이퍼 쾌감 리듬게임입니다.
 
 웹 브라우저뿐만 아니라 **Electron 기반의 데스크톱 앱(macOS / Windows)**, **Kotlin 기반의 안드로이드 네이티브 앱**으로 패키징되어 있어 기기 환경에 구애받지 않고 단독으로 실행할 수 있습니다.
 
@@ -28,7 +28,7 @@
 
 | 플랫폼 | 실행 파일 / 패키지 | 대상 환경 | 다운로드 및 설치 가이드 |
 |---|---|---|---|
-| **Android** | [`LINKBEAT.apk`](https://github.com/yunch0315/linkbeat/releases/latest/download/LINKBEAT.apk) | Android 9.0+ (arm64-v8a)<br>Galaxy S / Z Fold 최적화 | • APK 파일 다운로드 후 설치<br>• 브라우저의 '출처를 알 수 없는 앱 설치' 허용 |
+| **Android** | [`LINKBEAT.apk`](https://github.com/yunch0315/linkbeat/releases/latest/download/LINKBEAT.apk) | Android 9.0+<br>Galaxy S / Z Fold 최적화 | • APK 파일 다운로드 후 설치<br>• 브라우저의 '출처를 알 수 없는 앱 설치' 허용 |
 | **macOS** | [`LINKBEAT-mac-arm64.dmg`](https://github.com/yunch0315/linkbeat/releases/latest/download/LINKBEAT-mac-arm64.dmg) | macOS 12+ (Apple Silicon M1~M4) | • DMG 마운트 후 `Applications` 폴더로 드래그<br>• 첫 실행 시 보안 경고 발생 시: 우클릭 → `열기` |
 | **Windows** | **[`LINKBEAT.exe` (무설치 포터블)](https://github.com/yunch0315/linkbeat/releases/latest/download/LINKBEAT-win-x64-portable.zip)** | Windows 10 / 11 (64-bit) | • ZIP 다운로드 후 압축 해제 → **`LINKBEAT.exe`** 즉시 실행 (별도 설치 불필요) |
 
@@ -73,9 +73,9 @@ LINKBEAT는 고성능 오디오 처리, 밀리초 단위의 정확한 입력 판
 * **Electron 44.x & Node.js**: 크로스 플랫폼 데스크톱 런타임 환경.
 * **`electron-builder`**: macOS Apple Silicon(`.dmg`), Windows x64 Portable(`.zip`) 최적화 패키징.
 * **내장 격리 HTTP 서버 (`desktop/server.cjs`)**:
-  - 외부 서버 의존성 없이 로컬 127.0.0.1의 임의 포트에 바인딩되어 데이터베이스(점수/기록) 및 미디어 캐시를 로컬에서 안전하게 관리합니다.
-* **임베디드 QuickJS & `yt-dlp`**:
-  - 무거운 ffmpeg 트랜스코딩 없이도 브라우저가 기본 지원하는 m4a/webm 컨테이너를 직접 스트리밍 및 재생하여 메모리 사용량과 배터리 소모를 극소화했습니다.
+  - 외부 서버 의존성 없이 로컬 127.0.0.1의 임의 포트에 바인딩되어 점수/기록을 로컬에서 안전하게 관리합니다.
+* **실행 시 업데이트 확인 (`desktop/updater.cjs`)**:
+  - 앱을 실행하면 GitHub Releases의 최신 태그와 현재 버전을 비교하고, 새 버전이 있으면 안내 후 다운로드 폴더로 최신 패키지(`.zip` / `.dmg`)를 내려받습니다.
 
 ### 4. Mobile Application (Android Native)
 * **Kotlin & Android SDK 35 (minSdk 28)**: 최신 안드로이드 OS 기능 및 이전 세대 기기 완벽 대응.
@@ -84,13 +84,12 @@ LINKBEAT는 고성능 오디오 처리, 밀리초 단위의 정확한 입력 판
   - `singleTop` 액티비티 태스크 관리: 삼성 One UI(AASA/ASKS 보안 정책) 사이드로드 환경에서의 백그라운드 복귀 충돌 원천 방지.
 * **Native Haptic Feedback Engine**:
   - 안드로이드 시스템의 `PRIMITIVE_CLICK` 진동 모터를 직결 제어하여 건반 터치마다 즉각적인 햅틱 타격감을 제공.
-* **백그라운드 추출 서비스 (`ExtractService` & `ShareActivity`)**:
-  - 브라우저나 유튜브 앱에서 **'공유 → LINKBEAT'** 선택 시, 앱을 직접 열지 않아도 백그라운드 포그라운드 서비스가 음원을 다운로드하고 대기열(`pending.json`)에 채보를 자동 등록.
-* **`youtubedl-android` (yt-dlp + ffmpeg + QuickJS)**: 모바일 네이티브 C/NDK 라이브러리로 번들링된 독립 추출 엔진 탑재.
+* **앱 내 업데이트 (`Updater.kt`)**:
+  - 실행 시 GitHub Releases의 최신 버전을 확인하고, 새 APK를 내려받아 시스템 설치 화면으로 넘깁니다 (같은 서명 키로 덮어쓰기 설치, 기록 유지).
 
 ### 5. Backend & Server
 * **Python 3.9+ (`http.server`, `urllib`)**: 가볍고 의존성 없는 로컬 호스팅 웹 서버 (`server.py`).
-* **REST API & Download Hub**: 게임 데이터, 캐시 관리, `/download` 바이너리 서빙 지원.
+* **REST API & Download Hub**: 점수·랭킹 API, `/download` 바이너리 서빙 지원.
 
 ### 6. Testing & Quality Assurance (E2E)
 * **Puppeteer / Headless Chrome**: 데스크톱 브라우저, 모바일 터치 시뮬레이션, 슬라이드 제스처 자동화 E2E 테스트.
@@ -104,13 +103,7 @@ LINKBEAT는 고성능 오디오 처리, 밀리초 단위의 정확한 입력 판
 flowchart TD
     subgraph Inputs["Audio Source Input"]
         A1["로컬 오디오 파일 (MP3, WAV, OGG, FLAC)"]
-        A2["온라인 영상/음원 링크 (YouTube, Soundcloud 등)"]
-    end
-
-    subgraph Extraction["Media Extraction Layer"]
-        B1["yt-dlp + QuickJS Engine"]
-        B2["Native Audio Stream (m4a / webm)"]
-        A2 --> B1 --> B2
+        A2["기본 수록곡 (public/songs, 라이선스 확인 완료)"]
     end
 
     subgraph Core["Audio Analysis & Chart Engine (Worker)"]
@@ -120,7 +113,7 @@ flowchart TD
         C4["BPM Harmonic & Global Grid Search"]
         C5["Dynamic Chart Generator (3K / 5K / 7K)"]
         A1 --> C1
-        B2 --> C1
+        A2 --> C1
         C1 --> C2 --> C3 --> C4 --> C5
     end
 
@@ -183,11 +176,6 @@ python3 server.py
 python3 server.py --host 0.0.0.0
 ```
 
-> **링크 추출 모듈 사용 시**: 시스템에 `yt-dlp` 및 `ffmpeg`가 설치되어 있어야 합니다.
-> ```bash
-> brew install yt-dlp ffmpeg
-> ```
-
 ### 2. 데스크톱 앱 빌드 (Electron)
 ```bash
 # 개발 모드 실행
@@ -210,6 +198,7 @@ android/build.sh    # -> dist/LINKBEAT.apk
 
 ### 4. 자동화 테스트 실행
 ```bash
+node test/check-songs.mjs                        # 기본 수록곡 목록·라이선스 정보 검증
 node test/sync-test.mjs                          # 합성 음원 7종: BPM·박자·채보 타이밍 검증
 node test/make-wav.mjs cache/test_128bpm.wav     # 테스트용 128BPM 음원 생성
 node test/e2e.mjs                                # 데스크톱 E2E 테스트 (Headless Chrome)
@@ -221,6 +210,17 @@ node test/e2e-android.mjs                        # 안드로이드 에뮬레이�
 
 ---
 
+## 🎼 기본 수록곡 추가하기 (Built-in Songs)
+
+기본 수록곡은 `public/songs/`에 두고 `public/songs/catalog.json`에 등록하면 웹·데스크톱·안드로이드 모두에 포함됩니다. **녹음(음원) 자체의 이용 권리가 확인된 곡만** 넣습니다. 자세한 기준은 [`docs/SONGS.md`](docs/SONGS.md)를 참고하세요.
+
+```bash
+node tools/make-starter-songs.mjs   # 자체 제작 시작 곡 2종 재생성 (ffmpeg 필요)
+node test/check-songs.mjs           # 등록 누락·라이선스 정보·NC/ND 여부 검사 (릴리스 전 필수)
+```
+
+---
+
 ## 📄 라이선스 및 저작권 안내 (License)
-* 본 프로젝트는 개인 학습 및 비상업적 연구 목적으로 개발되었습니다.
-* 링크 추출 기능은 사용자가 합법적인 이용 권리를 보유한 음원의 개인적 활용을 전제로 합니다. 외부 공개 배포나 상업적 용도로 활용 시 라이선스를 준수하십시오.
+* 게임 코드는 MIT 라이선스입니다. 기본 수록곡의 라이선스는 곡마다 다르며 `public/songs/catalog.json`과 앱의 설정 → 수록곡 정보에 표시됩니다.
+* 사용자가 불러온 음원 파일은 기기 안에서만 분석·보관되며 서버로 전송되지 않습니다. 이용 권리가 있는 음원만 사용하세요.

@@ -1,8 +1,8 @@
 {
-  "name": "linkbeat-desktop",
-  "version": "1.0.5",
+  "name": "maestros-beat-desktop",
+  "version": "1.0.0",
   "private": true,
-  "description": "LINKBEAT — 링크 하나면 그 곡이 리듬게임이 됩니다",
+  "description": "Maestro's Beat: Conquer Classic — Solo Story Neo-Classical Rhythm Game",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
@@ -14,8 +14,8 @@
     "electron-builder": "26.15.3"
   },
   "build": {
-    "appId": "com.linkbeat.app",
-    "productName": "LINKBEAT",
+    "appId": "com.maestrosbeat.app",
+    "productName": "MaestrosBeat",
     "artifactName": "${productName}-${os}.${ext}",
     "directories": {
       "output": "release",
@@ -24,16 +24,13 @@
     "files": [
       "main.cjs",
       "server.cjs",
+      "updater.cjs",
       "package.json"
     ],
     "extraResources": [
       {
         "from": "../public",
         "to": "public"
-      },
-      {
-        "from": "bin/${os}",
-        "to": "bin"
       }
     ],
     "mac": {
@@ -53,7 +50,7 @@
       }
     },
     "dmg": {
-      "title": "LINKBEAT",
+      "title": "Maestro's Beat",
       "artifactName": "${productName}-mac-arm64.${ext}"
     },
     "win": {
@@ -73,7 +70,7 @@
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "deleteAppDataOnUninstall": true,
-      "shortcutName": "LINKBEAT"
+      "shortcutName": "Maestro's Beat"
     },
     "compression": "maximum"
   }

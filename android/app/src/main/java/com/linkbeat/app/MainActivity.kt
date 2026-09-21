@@ -24,7 +24,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
-import org.json.JSONObject
 
 /**
  * LINKBEAT shell: the web game runs from the APK's assets on a secure https origin
@@ -35,7 +34,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var web: WebView
     private lateinit var bridge: NativeBridge
     private var pageReady = false
-    private var pendingShare: String? = null
     private var insetsJs = ""
     private var fileCallback: ValueCallback<Array<Uri>>? = null
 
@@ -73,9 +71,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        askNotificationPermission()
-        handleIntent(intent)
-        if (savedInstanceState == null) web.loadUrl("https://$ORIGIN_HOST/assets/www/index.html")
+        if (savedInstanceState == null) { web.loadUrl("https://$ORIGIN_HOST/assets/www/index.html"); Updater.check(this) }
         else web.restoreState(savedInstanceState)
     }
 
@@ -105,7 +101,6 @@ class MainActivity : AppCompatActivity() {
 
         val assets = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
-            .addPathHandler("/media/", WebViewAssetLoader.InternalStoragePathHandler(this, bridge.mediaDir))
             .build()
 
         w.webViewClient = object : WebViewClientCompat() {
@@ -121,8 +116,6 @@ class MainActivity : AppCompatActivity() {
             override fun onPageFinished(view: WebView, url: String) {
                 pageReady = true
                 if (insetsJs.isNotEmpty()) view.evaluateJavascript(insetsJs, null)
-                pendingShare?.let { deliverShare(it) }
-                view.evaluateJavascript("window.__lbCheckPending && window.__lbCheckPending()", null)
             }
 
             /**
@@ -174,38 +167,9 @@ class MainActivity : AppCompatActivity() {
         web.loadUrl("https://$ORIGIN_HOST/assets/www/index.html?restored=1")
     }
 
-    /** the background service needs this to show download progress */
-    private val notifPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
-
-    private fun askNotificationPermission() {
-        if (Build.VERSION.SDK_INT < 33) return
-        if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            runCatching { notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
-        }
-    }
-
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         web.saveState(outState)
-    }
-
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        Diag.log("onNewIntent action=${intent.action} flags=0x${Integer.toHexString(intent.flags)}")
-        askNotificationPermission()
-        handleIntent(intent)
-    }
-
-    private fun handleIntent(intent: Intent?) {
-        if (intent?.action != Intent.ACTION_SEND) return
-        val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return
-        val url = Regex("https?://\\S+").find(text)?.value ?: return
-        if (pageReady) deliverShare(url) else pendingShare = url
-    }
-
-    private fun deliverShare(url: String) {
-        pendingShare = null
-        web.evaluateJavascript("window.__lbShared && window.__lbShared(${JSONObject.quote(url)})", null)
     }
 
     fun shareText(text: String) = runOnUiThread {
@@ -248,12 +212,10 @@ class MainActivity : AppCompatActivity() {
         Diag.log("onResume")
         web.onResume()
         hideSystemBars()
-        if (pageReady) web.evaluateJavascript("window.__lbCheckPending && window.__lbCheckPending()", null)
     }
 
     override fun onDestroy() {
         Diag.log("onDestroy finishing=$isFinishing changingConfig=$isChangingConfigurations")
-        bridge.shutdown()
         web.destroy()
         super.onDestroy()
     }

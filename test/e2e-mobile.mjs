@@ -1,6 +1,6 @@
 // Mobile E2E: touch emulation, portrait → rotate hint → landscape play with real touch taps.
 //   node test/e2e-mobile.mjs [outDir]
-// Requires the server running on 127.0.0.1:8765 and cache/test_128bpm.wav present.
+// Requires the server running on 127.0.0.1:8765 and cache/test_128bpm.wav (node test/make-wav.mjs).
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
@@ -47,6 +47,12 @@ async function connect() {
   throw new Error('chrome did not start');
 }
 const send = (method, params = {}) => new Promise((res, rej) => { const id = ++seq; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
+// same path as a player picking a file: the real <input type=file>, fed through DevTools
+async function importFile(file) {
+  const { root } = await send('DOM.getDocument');
+  const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector: '#fileInput' });
+  await send('DOM.setFileInputFiles', { nodeId, files: [path.resolve(file)] });
+}
 async function ev(expr) {
   const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
@@ -97,7 +103,7 @@ try {
   const overflow = await ev(`document.documentElement.scrollWidth - innerWidth`);
   check('no horizontal scroll on phone', overflow <= 0, `overflow ${overflow}px`);
 
-  await ev(`document.querySelector('#linkInput').value = '${BASE}media/test_128bpm.wav'; document.querySelector('#linkForm').requestSubmit(); true`);
+  await importFile('cache/test_128bpm.wav');
   await waitFor(`document.querySelector('#song').classList.contains('active')`, 30000, 'song screen');
   await sleep(600);
   await shot('m02-song-portrait');

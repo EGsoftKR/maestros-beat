@@ -2,6 +2,7 @@
 const { app, BrowserWindow, shell, Menu } = require('electron');
 const path = require('path');
 const { startServer } = require('./server.cjs');
+const { checkForUpdate } = require('./updater.cjs');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 // low-latency audio matters for a rhythm game
@@ -9,13 +10,13 @@ app.commandLine.appendSwitch('enable-features', 'AudioServiceOutOfProcess');
 
 const isWindows = process.platform === 'win32';
 let win = null;
+let updateChecked = false; // once per launch, not per window (macOS re-activate)
 
 async function boot() {
   const resources = app.isPackaged ? process.resourcesPath : __dirname;
-  const binDir = app.isPackaged ? path.join(resources, 'bin') : path.join(__dirname, 'bin', isWindows ? 'win' : 'mac');
   const publicDir = app.isPackaged ? path.join(resources, 'public') : path.join(__dirname, '..', 'public');
 
-  const { port } = await startServer({ publicDir, binDir, dataDir: app.getPath('userData'), isWindows });
+  const { port } = await startServer({ publicDir, dataDir: app.getPath('userData') });
 
   win = new BrowserWindow({
     width: 1280, height: 820, minWidth: 420, minHeight: 520,
@@ -30,7 +31,7 @@ async function boot() {
     ] },
   ]));
 
-  win.once('ready-to-show', () => win.show());
+  win.once('ready-to-show', () => { win.show(); if (!updateChecked) { updateChecked = true; checkForUpdate(win); } });
   win.loadURL(`http://127.0.0.1:${port}/`);
 
   // F11 full screen, Esc leaves full screen (the game uses Esc for pause, so only when full screen)

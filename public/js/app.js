@@ -20,7 +20,7 @@ const S = {
   game: null,
   lastRun: null,
   lastResult: null,
-  server: { ok: false, ytdlp: false, ffmpeg: false },
+  server: { ok: false },
   chartCache: new Map(),
 };
 
@@ -113,28 +113,11 @@ if (NATIVE && NATIVE.haptic) setHapticBridge((s) => NATIVE.haptic(s));
 // ================================================================ server status
 
 async function checkServer() {
-  const el = $('#toolStatus');
   try {
-    const st = await api('/api/status');
-    S.server = { ok: true, ...st };
-    if (st.native) {
-      el.innerHTML = `
-      <span class="chip ok"><span class="dot"></span>앱 내장 엔진</span>
-      <span class="chip ${st.ready ? 'ok' : 'warn'}"><span class="dot"></span>${st.ready ? '영상 링크 추출 가능' : '추출 엔진 준비 중…'}</span>
-      <span class="chip ok"><span class="dot"></span>오프라인 플레이 가능</span>`;
-      if (!st.ready) setTimeout(checkServer, 1500);
-      if (NATIVE && NATIVE.haptic) setHapticBridge((s) => NATIVE.haptic(s), st.haptics !== false);
-      $('#engineField').hidden = false;
-      $('#engineVer').textContent = st.version || '';
-      return;
-    }
-    el.innerHTML = `
-      <span class="chip ok"><span class="dot"></span>로컬 서버 연결됨</span>
-      <span class="chip ${st.ytdlp ? 'ok' : 'warn'}"><span class="dot"></span>${st.ytdlp ? '영상 링크 추출 가능' : '직접 오디오 링크만 가능 (yt-dlp 없음)'}</span>
-      <span class="chip ${st.ffmpeg ? 'ok' : 'warn'}"><span class="dot"></span>${st.ffmpeg ? 'MP3 변환 가능' : '원본 오디오 포맷 사용 (ffmpeg 없음)'}</span>`;
+    await api('/api/status');
+    S.server = { ok: true };
   } catch {
     S.server = { ok: false };
-    el.innerHTML = '<span class="chip bad"><span class="dot"></span>서버 없음 — 파일만 사용 가능 (python3 server.py 로 실행하세요)</span>';
   }
 }
 
@@ -142,7 +125,7 @@ async function checkServer() {
 
 let job = null; // { cancelled, worker }
 
-function loadingStart(title, withDownload) {
+function loadingStart(title, withDownload = false) {
   $('#loadTitle').textContent = title;
   $$('#loadSteps li').forEach(li => { li.className = ''; if (li.dataset.step === 'download' && !withDownload) li.classList.add('skip'); });
   setLoad('', 0, '');
@@ -167,36 +150,10 @@ $('#loadCancel').addEventListener('click', () => {
   loadingEnd();
 });
 
-async function importFromLink(url) {
-  if (!S.server.ok) { toast('로컬 서버가 없어 링크를 처리할 수 없습니다. 파일을 끌어다 놓아 주세요.', true); return; }
-  const my = job = { cancelled: false };
-  loadingStart('링크에서 음원 추출 중', true);
-  setLoad('download', 0.02, '다운로드 준비 중…');
-  try {
-    const { job: id } = await api('/api/extract', { url });
-    let st;
-    for (;;) {
-      await new Promise(r => setTimeout(r, 400));
-      if (my.cancelled) return;
-      st = await api('/api/jobs/' + id);
-      if (st.status === 'error') throw new Error(st.error);
-      if (st.status === 'done') break;
-      setLoad('download', st.progress * 0.95, st.stage === 'convert' ? 'MP3로 변환 중…' : `다운로드 ${Math.round(st.progress * 100)}%`);
-    }
-    $('#loadTitle').textContent = st.title;
-    const bytes = await (await fetch(st.file)).arrayBuffer();
-    if (NATIVE) api('/api/media-release', { file: st.file }).catch(() => {}); // library keeps its own copy
-    if (my.cancelled) return;
-    await processBytes(bytes, { title: st.title, source: url }, my);
-  } catch (e) {
-    if (!my.cancelled) { loadingEnd(); toast('추출 실패: ' + e.message, true); }
-  }
-}
-
 async function importFromFile(file) {
   const my = job = { cancelled: false };
   const title = file.name.replace(/\.[^.]+$/, '');
-  loadingStart(title, false);
+  loadingStart(title);
   try {
     const bytes = await file.arrayBuffer();
     await processBytes(bytes, { title, source: 'file' }, my);
@@ -251,17 +208,84 @@ async function processBytes(bytes, meta, my) {
   renderLibrary();
 }
 
+// ================================================================ built-in songs
+// public/songs/catalog.json lists the songs shipped with the game. Every entry must carry its
+// license (checked by test/check-songs.mjs); played copies are kept in the library under
+// source "builtin:<file>" so bests and rankings follow the same song id as any other track.
+
+let catalog = [];
+
+async function loadCatalog() {
+  try {
+    const r = await fetch('songs/catalog.json', { cache: 'no-store' });
+    catalog = r.ok ? (await r.json()).songs || [] : [];
+  } catch { catalog = []; }
+  renderCredits();
+  renderLibrary();
+}
+
+function renderCredits() {
+  $('#creditsField').hidden = !catalog.length;
+  $('#credits').innerHTML = catalog.map(c => `<li><b>${esc(c.title)}</b> — ${esc(c.artist)}<br>
+    ${c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license)}
+    ${c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">출처</a>` : ''}${c.attribution ? `<br>${esc(c.attribution)}` : ''}</li>`).join('');
+}
+
+async function playBuiltin(file) {
+  const c = catalog.find(x => x.file === file);
+  if (!c || job) return;
+  const my = job = { cancelled: false };
+  loadingStart(c.title, true);
+  try {
+    setLoad('download', 0.02, '수록곡 불러오는 중…');
+    const r = await fetch('songs/' + c.file);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const bytes = await r.arrayBuffer();
+    if (my.cancelled) return;
+    await processBytes(bytes, { title: c.title, source: 'builtin:' + c.file }, my);
+  } catch (e) {
+    if (!my.cancelled) { loadingEnd(); toast('불러오기 실패: ' + e.message, true); }
+  }
+}
+
+$('#builtinGrid').addEventListener('click', (e) => {
+  const card = e.target.closest('.song-card');
+  if (card) playBuiltin(card.dataset.file);
+});
+
 // ================================================================ library
 
+const isBuiltin = (s) => String(s.source || '').startsWith('builtin:');
+const bestMinis = (b = {}) => [1, 2, 3].map(l => `<span class="mini-grade ${b[l] ? 'has' : ''}">Lv.${l} ${b[l] ? b[l].grade : '—'}</span>`).join('');
+
 async function renderLibrary() {
-  const songs = await listSongs();
-  const grid = $('#libGrid');
+  const all = await listSongs();
   const bests = loadBests();
+  const played = new Map(all.filter(isBuiltin).map(s => [s.source.slice('builtin:'.length), s]));
+  $('#builtinSection').hidden = !catalog.length;
+  const bgrid = $('#builtinGrid');
+  bgrid.innerHTML = catalog.map(c => {
+    const s = played.get(c.file);
+    return `<button class="song-card" data-file="${esc(c.file)}">
+      <canvas width="520" height="88" data-bpeaks="${esc(c.file)}"></canvas>
+      <h4 title="${esc(c.title)}">${esc(c.title)}</h4>
+      <div class="by">${esc(c.artist)}</div>
+      <div class="meta"><span>${s?.analysis?.bpm ?? c.bpm ?? '?'} BPM</span><span>${fmtTime(s?.analysis?.duration || c.duration || 0)}</span></div>
+      <div class="bests">${bestMinis(s && bests[s.id])}</div>
+      <span class="lic">${esc(c.license)}</span>
+    </button>`;
+  }).join('');
+  for (const [file, s] of played) {
+    const c = bgrid.querySelector(`canvas[data-bpeaks="${CSS.escape(file)}"]`);
+    if (c && s.peaks) drawPeaks(c, s.peaks, 0.6);
+  }
+
+  const songs = all.filter(s => !isBuiltin(s));
+  const grid = $('#libGrid');
   $('#libCount').textContent = songs.length ? `${songs.length}곡` : '';
   $('#libEmpty').hidden = songs.length > 0;
   grid.innerHTML = songs.map(s => {
-    const b = bests[s.id] || {};
-    const minis = [1, 2, 3].map(l => `<span class="mini-grade ${b[l] ? 'has' : ''}">Lv.${l} ${b[l] ? b[l].grade : '—'}</span>`).join('');
+    const minis = bestMinis(bests[s.id]);
     return `<button class="song-card" data-id="${s.id}">
       <canvas width="520" height="88" data-peaks="${s.id}"></canvas>
       <h4 title="${esc(s.title)}">${esc(s.title)}</h4>
@@ -292,7 +316,7 @@ $('#libGrid').addEventListener('click', async (e) => {
   const my = job = { cancelled: false };
   const song = await getSong(card.dataset.id);
   if (!song) return;
-  loadingStart(song.title, false);
+  loadingStart(song.title);
   try { await processBytes(song.bytes, { title: song.title, source: song.source }, my); }
   catch (err) { loadingEnd(); toast('불러오기 실패: ' + err.message, true); }
 });
@@ -334,6 +358,15 @@ function chartFor(level, mode = S.mode) {
   return S.chartCache.get(key);
 }
 
+function sourceChip(source) {
+  const src = String(source || '');
+  if (src.startsWith('builtin:')) {
+    const c = catalog.find(x => x.file === src.slice('builtin:'.length));
+    return `<span class="chip">기본 수록곡${c ? ' · ' + esc(c.license) : ''}</span>`;
+  }
+  return '<span class="chip">내 파일</span>';
+}
+
 function openSong(song) {
   S.song = song;
   try { localStorage.setItem('linkbeat.lastSong', song.id); } catch { /* storage unavailable */ }
@@ -344,7 +377,7 @@ function openSong(song) {
     <span class="chip">${a.bpm} BPM</span>
     <span class="chip">${fmtTime(a.duration)}</span>
     <span class="chip">${a.constantTempo ? '고정 템포 · 정밀 격자' : '가변 템포 · 적응형 박자'}</span>
-    ${song.source && song.source !== 'file' ? `<span class="chip" title="${esc(song.source)}">링크</span>` : '<span class="chip">로컬 파일</span>'}`;
+    ${sourceChip(song.source)}`;
   show('song');
   renderSong();
 }
@@ -986,11 +1019,6 @@ $$('.modal').forEach(m => m.addEventListener('pointerdown', (e) => {
   if (e.target === m && m.id !== 'loadingModal') { if (m.id === 'calibModal') calibReset(); m.hidden = true; listening = -1; }
 }));
 
-$('#linkForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const url = $('#linkInput').value.trim();
-  if (url) importFromLink(url);
-});
 $('#fileInput').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) importFromFile(f); e.target.value = ''; });
 const dz = $('#dropZone');
 ['dragenter', 'dragover'].forEach(t => window.addEventListener(t, (e) => { e.preventDefault(); dz.classList.add('over'); }));
@@ -1028,7 +1056,7 @@ async function restoreAfterRecovery() {
   const song = id && await getSong(id);
   if (!song || job) return;
   const my = job = { cancelled: false };
-  loadingStart(song.title, false);
+  loadingStart(song.title);
   try {
     await processBytes(song.bytes, { title: song.title, source: song.source }, my);
     toast('메모리 정리 후 화면을 복구했습니다');
@@ -1041,54 +1069,9 @@ $$('input[type=range]').forEach(r => r.addEventListener('input', () => fillRange
 applyVolumes();
 checkServer();
 renderLibrary();
+loadCatalog();
 
 // ================================================================ Android app integration
-
-$('#engineUpdate').addEventListener('click', async () => {
-  const btn = $('#engineUpdate');
-  btn.disabled = true;
-  btn.lastChild.textContent = '업데이트 중…';
-  try {
-    const { job: id } = await api('/api/engine-update', {});
-    let st;
-    for (;;) { await new Promise(r => setTimeout(r, 700)); st = await api('/api/jobs/' + id); if (st.status !== 'running') break; }
-    if (st.status === 'error') throw new Error(st.error);
-    toast(st.title || '추출 엔진이 최신입니다');
-    checkServer();
-  } catch (e) { toast('업데이트 실패: ' + e.message, true); }
-  btn.disabled = false;
-  btn.lastChild.textContent = '엔진 업데이트';
-});
-
-// Tracks the background service already downloaded: import them without any extra tap.
-let pendingBusy = false;
-async function importPending() {
-  if (!NATIVE || pendingBusy || job) return;
-  pendingBusy = true;
-  try {
-    const { rows } = await api('/api/pending');
-    for (const row of rows || []) {
-      if (!$('#home').classList.contains('active') && !$('#song').classList.contains('active')) break;
-      const my = job = { cancelled: false };
-      loadingStart(row.title || '가져온 음원', false);
-      try {
-        const bytes = await (await fetch(row.file)).arrayBuffer();
-        api('/api/media-release', { file: row.file }).catch(() => {});
-        await processBytes(bytes, { title: row.title, source: row.source || 'link' }, my);
-      } catch (e) {
-        loadingEnd();
-        toast('가져오기 실패: ' + e.message, true);
-      }
-    }
-  } catch { /* no bridge */ }
-  pendingBusy = false;
-}
-window.__lbCheckPending = importPending;
-if (NATIVE) {
-  setInterval(() => { if (!document.hidden && !S.game) importPending(); }, 2500);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) importPending(); });
-  importPending();
-}
 
 if (NATIVE && NATIVE.diagLog) {
   $('#diagField').hidden = false;
@@ -1117,15 +1100,14 @@ window.__lbBack = () => {
   return false;
 };
 
-// "Share → LINKBEAT" from the YouTube app (or any app) lands here.
-window.__lbShared = (url) => { // legacy path (pre-background-service builds)
-  $$('.modal').forEach(m => { if (m.id !== 'loadingModal') m.hidden = true; });
-  if (S.game) { S.game.destroy(); S.game = null; }
-  show('home');
-  $('#linkInput').value = url;
-  if (job) return; // already importing something
-  importFromLink(url);
-};
-
 // debug handle (read-only use from devtools)
 window.__linkbeat = S;
+
+window.LINKBEAT_API = {
+  openSong,
+  startGame,
+  show,
+  getCatalog: () => catalog
+};
+
+window.LINKBEAT_API.playBuiltin = playBuiltin;

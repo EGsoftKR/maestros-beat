@@ -1,0 +1,183 @@
+{
+  "title": "Maestro's Beat: Conquer Classic",
+  "synopsis": "시간의 악보 도서관 '템포리아'에서 깨어난 음악의 정령 클라라와 함께, 잠들어버린 클래식 명곡들을 당신만의 비트로 깨우고 전설의 '왕벌의 비행'을 정복하는 마에스트로의 여정.",
+  "characters": {
+    "clara": {
+      "name": "클라라 (Clara)",
+      "role": "아르케 도서관의 음악 정령 & 멘토",
+      "avatar": "assets/story/clara_standing.png",
+      "description": "은빛 머리카락에 빛나는 크리스털 지휘봉을 든 명랑하고 당찬 정령."
+    },
+    "leo": {
+      "name": "레오 (Leo)",
+      "role": "주인공 (플레이어)",
+      "avatar": "assets/story/leo_standing_v2.png",
+      "description": "클래식의 세계에 떨어진 현대의 비트메이커. 템포리아의 마법으로 인해 빅토리안풍의 화려한 예복을 입고 지휘봉을 쥐게 된 풋내기 마에스트로."
+    }
+  },
+  "chapters": [
+    {
+      "id": "prologue",
+      "act": 0,
+      "title": "프롤로그: 잠든 도서관과 황금 지휘봉",
+      "bg": "assets/story/bg_library.jpg",
+      "dialogues": [
+        { "speaker": "clara", "text": "…앗! 깨어났다! 당신의 심장박동 소리가 들려요!" },
+        { "speaker": "leo", "text": "으… 여긴 어디지? 분명 방에서 낡은 악보집을 열어봤을 뿐인데…" },
+        { "speaker": "clara", "text": "시간의 악보 도서관 '템포리아'에 오신 걸 환영해요! 전 이곳을 지키는 정령 클라라예요." },
+        { "speaker": "clara", "text": "수백 년 동안 인류를 감동시킨 명곡들이 모두 멈춰버렸어요. 당신의 비트로 다시 깨워주지 않을래요?" },
+        { "speaker": "leo", "text": "난 클래식은 고리타분해서 그만뒀는데… 하지만 내 리듬이 필요하다면 까짓거 한번 쳐주지!" }
+      ]
+    },
+    {
+      "id": "act1",
+      "act": 1,
+      "title": "Act 1: 안단테의 정원 (Andante Garden)",
+      "subtitle": "손끝에 닿는 첫 번째 선율",
+      "bg": "assets/story/bg_library.jpg",
+      "concept": "비교적 느리고 단순한 박자의 곡을 통해 기본기를 다집니다.",
+      "songs": [
+        {
+          "id": "builtin:act1_sub1_bach_prelude.ogg",
+          "title": "평균율 1권: 전주곡 C장조",
+          "composer": "J.S. 바흐 (J.S. Bach)",
+          "difficulty": "Easy",
+          "trivia": "비교적 단순하고 반복적인 분산화음으로 마음을 가라앉히는 명상적인 곡입니다.",
+          "introDialogue": [{ "speaker": "clara", "text": "처음은 가벼운 마음으로. 일정한 패턴의 분산화음을 놓치지 마세요!" }]
+        },
+        {
+          "id": "builtin:act1_sub2_satie_gnossienne.ogg",
+          "title": "그노시엔느 1번 (Gnossienne No.1)",
+          "composer": "에릭 사티 (Erik Satie)",
+          "difficulty": "Normal",
+          "trivia": "마디 줄이 없는 자유롭고 신비로운 곡입니다. 느린 템포 안의 미묘한 여백을 느껴보세요.",
+          "introDialogue": [{ "speaker": "clara", "text": "단순한 멜로디 안에 묘한 엇박이 숨어있어요. 호흡을 길게 가져가세요." }]
+        },
+        {
+          "id": "builtin:fur_elise.mp3",
+          "title": "엘리제를 위하여 (Für Elise)",
+          "composer": "루트비히 판 베토벤 (L.v. Beethoven)",
+          "difficulty": "Hard (Act 1 Boss)",
+          "isBoss": true,
+          "trivia": "누구나 아는 베토벤의 서정적인 소품곡이지만, 중반부의 갑작스러운 격정과 속도 변화가 백미입니다.",
+          "introDialogue": [{ "speaker": "clara", "text": "Act 1의 최종 관문! 미-레#-미-레#-미! 중간에 갑자기 빨라지는 부분을 조심해야 해요!" }]
+        }
+      ]
+    },
+    {
+      "id": "act2",
+      "act": 2,
+      "title": "Act 2: 알레그로 광장 (Allegro Plaza)",
+      "subtitle": "경쾌한 발걸음, 엇박의 유혹",
+      "bg": "assets/story/bg_library.jpg",
+      "concept": "일정한 행진곡과 춤곡 리듬을 바탕으로 16분 음표 타건을 연습합니다.",
+      "songs": [
+        {
+          "id": "builtin:act2_sub1_gossec_gavotte.oga",
+          "title": "가보트 (Gavotte)",
+          "composer": "프랑수아 조제프 고섹 (F.J. Gossec)",
+          "difficulty": "Normal",
+          "trivia": "우아한 프랑스 춤곡으로, 짧고 경쾌한 리듬이 통통 튀는 재미를 줍니다.",
+          "introDialogue": [{ "speaker": "clara", "text": "스타카토처럼 끊어 치는 통통 튀는 발걸음! 한 치의 오차도 없이 비트를 쪼개보세요." }]
+        },
+        {
+          "id": "builtin:act2_sub2_schubert_marche.oga",
+          "title": "군대 행진곡 (Marche Militaire)",
+          "composer": "프란츠 슈베르트 (F. Schubert)",
+          "difficulty": "Hard",
+          "trivia": "화려한 팡파르와 당당한 기상을 담은 네 손을 위한 피아노곡입니다.",
+          "introDialogue": [{ "speaker": "clara", "text": "당당한 행진곡 리듬이에요. 여러 개의 노트를 동시에 강하게 눌러야 해요!" }]
+        },
+        {
+          "id": "builtin:turkish_march.mp3",
+          "title": "터키 행진곡 (Turkish March)",
+          "composer": "볼프강 아마데우스 모차르트 (W.A. Mozart)",
+          "difficulty": "Very Hard (Act 2 Boss)",
+          "isBoss": true,
+          "trivia": "당대 오스만 군악대의 타악기 소리를 피아노의 화려한 16분 음표 연타로 모사한 천재적인 곡입니다.",
+          "introDialogue": [{ "speaker": "clara", "text": "오른손이 쉴 틈 없이 굴러가야 해요! 모차르트의 장난기 넘치는 16분 음표 폭우를 견뎌내세요!" }]
+        }
+      ]
+    },
+    {
+      "id": "act3",
+      "act": 3,
+      "title": "Act 3: 스토미 심포니 (Stormy Symphony)",
+      "subtitle": "격정과 테크닉의 폭발",
+      "bg": "assets/story/bg_library.jpg",
+      "concept": "감정의 증폭과 오케스트라 스케일의 압도적인 동시치기(화음) 처리 능력",
+      "songs": [
+        {
+          "id": "builtin:act3_sub1_grieg_morning.ogg",
+          "title": "아침의 기분 (Morning Mood)",
+          "composer": "에드바르 그리그 (E. Grieg)",
+          "difficulty": "Hard",
+          "trivia": "페르 귄트 모음곡 중 태양이 떠오르는 장엄하고도 섬세한 순간을 묘사한 곡.",
+          "introDialogue": [{ "speaker": "clara", "text": "고요하게 시작하지만 점차 모든 악기가 쏟아지며 스케일이 커집니다! 웅장한 화음에 대비하세요." }]
+        },
+        {
+          "id": "builtin:act3_sub2_tchaikovsky_sugar_plum.ogg",
+          "title": "사탕요정의 춤 (Sugar Plum Fairy)",
+          "composer": "표트르 일리치 차이콥스키 (P. Tchaikovsky)",
+          "difficulty": "Very Hard",
+          "trivia": "첼레스타의 영롱한 소리와 함께 긴장감 넘치는 엇박자 화음이 매력적인 호두까기 인형의 명곡.",
+          "introDialogue": [{ "speaker": "clara", "text": "영롱하고 날카로운 노트들이 엇박자로 떨어져요. 방심하면 리듬을 완전히 잃게 됩니다!" }]
+        },
+        {
+          "id": "builtin:act4_boss_beethoven_5th.ogg",
+          "title": "교향곡 제5번 '운명' 1악장",
+          "composer": "루트비히 판 베토벤 (L.v. Beethoven)",
+          "difficulty": "Expert (Act 3 Boss)",
+          "isBoss": true,
+          "trivia": "'운명은 이처럼 문을 두드린다'. 절망을 딛고 일어서는 베토벤의 강인한 의지가 세 번의 짧은 음과 긴 한 음에 담겨있습니다.",
+          "introDialogue": [
+            { "speaker": "leo", "text": "이 곡을 치려니… 옛날 슬럼프 때의 압박감이 생각나." },
+            { "speaker": "clara", "text": "베토벤도 청력을 잃는 절망 속에서 이 곡을 완성했어요. 당신의 운명을 직접 두드려 깨부수세요!" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act4",
+      "act": 4,
+      "title": "Act 4: 거장의 벽 (The Virtuoso's Gate)",
+      "subtitle": "경악할 스피드와 초절기교",
+      "bg": "assets/story/bg_library.jpg",
+      "concept": "고난도 아르페지오, 트릴, 그리고 인간의 한계를 시험하는 BPM",
+      "songs": [
+        {
+          "id": "builtin:act4_sub1_vivaldi_winter.ogg",
+          "title": "사계 중 '겨울' 1악장",
+          "composer": "안토니오 비발디 (A. Vivaldi)",
+          "difficulty": "Expert",
+          "trivia": "혹독한 겨울바람과 추위에 얼어붙어 떨고 있는 사람들의 묘사를 바이올린의 쉴 새 없는 연타로 표현한 곡입니다.",
+          "introDialogue": [{ "speaker": "clara", "text": "얼어붙을 것 같은 추위 속에서 미친 듯이 떨리는 바이올린 트릴! 손가락이 굳어선 안 돼요!" }]
+        },
+        {
+          "id": "builtin:act5_sub1_liszt_campanella.ogg",
+          "title": "라 캄파넬라 (La Campanella)",
+          "composer": "프란츠 리스트 (F. Liszt)",
+          "difficulty": "Expert",
+          "trivia": "파가니니의 곡을 편곡한 곡으로, 멀리서 들려오는 종소리를 묘사하기 위해 건반 끝에서 끝을 도약하는 초절기교 연습곡입니다.",
+          "introDialogue": [{ "speaker": "clara", "text": "도약의 연속! 화면을 좌우로 크게 가로지르는 노트들을 모두 캐치할 수 있나요?" }]
+        },
+        {
+          "id": "builtin:flight_of_the_bumblebee.mp3",
+          "title": "왕벌의 비행 (Flight of the Bumblebee)",
+          "composer": "니콜라이 림스키-코르사코프",
+          "difficulty": "Virtuoso (Act 4 Final Boss)",
+          "isBoss": true,
+          "trivia": "전설적인 초고속 반음계 스트림. 이 곡을 정복하는 자만이 진정한 템포리아의 마에스트로로 불릴 자격이 있습니다.",
+          "introDialogue": [
+            { "speaker": "clara", "text": "템포리아의 수호수, '황금 벌 떼(The Gilded Swarm)'가 분노했어요! 시야가 따라가지 못할 템포입니다!" },
+            { "speaker": "leo", "text": "BPM 200 이상에 16비트 폭타… 하지만 손가락이 이미 리듬을 기억하고 있어. 가자!" }
+          ],
+          "clearDialogue": [
+            { "speaker": "clara", "text": "완벽해요! 당신이 마침내 클래식을 완벽히 지배한 마에스트로가 되었어요!" },
+            { "speaker": "leo", "text": "클래식은 박제된 음악이 아니라, 내 심장을 뛰게 하는 가장 완벽한 비트였어." }
+          ]
+        }
+      ]
+    }
+  ]
+}

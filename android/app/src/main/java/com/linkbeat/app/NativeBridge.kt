@@ -11,7 +11,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.util.UUID
-import java.util.concurrent.Executors
 
 /**
  * Same API as server.py, answered on-device. Everything lives in the app's private storage
@@ -20,14 +19,13 @@ import java.util.concurrent.Executors
 class NativeBridge(private val activity: MainActivity) {
 
     private val ctx: Context = activity.applicationContext
-    val mediaDir = Engine.mediaDir(ctx)
     private val scoresFile = File(ctx.filesDir, "scores.json")
-    private val pool = Executors.newCachedThreadPool()
     private val scoresLock = Any()
 
-    init { Engine.initAsync(ctx) }
-
-    fun shutdown() = pool.shutdownNow()
+    init {
+        // left behind by the link-extraction builds (≤ 1.0.5)
+        listOf("media", "pending.json").forEach { File(ctx.filesDir, it).deleteRecursively() }
+    }
 
     // ------------------------------------------------------------------ JS entry points
 
@@ -97,23 +95,7 @@ class NativeBridge(private val activity: MainActivity) {
         val p = uri.path ?: ""
         return when {
             method == "GET" && p == "/api/status" -> 200 to JSONObject()
-                .put("native", true).put("ytdlp", true).put("ffmpeg", true)
-                .put("ready", Engine.ready).put("version", Engine.version).put("error", Engine.initError)
-                .put("haptics", vibrator != null)
-            method == "POST" && p == "/api/extract" -> 200 to JSONObject().put("job", Engine.extract(ctx, body.optString("url")))
-            method == "GET" && p.startsWith("/api/jobs/") -> {
-                val job = Engine.job(p.substringAfterLast('/')) ?: return 404 to JSONObject().put("error", "no such job")
-                200 to JSONObject(job.toString())
-            }
-            // tracks fetched by the background service while the app was closed
-            method == "GET" && p == "/api/pending" -> 200 to JSONObject().put("rows", Engine.takePending(ctx))
-            method == "POST" && p == "/api/media-release" -> {
-                val name = Uri.decode(body.optString("file").removePrefix("/media/"))
-                val f = File(mediaDir, name)
-                if (f.parentFile == mediaDir) f.delete()
-                200 to JSONObject().put("ok", true)
-            }
-            method == "POST" && p == "/api/engine-update" -> 200 to JSONObject().put("job", Engine.update(ctx))
+                .put("native", true).put("haptics", vibrator != null)
             method == "GET" && p == "/api/scores" -> 200 to JSONObject().put(
                 "rows", songBoard(loadScores(), uri.getQueryParameter("song") ?: "", uri.getQueryParameter("level")?.toIntOrNull() ?: 0)
             )

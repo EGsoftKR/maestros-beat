@@ -1,1 +1,7 @@
-{ "name": "linkbeat", "private": true, "type": "module" }
+{
+  "name": "maestros-beat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Maestro's Beat: Conquer Classic — Solo Story Neo-Classical Rhythm Game",
+  "type": "module"
+}

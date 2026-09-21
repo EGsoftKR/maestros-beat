@@ -1,6 +1,6 @@
 // End-to-end browser test via the Chrome DevTools Protocol (headless, isolated profile).
 //   node test/e2e.mjs [outDir]
-// Requires the server running on 127.0.0.1:8765 and cache/test_128bpm.wav present.
+// Requires the server running on 127.0.0.1:8765 and cache/test_128bpm.wav (node test/make-wav.mjs).
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
@@ -47,6 +47,12 @@ async function connect() {
   throw new Error('chrome did not start');
 }
 const send = (method, params = {}) => new Promise((res, rej) => { const id = ++seq; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
+// same path as a player picking a file: the real <input type=file>, fed through DevTools
+async function importFile(file) {
+  const { root } = await send('DOM.getDocument');
+  const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector: '#fileInput' });
+  await send('DOM.setFileInputFiles', { nodeId, files: [path.resolve(file)] });
+}
 async function ev(expr) {
   const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
@@ -109,9 +115,15 @@ try {
   await sleep(1200);
   await shot('01-home');
 
-  // ---------------------------------------------------------- link import
-  console.log('\n▶ link → extract → analyse');
-  await ev(`document.querySelector('#linkInput').value = '${BASE}media/test_128bpm.wav'; document.querySelector('#linkForm').requestSubmit(); true`);
+  // ---------------------------------------------------------- built-in songs
+  console.log('\n▶ built-in songs');
+  await waitFor(`document.querySelectorAll('#builtinGrid .song-card').length > 0`, 5000, 'built-in cards');
+  const bi = await ev(`({ cards: document.querySelectorAll('#builtinGrid .song-card').length, credits: document.querySelectorAll('#credits li').length, link: !!document.querySelector('#linkInput') })`);
+  check('built-in songs listed with credits, no link input', bi.cards >= 1 && bi.credits === bi.cards && !bi.link, JSON.stringify(bi));
+
+  // ---------------------------------------------------------- file import
+  console.log('\n▶ file → analyse');
+  await importFile('cache/test_128bpm.wav');
   await sleep(600);
   await shot('02-loading');
   await waitFor(`document.querySelector('#song').classList.contains('active')`, 30000, 'song screen');
@@ -154,7 +166,8 @@ try {
   await shot('08-play-lv3');
   await waitFor(`__linkbeat.game && __linkbeat.game.state === 'failed'`, 60000, 'fail');
   const fg = await ev(`({ lost: __linkbeat.game.lost, units: __linkbeat.game.units, overall: __linkbeat.game.weightSum / __linkbeat.game.units })`);
-  check('fails exactly when 65% becomes unreachable', fg.lost > 0.35 * fg.units && fg.lost - 1 <= 0.35 * fg.units + 1e-9, `lost ${fg.lost} of ${fg.units}`);
+  // a missed hold loses 2 units at once, so the crossing step can be 1 or 2
+  check('fails exactly when 65% becomes unreachable', fg.lost > 0.35 * fg.units && fg.lost - 2 <= 0.35 * fg.units + 1e-9, `lost ${fg.lost} of ${fg.units}`);
   await sleep(450); await shot('09-gameover-a');
   await sleep(900); await shot('10-gameover-b');
   await waitFor(`document.querySelector('#result').classList.contains('active')`, 10000);

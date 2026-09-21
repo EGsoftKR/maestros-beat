@@ -25,8 +25,6 @@ android {
         versionCode = 6
         versionName = "1.0.5"
         buildConfigField("String", "BUILD_STAMP", "\"$buildStamp\"")
-        // Galaxy S24/S25/S26 and Z Fold 6/7/8 are all arm64
-        ndk { abiFilters += listOf("arm64-v8a") }
     }
 
     signingConfigs {
@@ -53,9 +51,6 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { buildConfig = true }
 
-    // yt-dlp's python/ffmpeg/quickjs binaries are executed from the extracted native lib dir
-    packaging { jniLibs { useLegacyPackaging = true } }
-
     sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/www-assets"))
 }
 
@@ -67,8 +62,6 @@ val syncWeb by tasks.registering(Sync::class) {
 tasks.named("preBuild") { dependsOn(syncWeb) }
 
 dependencies {
-    implementation("io.github.junkfood02.youtubedl-android:library:0.18.1")
-    implementation("io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.activity:activity-ktx:1.9.3")

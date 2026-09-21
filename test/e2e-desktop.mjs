@@ -1,12 +1,11 @@
 // Desktop E2E: launches the packaged app and drives it over its remote debugging port.
-//   node test/e2e-desktop.mjs [outDir] [url]
+//   node test/e2e-desktop.mjs [outDir]
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
 const OUT = process.argv[2] || path.join(os.tmpdir(), 'linkbeat-desktop');
-const URL_ = process.argv[3] || 'https://www.youtube.com/watch?v=x8jAY2CoOBg';
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = 9555;
 const APP = path.resolve('desktop/release/mac-arm64/LINKBEAT.app/Contents/MacOS/LINKBEAT');
@@ -98,19 +97,20 @@ try {
   await send('Runtime.enable');
   await waitFor(`!!window.__linkbeat`, 30000, 'app boot');
   const st = await ev(`(async () => (await fetch('/api/status')).json())()`);
-  check('bundled engine ready, no external server', st.desktop === true && st.ytdlp === true, JSON.stringify(st));
+  check('bundled server, no external process', st.desktop === true, JSON.stringify(st));
   check('served from 127.0.0.1', (await ev(`location.origin`)).startsWith('http://127.0.0.1:'), await ev(`location.origin`));
   await sleep(600);
   await shot('d01-home');
 
-  console.log('\n▶ YouTube → bundled yt-dlp + QuickJS → analysis');
+  console.log('\n▶ built-in song → analysis');
   const t0 = Date.now();
-  await ev(`document.querySelector('#linkInput').value = ${JSON.stringify(URL_)}; document.querySelector('#linkForm').requestSubmit(); true`);
-  await sleep(3000);
-  await shot('d02-extracting');
+  await waitFor(`document.querySelectorAll('#builtinGrid .song-card').length > 0`, 10000, 'built-in cards');
+  await ev(`document.querySelector('#builtinGrid .song-card').click(); true`);
+  await sleep(1500);
+  await shot('d02-loading');
   await waitFor(`document.querySelector('#song').classList.contains('active')`, 300000, 'song screen');
   const an = await ev(`({ title: __linkbeat.song.title, bpm: __linkbeat.song.analysis.bpm, dur: __linkbeat.song.analysis.duration })`);
-  check('extracted + analysed locally', an.bpm > 0, `${an.title.slice(0, 40)} — ${an.bpm} BPM (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+  check('built-in song analysed locally', an.bpm > 0, `${an.title.slice(0, 40)} — ${an.bpm} BPM (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   await sleep(500);
   await shot('d03-song');
 

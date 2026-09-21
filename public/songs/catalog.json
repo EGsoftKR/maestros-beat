@@ -1,0 +1,100 @@
+{
+  "songs": [
+    {
+      "file": "act1_sub1_bach_prelude.ogg",
+      "title": "전주곡 C장조 (Prelude in C)",
+      "artist": "바흐 (Bach)",
+      "bpm": 80,
+      "duration": 120,
+      "license": "Public Domain"
+    },
+    {
+      "file": "act1_sub2_satie_gnossienne.ogg",
+      "title": "그노시엔느 1번 (Gnossienne No. 1)",
+      "artist": "에릭 사티 (Satie)",
+      "bpm": 70,
+      "duration": 150,
+      "license": "Public Domain"
+    },
+    {
+      "file": "fur_elise.mp3",
+      "title": "엘리제를 위하여 (Für Elise)",
+      "artist": "베토벤 (Beethoven)",
+      "bpm": 102,
+      "duration": 177,
+      "license": "Public Domain"
+    },
+    {
+      "file": "act2_sub1_gossec_gavotte.oga",
+      "title": "가보트 (Gavotte)",
+      "artist": "고섹 (Gossec)",
+      "bpm": 110,
+      "duration": 90,
+      "license": "Public Domain"
+    },
+    {
+      "file": "act2_sub2_schubert_marche.oga",
+      "title": "군대 행진곡 (Marche Militaire)",
+      "artist": "슈베르트 (Schubert)",
+      "bpm": 120,
+      "duration": 130,
+      "license": "Public Domain"
+    },
+    {
+      "file": "turkish_march.mp3",
+      "title": "터키 행진곡 (Turkish March)",
+      "artist": "모차르트 (Mozart)",
+      "bpm": 128,
+      "duration": 194,
+      "license": "Public Domain"
+    },
+    {
+      "file": "act3_sub1_grieg_morning.ogg",
+      "title": "아침의 기분 (Morning Mood)",
+      "artist": "그리그 (Grieg)",
+      "bpm": 130,
+      "duration": 160,
+      "license": "Public Domain"
+    },
+    {
+      "file": "act3_sub2_tchaikovsky_sugar_plum.ogg",
+      "title": "사탕요정의 춤 (Sugar Plum Fairy)",
+      "artist": "차이콥스키 (Tchaikovsky)",
+      "bpm": 135,
+      "duration": 140,
+      "license": "Public Domain"
+    },
+    {
+      "file": "act4_boss_beethoven_5th.ogg",
+      "title": "운명 교향곡 1악장 (Symphony 5)",
+      "artist": "베토벤 (Beethoven)",
+      "bpm": 152,
+      "duration": 200,
+      "license": "Public Domain"
+    },
+    {
+      "file": "act4_sub1_vivaldi_winter.ogg",
+      "title": "겨울 1악장 (Winter 1st)",
+      "artist": "비발디 (Vivaldi)",
+      "bpm": 160,
+      "duration": 180,
+      "license": "Public Domain"
+    },
+    {
+      "file": "act5_sub1_liszt_campanella.ogg",
+      "title": "라 캄파넬라 (La Campanella)",
+      "artist": "리스트 (Liszt)",
+      "bpm": 180,
+      "duration": 210,
+      "license": "Public Domain"
+    },
+    {
+      "file": "flight_of_the_bumblebee.mp3",
+      "title": "왕벌의 비행 (Flight of Bumblebee)",
+      "artist": "림스키-코르사코프",
+      "bpm": 204,
+      "duration": 80,
+      "license": "Public Domain"
+    }
+  ]
+}

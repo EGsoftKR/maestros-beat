@@ -1,6 +1,6 @@
 // Slide-hold test: keyboard bot on Lv.2, then a real touch drag across lanes.
 //   node test/e2e-slide.mjs [outDir]
-// Requires the server running on 127.0.0.1:8765 and cache/test_128bpm.wav present.
+// Requires the server running on 127.0.0.1:8765 and cache/test_128bpm.wav (node test/make-wav.mjs).
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
@@ -47,6 +47,12 @@ async function connect() {
   throw new Error('chrome did not start');
 }
 const send = (method, params = {}) => new Promise((res, rej) => { const id = ++seq; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
+// same path as a player picking a file: the real <input type=file>, fed through DevTools
+async function importFile(file) {
+  const { root } = await send('DOM.getDocument');
+  const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector: '#fileInput' });
+  await send('DOM.setFileInputFiles', { nodeId, files: [path.resolve(file)] });
+}
 async function ev(expr) {
   const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
@@ -111,7 +117,7 @@ try {
   await send('Page.navigate', { url: BASE });
   await waitFor(`document.readyState === 'complete' && !!window.__linkbeat`);
   await sleep(800);
-  await ev(`document.querySelector('#linkInput').value = '${BASE}media/test_128bpm.wav'; document.querySelector('#linkForm').requestSubmit(); true`);
+  await importFile('cache/test_128bpm.wav');
   await waitFor(`document.querySelector('#song').classList.contains('active')`, 40000, 'song screen');
 
   // ---- keyboard bot through every slide of Lv.2 (practice, so nothing can fail the run)

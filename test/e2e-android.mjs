@@ -1,12 +1,11 @@
 // Android E2E: drives the installed APK's WebView over adb-forwarded DevTools.
-//   node test/e2e-android.mjs [outDir] [youtubeUrl]
+//   node test/e2e-android.mjs [outDir]
 import { execFileSync } from 'child_process';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
 const OUT = process.argv[2] || path.join(os.tmpdir(), 'linkbeat-android');
-const URL_ = process.argv[3] || 'https://www.youtube.com/watch?v=x8jAY2CoOBg';
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = 9444;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -102,20 +101,19 @@ try {
   await sleep(3000);
   await waitFor(`!!window.__linkbeat && !!window.LinkbeatNative`, 20000, 'app page');
   const st = await ev(`JSON.parse(LinkbeatNative.request('GET','/api/status','')).body`);
-  check('native engine ready', st.ready === true, `yt-dlp ${st.version}`);
+  check('native bridge answers', st.native === true, JSON.stringify(st));
   const audio = await ev(`(async () => { const c = new AudioContext(); await c.resume(); const a = c.currentTime; await new Promise(r => setTimeout(r, 500)); const b = c.currentTime; c.close(); return b - a; })()`);
   check('audio clock runs', audio > 0.3, `${audio.toFixed(3)} s in 0.5 s`);
 
-  console.log('\n▶ YouTube link → on-device extraction → analysis');
+  console.log('\n▶ built-in song → on-device analysis');
   const t0 = Date.now();
-  await ev(`__lbShared(${JSON.stringify(URL_)}); true`); // same path as "Share → LINKBEAT"
-  await sleep(4000);
-  await shot('a02-extracting');
+  await waitFor(`document.querySelectorAll('#builtinGrid .song-card').length > 0`, 10000, 'built-in cards');
+  await ev(`document.querySelector('#builtinGrid .song-card').click(); true`);
+  await sleep(2000);
+  await shot('a02-loading');
   await waitFor(`document.querySelector('#song').classList.contains('active')`, 420000, 'song screen');
   const an = await ev(`({ title: __linkbeat.song.title, bpm: __linkbeat.song.analysis.bpm, constant: __linkbeat.song.analysis.constantTempo, reliable: __linkbeat.song.analysis.gridReliable })`);
-  check('extracted + analysed on device', an.bpm > 0, `${an.title} — ${an.bpm} BPM ${an.constant ? 'const' : 'var'} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
-  const leftovers = await ev(`JSON.parse(LinkbeatNative.request('GET','/api/status','')).body.ready`);
-  void leftovers;
+  check('built-in song analysed on device', an.bpm > 0, `${an.title} — ${an.bpm} BPM ${an.constant ? 'const' : 'var'} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   await sleep(800);
   await shot('a03-song');
 

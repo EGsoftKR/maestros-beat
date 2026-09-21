@@ -19,6 +19,24 @@
 <body>
 <div class="bg-fx" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid-floor"></div></div>
 
+<!-- ============================================================ STORY MODE (VISUAL NOVEL UI) -->
+<section id="storyScreen" class="screen" hidden>
+  <div class="story-bg" id="storyBg" style="background-image: url('assets/story/bg_library.jpg');"></div>
+  <div class="story-character-layer left" id="storyLayerLeft">
+    <img id="storySpriteLeft" class="story-sprite" src="" alt="Leo" style="opacity: 0;">
+  </div>
+  <div class="story-character-layer right" id="storyLayerRight">
+    <img id="storySpriteRight" class="story-sprite" src="assets/story/clara_standing.png" alt="Clara" style="opacity: 0;">
+  </div>
+  <div class="story-dialogue-wrapper">
+    <div class="story-nameplate" id="storySpeaker">클라라 (Clara)</div>
+    <div class="story-text-box" id="storyTextContainer">
+      <p id="storyText"></p>
+      <span class="story-next-blink">▼ 클릭하여 진행</span>
+    </div>
+  </div>
+</section>
+
 <!-- ============================================================ HOME -->
 <section id="home" class="screen active">
   <header class="topbar">
@@ -35,24 +53,30 @@
   <main class="home-main">
     <div class="hero">
       <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <h1>링크 하나면,<br><span class="grad">그 곡이 리듬게임이 됩니다</span></h1>
-      <p class="lead">음원을 분석해 BPM과 박자를 찾아내고, 비트에 정확히 맞춘 채보를 자동으로 만듭니다.</p>
+      <h1>음악 파일 하나면,<br><span class="grad">그 곡이 리듬게임이 됩니다</span></h1>
+      <p class="lead">내 음악 파일을 분석해 BPM과 박자를 찾아내고, 비트에 정확히 맞춘 채보를 자동으로 만듭니다. 파일은 이 기기 밖으로 나가지 않습니다.</p>
 
-      <form id="linkForm" class="link-form" autocomplete="off">
-        <div class="link-input">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-          <input id="linkInput" type="url" inputmode="url" placeholder="음원 또는 영상 링크를 붙여넣으세요" required>
-          <button class="btn primary" type="submit">추출 &amp; 분석<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
-        <div class="tool-status" id="toolStatus"><span class="chip">서버 확인 중…</span></div>
-      </form>
-
-      <label class="drop" id="dropZone">
+      <label class="drop big" id="dropZone">
         <input type="file" id="fileInput" accept="audio/*,video/mp4,.mp3,.m4a,.ogg,.wav,.flac,.opus,.webm" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span><b>오디오 파일</b>을 끌어다 놓거나 <u>선택</u>하세요 <em>mp3 · m4a · wav · ogg · flac</em></span>
       </label>
+      
+      <!-- 스토리 모드 버튼 추가 -->
+      <button id="btnStartStory" class="btn primary" style="margin-top: 20px; font-size: 20px; padding: 15px 40px; background: linear-gradient(100deg, var(--gold), #ff8a00); color: #000; border: none; box-shadow: 0 0 20px rgba(255, 201, 77, 0.4);">
+        📖 스토리 모드 시작 (Act 1)
+      </button>
+
+      <p class="rights-note">이용 권리가 있는 음원만 사용하세요 — 직접 구매·제작했거나 이용이 허락된 곡. 불러온 파일은 기기 안에서만 분석·보관되며 어디에도 업로드되지 않습니다.</p>
     </div>
+
+    <section class="library" id="builtinSection" hidden>
+      <div class="section-head">
+        <h2>기본 수록곡</h2>
+        <span class="muted">바로 플레이할 수 있는 곡 · 라이선스는 설정에서 확인</span>
+      </div>
+      <div class="lib-grid" id="builtinGrid"></div>
+    </section>
 
     <section class="library">
       <div class="section-head">
@@ -61,7 +85,7 @@
       </div>
       <div class="lib-grid" id="libGrid"></div>
       <div class="empty" id="libEmpty" hidden>
-        <p>아직 추가한 곡이 없습니다. 링크나 파일로 첫 곡을 만들어 보세요.</p>
+        <p>아직 추가한 곡이 없습니다. 음악 파일로 첫 곡을 만들어 보세요.</p>
       </div>
     </section>
   </main>
@@ -232,7 +256,7 @@
     <div class="spinner-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <h3 id="loadTitle">준비 중</h3>
     <ol class="steps" id="loadSteps">
-      <li data-step="download">음원 추출</li>
+      <li data-step="download">음원 불러오기</li>
       <li data-step="decode">디코딩</li>
       <li data-step="spectrum">스펙트럼 분석</li>
       <li data-step="beats">템포 · 박자 추적</li>
@@ -268,11 +292,6 @@
       <div class="field"><label for="sHit">타격음 볼륨 <output id="sHitOut"></output></label><input type="range" id="sHit" min="0" max="1" step="0.05"></div>
       <div class="field"><label for="sDim">배경 어둡게 <output id="sDimOut"></output></label><input type="range" id="sDim" min="0" max="1" step="0.05"></div>
       <div class="field"><label for="sCover">레인 커버 (위쪽 가림) <output id="sCoverOut"></output></label><input type="range" id="sCover" min="0" max="0.6" step="0.02"></div>
-      <div class="field" id="engineField" hidden>
-        <label>추출 엔진 <output id="engineVer"></output></label>
-        <p class="hint">YouTube 추출이 실패하면 엔진을 최신으로 업데이트하세요. 앱 내부 폴더에만 저장됩니다.</p>
-        <button class="btn small" id="engineUpdate"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>엔진 업데이트</button>
-      </div>
       <div class="field" id="diagField" hidden>
         <label>앱 정보 <output id="buildInfo"></output></label>
         <p class="hint">앱이 멈추거나 복귀가 안 될 때, 아래 진단 로그를 보내 주시면 원인을 찾을 수 있습니다. 기기 안에만 저장됩니다.</p>
@@ -289,6 +308,10 @@
           <label class="tg" for="sHaptic"><input type="checkbox" id="sHaptic"><i></i>키를 누를 때 진동</label>
           <div class="seg" id="sHapticStrength"><button data-v="1">약</button><button data-v="2">중</button><button data-v="3">강</button></div>
         </div>
+      </div>
+      <div class="field" id="creditsField" hidden>
+        <label>수록곡 정보 · 라이선스</label>
+        <ul class="credits" id="credits"></ul>
       </div>
       <div class="toggles">
         <label class="tg"><input type="checkbox" id="sHitOn"><i></i>타격음 (소리 피드백)</label>
@@ -363,5 +386,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="js/app.js"></script>
+<script type="module" src="js/story.js"></script>
 </body>
 </html>
