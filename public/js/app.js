@@ -2,6 +2,7 @@
 import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, generateChart } from './analyzer.js';
 import { unlockAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic } from './audio.js';
 import { Game, JUDGE, laneColors, keyLabel } from './game.js';
+import { bgm } from './bgm.js';
 import { loadSettings, saveSettings, defaultLevelSettings, loadBests, saveBest, putSong, getSong, deleteSong, listSongs } from './store.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -40,6 +41,9 @@ function show(id) {
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   document.body.classList.toggle('playing', id === 'play');
   window.scrollTo(0, 0);
+  // the story map picks its act's track itself (story.js); other non-menu screens are silent
+  if (id === 'title') bgm.play('title');
+  else if (id !== 'storyMap') bgm.stop();
 }
 
 const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
@@ -78,6 +82,7 @@ function persist() { saveSettings(S.settings); }
 
 function applyVolumes() {
   try { setVolumes(S.settings.musicVolume, S.settings.hitSound ? S.settings.hitVolume : 0); } catch { /* audio not ready */ }
+  bgm.setVolume(S.settings.bgmVolume);
 }
 
 async function sha(bytes) {
@@ -187,7 +192,9 @@ async function processBytes(bytes, meta, my) {
   const existing = await getSong(id);
   const buffer = await decodeAudio(bytes);
   if (my.cancelled) return;
-  let analysis = existing?.analysis?.version === ANALYZER_VERSION ? existing.analysis : null;
+  // score-based songs ship their analysis (built from the MIDI notes) and skip onset detection
+  let analysis = meta.analysis?.version === ANALYZER_VERSION ? meta.analysis
+    : existing?.analysis?.version === ANALYZER_VERSION ? existing.analysis : null;
   if (!analysis) {
     setLoad('spectrum', 0.12, '분석용 신호 준비 중…');
     const samples = await toAnalysisSamples(buffer);
@@ -204,6 +211,7 @@ async function processBytes(bytes, meta, my) {
   };
   await putSong(song);
   loadingEnd();
+  if (meta.quiet) return { ...song, buffer }; // story mode: the caller starts the game itself
   openSong({ ...song, buffer });
   renderLibrary();
 }
@@ -222,6 +230,7 @@ async function loadCatalog() {
   } catch { catalog = []; }
   renderCredits();
   renderLibrary();
+  window.storyManager?.renderTitle?.(); // story lobby shows progress against the shipped songs
 }
 
 function renderCredits() {
@@ -242,7 +251,13 @@ async function playBuiltin(file) {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const bytes = await r.arrayBuffer();
     if (my.cancelled) return;
-    await processBytes(bytes, { title: c.title, source: 'builtin:' + c.file }, my);
+    let analysis = null;
+    if (c.analysis) {
+      const ra = await fetch('songs/' + c.analysis, { cache: 'no-store' });
+      if (ra.ok) analysis = await ra.json();
+      if (my.cancelled) return;
+    }
+    await processBytes(bytes, { title: c.title, source: 'builtin:' + c.file, analysis }, my);
   } catch (e) {
     if (!my.cancelled) { loadingEnd(); toast('불러오기 실패: ' + e.message, true); }
   }
@@ -252,6 +267,52 @@ $('#builtinGrid').addEventListener('click', (e) => {
   const card = e.target.closest('.song-card');
   if (card) playBuiltin(card.dataset.file);
 });
+
+// ================================================================ story mode
+// Loads a built-in song without opening the song screen and starts a rank-mode game at the chosen
+// level. Resolves with the result once the player continues from the result screen, or with null when
+// they quit (pause menu, rotate hint, back button). Retrying keeps the promise pending.
+async function playStoryEpisode({ file, title, level }) {
+  const c = catalog.find(x => x.file === file);
+  if (!c || job) return null;
+  const my = job = { cancelled: false };
+  loadingStart(title || c.title, true);
+  let song = null;
+  try {
+    setLoad('download', 0.02, '수록곡 불러오는 중…');
+    const r = await fetch('songs/' + c.file);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const bytes = await r.arrayBuffer();
+    if (my.cancelled) return null;
+    let analysis = null;
+    if (c.analysis) {
+      const ra = await fetch('songs/' + c.analysis, { cache: 'no-store' });
+      if (ra.ok) analysis = await ra.json();
+      if (my.cancelled) return null;
+    }
+    song = await processBytes(bytes, { title: title || c.title, source: 'builtin:' + c.file, analysis, quiet: true }, my);
+  } catch (e) {
+    if (!my.cancelled) { loadingEnd(); toast('불러오기 실패: ' + e.message, true); }
+    return null;
+  }
+  if (!song) return null;
+  S.song = song;
+  S.mode = 'rank';
+  S.level = level;
+  return new Promise((resolve) => {
+    S.storyRun = { resolve: (res) => { S.storyRun = null; resolve(res); } };
+    startGame({ mode: 'rank', level });
+  });
+}
+
+// leaving a game or result screen: back to the song screen, or hand control back to the story
+function leaveToSong() {
+  if (S.storyRun) { S.storyRun.resolve(null); return; }
+  show('song'); renderSong();
+}
+$('#storyNextBtn').addEventListener('click', () => { if (S.storyRun) S.storyRun.resolve(S.lastResult); });
+$('#btnFree').addEventListener('click', () => { show('home'); renderLibrary(); });
+$('#homeBack').addEventListener('click', () => show('title'));
 
 // ================================================================ library
 
@@ -599,7 +660,7 @@ $('#rotateQuit').addEventListener('click', () => {
   $('#rotateHint').hidden = true;
   S.game?.destroy(); S.game = null;
   exitPlayMode();
-  show('song'); renderSong();
+  leaveToSong();
 });
 // rotating to portrait mid-song pauses the game and shows the hint
 window.addEventListener('resize', () => {
@@ -613,7 +674,7 @@ function resumeGame() { $('#pauseOverlay').hidden = true; S.game?.resume(); }
 $('#pauseBtn').addEventListener('click', () => S.game?.pause());
 $('#resumeBtn').addEventListener('click', resumeGame);
 $('#restartBtn').addEventListener('click', () => { S.game?.destroy(); S.game = null; startGame(S.lastRun); });
-$('#quitBtn').addEventListener('click', () => { S.game?.destroy(); S.game = null; exitPlayMode(); show('song'); renderSong(); });
+$('#quitBtn').addEventListener('click', () => { S.game?.destroy(); S.game = null; exitPlayMode(); leaveToSong(); });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) return;
   if (S.game?.state === 'playing') S.game.pause();
@@ -646,6 +707,8 @@ function showResult(res) {
   $('#resCounts').innerHTML = [['PERFECT', c.perfect, '#7df9ff'], ['GREAT', c.great, '#8dff9a'], ['GOOD', c.good, '#ffd166'], ['MISS', c.miss, '#ff5c7a']]
     .map(([n, v, col]) => `<div><span style="color:${col}">${n}</span><span>${v}</span></div>`).join('');
   $('#resFastSlow').innerHTML = `<span style="color:#6ecbff">FAST ${res.fast}</span><span>평균 ${res.meanErr >= 0 ? '+' : ''}${res.meanErr.toFixed(1)}ms · 편차 ${res.sdErr.toFixed(1)}ms</span><span style="color:#ff9d6e">SLOW ${res.slow}</span>`;
+  $('#backSongBtn').hidden = !!S.storyRun;
+  $('#storyNextBtn').hidden = !S.storyRun;
   show('result');
   requestAnimationFrame(() => drawHistogram(res));
   offsetSuggestion(res);
@@ -778,7 +841,7 @@ function offsetSuggestion(res) {
 }
 
 $('#retryBtn').addEventListener('click', () => startGame(S.lastRun));
-$('#backSongBtn').addEventListener('click', () => { show('song'); renderSong(); });
+$('#backSongBtn').addEventListener('click', () => { leaveToSong(); });
 
 // ================================================================ ranking modal
 
@@ -846,6 +909,7 @@ function renderSettings() {
     $('#sName').value = s.player;
     setRange('#sOffset', s.offset, v => `${v > 0 ? '+' : ''}${v}ms`);
     setRange('#sMusic', s.musicVolume, v => `${Math.round(v * 100)}%`);
+    setRange('#sBgm', s.bgmVolume, v => `${Math.round(v * 100)}%`);
     setRange('#sHit', s.hitVolume, v => `${Math.round(v * 100)}%`);
     setRange('#sDim', s.bgDim, v => `${Math.round(v * 100)}%`);
     setRange('#sCover', s.laneCover, v => `${Math.round(v * 100)}%`);
@@ -879,6 +943,7 @@ const bindRange = (sel, key, fmt, cast = Number) => $(sel).addEventListener('inp
 $('#sName').addEventListener('input', (e) => { S.settings.player = e.target.value.trim().slice(0, 16); persist(); });
 bindRange('#sOffset', 'offset', v => `${v > 0 ? '+' : ''}${v}ms`);
 bindRange('#sMusic', 'musicVolume', v => `${Math.round(v * 100)}%`);
+bindRange('#sBgm', 'bgmVolume', v => `${Math.round(v * 100)}%`);
 bindRange('#sHit', 'hitVolume', v => `${Math.round(v * 100)}%`);
 bindRange('#sDim', 'bgDim', v => `${Math.round(v * 100)}%`);
 bindRange('#sCover', 'laneCover', v => `${Math.round(v * 100)}%`);
@@ -1044,7 +1109,7 @@ window.addEventListener('keydown', (e) => {
     else if (e.code === 'KeyR' || e.code === 'KeyP') { S.mode = e.code === 'KeyR' ? 'rank' : 'practice'; renderSong(); }
   } else if ($('#result').classList.contains('active')) {
     if (e.code === 'Enter') { e.preventDefault(); startGame(S.lastRun); }
-    else if (e.code === 'Escape') { show('song'); renderSong(); }
+    else if (e.code === 'Escape') { leaveToSong(); }
   }
 });
 
@@ -1067,6 +1132,7 @@ async function restoreAfterRecovery() {
 restoreAfterRecovery();
 $$('input[type=range]').forEach(r => r.addEventListener('input', () => fillRange(r)));
 applyVolumes();
+if ($('#title').classList.contains('active')) bgm.play('title');
 checkServer();
 renderLibrary();
 loadCatalog();
@@ -1095,7 +1161,7 @@ window.__lbBack = () => {
     if (g && g.state === 'paused') { $('#quitBtn').click(); return true; }
     return true;
   }
-  if ($('#result').classList.contains('active')) { show('song'); renderSong(); return true; }
+  if ($('#result').classList.contains('active')) { leaveToSong(); return true; }
   if ($('#song').classList.contains('active')) { show('home'); renderLibrary(); return true; }
   return false;
 };
@@ -1111,3 +1177,7 @@ window.LINKBEAT_API = {
 };
 
 window.LINKBEAT_API.playBuiltin = playBuiltin;
+window.LINKBEAT_API.playStoryEpisode = playStoryEpisode;
+window.LINKBEAT_API.settings = () => S.settings;
+window.LINKBEAT_API.persist = persist;
+window.LINKBEAT_API.toast = toast;

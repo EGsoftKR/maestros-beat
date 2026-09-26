@@ -1,0 +1,90 @@
+{
+ "identifier": "78_gavotte_m-michailow-fj-gossec_gbia0396010b",
+ "metadata": {
+  "identifier": "78_gavotte_m-michailow-fj-gossec_gbia0396010b",
+  "boxid": "IA40277138",
+  "collection": [
+   "78rpm",
+   "78rpm_bowling_green",
+   "georgeblood",
+   "audio_music"
+  ],
+  "collection-catalog-number": "GBIA0396010B",
+  "condition": "Good",
+  "contributor": "Internet Archive",
+  "coverage": "USA",
+  "creator": [
+   "M. Michailow",
+   "F.J. Gossec"
+  ],
+  "description": "<p><b>Performer:</b> M. Michailow<br /><b>Writer:</b> F.J. Gossec</p><p>Violin solo; piano accomp.</p><p>Digitized at 78 revolutions per minute. Four stylii were used to transfer this record.  They are 3.8mil truncated conical, 2.3mil truncated conical, 2.8mil truncated conical, 3.3mil truncated conical. </p><p>The preferred versions suggested by an audio engineer at George Blood, L.P. have been copied to have the more friendly filenames.</p><p><b>Matrix number:</b> B 4449B 4<br /><b>Catalog number:</b> 4449-B</p>",
+  "external-identifier": "urn:matrix_no:B 4449B 4",
+  "genre": "Instrumental",
+  "language": "English",
+  "mediatype": "audio",
+  "notes": "<p>The recording on the other side of this disc: <a href=\"/details/78_waltz_john-field-wm-burmester-m-michailow_gbia0396010a\" rel=\"ugc nofollow\">WALTZ</a>.</p><p><b>Technical Notes:</b> Acoustic; lower recording level; noisy; some small pops;</p>",
+  "publisher": "Okeh",
+  "publisher-catalog-number": "4449-B",
+  "scanner": "Internet Archive Python library 2.1.0",
+  "scanningcenter": "George Blood, L.P.",
+  "shiptracking": "27289_27320_27356_27427_27449",
+  "size": "10.0",
+  "source": "78",
+  "subject": [
+   "78rpm",
+   "Instrumental"
+  ],
+  "title": "GAVOTTE",
+  "user_cleaned": "Nicholas Robinson",
+  "user_metadataentered": "Nicholas Hoffman",
+  "user_transferred": "Nicholas Hoffman",
+  "uploader": "jake@archive.org",
+  "publicdate": "2022-01-21 21:05:44",
+  "addeddate": "2022-01-21 21:06:54",
+  "date": "1921",
+  "whisper_asr_module_version": "20230611.01",
+  "closed_captioning": "yes",
+  "ccnum": "asr"
+ },
+ "files": [
+  {
+   "name": "GAVOTTE - M. Michailow - F.J. Gossec.flac",
+   "source": "original",
+   "mtime": "1642799145",
+   "size": "55924372",
+   "md5": "389fee0be9a9d800de64e7d06a875f04",
+   "crc32": "55542325",
+   "sha1": "bf2e14ec415e4e660cbe5684161c2b749c1744c6",
+   "collection-catalog-number": "GBIA0396010B",
+   "matrix_number": "B 4449B 4",
+   "publisher": "Okeh",
+   "format": "24bit Flac",
+   "length": "145.8",
+   "title": "GAVOTTE",
+   "creator": "F.J. Gossec",
+   "album": "GAVOTTE",
+   "track": "01",
+   "artist": "M. Michailow, F.J. Gossec",
+   "genre": "Instrumental",
+   "comment": "https://archive.org/details/78_gavotte_m-michailow-fj-gossec_gbia0396010b/GAVOTTE+-+M.+Michailow+-+F.J.+Gossec.flac\nThis file was digitized at George Blood, L.P. using a 3.8mil truncated conical stylus."
+  },
+  {
+   "name": "GAVOTTE - M. Michailow - F.J. Gossec.mp3",
+   "source": "derivative",
+   "creator": "M. Michailow, F.J. Gossec",
+   "title": "GAVOTTE",
+   "track": "01",
+   "album": "GAVOTTE",
+   "genre": "Instrumental",
+   "bitrate": "271",
+   "format": "VBR MP3",
+   "original": "GAVOTTE - M. Michailow - F.J. Gossec.flac",
+   "mtime": "1642799283",
+   "size": "5022614",
+   "md5": "21bc50c07e32b1322ef81b76364666ba",
+   "crc32": "4b056563",
+   "sha1": "cf3c1b01f4da594e547d2d5c904aa980e56ddf01",
+   "length": "145.82"
+  }
+ ]
+}

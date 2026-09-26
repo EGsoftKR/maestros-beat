@@ -1,0 +1,11 @@
+{
+  "_note": "Looped excerpts of built-in songs; 'from' must be a file in public/songs/catalog.json, whose license covers the excerpt. Cut with ffmpeg (fade in 1.5 s, fade out 4 s, loudnorm -20 LUFS).",
+  "tracks": {
+    "title": { "file": "title.m4a", "from": "act1_sub1_bach_prelude.m4a", "start": 0, "duration": 90 },
+    "act1": { "file": "act1.m4a", "from": "a1e2_schumann_op15_1.m4a", "start": 0, "duration": 40 },
+    "act2": { "file": "act2.m4a", "from": "act2_sub1_gossec_gavotte.m4a", "start": 0, "duration": 80 },
+    "act3": { "file": "act3.m4a", "from": "a3e3_chopin_prelude_op28_4.m4a", "start": 0, "duration": 111 },
+    "act4": { "file": "act4.m4a", "from": "a4e3_liszt_consolation_3.m4a", "start": 0, "duration": 100 },
+    "act5": { "file": "act5.m4a", "from": "a5e1_bach_bwv533.m4a", "start": 0, "duration": 90 }
+  }
+}

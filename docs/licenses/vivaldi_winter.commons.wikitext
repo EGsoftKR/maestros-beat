@@ -1,0 +1,20 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="Winter" from Vivaldi's Four Seasons performed by the Air Force Strings of the United States Air Force Band. Jessica Dan on Violin. Track 5 from ''Wintertime'' (1999). }}
+|date=1999
+|source=https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+|author=Composition: Antonio Vivaldi; Performance: United States Air Force Band, Air Force Strings; Recording: United States Air Force Band
+|permission=
+|other versions=
+}}
+
+This file is provided on the basis of the United States Air Force's representation that it is in the public domain. Portions of the work's information have been sourced from the metadata of the file provided by the Air Force. This information has not necessarily been independently verified, and it may be incorrect.
+
+=={{int:license-header}}==
+
+;Composition{{PD-old-auto-expired|deathyear=1741}}
+;Performance{{PD-USGov-Military-Air Force}}
+;Recording{{PD-USGov-Military-Air Force}}
+
+[[Category:The Four Seasons (Vivaldi)]]
+[[Category:Audio files of music by the United States Air Force Band]]

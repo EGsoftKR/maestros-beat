@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Gnossiennes No.1 (Éric Alfred Leslie Satie) by Jaan Patterson}}
+|date=2015-03-23
+|source=[https://freemusicarchive.org/music/Jaan_Patterson/Masters_Remastered_FMA/Jaan_Patterson_-_Gnossiennes_No1_ric_Alfred_Leslie_Satie_1688 Gnossiennes No.1 (Éric Alfred Leslie Satie) by Jaan Patterson]
+|author=[https://freemusicarchive.org/music/Jaan_Patterson/ Jaan Patterson]
+|permission=
+|other versions=
+}}
+{{Licencereview}}
+
+=={{int:license-header}}==
+{{cc0}}
+
+[[Category:Avant-garde music from Free Music Archive]]
+[[Category:Unclassifiable music from Free Music Archive]]

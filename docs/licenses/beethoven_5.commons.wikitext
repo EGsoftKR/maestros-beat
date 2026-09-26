@@ -1,0 +1,20 @@
+=={{int:filedesc}}==
+{{Information
+|Description={{en|1=[[:en:Symphony No. 5 (Beethoven)|Symphony No. 5 in C minor]], Op. 67 - i. Allegro con brio}}
+|Source={{musopen|1=http://www.musopen.com/view.php?type=composer&id=23}}
+|Date=1808-12-22
+|Author={{Creator:Ludwig van Beethoven}}
+|Permission=
+|other_versions=
+}}
+=={{int:license-header}}==
+Music: {{PD-old-100}}
+
+Recording: {{PD-author|[https://musopen.org/music/113/ludwig-van-beethoven/symphony-no-5-in-cm-op-67/ Skidmore College orchestra]}}
+{{attribution}}
+
+[[Category:Symphony No. 5 (Beethoven)|1]]
+[[Category:Audio files of music by Ludwig van Beethoven]]
+[[Category:Audio files of Classical period classical music]]
+[[Category:Musopen]]
+[[Category:Allegro (music)]]

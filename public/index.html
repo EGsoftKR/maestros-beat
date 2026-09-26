@@ -22,12 +22,16 @@
 <!-- ============================================================ STORY MODE (VISUAL NOVEL UI) -->
 <section id="storyScreen" class="screen" hidden>
   <div class="story-bg" id="storyBg" style="background-image: url('assets/story/bg_library.jpg');"></div>
+  <div class="story-fx" id="storyFx" aria-hidden="true"><i></i><i></i></div>
   <div class="story-character-layer left" id="storyLayerLeft">
-    <img id="storySpriteLeft" class="story-sprite" src="" alt="Leo" style="opacity: 0;">
+    <img id="storySpriteLeft" class="story-sprite" draggable="false" src="" alt="" style="opacity: 0;">
+    <div id="storySilLeft" class="story-sil" hidden></div>
   </div>
   <div class="story-character-layer right" id="storyLayerRight">
-    <img id="storySpriteRight" class="story-sprite" src="assets/story/clara_standing.png" alt="Clara" style="opacity: 0;">
+    <img id="storySpriteRight" class="story-sprite" draggable="false" src="" alt="" style="opacity: 0;">
+    <div id="storySilRight" class="story-sil" hidden></div>
   </div>
+  <button class="btn ghost small" id="storySkip">건너뛰기</button>
   <div class="story-dialogue-wrapper">
     <div class="story-nameplate" id="storySpeaker">클라라 (Clara)</div>
     <div class="story-text-box" id="storyTextContainer">
@@ -37,9 +41,63 @@
   </div>
 </section>
 
-<!-- ============================================================ HOME -->
-<section id="home" class="screen active">
+<!-- ============================================================ TITLE / LOBBY -->
+<section id="title" class="screen active">
   <header class="topbar">
+    <div class="logo" aria-label="Maestro's Beat">
+      <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><defs><linearGradient id="lg0" x1="0" x2="1"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#ff4fa8"/></linearGradient></defs><path d="M6 38h9l5-18 8 28 7-22 5 12h18" stroke="url(#lg0)" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>MAESTRO'S <b>BEAT</b></span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn" data-open="ranking"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>랭킹</span></button>
+      <button class="nav-btn" data-open="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>설정</span></button>
+    </nav>
+  </header>
+  <main class="title-main">
+    <div class="title-hero">
+      <div class="kv" style="background-image:url('assets/images/title_keyvisual.jpg')"></div>
+      <div class="title-copy">
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h1>Maestro's Beat<br><span class="grad">Conquer Classic</span></h1>
+        <p class="lead" id="titleSynopsis"></p>
+      </div>
+    </div>
+    <section class="diff-pick">
+      <div class="section-head"><h2>난이도</h2><span class="muted">스토리 전체에 적용됩니다. 언제든 바꿀 수 있어요.</span></div>
+      <div class="levels" id="diffCards"></div>
+    </section>
+    <div class="title-actions">
+      <button class="btn primary big" id="btnStory"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><span>스토리 시작</span></button>
+      <button class="btn big" id="btnFree"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>자유 연주 · 내 음악</span></button>
+    </div>
+    <p class="muted small" id="titleProgress"></p>
+  </main>
+</section>
+
+<!-- ============================================================ STORY MAP -->
+<section id="storyMap" class="screen">
+  <div class="map-bg" id="mapBg" aria-hidden="true"></div>
+  <div class="story-fx map-fx" id="mapFx" aria-hidden="true"><i></i><i></i></div>
+  <header class="topbar">
+    <button class="icon-btn" id="mapBack" aria-label="타이틀로"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="logo"><span>STORY <b>MAP</b></span></div>
+    <nav class="nav">
+      <div class="seg" id="mapDiff"><button data-v="1">NORMAL</button><button data-v="2">HARD</button><button data-v="3">VIRTUOSO</button></div>
+    </nav>
+  </header>
+  <main class="map-main">
+    <div class="acts" id="actList"></div>
+    <div class="episodes-wrap">
+      <div class="act-head" id="actHead"></div>
+      <ol class="episodes" id="epList"></ol>
+    </div>
+  </main>
+</section>
+
+<!-- ============================================================ HOME -->
+<section id="home" class="screen">
+  <header class="topbar">
+    <button class="icon-btn" id="homeBack" aria-label="타이틀로"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
     <div class="logo" aria-label="LINKBEAT">
       <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#3ef0ff"/><stop offset="1" stop-color="#ff4fa8"/></linearGradient></defs><path d="M6 38h9l5-18 8 28 7-22 5 12h18" stroke="url(#lg)" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>LINK<b>BEAT</b></span>
@@ -61,11 +119,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span><b>오디오 파일</b>을 끌어다 놓거나 <u>선택</u>하세요 <em>mp3 · m4a · wav · ogg · flac</em></span>
       </label>
-      
-      <!-- 스토리 모드 버튼 추가 -->
-      <button id="btnStartStory" class="btn primary" style="margin-top: 20px; font-size: 20px; padding: 15px 40px; background: linear-gradient(100deg, var(--gold), #ff8a00); color: #000; border: none; box-shadow: 0 0 20px rgba(255, 201, 77, 0.4);">
-        📖 스토리 모드 시작 (Act 1)
-      </button>
 
       <p class="rights-note">이용 권리가 있는 음원만 사용하세요 — 직접 구매·제작했거나 이용이 허락된 곡. 불러온 파일은 기기 안에서만 분석·보관되며 어디에도 업로드되지 않습니다.</p>
     </div>
@@ -244,6 +297,7 @@
       </div>
     </div>
     <div class="res-actions">
+      <button class="btn primary" id="storyNextBtn" hidden><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>이야기 계속</button>
       <button class="btn primary" id="retryBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>다시 하기</button>
       <button class="btn" id="backSongBtn">곡 선택</button>
     </div>
@@ -289,6 +343,7 @@
         <button class="btn small" id="calibBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>싱크 보정 테스트</button>
       </div>
       <div class="field"><label for="sMusic">음악 볼륨 <output id="sMusicOut"></output></label><input type="range" id="sMusic" min="0" max="1" step="0.05"></div>
+      <div class="field"><label for="sBgm">배경음악(BGM) 볼륨 <output id="sBgmOut"></output></label><input type="range" id="sBgm" min="0" max="1" step="0.05"></div>
       <div class="field"><label for="sHit">타격음 볼륨 <output id="sHitOut"></output></label><input type="range" id="sHit" min="0" max="1" step="0.05"></div>
       <div class="field"><label for="sDim">배경 어둡게 <output id="sDimOut"></output></label><input type="range" id="sDim" min="0" max="1" step="0.05"></div>
       <div class="field"><label for="sCover">레인 커버 (위쪽 가림) <output id="sCoverOut"></output></label><input type="range" id="sCover" min="0" max="0.6" step="0.02"></div>

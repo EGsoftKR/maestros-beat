@@ -65,3 +65,46 @@
 ## 4. 곡을 뺄 때
 
 권리 문제로 곡을 내려야 하면 파일과 `catalog.json` 항목을 함께 지우고 새 버전을 릴리스합니다. 이미 설치된 앱에는 옛 버전의 파일이 남아 있으므로, 빠르게 업데이트하도록 앱 내 업데이트 알림을 활용합니다.
+
+## 5. 현재 수록곡 권리 현황 (2026-09-22 기준)
+
+모든 곡의 **작곡 저작권은 만료**되었고, 아래 표는 **녹음(저작인접권)** 기준입니다. 상업 배포(스팀 유료 판매)와 충돌하는 NC/ND/SA 조건은 하나도 없습니다. 증빙 원문은 `docs/licenses/`에 보관되어 있고, 파일은 모두 -16 LUFS로 음량을 맞춘 AAC 160kbps m4a입니다.
+
+| 파일 | 곡 | 연주 | 녹음 라이선스 | 크레딧 표기 |
+|---|---|---|---|---|
+| `act1_sub1_bach_prelude.m4a` | 바흐 평균율 1권 전주곡 C장조 | Kimiko Ishizaka (Open WTC) | CC0 1.0 | 권장 |
+| `act1_sub2_satie_gnossienne.m4a` | 사티 그노시엔느 1번 | Jaan Patterson (FMA) | CC0 1.0 | 권장 |
+| `act1_boss_fur_elise.m4a` | 베토벤 엘리제를 위하여 | V. Gao | CC0 1.0 (PD-self) | 권장 |
+| `act2_sub1_gossec_gavotte.m4a` | 고섹 가보트 | M. Michailow, 1921 Okeh 78rpm | Public Domain (1923년 이전 미국 음반) | 불필요 |
+| `act2_sub2_schubert_marche.m4a` | 슈베르트 군대 행진곡 (타우지히 편곡) | Eugen d'Albert, 1913 Odeon | PD Mark 1.0 | 불필요 |
+| `act2_boss_turkish_march.m4a` | 모차르트 터키 행진곡 | Mugur G. Anghelache (PandaCD, 2024) | **CC BY 4.0** | **필수** |
+| `act3_sub1_grieg_morning.m4a` | 그리그 아침의 기분 | Musopen Symphony Orchestra | Public Domain (Musopen 기증) | 권장 |
+| `act3_sub2_tchaikovsky_sugar_plum.m4a` | 차이콥스키 사탕요정의 춤 | Kevin MacLeod | **CC BY 3.0** | **필수** |
+| `act3_boss_beethoven_5th.m4a` | 베토벤 교향곡 5번 1악장 | Skidmore College Orchestra (Musopen) | Public Domain | 권장 |
+| `act4_sub1_vivaldi_winter.m4a` | 비발디 사계 '겨울' 1악장 | US Air Force Band (1999) | Public Domain (미 연방정부 저작물) | 권장 |
+| `act4_sub2_liszt_campanella.m4a` | 리스트 라 캄파넬라 | Romuald Greiss (VRT 티켓 2007072210009728) | Public Domain (연주자 기증) | 권장 |
+| `act4_boss_bumblebee.m4a` | 림스키-코르사코프 왕벌의 비행 | US Army Band | Public Domain (미 연방정부 저작물) | 권장 |
+
+**주의**
+- CC BY 두 곡(터키 행진곡, 사탕요정의 춤)은 `catalog.json`의 `attribution` 문구를 스팀 스토어 페이지 또는 게임 내 크레딧에 반드시 그대로 표시해야 합니다. 현재 앱의 설정 → 수록곡 정보에 자동 표시됩니다.
+- 1913·1921년 78회전 음반 두 곡(군대 행진곡, 가보트)은 권리는 확실하지만 음질이 낮습니다. 음질을 원하면 퍼블릭 도메인 악보를 직접 연주·녹음해 `original`로 교체하는 것을 권장합니다.
+- 미 연방정부 저작물(공군·육군 군악대)은 미국 내에서 퍼블릭 도메인이며, 공군은 해당 음원을 'Public Domain Music' 페이지에서 명시적으로 자유 이용으로 배포하고 있습니다.
+- 이전에 있던 `songs/classic/*.ogg`(다운로드 실패로 404 HTML이 저장돼 있던 파일)와 출처 불명의 mp3 3곡, 스타터 곡 2곡은 모두 제거했습니다. 스타터 곡은 `node tools/make-starter-songs.mjs`로 다시 만들 수 있습니다.
+
+## 6. 악보 연주판(score render) 파이프라인
+
+퍼블릭 도메인 악보(MIDI)를 직접 연주해 녹음을 만들면 `original`로 등록할 수 있고, 채보도 온셋 검출 대신 **실제 음표**에서 만들어집니다.
+
+```bash
+brew install fluid-synth                      # 최초 1회
+# 사운드폰트(빌드 도구, 배포에 포함되지 않음, git 제외):
+#   https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf3 → songs-src/soundfonts/
+node tools/render-midi.mjs songs-src/midi/<곡>.mid <출력이름>
+#  → public/songs/<출력이름>.m4a (-16 LUFS, AAC 160k)
+#  → public/songs/<출력이름>.analysis.json (MIDI 기반 분석, 앱이 온셋 검출을 건너뜀)
+```
+
+- `catalog.json` 항목에 `"analysis": "<출력이름>.analysis.json"`을 넣으면 앱이 그 파일을 읽어 채보를 만듭니다.
+- MIDI 출처는 라이선스가 명시된 곳만 씁니다: Mutopia(곡마다 Public Domain / CC 표기), 직접 입력한 악보. 출처 불명 MIDI 사이트와 CC BY-SA MIDI는 쓰지 않습니다.
+- 크레딧에는 조판자(Mutopia maintainer)와 사운드폰트 라이선스(MuseScore_General: MIT, FluidR3 by Frank Wen)를 표기합니다.
+- 원본 MIDI·LilyPond 소스는 `songs-src/midi/`에 보관합니다.

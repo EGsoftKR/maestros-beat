@@ -1,0 +1,18 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|1=Nikolai Riminsky-Korsakov's orchestral interlude "Flight of Bumblebee".}}
+|Source=http://www.usarmyband.com/Audio/army_strings_audio_downloads.html (last accessed 18th May 2011)
+|Author=Composition: Nikolai Rimsky-Korsakov. Performer: US Army Band
+|Date=Part of opera ''The Tale of Tsar Saltan'' (1899–1900)
+|Permission=
+|other_versions=File:Nikolai Rimsky-Korsakov - Bumblebee.ogg
+}}
+{{Media of the day|2014|03|20}}
+
+== {{int:license-header}} ==
+{{PD-old}}
+{{PD-USGov-Military-Army}}
+
+[[Category:The Tale of Tsar Saltan (opera)]]
+[[Category:Audio files of music by Nikolai Rimsky-Korsakov]]
+[[Category:Audio files of music by the United States Army Band]]

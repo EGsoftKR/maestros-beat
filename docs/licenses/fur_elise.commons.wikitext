@@ -1,0 +1,18 @@
+== {{int:filedesc}} ==
+{{Information
+|Description= Bagatelle in A minor ("[[:en:Für Elise|Für Elise]]"), WoO 59, by [[Ludwig van Beethoven]]
+|Source= Self-made -- V Gao ([[:en:User:gaodifan|Gaodifan]])
+|Date= 2006-07-18
+|Author= {{Creator:Ludwig van Beethoven}}<br />
+Performed by ([[:en:User:gaodifan|Gaodifan]])
+|Permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+{{PD-self}}
+{{cc-zero}}
+
+[[Category:Für Elise]]
+[[Category:Audio files of music by Ludwig van Beethoven]]
+[[Category:Audio files of Classical period classical music]]

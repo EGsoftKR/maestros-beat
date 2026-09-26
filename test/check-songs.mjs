@@ -33,6 +33,11 @@ for (const [i, s] of songs.entries()) {
   const f = path.join(dir, s.file);
   if (!fs.existsSync(f)) errors.push(`${at}: file not found`);
   else if (fs.statSync(f).size > MAX_BYTES) errors.push(`${at}: larger than ${MAX_BYTES / 1048576} MB`);
+  // score-based songs: analysis JSON built by tools/render-midi.mjs from the MIDI notes
+  if (s.analysis) {
+    seen.add(s.analysis);
+    if (!fs.existsSync(path.join(dir, s.analysis))) errors.push(`${at}: analysis file '${s.analysis}' not found`);
+  }
   const rule = ALLOWED[s.rights?.type];
   if (s.rights?.type && !rule) errors.push(`${at}: unknown rights.type '${s.rights.type}' (${Object.keys(ALLOWED).join(', ')})`);
   else if (rule && !rule.test(s.license || '')) errors.push(`${at}: license '${s.license}' is not allowed for rights.type '${s.rights.type}'`);
@@ -44,5 +49,16 @@ for (const [i, s] of songs.entries()) {
 const unlisted = fs.readdirSync(dir).filter(f => f !== 'catalog.json' && !seen.has(f));
 for (const f of unlisted) errors.push(`${f}: file in public/songs is not listed in catalog.json`);
 
+// menu / story BGM: excerpts of catalog songs, so they inherit that song's license
+const bgmDir = path.join(dir, '..', 'bgm');
+const { tracks = {} } = fs.existsSync(path.join(bgmDir, 'bgm.json')) ? JSON.parse(fs.readFileSync(path.join(bgmDir, 'bgm.json'), 'utf8')) : {};
+const bgmFiles = new Set(['bgm.json']);
+for (const [key, t] of Object.entries(tracks)) {
+  bgmFiles.add(t.file);
+  if (!t.file || !fs.existsSync(path.join(bgmDir, t.file))) errors.push(`bgm '${key}': file '${t.file}' not found`);
+  if (!songs.some(s => s.file === t.from)) errors.push(`bgm '${key}': source '${t.from}' is not a catalog song`);
+}
+if (fs.existsSync(bgmDir)) for (const f of fs.readdirSync(bgmDir).filter(f => !bgmFiles.has(f))) errors.push(`bgm/${f}: not listed in bgm.json`);
+
 if (errors.length) { console.error(errors.map(e => '✗ ' + e).join('\n')); process.exit(1); }
-console.log(`✓ ${songs.length} built-in songs, all with license evidence`);
+console.log(`✓ ${songs.length} built-in songs and ${Object.keys(tracks).length} BGM excerpts, all with license evidence`);

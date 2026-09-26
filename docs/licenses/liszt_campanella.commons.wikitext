@@ -1,0 +1,21 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{pl|Ferenc Liszt ''La Campanella'', w wykonaniu Romualda Greissa na fortepianie marki Budynowicz z 1850. Nagranie z koncertu w filharmonii w Zabrzu.}}
+|Source=Email from [[:pl:User:Bechstein|Bechstein]], who got recording directly from performing pianist
+|Date=2000
+|Author=Music: {{Creator:Franz Liszt}}<br>Pianist: Romuald Greiss
+|Permission=Granted by Romuald Greiss{{PermissionTicket|id=2007072210009728}}
+|other_versions=
+}}
+== {{int:license-header}} ==
+=== Music ===
+{{PD-old}}
+=== Record ===
+{{PD-author|Romuald Greiss}}
+
+[[Category:Etudes by Franz Liszt]]
+[[Category:Piano performances]]
+[[Category:Audio files of classical music by Romauld Greiss]]
+[[Category:Audio files of music by Franz Liszt]]
+[[Category:Compositions by Franz Liszt]]
+[[Category:Concerto pour violon n° 2 (Paganini)]]

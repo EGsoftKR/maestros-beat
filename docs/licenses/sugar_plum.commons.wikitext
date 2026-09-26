@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=P. I. Tchaikovsky: Dance of the Sugar Plum Fairy by Kevin MacLeod}}
+|date=2011-07-15
+|source=[https://freemusicarchive.org/music/Kevin_MacLeod/Classical_Sampler/Dance_of_the_Sugar_Plum_Fairy P. I. Tchaikovsky: Dance of the Sugar Plum Fairy by Kevin MacLeod]
+|author=[https://freemusicarchive.org/music/Kevin_MacLeod/ Kevin MacLeod]
+|permission=
+|other versions=
+}}
+{{Licencereview}}
+
+=={{int:license-header}}==
+{{cc-by-3.0}}
+
+[[Category:Classical Sampler by Kevin MacLeod (album)]]
+[[Category:Audio files of the Nutcracker]]

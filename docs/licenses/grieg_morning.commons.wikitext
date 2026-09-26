@@ -1,0 +1,23 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="[[:en:Morning Mood|Morning Mood]]" by [[Edvard Grieg]], performed by the [[:en:Czech National Symphony Orchestra|Czech National Symphony Orchestra]] as the Musopen Symphony Orchestra for the Musopen Kickstarter Project.}}
+{{pl|1=„Morning Mood” [[:pl:Edvard Grieg|Edvarda Griega]] w wykonaniu Czeskiej Narodowej Orkiestry Symfonicznej.}}
+{{cs|{{w|Edvard Grieg||cs}}: skladba "Morning Mood" ''(Ranní nálada)'' hraje [[:cs:Český národní symfonický orchestr|Český národní symfonický orchestr]].}}
+{{mk|„[[:en:Morning Mood|Утро]]“ од {{wm|Едвард Григ}} во изведба на [[:en:Czech National Symphony Orchestra|Народниот симфониски орјкестар на Чешка]].}}
+|date=2012-04-07
+|source={{Musopen|https://musopen.org/music/777-peer-gynt-suite-no-1-op-46/}}
+|author=Grieg, Edvard; Musopen Symphony Orchestra
+|permission=
+|other_versions={{fl|Grieg - Peer Gynt Suite No. 1, Op. 46 - I. Morning Mood (Musopen Symphony).flac}}
+|other_fields=
+}}
+
+=={{Assessment}}==
+{{Media of the day|2016|07|07}} 
+
+=={{int:license-header}}==
+{{PD-author|[https://musopen.org/music/777-peer-gynt-suite-no-1-op-46/ Musopen]}}
+
+[[Category:Peer Gynt (Grieg)|Morning Mood]]
+[[Category:Audio files of music by Edvard Grieg]]
+[[Category:Morning in art]]

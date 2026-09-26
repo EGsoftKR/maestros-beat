@@ -453,7 +453,12 @@ body.playing { overflow: hidden; overscroll-behavior: none; }
   z-index: 100;
   overflow: hidden;
   background: #000;
+  /* dialogue advances on click: repeated clicks must not select text or drag the sprites */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
+#storyScreen img { -webkit-user-drag: none; }
 
 .story-bg {
   position: absolute;
@@ -485,6 +490,7 @@ body.playing { overflow: hidden; overscroll-behavior: none; }
   height: 100%;
   object-fit: contain;
   object-position: bottom center;
+  /* sprites are trimmed to the character bounds, so every character stands on the same baseline at the same height */
   transition: opacity 0.3s ease, filter 0.3s ease;
   animation: floatSprite 4s ease-in-out infinite;
 }
@@ -553,3 +559,111 @@ body.playing { overflow: hidden; overscroll-behavior: none; }
 }
 
 @keyframes blinkFast { 50% { opacity: 0; } }
+
+/* ---------------------------------------------------------------- title / lobby */
+.title-main { max-width: 1100px; margin: 0 auto; padding: 0 calc(clamp(16px, 4vw, 40px) + var(--sa-right)) calc(60px + var(--sa-bottom)) calc(clamp(16px, 4vw, 40px) + var(--sa-left)); }
+.title-hero { position: relative; border-radius: 24px; overflow: hidden; min-height: clamp(260px, 42vh, 420px); display: flex; align-items: flex-end; padding: clamp(20px, 4vw, 40px); margin-top: 12px; border: 1px solid var(--line); }
+.title-hero .kv { position: absolute; inset: 0; background-size: cover; background-position: 70% 40%; opacity: .55; transform: scale(1.03); }
+.title-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,6,13,.1), rgba(7,6,13,.55) 55%, rgba(7,6,13,.95)); }
+.title-copy { position: relative; z-index: 1; max-width: 640px; }
+.title-copy h1 { font-size: clamp(30px, 5.4vw, 56px); line-height: 1.1; margin: 12px 0 10px; letter-spacing: -.02em; font-weight: 800; font-family: var(--display); }
+.title-copy .lead { margin: 0; }
+.diff-pick { margin-top: 8px; }
+.lv .lv-desc { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.lv .lv-done { margin-top: 8px; font-family: var(--display); font-size: 12px; color: var(--text); }
+.title-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.title-actions .btn.big { width: auto; flex: 1 1 260px; }
+#titleProgress { margin-top: 12px; font-family: var(--display); }
+
+/* ---------------------------------------------------------------- story map */
+.map-main { max-width: 1200px; margin: 0 auto; padding: 0 calc(clamp(16px, 4vw, 40px) + var(--sa-right)) calc(60px + var(--sa-bottom)) calc(clamp(16px, 4vw, 40px) + var(--sa-left)); display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; }
+.acts { display: grid; gap: 10px; }
+.act-card { position: relative; text-align: left; padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); transition: .2s; }
+.act-card:hover:not(:disabled) { border-color: var(--line-2); }
+.act-card.on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 16px 40px -20px var(--gold); }
+.act-card:disabled { opacity: .45; cursor: default; }
+.act-card .act-no { font-family: var(--display); font-size: 11.5px; letter-spacing: .16em; color: var(--gold); display: flex; justify-content: space-between; }
+.act-card h3 { margin: 3px 0 2px; font-size: 16px; }
+.act-card .act-sub { font-size: 12.5px; color: var(--muted); }
+.act-card .act-prog { height: 4px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 10px; }
+.act-card .act-prog i { display: block; height: 100%; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.act-card.done .act-prog i { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.act-head { margin: 2px 0 14px; }
+.act-head h2 { margin: 0; font-size: 22px; }
+.act-head p { margin: 4px 0 0; color: var(--muted); }
+.episodes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ep { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); transition: .2s; }
+.ep:hover:not(:disabled) { border-color: var(--line-2); transform: translateY(-1px); }
+.ep:disabled { opacity: .5; cursor: default; }
+.ep .ep-no { font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--muted); }
+.ep .ep-title { font-weight: 700; }
+.ep .ep-song { font-size: 12.5px; color: var(--muted); }
+.ep .ep-status { font-family: var(--display); font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.ep.ready .ep-status { color: var(--cyan); border-color: rgba(62,240,255,.45); }
+.ep.cleared .ep-status { color: var(--green); border-color: rgba(93,255,168,.45); }
+.ep.boss { border-color: rgba(255,201,77,.45); background: linear-gradient(90deg, rgba(255,201,77,.09), transparent 60%); }
+.ep.boss .ep-no { color: var(--gold); }
+@media (max-width: 820px) {
+  .map-main { grid-template-columns: 1fr; }
+  .acts { grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); overflow-x: auto; padding-bottom: 6px; }
+}
+
+/* ---------------------------------------------------------------- story additions */
+.story-sil { position: absolute; bottom: 0; left: 0; right: 0; margin: 0 auto; height: 100%; aspect-ratio: 0.54; max-width: 100%; border-radius: 45% 45% 8% 8% / 28% 28% 4% 4%; background: linear-gradient(180deg, var(--c, #888), transparent 92%); opacity: .5; display: grid; place-items: center; font-family: var(--display); font-size: clamp(60px, 10vw, 140px); font-weight: 700; color: rgba(255,255,255,.35); transition: opacity .3s; animation: floatSprite 4s ease-in-out infinite; }
+.story-sil.dim { opacity: .18; }
+#storySkip { position: absolute; top: calc(14px + var(--sa-top)); right: calc(14px + var(--sa-right)); z-index: 3; }
+#storyText.narr { font-style: italic; color: #cfcbe6; }
+.story-nameplate.hide { visibility: hidden; }
+
+/* ---------------------------------------------------------------- act ambience (story map + dialogue)
+   .story-fx[data-fx] draws the act's weather over its background: two tiled particle layers (<i>) that
+   scroll, so it costs no JS and no extra images. */
+.map-bg { position: fixed; inset: 0; z-index: -1; background: center / cover no-repeat; opacity: .32; filter: blur(3px) saturate(1.1); transition: background-image .6s ease; }
+.map-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,6,20,.55), rgba(8,6,20,.85)); }
+.story-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.story-fx.map-fx { position: fixed; z-index: -1; opacity: .45; }
+.story-fx i { position: absolute; inset: -10%; display: block; }
+.story-fx:not([data-fx]) i, .story-fx[data-fx=""] i { display: none; }
+@keyframes fxRise { to { background-position: 0 -600px, 90px -400px; } }
+@keyframes fxFall { to { background-position: 0 600px, -60px 400px; } }
+@keyframes fxRain { to { background-position: 0 170px, 0 230px; } }
+@keyframes fxDrift { to { background-position: 700px 0, -500px 0; } }
+@keyframes fxSwirl { 0% { background-position: 0 0, 0 0; } 100% { background-position: 520px -380px, -420px 300px; } }
+@keyframes fxPulse { 0%, 100% { opacity: .35; } 50% { opacity: .8; } }
+@keyframes fxFlash { 0%, 89%, 93%, 100% { opacity: 0; } 90% { opacity: .55; } 91.5% { opacity: .1; } 92% { opacity: .4; } }
+
+/* Act 1 garden: pollen and dew rising through light shafts */
+[data-fx="garden"] i:first-child {
+  background-image: radial-gradient(4px 4px at 20% 30%, rgba(220,255,170,.95), transparent 70%), radial-gradient(5px 5px at 70% 80%, rgba(255,236,150,.8), transparent 70%);
+  background-size: 190px 230px, 280px 330px; filter: drop-shadow(0 0 4px rgba(200,255,150,.8)); animation: fxRise 22s linear infinite;
+}
+[data-fx="garden"] i:last-child {
+  background: repeating-linear-gradient(115deg, transparent 0 120px, rgba(190,255,190,.07) 160px, transparent 220px);
+  mix-blend-mode: screen; animation: fxPulse 9s ease-in-out infinite;
+}
+/* Act 2 plaza: warm lantern bokeh drifting in the dusk */
+[data-fx="plaza"] i:first-child {
+  background-image: radial-gradient(10px 10px at 30% 40%, rgba(255,190,90,.45), transparent 70%), radial-gradient(16px 16px at 80% 70%, rgba(255,140,70,.3), transparent 70%);
+  background-size: 380px 320px, 520px 460px; filter: blur(1px); animation: fxDrift 60s linear infinite;
+}
+[data-fx="plaza"] i:last-child { background: radial-gradient(ellipse at 50% 110%, rgba(255,150,60,.25), transparent 60%); animation: fxPulse 6s ease-in-out infinite; }
+/* Act 3 storm hall: slanted rain and lightning */
+[data-fx="storm"] i:first-child {
+  inset: -30%; transform: rotate(12deg);
+  background-image: radial-gradient(1px 28px at 50% 50%, rgba(200,215,255,.55), transparent), radial-gradient(1px 40px at 50% 50%, rgba(200,215,255,.35), transparent);
+  background-size: 41px 170px, 67px 230px; animation: fxRain .7s linear infinite;
+}
+[data-fx="storm"] i:last-child { background: radial-gradient(ellipse at 60% 0%, rgba(220,230,255,.9), rgba(160,180,255,.25) 50%, transparent 80%); opacity: 0; animation: fxFlash 7s linear infinite; }
+/* Act 4 bell tower: slow snow and a frosted edge */
+[data-fx="ice"] i:first-child {
+  background-image: radial-gradient(3px 3px at 25% 20%, rgba(255,255,255,.9), transparent 60%), radial-gradient(2px 2px at 75% 60%, rgba(210,240,255,.8), transparent 60%);
+  background-size: 220px 240px, 300px 320px; animation: fxFall 18s linear infinite;
+}
+[data-fx="ice"] i:last-child { inset: 0; box-shadow: inset 0 0 160px 40px rgba(170,220,255,.28); animation: fxPulse 8s ease-in-out infinite; }
+/* Act 5 cathedral: the golden swarm circling under the dome */
+[data-fx="swarm"] i:first-child {
+  background-image: radial-gradient(4px 4px at 30% 30%, rgba(255,215,90,1), transparent 70%), radial-gradient(3px 3px at 60% 75%, rgba(255,185,50,.9), transparent 70%);
+  background-size: 130px 120px, 190px 170px; animation: fxSwirl 14s linear infinite; filter: drop-shadow(0 0 3px rgba(255,200,60,.8));
+}
+[data-fx="swarm"] i:last-child { background: radial-gradient(ellipse at 50% 20%, rgba(140,80,255,.25), transparent 65%); animation: fxPulse 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .story-fx i { animation: none !important; } }

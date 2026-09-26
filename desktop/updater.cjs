@@ -7,8 +7,9 @@ const path = require('path');
 const { Readable, Transform } = require('stream');
 const { pipeline } = require('stream/promises');
 
-const REPO = 'yunch0315/linkbeat';
-const ASSET = process.platform === 'win32' ? 'LINKBEAT-win-x64-portable.zip' : 'LINKBEAT-mac-arm64.dmg';
+// Maestro's Beat releases (the old LINKBEAT repo is a separate, earlier app and must not be offered as an update)
+const REPO = 'yunch0315/maestros-beat';
+const ASSET = process.platform === 'win32' ? 'MaestrosBeat-win-x64-setup.exe' : 'MaestrosBeat-mac-arm64.dmg';
 
 const parseVersion = (v) => String(v).trim().replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
 function isNewer(latest, current) {

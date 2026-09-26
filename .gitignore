@@ -44,3 +44,7 @@ __pycache__/
 # Distribution builds (Published via GitHub Releases)
 dist/*
 !dist/.gitkeep
+
+# SoundFonts are build-time tools (see tools/render-midi.mjs), not shipped
+songs-src/soundfonts/*.sf2
+songs-src/soundfonts/*.sf3

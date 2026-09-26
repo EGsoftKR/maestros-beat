@@ -28,6 +28,7 @@ export function defaultSettings() {
     player: '',
     offset: 0,
     musicVolume: 0.85,
+    bgmVolume: 0.5, // title / story map / dialogue music
     hitSound: true,
     hitVolume: 0.35,
     haptics: true,
@@ -38,6 +39,8 @@ export function defaultSettings() {
     laneCover: 0,
     practice: { rate: 1, autoplay: false },
     levels: { 1: defaultLevelSettings(1), 2: defaultLevelSettings(2), 3: defaultLevelSettings(3) },
+    // story mode: chosen difficulty (0 = not chosen yet) and cleared episodes { [episodeId]: { [level]: { grade, acc, score } } }
+    story: { difficulty: 0, cleared: {}, seenPrologue: false, seenEpilogue: false, seenActs: [] },
   };
 }
 
@@ -48,7 +51,8 @@ export function loadSettings() {
   try {
     const raw = JSON.parse(localStorage.getItem(SKEY) || 'null');
     if (!raw) return def;
-    const s = { ...def, ...raw, practice: { ...def.practice, ...(raw.practice || {}) }, levels: { ...def.levels } };
+    const s = { ...def, ...raw, practice: { ...def.practice, ...(raw.practice || {}) }, levels: { ...def.levels },
+      story: { ...def.story, ...(raw.story || {}), cleared: { ...(raw.story?.cleared || {}) } } };
     for (const l of [1, 2, 3]) {
       s.levels[l] = { ...def.levels[l], ...(raw.levels?.[l] || {}) };
       if (!Array.isArray(s.levels[l].keys) || s.levels[l].keys.length !== DEFAULT_KEYS[l].length) s.levels[l].keys = [...DEFAULT_KEYS[l]];

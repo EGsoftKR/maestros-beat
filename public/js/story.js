@@ -1,151 +1,268 @@
-export class StoryManager {
+// Story mode: title lobby (difficulty), act/episode map, visual-novel dialogue, and the play loop.
+// Progress lives in settings.story (store.js). Song loading and the game itself are app.js's job,
+// reached through window.LINKBEAT_API.
+import { LEVELS } from './analyzer.js';
+import { bgm } from './bgm.js';
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+class StoryManager {
   constructor() {
-    this.screen = document.getElementById('storyScreen');
-    this.bg = document.getElementById('storyBg');
-    this.spriteLeft = document.getElementById('storySpriteLeft');
-    this.spriteRight = document.getElementById('storySpriteRight');
-    this.speakerUI = document.getElementById('storySpeaker');
-    this.textUI = document.getElementById('storyText');
-    this.container = document.getElementById('storyTextContainer');
-    this.btnStart = document.getElementById('btnStartStory');
-    
-    this.storyData = null;
-    this.currentDialogues = [];
-    this.currentIndex = 0;
-    this.typingInterval = null;
-    this.isTyping = false;
+    this.data = null;
+    this.actIndex = 0;
+    this.dlg = null; // active dialogue { lines, i, typing, timer, resolve }
 
-    if (this.btnStart) {
-      this.btnStart.addEventListener('click', () => this.startStoryMode());
-    }
-    if (this.container) {
-      this.container.addEventListener('click', () => this.nextDialogue());
-    }
+    // title
+    $('#btnStory').addEventListener('click', () => this.startStory());
+    $('#diffCards').addEventListener('click', (e) => { const c = e.target.closest('.lv'); if (c) this.setDifficulty(Number(c.dataset.level)); });
+    // map
+    $('#mapBack').addEventListener('click', () => this.api.show('title') || this.renderTitle());
+    $('#mapDiff').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { this.setDifficulty(Number(b.dataset.v)); this.renderMap(); } });
+    $('#actList').addEventListener('click', (e) => { const c = e.target.closest('.act-card'); if (c && !c.disabled) { this.actIndex = Number(c.dataset.i); this.renderMap(); } });
+    $('#epList').addEventListener('click', (e) => { const b = e.target.closest('.ep'); if (b && !b.disabled) this.playEpisode(b.dataset.id); });
+    // dialogue
+    $('#storyTextContainer').addEventListener('click', () => this.next());
+    $('#storySkip').addEventListener('click', () => this.finishDialogue());
+    document.addEventListener('keydown', (e) => {
+      if (!$('#storyScreen').classList.contains('active')) return;
+      if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); this.next(); }
+      else if (e.code === 'Escape') this.finishDialogue();
+    });
+
+    this.load().then(() => this.renderTitle());
   }
 
-  async loadData() {
-    if (this.storyData) return;
-    try {
-      const res = await fetch('data/story.json');
-      this.storyData = await res.json();
-    } catch (err) {
-      console.error("스토리 데이터 로드 실패:", err);
-    }
+  get api() { return window.LINKBEAT_API; }
+  get st() { return this.api.settings().story; }
+  save() { this.api.persist(); }
+
+  async load() {
+    if (this.data) return;
+    try { this.data = await (await fetch('data/story.json', { cache: 'no-store' })).json(); }
+    catch (err) { console.error('스토리 데이터 로드 실패:', err); }
   }
 
-  async startStoryMode() {
-    await this.loadData();
-    if (!this.storyData) return;
-    
-    const prologue = this.storyData.chapters[0];
-    this.currentDialogues = prologue.dialogues;
-    this.currentIndex = 0;
-    
-    document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
-    this.screen.hidden = false;
-    this.screen.classList.add('active');
-    
-    this.bg.style.backgroundImage = `url('${prologue.bg}')`;
-    
-    // 초기화 - 양쪽 캐릭터 스탠딩 띄우기
-    const leoInfo = this.storyData.characters['leo'];
-    const claraInfo = this.storyData.characters['clara'];
-    
-    if (leoInfo && leoInfo.avatar) {
-      this.spriteLeft.src = leoInfo.avatar;
-      this.spriteLeft.style.opacity = 1;
+  // ---------------------------------------------------------------- progress helpers
+  hasSong(ep) { return !!ep.song && this.api.getCatalog().some(c => c.file === ep.song); }
+  clearedAt(ep, level = this.st.difficulty) { return this.st.cleared[ep.id]?.[level] || null; }
+  clearedAny(ep) { const c = this.st.cleared[ep.id]; return !!c && Object.keys(c).length > 0; }
+  bestGrade(ep) {
+    const cur = this.clearedAt(ep);
+    if (cur) return cur.grade;
+    const c = this.st.cleared[ep.id]; if (!c) return null;
+    return Object.values(c).sort((a, b) => b.score - a.score)[0]?.grade || null;
+  }
+  minis(ch) { return ch.episodes.filter(e => !e.isBoss && this.hasSong(e)); }
+  boss(ch) { return ch.episodes.find(e => e.isBoss); }
+  actUnlocked(i) { if (i === 0) return true; const prev = this.data.chapters[i - 1]; const b = this.boss(prev); return !b || !this.hasSong(b) ? this.minis(prev).every(e => this.clearedAny(e)) : this.clearedAny(b); }
+  actDone(ch) { const b = this.boss(ch); return b && this.hasSong(b) ? this.clearedAny(b) : this.minis(ch).every(e => this.clearedAny(e)); }
+  // minis unlock in order (skipping episodes whose song is not shipped yet); the boss needs every mini
+  epUnlocked(ch, ep) {
+    const ms = this.minis(ch);
+    if (ep.isBoss) return ms.every(e => this.clearedAny(e));
+    const k = ms.indexOf(ep);
+    return k === 0 || (k > 0 && this.clearedAny(ms[k - 1]));
+  }
+  totals() {
+    let done = 0, all = 0;
+    for (const ch of this.data.chapters) for (const e of ch.episodes) if (this.hasSong(e)) { all++; if (this.clearedAny(e)) done++; }
+    return { done, all };
+  }
+  currentAct() { const i = this.data.chapters.findIndex(ch => !this.actDone(ch)); return i < 0 ? this.data.chapters.length - 1 : i; }
+
+  // ---------------------------------------------------------------- title
+  setDifficulty(l) {
+    this.st.difficulty = l; this.save();
+    $$('#diffCards .lv').forEach(c => c.classList.toggle('on', Number(c.dataset.level) === l));
+    $$('#mapDiff button').forEach(b => b.classList.toggle('on', Number(b.dataset.v) === l));
+    this.renderTitleProgress();
+  }
+  renderTitle() {
+    if (!this.data) return;
+    $('#titleSynopsis').textContent = this.data.synopsis;
+    const d = this.st.difficulty;
+    $('#diffCards').innerHTML = [1, 2, 3].map(l => {
+      const def = this.data.difficulties[l];
+      const done = this.data.chapters.flatMap(ch => ch.episodes).filter(e => this.st.cleared[e.id]?.[l]).length;
+      return `<button class="lv ${d === l ? 'on' : ''}" data-level="${l}">
+        <div class="lv-top"><span class="lv-name">${def.name}</span><span class="lv-keys">${LEVELS[l].lanes}K</span></div>
+        <div class="lv-num">Lv.${l}</div>
+        <div class="lv-desc">${esc(def.desc)}</div>
+        ${done ? `<div class="lv-done">클리어 ${done}</div>` : ''}
+      </button>`;
+    }).join('');
+    $$('#mapDiff button').forEach(b => b.classList.toggle('on', Number(b.dataset.v) === d));
+    this.renderTitleProgress();
+  }
+  renderTitleProgress() {
+    const d = this.st.difficulty;
+    const { done, all } = this.totals();
+    const btn = $('#btnStory span');
+    if (!d) { $('#titleProgress').textContent = '난이도를 고르면 시작할 수 있어요.'; btn.textContent = '스토리 시작'; return; }
+    const act = this.data.chapters[this.currentAct()];
+    btn.textContent = done ? `이어서 하기 · ${act.title.split(':')[0]}` : '스토리 시작';
+    $('#titleProgress').textContent = `${this.data.difficulties[d].name} · 에피소드 ${done} / ${all} 클리어`;
+  }
+  async startStory() {
+    if (!this.data) await this.load();
+    if (!this.st.difficulty) { this.api.toast('먼저 난이도를 골라 주세요.'); return; }
+    if (!this.st.seenPrologue) {
+      await this.dialogue(this.data.prologue.dialogues, this.data.prologue.bg, { bgm: 'title' });
+      this.st.seenPrologue = true; this.save();
     }
-    if (claraInfo && claraInfo.avatar) {
-      this.spriteRight.src = claraInfo.avatar;
-      this.spriteRight.style.opacity = 1;
-    }
-    
-    this.showCurrentDialogue();
+    this.actIndex = this.currentAct();
+    this.openMap();
   }
 
-  showCurrentDialogue() {
-    if (this.currentIndex >= this.currentDialogues.length) {
-      this.endStory();
-      return;
-    }
-    
-    const d = this.currentDialogues[this.currentIndex];
-    const charInfo = this.storyData.characters[d.speaker] || { name: d.speaker };
-    
-    this.speakerUI.textContent = charInfo.name;
-    
-    // 말하는 사람 강조 (어둡게/밝게 처리)
-    if (d.speaker === 'leo') {
-      this.spriteLeft.classList.remove('dim');
-      this.spriteRight.classList.add('dim');
-    } else if (d.speaker === 'clara') {
-      this.spriteRight.classList.remove('dim');
-      this.spriteLeft.classList.add('dim');
-    } else {
-      this.spriteLeft.classList.remove('dim');
-      this.spriteRight.classList.remove('dim');
-    }
-
-    this.typeText(d.text);
+  // ---------------------------------------------------------------- map
+  openMap() { this.api.show('storyMap'); this.renderMap(); }
+  renderMap() {
+    const chs = this.data.chapters;
+    if (!this.actUnlocked(this.actIndex)) this.actIndex = this.currentAct();
+    $('#actList').innerHTML = chs.map((ch, i) => {
+      const ms = this.minis(ch), b = this.boss(ch);
+      const all = ms.length + (b && this.hasSong(b) ? 1 : 0);
+      const done = ms.filter(e => this.clearedAny(e)).length + (b && this.hasSong(b) && this.clearedAny(b) ? 1 : 0);
+      const unlocked = this.actUnlocked(i);
+      const [no, name] = ch.title.split(':').map(s => s.trim());
+      return `<button class="act-card ${i === this.actIndex ? 'on' : ''} ${this.actDone(ch) ? 'done' : ''}" data-i="${i}" ${unlocked ? '' : 'disabled'}>
+        <div class="act-no"><span>${esc(no)}</span><span>${unlocked ? `${done}/${all}` : '🔒'}</span></div>
+        <h3>${esc(name)}</h3>
+        <div class="act-sub">${esc(ch.subtitle)}</div>
+        <div class="act-prog"><i style="width:${all ? (done / all) * 100 : 0}%"></i></div>
+      </button>`;
+    }).join('');
+    const ch = chs[this.actIndex];
+    $('#mapBg').style.backgroundImage = `url('${ch.bg}')`;
+    $('#mapFx').dataset.fx = ch.fx || '';
+    bgm.play(ch.bgm);
+    $('#actHead').innerHTML = `<h2>${esc(ch.title)}</h2><p>${esc(ch.subtitle)} · ${esc(ch.concept)}</p>`;
+    let no = 0;
+    $('#epList').innerHTML = ch.episodes.map(ep => {
+      const has = this.hasSong(ep);
+      const unlocked = has && this.epUnlocked(ch, ep);
+      const grade = this.bestGrade(ep);
+      const cur = this.clearedAt(ep);
+      const cls = ep.isBoss ? 'boss' : '';
+      let state, label;
+      if (!has) { state = 'soon'; label = '곡 준비 중'; }
+      else if (grade) { state = 'cleared'; label = cur ? `${cur.grade} · ${cur.acc.toFixed(1)}%` : `${grade} (다른 난이도)`; }
+      else if (unlocked) { state = 'ready'; label = ep.isBoss ? 'BOSS ▶' : '플레이 ▶'; }
+      else { state = 'locked'; label = ep.isBoss ? '미니 스토리를 모두 클리어' : '🔒'; }
+      const num = ep.isBoss ? 'BOSS' : String(++no).padStart(2, '0');
+      return `<li><button class="ep ${cls} ${state}" data-id="${ep.id}" ${state === 'ready' || state === 'cleared' ? '' : 'disabled'}>
+        <span class="ep-no">${num}</span>
+        <span><div class="ep-title">${esc(ep.title)}</div><div class="ep-song">${esc(ep.composer)} · ${esc(ep.songTitle)}</div></span>
+        <span class="ep-status">${esc(label)}</span>
+      </button></li>`;
+    }).join('');
   }
 
-  typeText(fullText) {
-    if (this.typingInterval) clearInterval(this.typingInterval);
-    this.textUI.innerHTML = '';
-    this.isTyping = true;
+  // ---------------------------------------------------------------- play loop
+  async playEpisode(id) {
+    const ch = this.data.chapters[this.actIndex];
+    const ep = ch.episodes.find(e => e.id === id);
+    if (!ep || !this.hasSong(ep)) return;
+    const level = this.st.difficulty || 1;
+    const scene = { fx: ch.fx, bgm: ch.bgm };
+    // the act's opening scene plays once, before its first episode
+    const opening = !(this.st.seenActs || []).includes(ch.id) && ch.open?.length;
+    await this.dialogue(opening ? [...ch.open, ...ep.intro] : ep.intro, ch.bg, scene);
+    if (opening) { this.st.seenActs = [...(this.st.seenActs || []), ch.id]; this.save(); }
+    const res = await this.api.playStoryEpisode({ file: ep.song, title: `${ep.title} — ${ep.songTitle}`, level });
+    if (!res) { this.openMap(); return; }
+    if (res.failed) {
+      const fails = ch.fail?.length ? ch.fail : [{ speaker: 'clara', text: '괜찮아요. 한 번 멈췄다고 곡이 사라지진 않아요. 숨 고르고 다시 가요.' }];
+      await this.dialogue([fails[Math.floor(Math.random() * fails.length)]], ch.bg, scene);
+      this.openMap(); return;
+    }
+    const prev = this.st.cleared[ep.id]?.[level];
+    if (!prev || prev.score < res.score) {
+      this.st.cleared[ep.id] = { ...(this.st.cleared[ep.id] || {}), [level]: { grade: res.grade, acc: res.acc, score: res.score } };
+      this.save();
+    }
+    await this.dialogue(ep.clear, ch.bg, scene);
+    const last = this.actIndex === this.data.chapters.length - 1;
+    if (ep.isBoss && last && !this.st.seenEpilogue) {
+      await this.dialogue(this.data.epilogue.dialogues, this.data.epilogue.bg, { bgm: 'title' });
+      this.st.seenEpilogue = true; this.save();
+      this.api.show('title'); this.renderTitle(); return;
+    }
+    if (ep.isBoss && !last && this.actUnlocked(this.actIndex + 1)) this.actIndex++;
+    this.openMap();
+  }
+
+  // ---------------------------------------------------------------- dialogue engine
+  // scene: { fx, bgm } — ambient weather layer and music track for this conversation
+  dialogue(lines, bg, scene = {}) {
+    if (!lines || !lines.length) return Promise.resolve();
+    return new Promise((resolve) => {
+      this.dlg = { lines, i: 0, typing: false, timer: 0, resolve, right: null };
+      $$('.screen').forEach(el => el.classList.remove('active'));
+      const scr = $('#storyScreen');
+      scr.hidden = false; scr.classList.add('active');
+      if (bg) $('#storyBg').style.backgroundImage = `url('${bg}')`;
+      $('#storyFx').dataset.fx = scene.fx || '';
+      if (scene.bgm) bgm.play(scene.bgm);
+      bgm.setDuck(true);
+      this.setSide('left', 'leo');
+      const firstRight = lines.find(l => l.speaker !== 'leo' && l.speaker !== 'narrator')?.speaker || 'clara';
+      this.setSide('right', firstRight);
+      this.showLine();
+    });
+  }
+  setSide(side, id) {
+    const ch = this.data.characters[id];
+    const img = $(side === 'left' ? '#storySpriteLeft' : '#storySpriteRight');
+    const sil = $(side === 'left' ? '#storySilLeft' : '#storySilRight');
+    if (side === 'right') this.dlg.right = id;
+    if (ch?.avatar) { img.src = ch.avatar; img.alt = ch.name; img.style.opacity = 1; sil.hidden = true; }
+    else { img.style.opacity = 0; sil.hidden = false; sil.textContent = (ch?.name || '?').trim().charAt(0); sil.style.setProperty('--c', ch?.color || '#888'); }
+  }
+  dim(side, on) { $(side === 'left' ? '#storySpriteLeft' : '#storySpriteRight').classList.toggle('dim', on); $(side === 'left' ? '#storySilLeft' : '#storySilRight').classList.toggle('dim', on); }
+  showLine() {
+    const d = this.dlg;
+    if (d.i >= d.lines.length) { this.endDialogue(); return; }
+    const line = d.lines[d.i];
+    const ch = this.data.characters[line.speaker] || { name: line.speaker };
+    const narr = line.speaker === 'narrator';
+    if (!narr && line.speaker !== 'leo' && line.speaker !== d.right) this.setSide('right', line.speaker);
+    $('#storySpeaker').textContent = ch.name || '';
+    $('#storySpeaker').classList.toggle('hide', narr);
+    $('#storySpeaker').style.color = narr ? '' : (ch.color || '');
+    $('#storySpeaker').style.borderColor = narr ? '' : (ch.color || '');
+    this.dim('left', narr || line.speaker !== 'leo');
+    this.dim('right', narr || line.speaker === 'leo');
+    $('#storyText').classList.toggle('narr', narr);
+    this.type(line.text);
+  }
+  type(text) {
+    const d = this.dlg, el = $('#storyText');
+    clearInterval(d.timer);
+    el.textContent = ''; d.typing = true;
     let i = 0;
-    
-    this.typingInterval = setInterval(() => {
-      this.textUI.innerHTML += fullText.charAt(i);
-      i++;
-      if (i >= fullText.length) {
-        clearInterval(this.typingInterval);
-        this.isTyping = false;
-      }
-    }, 40);
+    d.timer = setInterval(() => {
+      el.textContent += text.charAt(i++);
+      if (i >= text.length) { clearInterval(d.timer); d.typing = false; }
+    }, 28);
   }
-
-  nextDialogue() {
-    if (this.isTyping) {
-      // 타이핑 중 클릭 시 즉시 완료
-      clearInterval(this.typingInterval);
-      this.isTyping = false;
-      this.textUI.innerHTML = this.currentDialogues[this.currentIndex].text;
-    } else {
-      this.currentIndex++;
-      this.showCurrentDialogue();
-    }
+  next() {
+    const d = this.dlg; if (!d) return;
+    if (d.typing) { clearInterval(d.timer); d.typing = false; $('#storyText').textContent = d.lines[d.i].text; return; }
+    d.i++; this.showLine();
   }
-
-  async endStory() {
-    this.screen.classList.remove('active');
-    this.screen.hidden = true;
-    
-    const api = window.LINKBEAT_API;
-    if (api && api.playBuiltin) {
-      const catalog = api.getCatalog();
-      const firstSong = catalog.find(s => s.file === 'fur_elise.mp3' || s.title.includes('엘리제'));
-      
-      if (firstSong) {
-        document.getElementById('home').classList.remove('active');
-        
-        // playBuiltin는 분석(Analyze)까지 모두 처리합니다.
-        await api.playBuiltin(firstSong.file);
-        
-        // 분석 완료 후 약간의 딜레이 뒤 게임 시작
-        setTimeout(() => {
-          api.startGame();
-        }, 500);
-      } else {
-        api.show('home');
-      }
-    } else {
-      document.getElementById('home').classList.add('active');
-    }
+  finishDialogue() { if (this.dlg) { clearInterval(this.dlg.timer); this.dlg.i = this.dlg.lines.length; this.endDialogue(); } }
+  endDialogue() {
+    const d = this.dlg; if (!d) return;
+    this.dlg = null;
+    const scr = $('#storyScreen');
+    scr.classList.remove('active'); scr.hidden = true;
+    bgm.setDuck(false);
+    d.resolve();
   }
 }
 
-// 초기화
-window.addEventListener('DOMContentLoaded', () => {
-  window.storyManager = new StoryManager();
-});
+window.addEventListener('DOMContentLoaded', () => { window.storyManager = new StoryManager(); });

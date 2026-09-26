@@ -1,183 +1,2293 @@
 {
   "title": "Maestro's Beat: Conquer Classic",
-  "synopsis": "시간의 악보 도서관 '템포리아'에서 깨어난 음악의 정령 클라라와 함께, 잠들어버린 클래식 명곡들을 당신만의 비트로 깨우고 전설의 '왕벌의 비행'을 정복하는 마에스트로의 여정.",
-  "characters": {
-    "clara": {
-      "name": "클라라 (Clara)",
-      "role": "아르케 도서관의 음악 정령 & 멘토",
-      "avatar": "assets/story/clara_standing.png",
-      "description": "은빛 머리카락에 빛나는 크리스털 지휘봉을 든 명랑하고 당찬 정령."
+  "synopsis": "시간의 악보 도서관 '템포리아'에서 깨어난 음악의 정령 클라라와 함께, 침묵의 마에스트로가 박제해 버린 클래식 명곡들을 당신의 비트로 깨우는 여정.",
+  "difficulties": {
+    "1": {
+      "name": "NORMAL",
+      "keys": 3,
+      "desc": "3키 · 기본 박자 위주. 클래식이 처음이어도 끝까지 갈 수 있습니다."
     },
+    "2": {
+      "name": "HARD",
+      "keys": 5,
+      "desc": "5키 · 16분음표와 동시치기, 슬라이드 롱노트."
+    },
+    "3": {
+      "name": "VIRTUOSO",
+      "keys": 7,
+      "desc": "7키 · 고속 스트림과 3동시치기. 마에스트로의 영역."
+    }
+  },
+  "characters": {
     "leo": {
       "name": "레오 (Leo)",
-      "role": "주인공 (플레이어)",
-      "avatar": "assets/story/leo_standing_v2.png",
-      "description": "클래식의 세계에 떨어진 현대의 비트메이커. 템포리아의 마법으로 인해 빅토리안풍의 화려한 예복을 입고 지휘봉을 쥐게 된 풋내기 마에스트로."
+      "role": "주인공 · 현대의 비트메이커",
+      "avatar": "assets/story/leo_sprite.png",
+      "side": "left",
+      "color": "#3ef0ff"
+    },
+    "clara": {
+      "name": "클라라 (Clara)",
+      "role": "템포리아의 음악 정령 · 멘토",
+      "avatar": "assets/story/clara_sprite.png",
+      "side": "right",
+      "color": "#ffc94d"
+    },
+    "aria": {
+      "name": "아리아 (Aria)",
+      "role": "침묵의 마에스트로의 수제자 · 천재 피아니스트",
+      "avatar": null,
+      "side": "right",
+      "color": "#ff4fa8"
+    },
+    "silentio": {
+      "name": "실렌티오 (Silentio)",
+      "role": "침묵의 마에스트로 · 템포리아의 옛 사서",
+      "avatar": null,
+      "side": "right",
+      "color": "#8b5cff"
+    },
+    "narrator": {
+      "name": "",
+      "role": "",
+      "avatar": null,
+      "side": "none",
+      "color": "#9a96b8"
     }
+  },
+  "prologue": {
+    "title": "프롤로그: 잠든 도서관과 황금 지휘봉",
+    "bg": "assets/story/bg_library.jpg",
+    "dialogues": [
+      {
+        "speaker": "clara",
+        "text": "…앗! 깨어났다! 당신의 심장박동 소리가 들려요!"
+      },
+      {
+        "speaker": "leo",
+        "text": "으… 여긴 어디지? 분명 방에서 낡은 악보집을 열어봤을 뿐인데…"
+      },
+      {
+        "speaker": "clara",
+        "text": "시간의 악보 도서관 '템포리아'에 오신 걸 환영해요! 전 이곳을 지키는 정령 클라라예요."
+      },
+      {
+        "speaker": "clara",
+        "text": "수백 년 동안 인류를 감동시킨 명곡들이 모두 멈춰버렸어요. 당신의 비트로 다시 깨워주지 않을래요?"
+      },
+      {
+        "speaker": "leo",
+        "text": "난 클래식은 고리타분해서 그만뒀는데…"
+      },
+      {
+        "speaker": "clara",
+        "text": "방법은 간단해요. 위에서 내려오는 음표가 선에 닿을 때 건반을 누르는 거예요. 당신이 늘 하던 비트 찍기랑 같아요."
+      },
+      {
+        "speaker": "leo",
+        "text": "…그거라면 자신 있지. 내 리듬이 필요하다면 까짓거 한번 쳐 주지!"
+      },
+      {
+        "speaker": "clara",
+        "text": "…아, 그리고 조심해요. 이 도서관을 잠재운 사람은 아직 여기 있어요. 소리 없이."
+      }
+    ]
   },
   "chapters": [
     {
-      "id": "prologue",
-      "act": 0,
-      "title": "프롤로그: 잠든 도서관과 황금 지휘봉",
-      "bg": "assets/story/bg_library.jpg",
-      "dialogues": [
-        { "speaker": "clara", "text": "…앗! 깨어났다! 당신의 심장박동 소리가 들려요!" },
-        { "speaker": "leo", "text": "으… 여긴 어디지? 분명 방에서 낡은 악보집을 열어봤을 뿐인데…" },
-        { "speaker": "clara", "text": "시간의 악보 도서관 '템포리아'에 오신 걸 환영해요! 전 이곳을 지키는 정령 클라라예요." },
-        { "speaker": "clara", "text": "수백 년 동안 인류를 감동시킨 명곡들이 모두 멈춰버렸어요. 당신의 비트로 다시 깨워주지 않을래요?" },
-        { "speaker": "leo", "text": "난 클래식은 고리타분해서 그만뒀는데… 하지만 내 리듬이 필요하다면 까짓거 한번 쳐주지!" }
-      ]
-    },
-    {
       "id": "act1",
       "act": 1,
-      "title": "Act 1: 안단테의 정원 (Andante Garden)",
+      "title": "Act 1: 안단테의 정원",
       "subtitle": "손끝에 닿는 첫 번째 선율",
-      "bg": "assets/story/bg_library.jpg",
-      "concept": "비교적 느리고 단순한 박자의 곡을 통해 기본기를 다집니다.",
-      "songs": [
+      "bg": "assets/story/bg_garden.jpg",
+      "concept": "느리고 단순한 박자의 곡으로 기본기를 다지며, 클래식에 대한 편견을 부순다.",
+      "fx": "garden",
+      "bgm": "act1",
+      "episodes": [
         {
-          "id": "builtin:act1_sub1_bach_prelude.ogg",
-          "title": "평균율 1권: 전주곡 C장조",
-          "composer": "J.S. 바흐 (J.S. Bach)",
-          "difficulty": "Easy",
-          "trivia": "비교적 단순하고 반복적인 분산화음으로 마음을 가라앉히는 명상적인 곡입니다.",
-          "introDialogue": [{ "speaker": "clara", "text": "처음은 가벼운 마음으로. 일정한 패턴의 분산화음을 놓치지 마세요!" }]
+          "id": "a1e1",
+          "title": "잠든 서가의 첫 소리",
+          "composer": "J.S. 바흐",
+          "songTitle": "평균율 1권 전주곡 C장조",
+          "song": "act1_sub1_bach_prelude.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "가장 가까운 서가 한 칸. 빛바랜 악보가 반쯤 펼쳐져 있다."
+            },
+            {
+              "speaker": "clara",
+              "text": "첫 곡은 바흐의 전주곡이에요. 같은 모양의 분산화음이 마디마다 되풀이돼요."
+            },
+            {
+              "speaker": "leo",
+              "text": "되풀이? 그럼 패턴만 외우면 되겠네."
+            },
+            {
+              "speaker": "clara",
+              "text": "외우지 말고 느껴요. 심장박동처럼, 일정하게."
+            },
+            {
+              "speaker": "leo",
+              "text": "오케이. 한 번 들어나 보자고."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "leo",
+              "text": "…이게 바흐라고? 이거 그냥 루프잖아. 완전 비트야."
+            },
+            {
+              "speaker": "clara",
+              "text": "그걸 300년 전에 만든 거예요."
+            },
+            {
+              "speaker": "narrator",
+              "text": "서가 한 칸에 불이 켜진다. 잠들어 있던 악보가 한 장 넘어간다."
+            },
+            {
+              "speaker": "clara",
+              "text": "봐요, 도서관이 당신 박자에 반응했어요!"
+            }
+          ]
         },
         {
-          "id": "builtin:act1_sub2_satie_gnossienne.ogg",
-          "title": "그노시엔느 1번 (Gnossienne No.1)",
-          "composer": "에릭 사티 (Erik Satie)",
-          "difficulty": "Normal",
-          "trivia": "마디 줄이 없는 자유롭고 신비로운 곡입니다. 느린 템포 안의 미묘한 여백을 느껴보세요.",
-          "introDialogue": [{ "speaker": "clara", "text": "단순한 멜로디 안에 묘한 엇박이 숨어있어요. 호흡을 길게 가져가세요." }]
+          "id": "a1e2",
+          "title": "먼 나라에서 온 사람",
+          "composer": "슈만",
+          "songTitle": "어린이 정경 1번 〈미지의 나라와 사람들〉",
+          "song": "a1e2_schumann_op15_1.m4a",
+          "intro": [
+            {
+              "speaker": "leo",
+              "text": "그래서 이 도서관은 뭐야? 책이 아니라 곡이 꽂혀 있는 거야?"
+            },
+            {
+              "speaker": "clara",
+              "text": "네. 사람들이 사랑한 만큼 곡은 이곳에서 살아 숨쉬어요. 누가 한 번 연주할 때마다 서가가 따뜻해지죠."
+            },
+            {
+              "speaker": "leo",
+              "text": "그럼 지금은 왜 이렇게 조용해?"
+            },
+            {
+              "speaker": "clara",
+              "text": "…누가 곡들을 멈춰 세웠어요. 그 얘기는 천천히 할게요."
+            },
+            {
+              "speaker": "clara",
+              "text": "이번 곡 제목은 〈미지의 나라와 사람들〉. 당신 같은 손님을 위한 곡이에요. 짧으니까 노래하듯이."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "leo",
+              "text": "낯선 곳인데 낯설지가 않네."
+            },
+            {
+              "speaker": "clara",
+              "text": "리듬은 어디서나 통하니까요. 당신이 이 도서관 말을 벌써 하나 배운 거예요."
+            }
+          ]
         },
         {
-          "id": "builtin:fur_elise.mp3",
-          "title": "엘리제를 위하여 (Für Elise)",
-          "composer": "루트비히 판 베토벤 (L.v. Beethoven)",
-          "difficulty": "Hard (Act 1 Boss)",
+          "id": "a1e6",
+          "title": "클라라의 옛 기억",
+          "composer": "슈만",
+          "songTitle": "어린이 정경 7번 〈트로이메라이〉",
+          "song": "a1e6_schumann_traumerei.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "정원 가운데 작은 분수대. 물이 멈춘 채 얼어 있다."
+            },
+            {
+              "speaker": "leo",
+              "text": "클라라라는 이름, 누가 지어준 거야?"
+            },
+            {
+              "speaker": "clara",
+              "text": "…옛날에, 이 도서관을 아주 사랑하던 사람이요."
+            },
+            {
+              "speaker": "leo",
+              "text": "그 사람은 지금 어디 있는데?"
+            },
+            {
+              "speaker": "clara",
+              "text": "나중에 얘기할게요. 지금은 꿈 같은 곡이니까, 롱노트를 끝까지 길게 눌러요. 손을 일찍 떼면 꿈이 깨요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "분수에서 물 한 줄기가 솟는다."
+            },
+            {
+              "speaker": "clara",
+              "text": "(작게) 그 사람도 이 곡을 좋아했어요. 로베르트 슈만이 아내 클라라를 생각하며 쓴 곡이래요."
+            },
+            {
+              "speaker": "leo",
+              "text": "이름이 같네."
+            },
+            {
+              "speaker": "clara",
+              "text": "…우연이에요. 아마도."
+            }
+          ]
+        },
+        {
+          "id": "a1e3",
+          "title": "시계태엽 나비",
+          "composer": "부르크뮐러",
+          "songTitle": "25 연습곡 2번 〈아라베스크〉",
+          "song": "a1e3_burgmuller_arabesque.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "덩굴 사이에서 태엽 달린 나비들이 하나둘 날개를 편다."
+            },
+            {
+              "speaker": "clara",
+              "text": "정원의 기계 나비들이에요. 날갯짓이 빨라요. 16분음표가 팔랑거릴 거예요."
+            },
+            {
+              "speaker": "leo",
+              "text": "빠른 건 내 전문이지."
+            },
+            {
+              "speaker": "clara",
+              "text": "빠르다고 세게 치면 안 돼요. 나비는 가볍게 잡아야 날아가지 않아요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "leo",
+              "text": "…재밌네. 방금 나 재밌다고 했어?"
+            },
+            {
+              "speaker": "clara",
+              "text": "들었어요. 기록해 둘게요."
+            },
+            {
+              "speaker": "leo",
+              "text": "지워."
+            },
+            {
+              "speaker": "clara",
+              "text": "영구 보존이에요."
+            }
+          ]
+        },
+        {
+          "id": "a1e7",
+          "title": "깨어난 시냇물",
+          "composer": "부르크뮐러",
+          "songTitle": "25 연습곡 7번 〈맑은 시냇물〉",
+          "song": "a1e7_burgmuller_courant.m4a",
+          "intro": [
+            {
+              "speaker": "clara",
+              "text": "정원의 시냇물이 다시 흐르기 시작했어요! 잎사귀들이 물살에 맞춰 박자를 타요."
+            },
+            {
+              "speaker": "leo",
+              "text": "물소리 위에 내 리듬 좀 얹어볼까."
+            },
+            {
+              "speaker": "clara",
+              "text": "좋아요. 짧고 맑은 곡이에요. 물결처럼 오르내리는 노트를 따라가요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "leo",
+              "text": "이 정도면 개울 말고 강도 되겠는데."
+            },
+            {
+              "speaker": "clara",
+              "text": "자신감은 합격. 다음은… 저쪽 벤치예요."
+            },
+            {
+              "speaker": "narrator",
+              "text": "레오는 등 뒤에서 누군가의 시선을 느낀다."
+            }
+          ]
+        },
+        {
+          "id": "a1e5",
+          "title": "누군가 지켜보는 벤치",
+          "composer": "부르크뮐러",
+          "songTitle": "25 연습곡 15번 〈발라드〉",
+          "song": "a1e5_burgmuller_ballade.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "정원 그늘의 벤치. 검은 드레스의 실루엣이 레오를 지켜본다. 아무 말도 없이."
+            },
+            {
+              "speaker": "leo",
+              "text": "저기 누가 있는데."
+            },
+            {
+              "speaker": "clara",
+              "text": "(속삭이며) …신경 쓰지 말고 연주에 집중해요. 이번 곡은 어둡고 빠른 발라드예요."
+            },
+            {
+              "speaker": "clara",
+              "text": "같은 음을 여러 번 두드리는 부분이 많아요. 서두르지 말고 박자에 맞춰 한 번씩."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "실루엣이 사라졌다. 벤치 위에 흰 장갑 한 짝이 남아 있다."
+            },
+            {
+              "speaker": "leo",
+              "text": "장갑? 누가 흘리고 갔나."
+            },
+            {
+              "speaker": "clara",
+              "text": "…그 장갑, 가지고 있어요. 언젠가 돌려줄 일이 생길 거예요."
+            }
+          ]
+        },
+        {
+          "id": "a1e4",
+          "title": "안개 속 미로",
+          "composer": "에릭 사티",
+          "songTitle": "그노시엔느 1번",
+          "song": "act1_sub2_satie_gnossienne.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "정원의 마지막 길목이 짙은 안개에 잠겨 있다. 문은 그 너머에 있다."
+            },
+            {
+              "speaker": "clara",
+              "text": "안개 미로예요. 이 곡은 마디 줄이 없어요. 박자를 세지 말고, 숨을 세요."
+            },
+            {
+              "speaker": "leo",
+              "text": "박자가 없는 곡을 리듬게임으로 친다고?"
+            },
+            {
+              "speaker": "clara",
+              "text": "박자가 없는 게 아니라 숨어 있는 거예요. 정원에서 제일 긴 곡이니까 끝까지 호흡을 유지해요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "leo",
+              "text": "박자가 없는데 왜 이렇게 맞아떨어지지."
+            },
+            {
+              "speaker": "clara",
+              "text": "리듬은 규칙이 아니라 호흡이니까요."
+            },
+            {
+              "speaker": "narrator",
+              "text": "안개가 걷히고, 넝쿨에 감긴 거대한 문이 모습을 드러낸다."
+            },
+            {
+              "speaker": "clara",
+              "text": "정원이 완전히 깨어났어요. 이제 문만 남았어요."
+            }
+          ]
+        },
+        {
+          "id": "a1boss",
+          "title": "정원의 문이 열리다",
+          "composer": "베토벤",
+          "songTitle": "엘리제를 위하여",
+          "song": "act1_boss_fur_elise.m4a",
           "isBoss": true,
-          "trivia": "누구나 아는 베토벤의 서정적인 소품곡이지만, 중반부의 갑작스러운 격정과 속도 변화가 백미입니다.",
-          "introDialogue": [{ "speaker": "clara", "text": "Act 1의 최종 관문! 미-레#-미-레#-미! 중간에 갑자기 빨라지는 부분을 조심해야 해요!" }]
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "넝쿨 문 앞. 문에 새겨진 악보가 희미하게 빛난다."
+            },
+            {
+              "speaker": "clara",
+              "text": "정원의 마지막 관문이에요! 미-레#-미-레#-미! 누구나 아는 곡이지만 중간에 갑자기 빨라지는 부분이 있어요."
+            },
+            {
+              "speaker": "aria",
+              "text": "(멀리서) …잡음. 저런 게 마에스트로가 될 리 없어."
+            },
+            {
+              "speaker": "leo",
+              "text": "누구야? …됐어. 들려주면 되지."
+            },
+            {
+              "speaker": "clara",
+              "text": "모두가 아는 곡일수록 더 어렵다고요. 방심하지 마요!"
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "넝쿨이 풀리며 문이 열린다. 정원 전체가 한 번 크게 숨을 쉰다."
+            },
+            {
+              "speaker": "clara",
+              "text": "정원의 문이 열렸어요! 다음은 광장이에요."
+            },
+            {
+              "speaker": "aria",
+              "text": "……오늘만은 인정하죠."
+            },
+            {
+              "speaker": "leo",
+              "text": "누군데 자꾸 훈수야? 장갑 주인이지?"
+            },
+            {
+              "speaker": "aria",
+              "text": "광장에서 다시 보죠, 잡음 씨. 장갑은… 그때 돌려받을게요."
+            }
+          ]
+        }
+      ],
+      "open": [
+        {
+          "speaker": "narrator",
+          "text": "도서관 안쪽, 유리 천장 아래 온실 정원. 악보가 덩굴처럼 서가를 감고 잠들어 있다."
+        },
+        {
+          "speaker": "clara",
+          "text": "여기가 첫 번째 서가, 안단테의 정원이에요. '안단테'는 걷는 빠르기라는 뜻이에요."
+        },
+        {
+          "speaker": "leo",
+          "text": "걷는 빠르기? 그럼 뛰지 말라는 거네."
+        },
+        {
+          "speaker": "clara",
+          "text": "네. 오늘은 달리는 법 말고 걷는 법부터. 노트가 판정선에 닿는 순간에 맞춰 누르면 돼요."
+        },
+        {
+          "speaker": "clara",
+          "text": "정원의 곡 일곱 개를 깨우면 정원의 문이 열려요. 그 너머에 다음 서가가 있고요."
+        }
+      ],
+      "fail": [
+        {
+          "speaker": "clara",
+          "text": "괜찮아요. 한 번 멈췄다고 곡이 사라지진 않아요. 숨 고르고 다시 가요."
+        },
+        {
+          "speaker": "clara",
+          "text": "박자를 세지 말고 소리를 들어요. 정원은 기다려 줘요."
+        },
+        {
+          "speaker": "leo",
+          "text": "쳇… 한 번만 더."
         }
       ]
     },
     {
       "id": "act2",
       "act": 2,
-      "title": "Act 2: 알레그로 광장 (Allegro Plaza)",
+      "title": "Act 2: 알레그로 광장",
       "subtitle": "경쾌한 발걸음, 엇박의 유혹",
-      "bg": "assets/story/bg_library.jpg",
-      "concept": "일정한 행진곡과 춤곡 리듬을 바탕으로 16분 음표 타건을 연습합니다.",
-      "songs": [
+      "bg": "assets/story/bg_plaza.jpg",
+      "concept": "행진곡과 춤곡으로 16분음표와 유연한 템포(루바토)를 익힌다. 라이벌 아리아가 등장한다.",
+      "fx": "plaza",
+      "bgm": "act2",
+      "episodes": [
         {
-          "id": "builtin:act2_sub1_gossec_gavotte.oga",
-          "title": "가보트 (Gavotte)",
-          "composer": "프랑수아 조제프 고섹 (F.J. Gossec)",
-          "difficulty": "Normal",
-          "trivia": "우아한 프랑스 춤곡으로, 짧고 경쾌한 리듬이 통통 튀는 재미를 줍니다.",
-          "introDialogue": [{ "speaker": "clara", "text": "스타카토처럼 끊어 치는 통통 튀는 발걸음! 한 치의 오차도 없이 비트를 쪼개보세요." }]
+          "id": "a2e2",
+          "title": "분수대의 왈츠",
+          "composer": "쇼팽",
+          "songTitle": "왈츠 Op.69-2",
+          "song": "a2e2_chopin_waltz_op69_2.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "멈춘 분수 옆. 검은 드레스에 흰 장갑 한 짝. 그녀가 기다리고 있었다."
+            },
+            {
+              "speaker": "aria",
+              "text": "레오 씨. 악보도 못 읽는 분이 도서관을 깨우고 다닌다고 들었어요."
+            },
+            {
+              "speaker": "leo",
+              "text": "악보는 못 읽어도 귀는 있거든. …장갑, 여기."
+            },
+            {
+              "speaker": "aria",
+              "text": "(장갑을 받아 끼며) 아리아예요. 귀만으로 되는 건 놀이예요. 음악이 아니라."
+            },
+            {
+              "speaker": "clara",
+              "text": "(속삭이며) 저 사람… 스승님의 제자예요. 조심해요."
+            },
+            {
+              "speaker": "aria",
+              "text": "이 분수에선 유령 무도회가 열리곤 했죠. 쇼팽의 왈츠예요. 하나-둘-셋. 춤도 못 추는 분이 칠 수 있을까요?"
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "분수가 다시 물을 뿜고, 물보라 속에서 유령 커플들이 한 바퀴 돈다."
+            },
+            {
+              "speaker": "leo",
+              "text": "춤은 못 춰도 박자는 타지."
+            },
+            {
+              "speaker": "aria",
+              "text": "…3박의 첫 박이 조금 무거웠어요. 그것만 빼면."
+            },
+            {
+              "speaker": "clara",
+              "text": "그거 칭찬이에요, 레오. 저 사람 기준으로는."
+            }
+          ]
         },
         {
-          "id": "builtin:act2_sub2_schubert_marche.oga",
-          "title": "군대 행진곡 (Marche Militaire)",
-          "composer": "프란츠 슈베르트 (F. Schubert)",
-          "difficulty": "Hard",
-          "trivia": "화려한 팡파르와 당당한 기상을 담은 네 손을 위한 피아노곡입니다.",
-          "introDialogue": [{ "speaker": "clara", "text": "당당한 행진곡 리듬이에요. 여러 개의 노트를 동시에 강하게 눌러야 해요!" }]
+          "id": "a2e4",
+          "title": "아리아의 첫 시험",
+          "composer": "쿨라우",
+          "songTitle": "소나티네 Op.20-1 3악장 론도",
+          "song": "a2e4_kuhlau_op20_1_rondo.m4a",
+          "intro": [
+            {
+              "speaker": "aria",
+              "text": "운이 좋았을 수도 있죠. 그러니까 시험을 보겠어요."
+            },
+            {
+              "speaker": "leo",
+              "text": "시험이면 시험이라고 처음부터 말하든가."
+            },
+            {
+              "speaker": "aria",
+              "text": "쿨라우의 소나티네, 론도 악장. 피아노를 배우는 아이들이 반드시 거치는 곡이에요. 스케일이 빠르죠."
+            },
+            {
+              "speaker": "clara",
+              "text": "같은 주제가 여러 번 돌아와요. 처음 나올 때 손에 익혀 두면 뒤가 편해요!"
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "aria",
+              "text": "(표정이 굳는다) …통과예요."
+            },
+            {
+              "speaker": "leo",
+              "text": "기초 없다며?"
+            },
+            {
+              "speaker": "aria",
+              "text": "기초가 없는데 통과하니까 문제인 거예요. 어떻게 된 거죠?"
+            },
+            {
+              "speaker": "leo",
+              "text": "몰라. 그냥 재밌게 쳤는데."
+            }
+          ]
         },
         {
-          "id": "builtin:turkish_march.mp3",
-          "title": "터키 행진곡 (Turkish March)",
-          "composer": "볼프강 아마데우스 모차르트 (W.A. Mozart)",
-          "difficulty": "Very Hard (Act 2 Boss)",
+          "id": "a2e3",
+          "title": "행진하는 병정 인형",
+          "composer": "슈베르트",
+          "songTitle": "군대 행진곡 D.733",
+          "song": "act2_sub2_schubert_marche.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "광장 가장자리의 청동 병정들이 삐걱거리며 발을 든다."
+            },
+            {
+              "speaker": "clara",
+              "text": "광장의 병정 인형들이 행진해요! 여러 노트를 동시에, 강하게 눌러야 해요!"
+            },
+            {
+              "speaker": "aria",
+              "text": "슈베르트는 이 곡을 네 손을 위해 썼어요. 두 사람이 한 피아노에서. 혼자서는 완성이 안 돼요."
+            },
+            {
+              "speaker": "leo",
+              "text": "그럼 네가 나머지 두 손 해주든가."
+            },
+            {
+              "speaker": "aria",
+              "text": "…농담이라도 그런 말은 하지 마세요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "병정들이 광장을 한 바퀴 돌고 제자리에서 경례한다."
+            },
+            {
+              "speaker": "leo",
+              "text": "행진곡이 이렇게 신날 줄은."
+            },
+            {
+              "speaker": "aria",
+              "text": "혼자서 네 손 곡을 치는 사람은 처음 봤어요. …반은 틀렸지만."
+            },
+            {
+              "speaker": "clara",
+              "text": "반은 맞았다는 뜻이죠!"
+            }
+          ]
+        },
+        {
+          "id": "a2e6",
+          "title": "트롤의 가장행렬",
+          "composer": "그리그",
+          "songTitle": "서정 소품집 〈트롤의 행진〉",
+          "song": "a2e6_grieg_troldtog.m4a",
+          "intro": [
+            {
+              "speaker": "clara",
+              "text": "광장에 이국의 트롤들이 가장행렬을 벌여요! 쿵쿵 발 구르는 리듬, 엇박에 조심!"
+            },
+            {
+              "speaker": "leo",
+              "text": "트롤이 행진을 해? 여기 진짜 아무거나 다 있네."
+            },
+            {
+              "speaker": "aria",
+              "text": "그리그는 노르웨이의 산에서 이런 걸 들었대요. 전 믿지 않지만."
+            },
+            {
+              "speaker": "narrator",
+              "text": "그렇게 말하면서도, 아리아는 무심코 발끝으로 박자를 맞추고 있다."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "clara",
+              "text": "봤어요. 아리아 씨, 발 구르고 있었죠?"
+            },
+            {
+              "speaker": "aria",
+              "text": "안 그랬어요."
+            },
+            {
+              "speaker": "leo",
+              "text": "그랬는데."
+            },
+            {
+              "speaker": "aria",
+              "text": "…트롤이 시끄러워서 바닥이 울린 거예요."
+            }
+          ]
+        },
+        {
+          "id": "a2e1",
+          "title": "멈춘 시계탑",
+          "composer": "고섹",
+          "songTitle": "가보트",
+          "song": "act2_sub1_gossec_gavotte.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "광장 한가운데 시계탑. 바늘이 열두 시 일 분 전에 멈춰 있다."
+            },
+            {
+              "speaker": "aria",
+              "text": "이 시계탑이 멈춘 뒤로 광장의 시간도 멈췄어요. 깨울 수 있다면 깨워 보세요."
+            },
+            {
+              "speaker": "clara",
+              "text": "고섹의 가보트예요. 톡톡 끊어 치는 스타카토 발걸음! 누르고 있지 말고 짧게!"
+            },
+            {
+              "speaker": "leo",
+              "text": "째깍째깍. 시계 소리랑 똑같네."
+            },
+            {
+              "speaker": "aria",
+              "text": "시계는 틀리지 않아요. 당신은 틀리고요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "댕— 시계탑이 열두 시를 친다. 광장의 비둘기들이 일제히 날아오른다."
+            },
+            {
+              "speaker": "aria",
+              "text": "…리듬은 정확하네요. 우연이겠지만."
+            },
+            {
+              "speaker": "leo",
+              "text": "이번이 다섯 번째 우연인데."
+            },
+            {
+              "speaker": "aria",
+              "text": "세고 있었어요?"
+            },
+            {
+              "speaker": "leo",
+              "text": "너도 세고 있었잖아."
+            }
+          ]
+        },
+        {
+          "id": "a2e5",
+          "title": "노점의 헝가리 악사",
+          "composer": "슈베르트",
+          "songTitle": "헝가리 멜로디 D.817",
+          "song": "a2e5_schubert_ungarische_d817.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "광장 구석의 노점. 모자를 눌러쓴 유령 악사가 레오를 손짓해 부른다."
+            },
+            {
+              "speaker": "clara",
+              "text": "집시 악사 유령이에요. 이 곡은 템포가 살아있는 생물처럼 늘고 줄어요."
+            },
+            {
+              "speaker": "clara",
+              "text": "악보에 얽매이지 말고 호흡을 타요! 느려지면 같이 느려지고, 달리면 같이 달려요!"
+            },
+            {
+              "speaker": "aria",
+              "text": "루바토예요. 악보에 없는 시간을 연주자가 훔쳐 쓰는 거죠. 스승님은 싫어하셨지만."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "aria",
+              "text": "루바토를… 악보 없이 따라갔어요? 어떻게."
+            },
+            {
+              "speaker": "leo",
+              "text": "그냥 들었는데. 저 아저씨 숨 쉬는 거."
+            },
+            {
+              "speaker": "narrator",
+              "text": "유령 악사가 모자를 벗어 인사하고, 동전 한 닢을 레오에게 던져 준다."
+            },
+            {
+              "speaker": "aria",
+              "text": "(작게) …나도 예전엔 저렇게 쳤는데."
+            }
+          ]
+        },
+        {
+          "id": "a2e7",
+          "title": "시계탑의 그림자",
+          "composer": "모차르트",
+          "songTitle": "환상곡 d단조 K.397",
+          "song": "a2e7_mozart_fantasia_k397.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "해가 기운다. 다시 움직이기 시작한 시계탑의 그림자가 광장을 가로질러 일렁인다. 목소리만 들린다."
+            },
+            {
+              "speaker": "silentio",
+              "text": "아리아. 돌아와라. 잡음과 어울리지 마라."
+            },
+            {
+              "speaker": "aria",
+              "text": "(굳은 채) …스승님."
+            },
+            {
+              "speaker": "leo",
+              "text": "누구야? 어디 있어?"
+            },
+            {
+              "speaker": "clara",
+              "text": "그림자예요… 저 목소리, 스승님이에요. 도서관을 잠재운 사람."
+            },
+            {
+              "speaker": "clara",
+              "text": "이 곡은 어두운 서주로 시작해서 갑자기 밝아져요. 템포가 바뀌는 순간을 놓치지 말고, 그림자를 밀어내요!"
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "그림자가 흩어진다. 아리아는 한참 동안 시계탑을 올려다본다."
+            },
+            {
+              "speaker": "aria",
+              "text": "…내일, 광장 한가운데서 겨뤄요. 제가 이기면 도서관에서 나가 주세요."
+            },
+            {
+              "speaker": "leo",
+              "text": "스승님이 시켜서?"
+            },
+            {
+              "speaker": "aria",
+              "text": "스승님이 원하시니까요. 그게 제 이유예요."
+            },
+            {
+              "speaker": "clara",
+              "text": "(작게) 자기 이유는 아니라는 얘기네요."
+            }
+          ]
+        },
+        {
+          "id": "a2boss",
+          "title": "광장의 결투",
+          "composer": "모차르트",
+          "songTitle": "터키 행진곡",
+          "song": "act2_boss_turkish_march.m4a",
           "isBoss": true,
-          "trivia": "당대 오스만 군악대의 타악기 소리를 피아노의 화려한 16분 음표 연타로 모사한 천재적인 곡입니다.",
-          "introDialogue": [{ "speaker": "clara", "text": "오른손이 쉴 틈 없이 굴러가야 해요! 모차르트의 장난기 넘치는 16분 음표 폭우를 견뎌내세요!" }]
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "다음 날. 광장 한가운데에 피아노 두 대가 마주 놓였다. 유령 관객들이 둘러싼다."
+            },
+            {
+              "speaker": "aria",
+              "text": "모차르트의 장난기를 견딜 수 있나요? 16분음표 폭우예요."
+            },
+            {
+              "speaker": "clara",
+              "text": "오른손이 쉴 틈이 없어요! 끝까지 버텨요!"
+            },
+            {
+              "speaker": "leo",
+              "text": "이기고 지고가 아니라, 재밌게 치면 되는 거지."
+            },
+            {
+              "speaker": "aria",
+              "text": "그러니까 당신은 안 되는 거예요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "마지막 화음. 유령 관객들이 모자를 던지며 환호한다."
+            },
+            {
+              "speaker": "aria",
+              "text": "(당황하며) …왜 틀린 데서 웃죠? 틀렸잖아요."
+            },
+            {
+              "speaker": "leo",
+              "text": "틀려도 재밌으니까. 너는 안 재밌어?"
+            },
+            {
+              "speaker": "aria",
+              "text": "……."
+            },
+            {
+              "speaker": "clara",
+              "text": "광장이 깨어났어요. 다음은 대연주홀이에요. …폭풍이 오고 있어요."
+            },
+            {
+              "speaker": "aria",
+              "text": "약속은 약속이에요. 오늘은 제가 졌어요. 하지만 다음 서가엔 스승님이 계세요."
+            }
+          ]
+        }
+      ],
+      "open": [
+        {
+          "speaker": "narrator",
+          "text": "문 너머, 도서관 앞 대광장. 분수와 시계탑이 멈춘 채 저녁 햇살에 잠겨 있다."
+        },
+        {
+          "speaker": "clara",
+          "text": "'알레그로'는 빠르고 경쾌하게라는 뜻이에요. 여기 곡들은 춤곡과 행진곡이 많아요."
+        },
+        {
+          "speaker": "clara",
+          "text": "16분음표, 엇박, 그리고 늘었다 줄었다 하는 템포. 정원보다 확실히 바빠질 거예요."
+        },
+        {
+          "speaker": "leo",
+          "text": "드디어 좀 신나는 데 왔네."
+        },
+        {
+          "speaker": "clara",
+          "text": "그리고… 아마 그 사람도 여기 있을 거예요."
+        }
+      ],
+      "fail": [
+        {
+          "speaker": "clara",
+          "text": "광장은 도망가지 않아요. 한 번 더!"
+        },
+        {
+          "speaker": "aria",
+          "text": "템포에 끌려가지 말아요. 끌고 가요."
+        },
+        {
+          "speaker": "aria",
+          "text": "그 정도였어요? …다시 해 보세요. 기다려 줄 테니까."
         }
       ]
     },
     {
       "id": "act3",
       "act": 3,
-      "title": "Act 3: 스토미 심포니 (Stormy Symphony)",
+      "title": "Act 3: 스토미 심포니",
       "subtitle": "격정과 테크닉의 폭발",
-      "bg": "assets/story/bg_library.jpg",
-      "concept": "감정의 증폭과 오케스트라 스케일의 압도적인 동시치기(화음) 처리 능력",
-      "songs": [
+      "bg": "assets/story/bg_hall.jpg",
+      "concept": "폭풍 치는 대연주홀. 레오의 트라우마와 클라라의 정체, 그리고 실렌티오의 등장.",
+      "fx": "storm",
+      "bgm": "act3",
+      "episodes": [
         {
-          "id": "builtin:act3_sub1_grieg_morning.ogg",
-          "title": "아침의 기분 (Morning Mood)",
-          "composer": "에드바르 그리그 (E. Grieg)",
-          "difficulty": "Hard",
-          "trivia": "페르 귄트 모음곡 중 태양이 떠오르는 장엄하고도 섬세한 순간을 묘사한 곡.",
-          "introDialogue": [{ "speaker": "clara", "text": "고요하게 시작하지만 점차 모든 악기가 쏟아지며 스케일이 커집니다! 웅장한 화음에 대비하세요." }]
-        },
-        {
-          "id": "builtin:act3_sub2_tchaikovsky_sugar_plum.ogg",
-          "title": "사탕요정의 춤 (Sugar Plum Fairy)",
-          "composer": "표트르 일리치 차이콥스키 (P. Tchaikovsky)",
-          "difficulty": "Very Hard",
-          "trivia": "첼레스타의 영롱한 소리와 함께 긴장감 넘치는 엇박자 화음이 매력적인 호두까기 인형의 명곡.",
-          "introDialogue": [{ "speaker": "clara", "text": "영롱하고 날카로운 노트들이 엇박자로 떨어져요. 방심하면 리듬을 완전히 잃게 됩니다!" }]
-        },
-        {
-          "id": "builtin:act4_boss_beethoven_5th.ogg",
-          "title": "교향곡 제5번 '운명' 1악장",
-          "composer": "루트비히 판 베토벤 (L.v. Beethoven)",
-          "difficulty": "Expert (Act 3 Boss)",
-          "isBoss": true,
-          "trivia": "'운명은 이처럼 문을 두드린다'. 절망을 딛고 일어서는 베토벤의 강인한 의지가 세 번의 짧은 음과 긴 한 음에 담겨있습니다.",
-          "introDialogue": [
-            { "speaker": "leo", "text": "이 곡을 치려니… 옛날 슬럼프 때의 압박감이 생각나." },
-            { "speaker": "clara", "text": "베토벤도 청력을 잃는 절망 속에서 이 곡을 완성했어요. 당신의 운명을 직접 두드려 깨부수세요!" }
+          "id": "a3e7",
+          "title": "콩쿠르의 기억",
+          "composer": "쇼팽",
+          "songTitle": "전주곡 Op.28-20",
+          "song": "a3e7_chopin_prelude_op28_20.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "무대 위, 빈 피아노 한 대. 조명 하나가 건반을 비춘다."
+            },
+            {
+              "speaker": "leo",
+              "text": "…열두 살 때 콩쿠르. 저기랑 똑같은 무대였어."
+            },
+            {
+              "speaker": "leo",
+              "text": "앉자마자 손이 멈췄어. 한 음도 못 치고 내려왔지. 그날부터 클래식이 싫었어. 아니, 무서웠던 거겠지."
+            },
+            {
+              "speaker": "clara",
+              "text": "…그럼 오늘은 한 음만 쳐요. 그다음은 저절로 따라와요."
+            },
+            {
+              "speaker": "clara",
+              "text": "쇼팽의 전주곡 20번. 무거운 화음이 천천히 걸어가는 짧은 곡이에요. 서두르지 않아도 돼요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "leo",
+              "text": "…쳤네. 끝까지."
+            },
+            {
+              "speaker": "clara",
+              "text": "네. 끝까지요."
+            },
+            {
+              "speaker": "aria",
+              "text": "(객석 뒤에서) 그 화음, 장례식 같다고들 해요. 그런데 방금 건… 다시 걷기 시작하는 소리 같았어요."
+            },
+            {
+              "speaker": "leo",
+              "text": "언제부터 거기 있었어?"
+            },
+            {
+              "speaker": "aria",
+              "text": "처음부터요."
+            }
           ]
+        },
+        {
+          "id": "a3e3",
+          "title": "폭풍 전야",
+          "composer": "쇼팽",
+          "songTitle": "전주곡 Op.28-4",
+          "song": "a3e3_chopin_prelude_op28_4.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "홀 창밖으로 번개가 소리 없이 번쩍인다. 공기가 무겁다."
+            },
+            {
+              "speaker": "clara",
+              "text": "폭풍이 오기 전엔 늘 이렇게 조용해요. 쇼팽의 전주곡 4번, 왼손 화음이 조금씩 가라앉는 곡이에요."
+            },
+            {
+              "speaker": "narrator",
+              "text": "클라라의 지휘봉 빛이 다시 깜박였다. 이번엔 조금 더 길게."
+            },
+            {
+              "speaker": "leo",
+              "text": "너 괜찮아?"
+            },
+            {
+              "speaker": "clara",
+              "text": "괜찮아요. 조금 피곤한 것뿐. …자, 오른손 멜로디는 거의 움직이지 않아요. 왼손 화음이 바뀌는 걸 들어요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "aria",
+              "text": "정령의 빛이 약해지고 있어요. 알고 있죠?"
+            },
+            {
+              "speaker": "leo",
+              "text": "…뭐?"
+            },
+            {
+              "speaker": "clara",
+              "text": "아리아 씨. 그 얘기는 제가 할게요. 나중에."
+            },
+            {
+              "speaker": "narrator",
+              "text": "창밖에서 첫 천둥이 울린다."
+            }
+          ]
+        },
+        {
+          "id": "a3e2",
+          "title": "깨진 샹들리에",
+          "composer": "차이콥스키",
+          "songTitle": "호두까기 인형 〈사탕요정의 춤〉",
+          "song": "act3_sub2_tchaikovsky_sugar_plum.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "천둥에 홀의 샹들리에가 흔들리다 떨어진다. 수천 개의 유리 조각이 바닥에 흩어진다."
+            },
+            {
+              "speaker": "clara",
+              "text": "샹들리에 파편이 첼레스타처럼 울려요. 영롱하고 날카로운 노트들이 엇박자로 떨어져요!"
+            },
+            {
+              "speaker": "aria",
+              "text": "…차이콥스키의 사탕요정. 제가 처음 무대에 섰을 때 친 곡이에요. 그땐 즐거웠는데."
+            },
+            {
+              "speaker": "leo",
+              "text": "지금은?"
+            },
+            {
+              "speaker": "aria",
+              "text": "묻지 마세요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "파편들이 음표처럼 튀어 올라 제자리로 돌아간다. 샹들리에가 다시 빛난다."
+            },
+            {
+              "speaker": "leo",
+              "text": "처음 무대가 이 곡이었다고? 몇 살 때?"
+            },
+            {
+              "speaker": "aria",
+              "text": "일곱 살. …그땐 틀려도 박수 받았어요."
+            },
+            {
+              "speaker": "leo",
+              "text": "지금도 받을걸."
+            },
+            {
+              "speaker": "aria",
+              "text": "스승님 앞에서는 아니에요."
+            }
+          ]
+        },
+        {
+          "id": "a3e4",
+          "title": "폭풍의 문",
+          "composer": "베토벤",
+          "songTitle": "소나타 17번 〈템페스트〉 1악장",
+          "song": "a3e4_beethoven_tempest_1.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "쾅— 홀의 정문이 폭풍에 열린다. 비바람이 객석으로 들이친다."
+            },
+            {
+              "speaker": "clara",
+              "text": "베토벤의 〈템페스트〉! 쉼 없는 파도 같은 곡이에요. 긴 곡이니까 체력 배분 잘해요!"
+            },
+            {
+              "speaker": "leo",
+              "text": "예전 같으면 여기서 뛰쳐나갔겠지."
+            },
+            {
+              "speaker": "clara",
+              "text": "지금은… 도망치지 않네요."
+            },
+            {
+              "speaker": "leo",
+              "text": "…어."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "문이 닫히고 빗소리가 멀어진다."
+            },
+            {
+              "speaker": "aria",
+              "text": "폭풍 속에서 웃는 사람은 처음 봐요."
+            },
+            {
+              "speaker": "leo",
+              "text": "웃었어? 내가?"
+            },
+            {
+              "speaker": "clara",
+              "text": "계속 웃었어요. 기록해 뒀어요."
+            }
+          ]
+        },
+        {
+          "id": "a3e1",
+          "title": "폭풍 뒤의 아침",
+          "composer": "그리그",
+          "songTitle": "페르 귄트 〈아침의 기분〉",
+          "song": "act3_sub1_grieg_morning.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "폭풍이 지나갔다. 연주홀의 높은 창으로 첫 햇살이 들어온다."
+            },
+            {
+              "speaker": "clara",
+              "text": "그리그의 〈아침의 기분〉. 조용히 시작해서 모든 악기가 햇살처럼 쏟아져요. 후반부 화음에 대비하세요!"
+            },
+            {
+              "speaker": "aria",
+              "text": "스승님은 이 곡을 '지루한 풍경화'라고 했어요."
+            },
+            {
+              "speaker": "leo",
+              "text": "풍경화면 어때. 해 뜨는 거 보는 게 지루해?"
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "leo",
+              "text": "해 뜨는 소리를 들은 기분이야."
+            },
+            {
+              "speaker": "aria",
+              "text": "…지금 들으니 지루하지 않네요. 이상하게."
+            },
+            {
+              "speaker": "narrator",
+              "text": "그런데 햇살 속에서, 클라라의 빛만은 오히려 희미해져 있었다."
+            },
+            {
+              "speaker": "clara",
+              "text": "(숨을 고르며) …이제 말할 때가 됐네요."
+            }
+          ]
+        },
+        {
+          "id": "a3e5",
+          "title": "클라라의 이름",
+          "composer": "슈베르트",
+          "songTitle": "〈음악에게〉 D.547",
+          "song": "a3e5_schubert_an_die_musik.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "클라라의 빛이 눈에 띄게 약해졌다. 날개가 반쯤 투명하다."
+            },
+            {
+              "speaker": "clara",
+              "text": "말할게요. 저는… 스승님이 아직 음악을 사랑하던 시절, 그 마음이 형태를 얻은 정령이에요. 그분이 저를 만들었어요."
+            },
+            {
+              "speaker": "leo",
+              "text": "그 스승님이 도서관을 잠재운 사람이라며."
+            },
+            {
+              "speaker": "clara",
+              "text": "네. 그래서 곡들이 멈출수록 저도 약해져요. 그리고… 그래서 그분을 미워하지 못해요."
+            },
+            {
+              "speaker": "aria",
+              "text": "(작게) …스승님께 정령이 있었다는 건 몰랐어요."
+            },
+            {
+              "speaker": "clara",
+              "text": "슈베르트의 〈음악에게〉. 음악에게 고맙다고 부르는 노래예요. 제가 태어난 마음 그 자체죠. 천천히, 노래하듯이 쳐 줘요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "clara",
+              "text": "고마워요. 이 곡을 당신 손으로 들으니… 조금 힘이 나요."
+            },
+            {
+              "speaker": "leo",
+              "text": "그럼 계속 쳐 줄게. 몇 곡이든."
+            },
+            {
+              "speaker": "aria",
+              "text": "저도요. …아, 아니, 정령이 쓰러지면 도서관이 곤란하니까요."
+            },
+            {
+              "speaker": "clara",
+              "text": "둘 다 고마워요. 이유는 안 물을게요."
+            }
+          ]
+        },
+        {
+          "id": "a3e6",
+          "title": "불협화음의 그림자",
+          "composer": "무소륵스키",
+          "songTitle": "민둥산의 하룻밤",
+          "song": "a3e6_mussorgsky_bald_mountain.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "홀의 모든 소리가 한순간에 사라진다. 흰 가면, 검은 연미복, 소리 없는 지휘봉."
+            },
+            {
+              "speaker": "silentio",
+              "text": "네가 깨운 곡들은 이제 다시 상처 입을 것이다. 나는 이 곡들을 지키려는 것뿐이다."
+            },
+            {
+              "speaker": "clara",
+              "text": "스승님… 지키는 게 아니라 가두는 거예요."
+            },
+            {
+              "speaker": "silentio",
+              "text": "클라라. 너는 내가 버린 마음이다. 입 다물어라."
+            },
+            {
+              "speaker": "narrator",
+              "text": "지휘봉이 한 번 휘둘러진다. 서가를 침식하던 노이즈가 홀로 들이치고, 클라라가 쓰러진다."
+            },
+            {
+              "speaker": "aria",
+              "text": "(건반 앞에 서며) …레오, 왼쪽을 맡을게요. 이건 스승님이 잘못한 거예요."
+            },
+            {
+              "speaker": "leo",
+              "text": "민둥산의 하룻밤? 길고 시끄러운 곡이네. 좋아, 끝까지 가 보자."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "새벽 종소리와 함께 노이즈가 걷힌다."
+            },
+            {
+              "speaker": "leo",
+              "text": "너 방금 내 편 들었어."
+            },
+            {
+              "speaker": "aria",
+              "text": "그림자 편을 든 게 아닐 뿐이에요."
+            },
+            {
+              "speaker": "silentio",
+              "text": "…아리아. 네 손이 떨리는구나."
+            },
+            {
+              "speaker": "aria",
+              "text": "떨리는 게 아니라, 연주한 거예요. 스승님."
+            },
+            {
+              "speaker": "silentio",
+              "text": "그렇다면 보여 봐라. 운명 앞에서도 그 잡음이 버티는지."
+            }
+          ]
+        },
+        {
+          "id": "a3boss",
+          "title": "운명을 두드리다",
+          "composer": "베토벤",
+          "songTitle": "교향곡 5번 '운명' 1악장",
+          "song": "act3_boss_beethoven_5th.m4a",
+          "isBoss": true,
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "쓰러진 클라라 곁에서, 레오가 무대 중앙의 피아노 앞에 앉는다. 콩쿠르 날과 같은 자리다."
+            },
+            {
+              "speaker": "leo",
+              "text": "이 곡을 치려니… 그날의 압박감이 생각나."
+            },
+            {
+              "speaker": "clara",
+              "text": "(쓰러진 채) 베토벤도 청력을 잃는 절망 속에서 이 곡을 완성했어요. 당신의 운명을 직접 두드려 깨부수세요!"
+            },
+            {
+              "speaker": "silentio",
+              "text": "빠-빠-빠-밤. 운명이 문을 두드리는 소리다. 열어 보아라, 잡음."
+            },
+            {
+              "speaker": "leo",
+              "text": "…나도 도망쳤었어. 콩쿠르에서. 근데 지금은 안 도망가."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "silentio",
+              "text": "…베토벤은 들리지 않아도 썼다. 나는 들리지 않게 되자 멈췄다. 그 차이를… 네가 보여주는군."
+            },
+            {
+              "speaker": "narrator",
+              "text": "실렌티오가 물러난다. 무대 위에 소리 없는 지휘봉의 잔상만 남는다."
+            },
+            {
+              "speaker": "aria",
+              "text": "스승님이 물러서는 건 처음 봐요."
+            },
+            {
+              "speaker": "narrator",
+              "text": "클라라가 작은 빛으로 줄어든다. 손바닥만 한 빛 하나."
+            },
+            {
+              "speaker": "leo",
+              "text": "클라라! 야, 대답해."
+            },
+            {
+              "speaker": "clara",
+              "text": "(아주 작게) …여기 있어요. 조금… 작아졌을 뿐이에요."
+            },
+            {
+              "speaker": "aria",
+              "text": "정령을 되살리려면 도서관의 심장, 종탑의 종을 울려야 해요. …제가 안내할게요."
+            }
+          ]
+        }
+      ],
+      "open": [
+        {
+          "speaker": "narrator",
+          "text": "광장 너머 대연주홀. 천장의 스테인드글라스 너머로 먹구름이 몰려온다."
+        },
+        {
+          "speaker": "clara",
+          "text": "세 번째 서가, 대연주홀이에요. 교향곡과 소나타, 도서관에서 가장 격한 곡들이 잠든 곳."
+        },
+        {
+          "speaker": "leo",
+          "text": "연주홀… 무대가 있는 데구나."
+        },
+        {
+          "speaker": "clara",
+          "text": "레오? 표정이 안 좋아요."
+        },
+        {
+          "speaker": "leo",
+          "text": "아무것도 아냐. 가자."
+        },
+        {
+          "speaker": "narrator",
+          "text": "클라라의 지휘봉 빛이 한 번, 짧게 깜박였다."
+        }
+      ],
+      "fail": [
+        {
+          "speaker": "clara",
+          "text": "폭풍 속에서는 누구나 휘청거려요. 다시 일어서면 돼요."
+        },
+        {
+          "speaker": "leo",
+          "text": "…괜찮아. 이번엔 안 도망가."
+        },
+        {
+          "speaker": "aria",
+          "text": "방금 그 부분, 오른손이 앞서갔어요. 반 박자만 기다려요."
         }
       ]
     },
     {
       "id": "act4",
       "act": 4,
-      "title": "Act 4: 거장의 벽 (The Virtuoso's Gate)",
+      "title": "Act 4: 거장의 벽",
       "subtitle": "경악할 스피드와 초절기교",
-      "bg": "assets/story/bg_library.jpg",
-      "concept": "고난도 아르페지오, 트릴, 그리고 인간의 한계를 시험하는 BPM",
-      "songs": [
+      "bg": "assets/story/bg_tower.jpg",
+      "concept": "얼어붙은 종탑. 고난도 기교곡과 아리아의 배신.",
+      "fx": "ice",
+      "bgm": "act4",
+      "episodes": [
         {
-          "id": "builtin:act4_sub1_vivaldi_winter.ogg",
-          "title": "사계 중 '겨울' 1악장",
-          "composer": "안토니오 비발디 (A. Vivaldi)",
-          "difficulty": "Expert",
-          "trivia": "혹독한 겨울바람과 추위에 얼어붙어 떨고 있는 사람들의 묘사를 바이올린의 쉴 새 없는 연타로 표현한 곡입니다.",
-          "introDialogue": [{ "speaker": "clara", "text": "얼어붙을 것 같은 추위 속에서 미친 듯이 떨리는 바이올린 트릴! 손가락이 굳어선 안 돼요!" }]
-        },
-        {
-          "id": "builtin:act5_sub1_liszt_campanella.ogg",
-          "title": "라 캄파넬라 (La Campanella)",
-          "composer": "프란츠 리스트 (F. Liszt)",
-          "difficulty": "Expert",
-          "trivia": "파가니니의 곡을 편곡한 곡으로, 멀리서 들려오는 종소리를 묘사하기 위해 건반 끝에서 끝을 도약하는 초절기교 연습곡입니다.",
-          "introDialogue": [{ "speaker": "clara", "text": "도약의 연속! 화면을 좌우로 크게 가로지르는 노트들을 모두 캐치할 수 있나요?" }]
-        },
-        {
-          "id": "builtin:flight_of_the_bumblebee.mp3",
-          "title": "왕벌의 비행 (Flight of the Bumblebee)",
-          "composer": "니콜라이 림스키-코르사코프",
-          "difficulty": "Virtuoso (Act 4 Final Boss)",
-          "isBoss": true,
-          "trivia": "전설적인 초고속 반음계 스트림. 이 곡을 정복하는 자만이 진정한 템포리아의 마에스트로로 불릴 자격이 있습니다.",
-          "introDialogue": [
-            { "speaker": "clara", "text": "템포리아의 수호수, '황금 벌 떼(The Gilded Swarm)'가 분노했어요! 시야가 따라가지 못할 템포입니다!" },
-            { "speaker": "leo", "text": "BPM 200 이상에 16비트 폭타… 하지만 손가락이 이미 리듬을 기억하고 있어. 가자!" }
+          "id": "a4e4",
+          "title": "아리아의 발 구르기",
+          "composer": "브람스",
+          "songTitle": "왈츠 Op.39-15",
+          "song": "a4e4_brahms_waltz_op39_15.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "종탑 입구. 얼어붙은 오르골 하나가 느릿하게 태엽을 푼다."
+            },
+            {
+              "speaker": "clara",
+              "text": "(작게) 브람스의 왈츠예요! 광장의 헝가리 멜로디 기억나요? 브람스도 그런 곡을 좋아했대요. 이번엔 3박자!"
+            },
+            {
+              "speaker": "aria",
+              "text": "짧고 쉬운 곡이에요. 몸 풀기로 딱이죠."
+            },
+            {
+              "speaker": "narrator",
+              "text": "아리아가 또 발을 구르고 있다."
+            },
+            {
+              "speaker": "leo",
+              "text": "너 지금—"
+            },
+            {
+              "speaker": "aria",
+              "text": "안 그랬어."
+            }
           ],
-          "clearDialogue": [
-            { "speaker": "clara", "text": "완벽해요! 당신이 마침내 클래식을 완벽히 지배한 마에스트로가 되었어요!" },
-            { "speaker": "leo", "text": "클래식은 박제된 음악이 아니라, 내 심장을 뛰게 하는 가장 완벽한 비트였어." }
+          "clear": [
+            {
+              "speaker": "clara",
+              "text": "(작게) 그랬어요."
+            },
+            {
+              "speaker": "aria",
+              "text": "…둘 다 조용히 해."
+            },
+            {
+              "speaker": "leo",
+              "text": "방금 반말했다?"
+            },
+            {
+              "speaker": "aria",
+              "text": "(얼굴을 돌리며) 추워서 말이 짧아진 거예요."
+            }
           ]
+        },
+        {
+          "id": "a4e3",
+          "title": "위로",
+          "composer": "리스트",
+          "songTitle": "위안 3번",
+          "song": "a4e3_liszt_consolation_3.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "첫 번째 계단참. 두 사람이 벽에 기대 숨을 고른다."
+            },
+            {
+              "speaker": "leo",
+              "text": "너는 언제 마지막으로 재밌었어? 피아노 치면서."
+            },
+            {
+              "speaker": "aria",
+              "text": "…기억 안 나요. 아뇨. 열 살 때. 종소리가 예뻐서 시작했어요."
+            },
+            {
+              "speaker": "leo",
+              "text": "종소리?"
+            },
+            {
+              "speaker": "aria",
+              "text": "이 종탑의 종이요. 스승님을 만나기 전에, 밖에서 들었어요."
+            },
+            {
+              "speaker": "clara",
+              "text": "(작게) 이 곡 제목이 '위로'예요. 천천히, 롱노트를 오래."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "아리아가 처음으로 웃었다. 아주 잠깐."
+            },
+            {
+              "speaker": "leo",
+              "text": "방금—"
+            },
+            {
+              "speaker": "aria",
+              "text": "봤으면 잊어요."
+            },
+            {
+              "speaker": "clara",
+              "text": "(작게) 저는 기록했어요."
+            }
+          ]
+        },
+        {
+          "id": "a4e5",
+          "title": "검은 건반",
+          "composer": "쇼팽",
+          "songTitle": "연습곡 Op.10-5 〈흑건〉",
+          "song": "a4e5_chopin_etude_op10_5.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "두 번째 계단참. 벽에 박힌 거대한 건반이 얼어붙어, 검은 건반만 남았다."
+            },
+            {
+              "speaker": "aria",
+              "text": "쇼팽의 〈흑건〉. 오른손이 검은 건반만 치는 곡이에요. 고음 스트림, 빠르게."
+            },
+            {
+              "speaker": "leo",
+              "text": "흰 건반 없이 곡이 된다고?"
+            },
+            {
+              "speaker": "clara",
+              "text": "(작게) 된다는 걸 쇼팽이 증명했죠. 노트가 연달아 쏟아지니까 손목 힘을 빼요!"
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "leo",
+              "text": "검은 건반만으로도 곡이 되네."
+            },
+            {
+              "speaker": "aria",
+              "text": "제약이 있어야 자유로워지기도 해요."
+            },
+            {
+              "speaker": "leo",
+              "text": "그거 너 얘기야?"
+            },
+            {
+              "speaker": "aria",
+              "text": "…계단이나 올라요."
+            }
+          ]
+        },
+        {
+          "id": "a4e1",
+          "title": "얼어붙은 계단",
+          "composer": "비발디",
+          "songTitle": "사계 〈겨울〉 1악장",
+          "song": "act4_sub1_vivaldi_winter.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "종탑의 중간. 계단 전체가 통째로 얼어 있다. 발을 디딜 때마다 얼음이 운다."
+            },
+            {
+              "speaker": "aria",
+              "text": "비발디 〈겨울〉. 얼어붙을 것 같은 추위 속에서 미친 듯이 떨리는 바이올린 트릴. 손가락이 굳으면 끝이에요."
+            },
+            {
+              "speaker": "clara",
+              "text": "(작은 목소리) 제 대사 뺏지 마요…"
+            },
+            {
+              "speaker": "leo",
+              "text": "넌 주머니에서 쉬어. 이번엔 우리가 할게."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "얼음이 녹아내리며 계단이 드러난다."
+            },
+            {
+              "speaker": "aria",
+              "text": "따뜻하네요. 겨울 곡인데."
+            },
+            {
+              "speaker": "leo",
+              "text": "네가 옆에 있어서겠지."
+            },
+            {
+              "speaker": "aria",
+              "text": "…그런 말은 악보에 없어요."
+            },
+            {
+              "speaker": "clara",
+              "text": "(작게) 악보에 없는 게 제일 좋은 부분이에요."
+            }
+          ]
+        },
+        {
+          "id": "a4e6",
+          "title": "한숨",
+          "composer": "쇼팽",
+          "songTitle": "연습곡 Op.25-1 〈에올리언 하프〉",
+          "song": "a4e6_chopin_etude_op25_1.m4a",
+          "intro": [
+            {
+              "speaker": "silentio",
+              "text": "(종탑 전체에 울리는 목소리) 아리아. 마지막 기회다. 저 잡음을 침묵시켜라."
+            },
+            {
+              "speaker": "narrator",
+              "text": "아리아가 건반 앞에서 멈춘다. 긴 한숨."
+            },
+            {
+              "speaker": "aria",
+              "text": "…쇼팽의 〈에올리언 하프〉. 바람이 하프를 타는 것 같은 아르페지오예요."
+            },
+            {
+              "speaker": "aria",
+              "text": "저 대신 쳐 줘요. 지금은… 못 치겠어요."
+            },
+            {
+              "speaker": "leo",
+              "text": "알았어. 옆에서 듣기만 해."
+            },
+            {
+              "speaker": "clara",
+              "text": "(작게) 파도처럼 오르내리는 노트예요. 한 음 한 음이 아니라 물결을 타요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "aria",
+              "text": "고마워요. …결정했어요."
+            },
+            {
+              "speaker": "leo",
+              "text": "뭘?"
+            },
+            {
+              "speaker": "aria",
+              "text": "꼭대기에 가면 말할게요."
+            }
+          ]
+        },
+        {
+          "id": "a4e2",
+          "title": "회전하는 톱니",
+          "composer": "멘델스존",
+          "songTitle": "스케르초 e단조 Op.16-2",
+          "song": "a4e2_mendelssohn_scherzo_op16_2.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "종탑 꼭대기 바로 아래. 거대한 톱니바퀴들이 삐걱이며 돌기 시작한다."
+            },
+            {
+              "speaker": "clara",
+              "text": "(작게) 종을 움직이는 톱니예요! 박자를 놓치면 톱니에 끼여요!"
+            },
+            {
+              "speaker": "aria",
+              "text": "멘델스존의 스케르초. 멈추지 않고 달리는 곡이에요. 한 번 타면 끝까지."
+            },
+            {
+              "speaker": "leo",
+              "text": "멈추지 않는 거면 자신 있지. 비트는 원래 안 멈추거든."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "마지막 톱니가 맞물리고, 종탑 꼭대기로 향하는 문이 열린다."
+            },
+            {
+              "speaker": "leo",
+              "text": "톱니랑 같이 돌았더니 어지러워."
+            },
+            {
+              "speaker": "aria",
+              "text": "그래도 한 번도 안 끼었어요. …잘했어요."
+            },
+            {
+              "speaker": "clara",
+              "text": "(작게) 방금 칭찬했어요!"
+            },
+            {
+              "speaker": "aria",
+              "text": "안 했어요."
+            }
+          ]
+        },
+        {
+          "id": "a4e7",
+          "title": "혁명",
+          "composer": "쇼팽",
+          "songTitle": "연습곡 Op.10-12 〈혁명〉",
+          "song": "a4e7_chopin_etude_op10_12.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "종탑 꼭대기. 거대한 종 앞에 실렌티오가 서 있다. 가면 너머 표정은 보이지 않는다."
+            },
+            {
+              "speaker": "silentio",
+              "text": "네가 가장 잘 치는 곡으로 끝내라, 아리아. 저 잡음을."
+            },
+            {
+              "speaker": "narrator",
+              "text": "긴 침묵. 아리아가 건반 앞에 선다."
+            },
+            {
+              "speaker": "aria",
+              "text": "스승님. 저는 열 살 때 종소리가 예뻐서 피아노를 시작했어요. 완벽하려고 시작한 게 아니에요."
+            },
+            {
+              "speaker": "aria",
+              "text": "저는 이 사람과 칩니다."
+            },
+            {
+              "speaker": "leo",
+              "text": "…쇼팽의 〈혁명〉. 왼손 폭풍이야. 같이 가자."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "silentio",
+              "text": "…배신인가."
+            },
+            {
+              "speaker": "aria",
+              "text": "아뇨. 처음으로 제 연주를 하는 거예요."
+            },
+            {
+              "speaker": "silentio",
+              "text": "그렇다면 그 종을 울려 보아라. 울린다면."
+            }
+          ]
+        },
+        {
+          "id": "a4boss",
+          "title": "종을 울려라",
+          "composer": "리스트",
+          "songTitle": "라 캄파넬라",
+          "song": "act4_sub2_liszt_campanella.m4a",
+          "isBoss": true,
+          "intro": [
+            {
+              "speaker": "aria",
+              "text": "라 캄파넬라. '작은 종'이라는 뜻이에요. 제 곡이에요."
+            },
+            {
+              "speaker": "aria",
+              "text": "도약의 연속. 멀리 떨어진 노트를 한 번에 잡아야 해요. 저도 같이 갈게요."
+            },
+            {
+              "speaker": "narrator",
+              "text": "실렌티오의 그림자가 건반을 침식한다. 종이 얼어붙은 채 꿈쩍도 하지 않는다."
+            },
+            {
+              "speaker": "clara",
+              "text": "(주머니 속에서, 빛이 조금 커지며) 종이… 울리려고 해요!"
+            },
+            {
+              "speaker": "leo",
+              "text": "그럼 울려야지."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "종이 울린다. 한 번, 두 번, 세 번. 빛이 터지고 클라라가 원래 모습으로 돌아온다."
+            },
+            {
+              "speaker": "clara",
+              "text": "돌아왔어요! …그리고 둘이 뭔가 달라졌네요?"
+            },
+            {
+              "speaker": "leo",
+              "text": "아무것도."
+            },
+            {
+              "speaker": "aria",
+              "text": "아무것도."
+            },
+            {
+              "speaker": "clara",
+              "text": "동시에 대답하는 게 제일 수상해요."
+            },
+            {
+              "speaker": "silentio",
+              "text": "종을 울렸다고 끝난 게 아니다. 황금 벌 떼를 풀겠다. 도서관째 침묵시켜 주마."
+            },
+            {
+              "speaker": "aria",
+              "text": "…대성당이에요. 스승님의 성소."
+            }
+          ]
+        }
+      ],
+      "open": [
+        {
+          "speaker": "narrator",
+          "text": "도서관 가장 높은 곳, 얼어붙은 종탑. 계단 난간마다 고드름이 매달려 있다."
+        },
+        {
+          "speaker": "narrator",
+          "text": "레오는 작아진 빛(클라라)을 가슴 주머니에 넣고, 아리아와 둘이 계단 앞에 선다."
+        },
+        {
+          "speaker": "aria",
+          "text": "종탑의 곡들은 도서관에서 제일 어려워요. 연습곡, 초절기교… 거장들이 자기 손을 시험하던 곡들이죠."
+        },
+        {
+          "speaker": "leo",
+          "text": "거장의 벽이라는 거네."
+        },
+        {
+          "speaker": "clara",
+          "text": "(주머니 속에서 작게) 둘이 손잡고 가는 거 다 보여요."
+        },
+        {
+          "speaker": "aria",
+          "text": "안 잡았어요."
+        },
+        {
+          "speaker": "leo",
+          "text": "안 잡았어."
+        }
+      ],
+      "fail": [
+        {
+          "speaker": "aria",
+          "text": "손가락이 굳었어요. 잠깐 녹이고 다시 가요."
+        },
+        {
+          "speaker": "clara",
+          "text": "(작게) 벽은 한 번에 넘는 게 아니에요. 한 칸씩."
+        },
+        {
+          "speaker": "leo",
+          "text": "한 번 더. 이번엔 넘는다."
+        }
+      ]
+    },
+    {
+      "id": "act5",
+      "act": 5,
+      "title": "Act 5: 침묵의 대성당",
+      "subtitle": "결전, 그리고 듀엣",
+      "bg": "assets/story/bg_cathedral.jpg",
+      "concept": "실렌티오의 성소. 오르간과 초절기교, 두 사람의 듀엣으로 맞는 결전.",
+      "fx": "swarm",
+      "bgm": "act5",
+      "episodes": [
+        {
+          "id": "a5e1",
+          "title": "성당의 문",
+          "composer": "J.S. 바흐",
+          "songTitle": "전주곡과 푸가 e단조 '대성당' BWV 533",
+          "song": "a5e1_bach_bwv533.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "대성당의 문. 문고리 대신 오르간 건반이 박혀 있다."
+            },
+            {
+              "speaker": "aria",
+              "text": "바흐의 전주곡과 푸가 e단조. 사람들은 '대성당'이라고 불러요. 전주곡 다음엔 푸가, 여러 성부가 서로를 쫓아가요."
+            },
+            {
+              "speaker": "clara",
+              "text": "느린 곡이지만 한 음 한 음이 무거워요. 성부가 겹치는 곳에서 놓치지 마요."
+            },
+            {
+              "speaker": "leo",
+              "text": "문 한번 여는 데 푸가까지 쳐야 돼?"
+            },
+            {
+              "speaker": "aria",
+              "text": "스승님 성격이에요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "문이 무겁게 열린다. 안쪽에서 낮은 윙윙거림이 흘러나온다."
+            },
+            {
+              "speaker": "clara",
+              "text": "문이 열렸어요. …벌 떼 소리예요."
+            }
+          ]
+        },
+        {
+          "id": "a5e7",
+          "title": "여섯 개의 변주",
+          "composer": "베토벤",
+          "songTitle": "6개의 변주곡 Op.76",
+          "song": "a5e7_beethoven_variations_op76.m4a",
+          "intro": [
+            {
+              "speaker": "silentio",
+              "text": "(오르간 위에서) 여기까지 왔나. 그렇다면 시험을 치러라."
+            },
+            {
+              "speaker": "silentio",
+              "text": "베토벤의 여섯 개의 변주. 하나의 주제가 여섯 번 모습을 바꾼다. 하나라도 완벽하지 않으면 벌 떼가 삼킨다."
+            },
+            {
+              "speaker": "leo",
+              "text": "실수도 연주의 일부야. 당신이 제일 무서워한 거."
+            },
+            {
+              "speaker": "aria",
+              "text": "변주마다 성격이 달라요. 주제를 기억해 두면 어디서 바뀌는지 들려요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "silentio",
+              "text": "…왜 실수를 하고도 무너지지 않지."
+            },
+            {
+              "speaker": "aria",
+              "text": "무너지지 않는 법을, 이 사람한테 배웠어요."
+            },
+            {
+              "speaker": "silentio",
+              "text": "배운 것이 아니라 물든 것이다."
+            },
+            {
+              "speaker": "clara",
+              "text": "스승님. 물드는 게 음악이에요."
+            }
+          ]
+        },
+        {
+          "id": "a5e3",
+          "title": "산왕의 무도",
+          "composer": "그리그",
+          "songTitle": "페르 귄트 〈산왕의 궁전에서〉",
+          "song": "a5e3_grieg_mountain_king.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "자정. 성당 지하에서 트롤과 해골들이 올라와 실렌티오의 지휘에 맞춰 춤추기 시작한다."
+            },
+            {
+              "speaker": "silentio",
+              "text": "점점 빨라진다. 끝까지 따라올 수 있겠나."
+            },
+            {
+              "speaker": "aria",
+              "text": "그리그의 〈산왕의 궁전에서〉. 같은 선율이 계속 빨라지는 곡이에요. 행진은 광장에서 배웠잖아요, 레오."
+            },
+            {
+              "speaker": "leo",
+              "text": "광장 트롤이랑 친척이야?"
+            },
+            {
+              "speaker": "clara",
+              "text": "먼 친척이요. 후반에 템포가 확 올라가니까 조심!"
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "leo",
+              "text": "해골이랑 트롤이랑 행진이라니."
+            },
+            {
+              "speaker": "clara",
+              "text": "새벽 닭이 울었어요. 무도는 끝이에요."
+            },
+            {
+              "speaker": "narrator",
+              "text": "트롤들이 지하로 돌아가며, 한 녀석이 레오에게 엄지를 들어 보인다."
+            }
+          ]
+        },
+        {
+          "id": "a5e5",
+          "title": "벌 떼의 전조",
+          "composer": "쇼팽",
+          "songTitle": "연습곡 Op.25-2 〈벌〉",
+          "song": "a5e5_chopin_etude_op25_2.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "벌 떼의 전조. 성당 유리창이 웅웅거리며 떨린다."
+            },
+            {
+              "speaker": "clara",
+              "text": "쇼팽의 연습곡 〈벌〉. 쉼 없는 셋잇단 오른손! 아리아 씨, 여긴 당신 전문이죠?"
+            },
+            {
+              "speaker": "aria",
+              "text": "…레오, 왼손은 맡길게. 나는 오른손."
+            },
+            {
+              "speaker": "leo",
+              "text": "지금 반말했지."
+            },
+            {
+              "speaker": "aria",
+              "text": "…집중해."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "clara",
+              "text": "둘이 한 곡을 나눠 쳤어요. 이게 되네요?"
+            },
+            {
+              "speaker": "leo",
+              "text": "아까 반말한 거 다시 한 번만."
+            },
+            {
+              "speaker": "aria",
+              "text": "싫어."
+            },
+            {
+              "speaker": "leo",
+              "text": "했다."
+            }
+          ]
+        },
+        {
+          "id": "a5e6",
+          "title": "네 손을 위한 환상곡",
+          "composer": "모차르트",
+          "songTitle": "환상곡 f단조 K.594 (네 손을 위한)",
+          "song": "a5e6_mozart_fantasia_k594_duet.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "결전 전야. 성당 한쪽의 낡은 피아노. 두 사람이 한 의자에 나란히 앉는다."
+            },
+            {
+              "speaker": "aria",
+              "text": "광장에서 말했죠. 네 손을 위한 곡은 혼자서는 완성이 안 된다고."
+            },
+            {
+              "speaker": "leo",
+              "text": "그래서 나머지 두 손, 네가 해주는 거야?"
+            },
+            {
+              "speaker": "aria",
+              "text": "…이번엔 농담 아니야."
+            },
+            {
+              "speaker": "clara",
+              "text": "(자리를 뜨며) 저는 잠깐… 서가 정리 좀."
+            },
+            {
+              "speaker": "aria",
+              "text": "모차르트의 환상곡 f단조. 원래는 자동 오르간을 위한 곡이었어요. 길지만 서두를 필요 없어요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "마지막 화음에서 두 사람의 손이 같은 건반에 놓였다. 아무도 먼저 손을 떼지 않았다."
+            },
+            {
+              "speaker": "leo",
+              "text": "…내일 이기면."
+            },
+            {
+              "speaker": "aria",
+              "text": "이기면?"
+            },
+            {
+              "speaker": "leo",
+              "text": "한 곡 더 치자. 둘이."
+            },
+            {
+              "speaker": "aria",
+              "text": "…응."
+            }
+          ]
+        },
+        {
+          "id": "a5e4",
+          "title": "마왕",
+          "composer": "슈베르트",
+          "songTitle": "〈마왕〉 (리스트 편곡)",
+          "song": "a5e4_schubert_erlkonig.m4a",
+          "intro": [
+            {
+              "speaker": "silentio",
+              "text": "…들려주지. 내가 청력을 잃던 밤을."
+            },
+            {
+              "speaker": "narrator",
+              "text": "쉼 없는 셋잇단. 달리는 말. 아버지는 아이를 잃고, 사서는 음악을 잃었다."
+            },
+            {
+              "speaker": "silentio",
+              "text": "내 안에서 곡들이 하나씩 죽어가는 소리를 들었다. 그래서 가둔 것이다. 더는 죽지 않도록."
+            },
+            {
+              "speaker": "clara",
+              "text": "슈베르트의 〈마왕〉… 스승님이 제일 좋아하던 가곡이에요. 말발굽 같은 반복 노트가 끝까지 이어져요. 버텨요!"
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "clara",
+              "text": "스승님… 가둔 곡은 죽지 않는 게 아니라, 살지도 못해요."
+            },
+            {
+              "speaker": "silentio",
+              "text": "……."
+            },
+            {
+              "speaker": "aria",
+              "text": "스승님이 대답을 못 하시는 건 처음 봐요."
+            }
+          ]
+        },
+        {
+          "id": "a5e2",
+          "title": "내려오는 소리",
+          "composer": "J.S. 바흐",
+          "songTitle": "코랄 전주곡 BWV 650 〈하늘에서 내려오시는가〉",
+          "song": "a5e2_bach_bwv650.m4a",
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "대성당 천장에서 빛이 내려온다. 레오가 깨운 곡들이 서가를 떠나 하나씩 성당으로 모여든다."
+            },
+            {
+              "speaker": "clara",
+              "text": "바흐의 코랄 전주곡 〈하늘에서 내려오시는가〉. 당신이 여기까지 깨워 온 곡들이 대답하고 있어요."
+            },
+            {
+              "speaker": "leo",
+              "text": "정원의 나비, 광장의 병정, 연주홀의 샹들리에까지…"
+            },
+            {
+              "speaker": "aria",
+              "text": "끊임없이 흐르는 오른손 위로 코랄 선율이 내려와요. 빠르고 길어요. 벌 떼 전의 마지막 연습이라고 생각해요."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "leo",
+              "text": "…다 따라왔네. 정원의 나비까지."
+            },
+            {
+              "speaker": "clara",
+              "text": "모두 당신 편이에요, 레오. 그리고 이제는 아리아 씨 편이기도 하고요."
+            },
+            {
+              "speaker": "narrator",
+              "text": "성당의 모든 스테인드글라스가 황금빛으로 물든다. 벌 떼가 온다."
+            }
+          ]
+        },
+        {
+          "id": "a5boss",
+          "title": "황금 벌 떼",
+          "composer": "림스키-코르사코프",
+          "songTitle": "왕벌의 비행",
+          "song": "act4_boss_bumblebee.m4a",
+          "isBoss": true,
+          "intro": [
+            {
+              "speaker": "narrator",
+              "text": "실렌티오가 가면을 반쯤 벗는다. 눈가에 오래된 눈물 자국."
+            },
+            {
+              "speaker": "silentio",
+              "text": "나는 이 곡들이 내 귀에서 사라지는 걸 견딜 수 없었다."
+            },
+            {
+              "speaker": "clara",
+              "text": "그래서 모두의 귀에서 뺏은 거예요?"
+            },
+            {
+              "speaker": "aria",
+              "text": "스승님. 저희가 들려드릴게요. 귀가 아니라, 여기로."
+            },
+            {
+              "speaker": "clara",
+              "text": "황금 벌 떼가 분노했어요! 시야가 따라가지 못할 템포예요!"
+            },
+            {
+              "speaker": "leo",
+              "text": "16비트 폭타… 하지만 손가락이 이미 리듬을 기억하고 있어. 가자!"
+            },
+            {
+              "speaker": "aria",
+              "text": "같이."
+            }
+          ],
+          "clear": [
+            {
+              "speaker": "narrator",
+              "text": "마지막 음과 함께 황금 벌 떼가 흩어져 금빛 가루가 되어 내려앉는다."
+            },
+            {
+              "speaker": "clara",
+              "text": "완벽해요! 당신이 마침내 클래식을 지배한 마에스트로가 되었어요!"
+            },
+            {
+              "speaker": "leo",
+              "text": "지배는 무슨. 클래식은 박제된 음악이 아니라, 내 심장을 뛰게 하는 가장 완벽한 비트였어."
+            },
+            {
+              "speaker": "narrator",
+              "text": "실렌티오가 가면을 벗고, 바닥의 진동에 손을 댄다."
+            },
+            {
+              "speaker": "silentio",
+              "text": "…들린다. 귀가 아니라도."
+            },
+            {
+              "speaker": "aria",
+              "text": "다음 곡은 뭐예요, 마에스트로?"
+            }
+          ]
+        }
+      ],
+      "open": [
+        {
+          "speaker": "narrator",
+          "text": "도서관의 가장 깊은 곳, 침묵의 대성당. 소리를 삼키는 검은 파이프오르간이 제단을 덮고 있다."
+        },
+        {
+          "speaker": "narrator",
+          "text": "스테인드글라스 너머로 황금빛 점들이 소용돌이친다. 벌 떼다."
+        },
+        {
+          "speaker": "clara",
+          "text": "여긴 스승님이 저를 만든 곳이에요. 그땐… 여기서 늘 음악이 났어요."
+        },
+        {
+          "speaker": "aria",
+          "text": "여기 곡들은 스승님이 가장 아끼던 것들이에요. 그만큼 가장 단단히 얼려 두셨죠."
+        },
+        {
+          "speaker": "leo",
+          "text": "그럼 가장 크게 깨워야겠네."
+        }
+      ],
+      "fail": [
+        {
+          "speaker": "silentio",
+          "text": "봐라. 불완전한 연주는 이렇게 무너진다."
+        },
+        {
+          "speaker": "aria",
+          "text": "무너진 게 아니라 멈춘 거예요. 다시 가요, 레오."
+        },
+        {
+          "speaker": "clara",
+          "text": "벌 떼는 기다려 주지 않지만, 우리는 기다려 줄 수 있어요."
         }
       ]
     }
-  ]
+  ],
+  "epilogue": {
+    "title": "에필로그: 되살아난 도서관",
+    "bg": "assets/story/bg_library.jpg",
+    "dialogues": [
+      {
+        "speaker": "narrator",
+        "text": "서가의 곡들이 다시 연주된다. 정원의 나비가 날고, 광장의 시계탑이 시간을 알리고, 종탑의 종이 울린다."
+      },
+      {
+        "speaker": "narrator",
+        "text": "실렌티오는 가면 없이 사서로 돌아가 악보를 정리한다. 가끔 피아노 위에 손을 얹고, 진동에 귀를 기울인다."
+      },
+      {
+        "speaker": "clara",
+        "text": "레오, 원래 세계로 돌아가는 문이 열렸어요."
+      },
+      {
+        "speaker": "leo",
+        "text": "…한 곡만 더 치고."
+      },
+      {
+        "speaker": "aria",
+        "text": "약속했잖아. 둘이 한 곡."
+      },
+      {
+        "speaker": "narrator",
+        "text": "아리아가 옆자리에 앉는다. 두 사람의 손이 같은 건반에 놓인다."
+      },
+      {
+        "speaker": "narrator",
+        "text": "— 자유 연주 모드가 열렸습니다. 도서관의 모든 곡을 어떤 난이도로든 연주할 수 있습니다."
+      }
+    ]
+  }
 }
