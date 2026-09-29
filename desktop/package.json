@@ -1,8 +1,8 @@
 {
-  "name": "maestros-beat-desktop",
+  "name": "maestros-beats-desktop",
   "version": "1.0.0",
   "private": true,
-  "description": "Maestro's Beat: Conquer Classic — Solo Story Neo-Classical Rhythm Game",
+  "description": "Maestro's Beats: Conquer Classic — story-mode classical rhythm game",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
@@ -14,9 +14,9 @@
     "electron-builder": "26.15.3"
   },
   "build": {
-    "appId": "com.maestrosbeat.app",
-    "productName": "MaestrosBeat",
-    "artifactName": "${productName}-${os}.${ext}",
+    "appId": "com.maestrosbeats.conquerclassic",
+    "productName": "Maestro's Beats",
+    "artifactName": "MaestrosBeats-${version}-${os}.${ext}",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -24,7 +24,8 @@
     "files": [
       "main.cjs",
       "server.cjs",
-      "updater.cjs",
+      "preload.cjs",
+      "build/icon.png",
       "package.json"
     ],
     "extraResources": [
@@ -44,14 +45,11 @@
       ],
       "category": "public.app-category.games",
       "icon": "build/icon.icns",
-      "identity": null,
-      "extendInfo": {
-        "NSMicrophoneUsageDescription": "사용하지 않습니다"
-      }
+      "identity": null
     },
     "dmg": {
-      "title": "Maestro's Beat",
-      "artifactName": "${productName}-mac-arm64.${ext}"
+      "title": "Maestro's Beats",
+      "artifactName": "MaestrosBeats-${version}-mac-arm64.${ext}"
     },
     "win": {
       "target": [
@@ -63,15 +61,26 @@
         }
       ],
       "icon": "build/icon.ico",
-      "artifactName": "${productName}-win-x64-setup.${ext}"
+      "artifactName": "MaestrosBeats-${version}-win-x64-setup.${ext}"
     },
     "nsis": {
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "deleteAppDataOnUninstall": true,
-      "shortcutName": "Maestro's Beat"
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "Maestro's Beats",
+      "createDesktopShortcut": true,
+      "uninstallDisplayName": "Maestro's Beats: Conquer Classic",
+      "unicode": true,
+      "language": "1042",
+      "installerLanguages": [
+        "ko_KR",
+        "en_US"
+      ],
+      "displayLanguageSelector": false
     },
-    "compression": "maximum"
-  }
+    "compression": "maximum",
+    "copyright": "© 2026 Lee Yun Chang"
+  },
+  "author": "Lee Yun Chang"
 }

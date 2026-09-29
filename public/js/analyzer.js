@@ -1,4 +1,4 @@
-// LINKBEAT audio analyzer — pure JS (no DOM). Runs in a Web Worker and in Node tests.
+// Maestro's Beats audio analyzer — pure JS (no DOM). Runs in a Web Worker and in Node tests.
 //
 // Pipeline
 //   1. STFT → log-compressed band energies (48 log-spaced bands)
@@ -618,9 +618,9 @@ export function analyze(samples, opts = {}) {
 
 // Ranked definitions of the three levels. Practice mode may override the `LEVEL_DEFAULTS` keys.
 export const LEVELS = {
-  1: { name: 'EASY', lanes: 3, nps: 1.6, minGap: 0.3, chordPct: 0, maxChord: 1, jackGap: 0.6, streamGap: 0, holdPct: 0.12, holdOverlap: false, fill: false, maxHolds: 1, slidePct: 0 },
+  1: { name: 'NORMAL', lanes: 3, nps: 1.6, minGap: 0.3, chordPct: 0, maxChord: 1, jackGap: 0.6, streamGap: 0, holdPct: 0.12, holdOverlap: false, fill: false, maxHolds: 1, slidePct: 0 },
   2: { name: 'HARD', lanes: 5, nps: 4.2, minGap: 0.125, chordPct: 0.1, maxChord: 2, jackGap: 0.24, streamGap: 0.16, holdPct: 0.1, holdOverlap: true, fill: false, maxHolds: 1, slidePct: 0.4 },
-  3: { name: 'INSANE', lanes: 7, nps: 8.0, minGap: 0.07, chordPct: 0.22, maxChord: 3, jackGap: 0.14, streamGap: 0.135, holdPct: 0.1, holdOverlap: true, fill: true, maxHolds: 2, slidePct: 0.65 },
+  3: { name: 'VIRTUOSO', lanes: 7, nps: 8.0, minGap: 0.07, chordPct: 0.22, maxChord: 3, jackGap: 0.14, streamGap: 0.135, holdPct: 0.1, holdOverlap: true, fill: true, maxHolds: 2, slidePct: 0.65 },
 };
 
 export const LEVEL_DEFAULTS = {

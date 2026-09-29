@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""LINKBEAT local server.
+"""Maestro's Beats: Conquer Classic — local development server.
 
-- Serves the web game from ./public (songs are loaded from the player's own files, in the browser)
+- Serves the web game from ./public (the desktop build uses desktop/server.cjs instead)
 - /api/scores  : per-song / per-level leaderboard, /api/ranking : overall player ranking
 
 Binds to 127.0.0.1 by default.
@@ -12,13 +12,11 @@ import json
 import mimetypes
 import os
 import re
-import shutil
 import sys
 import threading
 import time
 import urllib.parse
 import uuid
-from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -124,7 +122,7 @@ def overall_ranking(db, limit=100):
 # ------------------------------------------------------------------ HTTP
 
 class Handler(SimpleHTTPRequestHandler):
-    server_version = "LINKBEAT/1.0"
+    server_version = "MaestrosBeats/1.0"
 
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=PUBLIC, **kw)
@@ -165,54 +163,7 @@ class Handler(SimpleHTTPRequestHandler):
             with SCORES_LOCK:
                 db = load_scores()
             return self.send_json({"rows": overall_ranking(db)})
-        if u.path == "/download" or u.path == "/download/":
-            return self.serve_download_index()
-        if u.path.startswith("/download/"):
-            return self.serve_build(urllib.parse.unquote(u.path[len("/download/"):]))
         return super().do_GET()
-
-    DOWNLOAD_TYPES = {
-        ".apk": "application/vnd.android.package-archive",
-        ".dmg": "application/x-apple-diskimage",
-        ".zip": "application/zip",
-        ".exe": "application/vnd.microsoft.portable-executable",
-    }
-
-    def serve_download_index(self):
-        dist = os.path.join(ROOT, "dist")
-        files = sorted(f for f in os.listdir(dist)) if os.path.isdir(dist) else []
-        rows = "".join(
-            f'<li><a href="/download/{urllib.parse.quote(f)}">{f}</a> '
-            f'<small>{os.path.getsize(os.path.join(dist, f)) / 1048576:.0f} MB</small></li>'
-            for f in files if os.path.splitext(f)[1] in self.DOWNLOAD_TYPES
-        )
-        html = (
-            "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
-            "<title>LINKBEAT 설치 파일</title>"
-            "<style>body{font-family:-apple-system,system-ui,sans-serif;background:#07060d;color:#f3f1ff;padding:32px;line-height:1.7}"
-            "a{color:#3ef0ff}li{margin:10px 0}small{color:#9a96b8;margin-left:8px}</style>"
-            f"<h1>LINKBEAT 설치 파일</h1><ul>{rows or '<li>아직 빌드된 파일이 없습니다</li>'}</ul>"
-        ).encode()
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(html)))
-        self.end_headers()
-        self.wfile.write(html)
-
-    def serve_build(self, name):
-        ext = os.path.splitext(name)[1]
-        if "/" in name or "\\" in name or ext not in self.DOWNLOAD_TYPES:
-            return self.send_error(HTTPStatus.NOT_FOUND)
-        path = os.path.join(ROOT, "dist", name)
-        if not os.path.isfile(path):
-            return self.send_error(HTTPStatus.NOT_FOUND, "not built yet")
-        self.send_response(200)
-        self.send_header("Content-Type", self.DOWNLOAD_TYPES[ext])
-        self.send_header("Content-Disposition", f'attachment; filename="{name}"')
-        self.send_header("Content-Length", str(os.path.getsize(path)))
-        self.end_headers()
-        with open(path, "rb") as f:
-            shutil.copyfileobj(f, self.wfile)
 
     def do_POST(self):
         u = urllib.parse.urlparse(self.path)
@@ -242,7 +193,7 @@ def main():
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args()
-    print(f"LINKBEAT → http://{a.host}:{a.port}")
+    print(f"Maestro's Beats → http://{a.host}:{a.port}")
     ThreadingHTTPServer((a.host, a.port), Handler).serve_forever()
 
 

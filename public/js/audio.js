@@ -120,14 +120,9 @@ function ensureSounds() {
 }
 
 // ---------------------------------------------------------------- haptics
-// In the Android app this goes through the native vibrator (crisp, strength-controlled);
-// in a browser it falls back to the coarse Vibration API.
-let nativeHaptic = null;
-let hapticSupported = 'vibrate' in navigator;
-export function setHapticBridge(fn, supported) { nativeHaptic = fn; if (supported !== undefined) hapticSupported = supported; }
-export const hasHaptics = () => !!nativeHaptic || ('vibrate' in navigator && hapticSupported);
+// Touch devices in a browser: the coarse Vibration API.
+export const hasHaptics = () => 'vibrate' in navigator;
 export function haptic(strength = 2) {
-  if (nativeHaptic) { try { nativeHaptic(strength); } catch { /* ignore */ } return; }
   try { navigator.vibrate?.([strength >= 3 ? 16 : strength === 2 ? 10 : 6]); } catch { /* blocked */ }
 }
 

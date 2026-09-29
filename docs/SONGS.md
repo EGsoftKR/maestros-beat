@@ -17,7 +17,7 @@
 
 | `rights.type` | 예시 | 허용 라이선스 |
 |---|---|---|
-| `original` | 직접 만든 곡, 외주 제작 곡 (계약서로 권리 양도) | CC0 1.0, CC BY 4.0, All rights reserved (LINKBEAT) |
+| `original` | 직접 만든 곡, 외주 제작 곡 (계약서로 권리 양도) | CC0 1.0, CC BY 4.0, All rights reserved (Maestro's Beats) |
 | `public-domain` | 작곡과 **녹음**이 모두 퍼블릭 도메인 (예: Musopen의 PD 녹음) | Public Domain, PD Mark 1.0, CC0 1.0 |
 | `cc` | 자유 라이선스 음원 (Free Music Archive, ccMixter, 공유마당 등) | CC0 1.0, CC BY, CC BY-SA |
 | `licensed` | 권리자와 직접 계약한 곡 | `Licensed: <계약명>` |
@@ -60,7 +60,7 @@
    - `sourceUrl`: 외부 곡(`original`이 아닌 곡)은 필수입니다.
 
 4. `node test/check-songs.mjs`로 누락과 금지 라이선스를 검사합니다. 목록에 없는 파일이 폴더에 있어도 실패합니다.
-5. 빌드하면 웹·데스크톱(`extraResources`)·안드로이드(`assets/www`) 모두에 자동으로 포함됩니다.
+5. 데스크톱 빌드에는 `public/` 전체가 `extraResources`로 자동 포함됩니다.
 
 ## 4. 곡을 뺄 때
 
@@ -108,3 +108,9 @@ node tools/render-midi.mjs songs-src/midi/<곡>.mid <출력이름>
 - MIDI 출처는 라이선스가 명시된 곳만 씁니다: Mutopia(곡마다 Public Domain / CC 표기), 직접 입력한 악보. 출처 불명 MIDI 사이트와 CC BY-SA MIDI는 쓰지 않습니다.
 - 크레딧에는 조판자(Mutopia maintainer)와 사운드폰트 라이선스(MuseScore_General: MIT, FluidR3 by Frank Wen)를 표기합니다.
 - 원본 MIDI·LilyPond 소스는 `songs-src/midi/`에 보관합니다.
+
+## 하이라이트 편집본
+
+- 스토리 템포를 위해 3분이 넘는 곡은 `songs-src/highlights.json`에 적힌 구간만 남긴 `<곡>_hl.m4a`를 만들어 함께 수록합니다(`node tools/make-highlights.mjs`).
+- 편집본은 원곡 항목을 복사해 `variantOf`로 원곡을 가리키며, 권리 정보는 원곡과 같습니다. 크레딧 목록에는 원곡만 한 번 표시됩니다.
+- 악보 곡은 마디 단위로 잘라 다시 렌더하므로(`tools/cut-midi.mjs`) 채보도 남긴 음표에서 나옵니다. 녹음은 가장 조용한 지점에 맞춰 자르고 80 ms 크로스페이드로 잇습니다(`tools/cut-audio.mjs`).

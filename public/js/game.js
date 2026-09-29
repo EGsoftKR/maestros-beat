@@ -1,4 +1,4 @@
-// LINKBEAT game engine: canvas renderer, input judgement, scoring.
+// Maestro's Beats game engine: canvas renderer, input judgement, scoring.
 import { getCtx, musicOut, AudioClock, playHit, haptic } from './audio.js';
 
 export const JUDGE = {
@@ -21,7 +21,7 @@ export function gradeOf(acc, counts) {
 }
 
 export function laneColors(K) {
-  const cyan = '#3ef0ff', pink = '#ff4fa8', gold = '#ffc94d';
+  const cyan = '#8fd4ff', pink = '#ff7fa3', gold = '#ffcf6b'; // moonlight, rose, antique gold
   const c = (K - 1) / 2;
   return Array.from({ length: K }, (_, i) => {
     const d = Math.abs(i - c);
@@ -488,8 +488,8 @@ export class Game {
     const isDown = bp.k >= 0 && ((bp.k - this.downbeat) % 4 + 4) % 4 === 0;
     const bgA = (1 - this.global.bgDim) * (0.1 + 0.25 * pulse * (isDown ? 1.3 : 1));
     const rg = g.createRadialGradient(W / 2, hitY, 10, W / 2, hitY, Math.max(W, H) * 0.8);
-    rg.addColorStop(0, `rgba(139,92,255,${bgA})`);
-    rg.addColorStop(0.45, `rgba(255,79,168,${bgA * 0.35})`);
+    rg.addColorStop(0, `rgba(255,190,110,${bgA * 0.8})`);
+    rg.addColorStop(0.45, `rgba(255,127,163,${bgA * 0.3})`);
     rg.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = rg;
     g.fillRect(0, 0, W, H);
@@ -501,9 +501,9 @@ export class Game {
         const v = this.energyAt(t - i * 0.03);
         const h = (0.15 + 0.85 * v) * (H * 0.035 + pulse * H * 0.03);
         const y = hitY - i * (H * 0.045);
-        g.fillStyle = `rgba(62,240,255,${0.05 + 0.18 * v * (1 - i / bars)})`;
+        g.fillStyle = `rgba(143,212,255,${0.05 + 0.18 * v * (1 - i / bars)})`;
         g.fillRect(hwX - 16 - h * 3, y, h * 3, 3);
-        g.fillStyle = `rgba(255,79,168,${0.05 + 0.18 * v * (1 - i / bars)})`;
+        g.fillStyle = `rgba(255,127,163,${0.05 + 0.18 * v * (1 - i / bars)})`;
         g.fillRect(hwX + hwW + 16, y, h * 3, 3);
       }
     }
@@ -623,9 +623,9 @@ export class Game {
     // lane cover (sudden)
     if (cover > 0) {
       const cg = g.createLinearGradient(0, 0, 0, cover);
-      cg.addColorStop(0, 'rgba(7,6,13,1)');
-      cg.addColorStop(0.9, 'rgba(7,6,13,1)');
-      cg.addColorStop(1, 'rgba(7,6,13,0)');
+      cg.addColorStop(0, 'rgba(10,7,16,1)');
+      cg.addColorStop(0.9, 'rgba(10,7,16,1)');
+      cg.addColorStop(1, 'rgba(10,7,16,0)');
       g.fillStyle = cg;
       g.fillRect(hwX, 0, hwW, cover);
     }
@@ -633,10 +633,10 @@ export class Game {
     // ---- judgement line
     const lineGlow = 0.55 + 0.45 * pulse;
     const lg = g.createLinearGradient(hwX, 0, hwX + hwW, 0);
-    lg.addColorStop(0, `rgba(62,240,255,${lineGlow})`);
+    lg.addColorStop(0, `rgba(255,207,107,${lineGlow})`);
     lg.addColorStop(0.5, `rgba(255,255,255,${0.7 + 0.3 * pulse})`);
-    lg.addColorStop(1, `rgba(255,79,168,${lineGlow})`);
-    if (hi) { g.shadowColor = 'rgba(160,120,255,0.9)'; g.shadowBlur = 14 + 16 * pulse; }
+    lg.addColorStop(1, `rgba(255,127,163,${lineGlow})`);
+    if (hi) { g.shadowColor = 'rgba(255,200,120,0.9)'; g.shadowBlur = 14 + 16 * pulse; }
     g.fillStyle = lg;
     g.fillRect(hwX, hitY - 2, hwW, 4);
     g.shadowBlur = 0;

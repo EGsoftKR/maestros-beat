@@ -10,7 +10,7 @@ const { songs } = JSON.parse(fs.readFileSync(path.join(dir, 'catalog.json'), 'ut
 
 // rights.type → licenses it may carry
 const ALLOWED = {
-  original: /^(CC0 1\.0|CC BY 4\.0|All rights reserved \(LINKBEAT\))$/, // made by / for the project
+  original: /^(CC0 1\.0|CC BY 4\.0|All rights reserved \(Maestro's Beats\))$/, // made by / for the project
   'public-domain': /^(Public Domain|PD Mark 1\.0|CC0 1\.0)$/,           // composition AND recording
   cc: /^(CC0 1\.0|CC BY (3\.0|4\.0)|CC BY-SA (3\.0|4\.0))$/,               // NC / ND variants are not allowed
   licensed: /^Licensed: .+/,                                             // signed agreement with the rights holders

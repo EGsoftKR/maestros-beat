@@ -44,12 +44,18 @@ export function defaultSettings() {
   };
 }
 
-const SKEY = 'linkbeat.settings.v1';
+const SKEY = 'maestro.settings.v1';
+
+// Builds made before the rename stored progress under 'linkbeat.*'; read it once so testers keep their saves.
+function readKey(key, legacy) {
+  const v = localStorage.getItem(key);
+  return v !== null ? v : localStorage.getItem(legacy);
+}
 
 export function loadSettings() {
   const def = defaultSettings();
   try {
-    const raw = JSON.parse(localStorage.getItem(SKEY) || 'null');
+    const raw = JSON.parse(readKey(SKEY, 'linkbeat.settings.v1') || 'null');
     if (!raw) return def;
     const s = { ...def, ...raw, practice: { ...def.practice, ...(raw.practice || {}) }, levels: { ...def.levels },
       story: { ...def.story, ...(raw.story || {}), cleared: { ...(raw.story?.cleared || {}) } } };
@@ -67,9 +73,9 @@ export function saveSettings(s) {
 
 // ---------------------------------------------------------------- personal bests
 
-const BKEY = 'linkbeat.best.v1';
+const BKEY = 'maestro.best.v1';
 export function loadBests() {
-  try { return JSON.parse(localStorage.getItem(BKEY) || '{}'); } catch { return {}; }
+  try { return JSON.parse(readKey(BKEY, 'linkbeat.best.v1') || '{}'); } catch { return {}; }
 }
 export function saveBest(songId, level, res) {
   const all = loadBests();
@@ -87,7 +93,7 @@ function db() {
   if (!dbp) {
     dbp = new Promise((resolve) => {
       try {
-        const req = indexedDB.open('linkbeat', 1);
+        const req = indexedDB.open('maestro-library', 1);
         req.onupgradeneeded = () => { req.result.createObjectStore('songs', { keyPath: 'id' }); };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => resolve(null);

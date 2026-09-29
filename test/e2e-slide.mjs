@@ -6,7 +6,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
-const OUT = process.argv[2] || path.join(os.tmpdir(), 'linkbeat-e2e');
+const OUT = process.argv[2] || path.join(os.tmpdir(), 'maestros-beats-e2e');
 fs.mkdirSync(OUT, { recursive: true });
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9336;
@@ -80,7 +80,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
 
 // In-page bot: presses lanes exactly at note times through real KeyboardEvents.
 const BOT = `(() => {
-  const S = window.__linkbeat, g = S.game;
+  const S = window.__maestro, g = S.game;
   const notes = g.notes.slice();
   let i = 0; const holds = [];
   const perfFor = (t) => {
@@ -115,7 +115,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 900, height: 420, deviceScaleFactor: 2, mobile: true });
   await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await send('Page.navigate', { url: BASE });
-  await waitFor(`document.readyState === 'complete' && !!window.__linkbeat`);
+  await waitFor(`document.readyState === 'complete' && !!window.__maestro`);
   await sleep(800);
   await importFile('cache/test_128bpm.wav');
   await waitFor(`document.querySelector('#song').classList.contains('active')`, 40000, 'song screen');
@@ -123,49 +123,49 @@ try {
   // ---- keyboard bot through every slide of Lv.2 (practice, so nothing can fail the run)
   await ev(`(() => { document.querySelector('.mode-tab[data-mode="practice"]').click(); document.querySelector('.lv[data-level="2"]').click(); return true; })()`);
   await sleep(300);
-  const slides = await ev(`(() => { const S = __linkbeat; const ch = [...S.chartCache.values()].find(c => c.level === 2 && c.notes.some(n => n.slideTo !== undefined)); window.__ch = ch; return ch ? ch.notes.filter(n => n.slideTo !== undefined).map(n => ({ t: n.t, lane: n.lane, to: n.slideTo, d: n.d })) : []; })()`);
+  const slides = await ev(`(() => { const S = __maestro; const ch = [...S.chartCache.values()].find(c => c.level === 2 && c.notes.some(n => n.slideTo !== undefined)); window.__ch = ch; return ch ? ch.notes.filter(n => n.slideTo !== undefined).map(n => ({ t: n.t, lane: n.lane, to: n.slideTo, d: n.d })) : []; })()`);
   check('Lv.2 chart contains slide holds', slides.length > 0, `${slides.length} slides, first at ${slides[0]?.t}s lane ${slides[0]?.lane}→${slides[0]?.to}`);
   const first = slides[0];
-  const startFrac = Math.max(0, (first.t - 6) / (await ev(`__linkbeat.song.analysis.duration`)));
+  const startFrac = Math.max(0, (first.t - 6) / (await ev(`__maestro.song.analysis.duration`)));
   await ev(`(() => { const s = document.querySelector('#pStart'); s.value = ${startFrac}; s.dispatchEvent(new Event('input')); const a = document.querySelector('#pAuto'); a.checked = false; a.dispatchEvent(new Event('change')); document.querySelector('#playBtn').click(); return true; })()`);
   await sleep(600);
   await ev(`document.querySelector('#rotateSkip') && !document.querySelector('#rotateHint').hidden && document.querySelector('#rotateSkip').click(); true`);
-  await waitFor(`__linkbeat.game && __linkbeat.game.state === 'playing' && __linkbeat.game.clock.off !== null`, 15000, 'game start');
+  await waitFor(`__maestro.game && __maestro.game.state === 'playing' && __maestro.game.clock.off !== null`, 15000, 'game start');
   await ev(BOT);
   // screenshot while the slide bar is on screen
-  await waitFor(`__linkbeat.game.gameTime() > ${first.t - 0.9}`, 30000, 'slide approaching');
+  await waitFor(`__maestro.game.gameTime() > ${first.t - 0.9}`, 30000, 'slide approaching');
   await shot('s01-slide-approaching');
-  await waitFor(`__linkbeat.game.gameTime() > ${first.t + first.d - 0.55}`, 30000, 'hand-over visible');
+  await waitFor(`__maestro.game.gameTime() > ${first.t + first.d - 0.55}`, 30000, 'hand-over visible');
   await shot('s01b-handover-bar');
-  await waitFor(`__linkbeat.game.gameTime() > ${first.t + first.d + 0.15}`, 30000, 'slide passed');
+  await waitFor(`__maestro.game.gameTime() > ${first.t + first.d + 0.15}`, 30000, 'slide passed');
   await shot('s02-slide-second-half');
-  await waitFor(`__linkbeat.game.gameTime() > ${first.t + first.d * 2 + 1}`, 30000, 'slide done');
-  const kb = await ev(`(() => { const g = __linkbeat.game; const a = g.notes.find(n => n.slideTo !== undefined && Math.abs(n.t - ${first.t}) < 1e-3); const b = g.notes.find(n => n.slideFrom !== undefined && Math.abs(n.t - (a.t + a.d)) < 1e-3); return { a: [a.head, a.tail], b: [b.head, b.tail], miss: g.counts.miss }; })()`);
+  await waitFor(`__maestro.game.gameTime() > ${first.t + first.d * 2 + 1}`, 30000, 'slide done');
+  const kb = await ev(`(() => { const g = __maestro.game; const a = g.notes.find(n => n.slideTo !== undefined && Math.abs(n.t - ${first.t}) < 1e-3); const b = g.notes.find(n => n.slideFrom !== undefined && Math.abs(n.t - (a.t + a.d)) < 1e-3); return { a: [a.head, a.tail], b: [b.head, b.tail], miss: g.counts.miss }; })()`);
   check('keyboard: both halves of the slide judged PERFECT', kb.a.join() === 'perfect,perfect' && kb.b.join() === 'perfect,perfect' && kb.miss === 0, JSON.stringify(kb));
-  await ev(`__linkbeat.game.pause(); document.querySelector('#quitBtn').click(); true`);
+  await ev(`__maestro.game.pause(); document.querySelector('#quitBtn').click(); true`);
   await sleep(500);
 
   // ---- real touch: press lane A, drag the same finger to lane B at the hand-over, lift at the end
   const second = slides[1] || first;
-  const frac2 = Math.max(0, (second.t - 5) / (await ev(`__linkbeat.song.analysis.duration`)));
+  const frac2 = Math.max(0, (second.t - 5) / (await ev(`__maestro.song.analysis.duration`)));
   await ev(`(() => { const s = document.querySelector('#pStart'); s.value = ${frac2}; s.dispatchEvent(new Event('input')); document.querySelector('#playBtn').click(); return true; })()`);
   await sleep(600);
   await ev(`document.querySelector('#rotateSkip') && !document.querySelector('#rotateHint').hidden && document.querySelector('#rotateSkip').click(); true`);
-  await waitFor(`__linkbeat.game && __linkbeat.game.state === 'playing' && __linkbeat.game.clock.off !== null`, 15000, 'game start 2');
-  const geo = await ev(`(() => { const g = __linkbeat.game; const r = g.canvas.getBoundingClientRect(); return { x0: r.left + g.hwX, laneW: g.laneW, y: r.top + g.hitY + 30 }; })()`);
+  await waitFor(`__maestro.game && __maestro.game.state === 'playing' && __maestro.game.clock.off !== null`, 15000, 'game start 2');
+  const geo = await ev(`(() => { const g = __maestro.game; const r = g.canvas.getBoundingClientRect(); return { x0: r.left + g.hwX, laneW: g.laneW, y: r.top + g.hitY + 30 }; })()`);
   const X = (lane) => geo.x0 + (lane + 0.5) * geo.laneW;
-  const until = async (t) => { const left = await ev(`(${t} - __linkbeat.game.gameTime()) / __linkbeat.game.rate`); await sleep(Math.max(0, left * 1000 - 30)); };
+  const until = async (t) => { const left = await ev(`(${t} - __maestro.game.gameTime()) / __maestro.game.rate`); await sleep(Math.max(0, left * 1000 - 30)); };
   await until(second.t);
   await touch('touchStart', [{ x: X(second.lane), y: geo.y, id: 1 }]);
   await until(second.t + second.d);
   // drag in a few steps like a finger would
   for (let k = 1; k <= 4; k++) await touch('touchMove', [{ x: X(second.lane) + (X(second.to) - X(second.lane)) * k / 4, y: geo.y, id: 1 }]);
-  const d2 = await ev(`(() => { const g = __linkbeat.game; const b = g.notes.find(n => n.slideFrom !== undefined && Math.abs(n.t - ${second.t + second.d}) < 1e-3); return b.d; })()`);
+  const d2 = await ev(`(() => { const g = __maestro.game; const b = g.notes.find(n => n.slideFrom !== undefined && Math.abs(n.t - ${second.t + second.d}) < 1e-3); return b.d; })()`);
   await shot('s03-touch-slide-held');
   await until(second.t + second.d + d2);
   await touch('touchEnd', []);
   await sleep(500);
-  const tc = await ev(`(() => { const g = __linkbeat.game; const a = g.notes.find(n => n.slideTo !== undefined && Math.abs(n.t - ${second.t}) < 1e-3); const b = g.notes.find(n => n.slideFrom !== undefined && Math.abs(n.t - (a.t + a.d)) < 1e-3); return { a: [a.head, a.tail], b: [b.head, b.tail] }; })()`);
+  const tc = await ev(`(() => { const g = __maestro.game; const a = g.notes.find(n => n.slideTo !== undefined && Math.abs(n.t - ${second.t}) < 1e-3); const b = g.notes.find(n => n.slideFrom !== undefined && Math.abs(n.t - (a.t + a.d)) < 1e-3); return { a: [a.head, a.tail], b: [b.head, b.tail] }; })()`);
   const okJ = (j) => j === 'perfect' || j === 'great' || j === 'good';
   check('touch drag: first half held, second half caught by sliding the finger', okJ(tc.a[0]) && tc.a[1] === 'perfect' && okJ(tc.b[0]) && tc.b[1] === 'perfect', JSON.stringify(tc));
 

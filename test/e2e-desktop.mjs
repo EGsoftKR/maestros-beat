@@ -5,10 +5,10 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
-const OUT = process.argv[2] || path.join(os.tmpdir(), 'linkbeat-desktop');
+const OUT = process.argv[2] || path.join(os.tmpdir(), 'maestros-beats-desktop');
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = 9555;
-const APP = path.resolve('desktop/release/mac-arm64/LINKBEAT.app/Contents/MacOS/LINKBEAT');
+const APP = path.resolve('desktop/release/mac-arm64/Maestro\'s Beats.app/Contents/MacOS/Maestro\'s Beats');
 const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'lb-user-'));
 const chrome = spawn(APP, [`--remote-debugging-port=${PORT}`, '--user-data-dir=' + userData], { stdio: 'ignore' });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -65,7 +65,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
 
 // In-page bot: presses lanes exactly at note times through real KeyboardEvents.
 const BOT = `(() => {
-  const S = window.__linkbeat, g = S.game;
+  const S = window.__maestro, g = S.game;
   const notes = g.notes.slice();
   let i = 0; const holds = [];
   const perfFor = (t) => {
@@ -95,7 +95,7 @@ const BOT = `(() => {
 try {
   await connect();
   await send('Runtime.enable');
-  await waitFor(`!!window.__linkbeat`, 30000, 'app boot');
+  await waitFor(`!!window.__maestro`, 30000, 'app boot');
   const st = await ev(`(async () => (await fetch('/api/status')).json())()`);
   check('bundled server, no external process', st.desktop === true, JSON.stringify(st));
   check('served from 127.0.0.1', (await ev(`location.origin`)).startsWith('http://127.0.0.1:'), await ev(`location.origin`));
@@ -109,20 +109,20 @@ try {
   await sleep(1500);
   await shot('d02-loading');
   await waitFor(`document.querySelector('#song').classList.contains('active')`, 300000, 'song screen');
-  const an = await ev(`({ title: __linkbeat.song.title, bpm: __linkbeat.song.analysis.bpm, dur: __linkbeat.song.analysis.duration })`);
+  const an = await ev(`({ title: __maestro.song.title, bpm: __maestro.song.analysis.bpm, dur: __maestro.song.analysis.duration })`);
   check('built-in song analysed locally', an.bpm > 0, `${an.title.slice(0, 40)} — ${an.bpm} BPM (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   await sleep(500);
   await shot('d03-song');
 
   console.log('\n▶ play Lv.2 with bot');
   await ev(`document.querySelector('.lv[data-level="2"]').click(); document.querySelector('#playBtn').click(); true`);
-  await waitFor(`__linkbeat.game && __linkbeat.game.state === 'playing' && __linkbeat.game.clock.off !== null`, 20000, 'game start');
+  await waitFor(`__maestro.game && __maestro.game.state === 'playing' && __maestro.game.clock.off !== null`, 20000, 'game start');
   await ev(BOT);
   await sleep(15000);
   await shot('d04-play');
-  const r = await ev(`(() => { const g = __linkbeat.game; const e = g.errors.map(Math.abs).sort((a,b)=>a-b); return { counts: g.counts, n: e.length, p95: e[Math.floor(e.length*0.95)] || 0, score: g.score }; })()`);
+  const r = await ev(`(() => { const g = __maestro.game; const e = g.errors.map(Math.abs).sort((a,b)=>a-b); return { counts: g.counts, n: e.length, p95: e[Math.floor(e.length*0.95)] || 0, score: g.score }; })()`);
   check('judging works in the desktop app', r.counts.miss === 0 && r.n > 20, `${JSON.stringify(r.counts)} p95 ${r.p95.toFixed(2)} ms`);
-  await ev(`__linkbeat.game.pause(); true`);
+  await ev(`__maestro.game.pause(); true`);
   await sleep(400);
   await shot('d05-paused');
 

@@ -63,8 +63,11 @@ if (args.includes('--piano') || tempoBpm > 0) {
   fs.writeFileSync(srcMidi, u8);
 }
 
-// 1. score → audio
-run('fluidsynth', ['-ni', '-q', '-g', gain, '-r', '48000', '-F', raw, sf, srcMidi]);
+// 1. score → audio. FluidSynth keeps rendering until the MIDI end-of-track, which LilyPond often
+// places well after the last note, so the tail is trimmed to 2 s after the sound dies away.
+const synth = path.join(tmp, 'synth.wav');
+run('fluidsynth', ['-ni', '-q', '-g', gain, '-r', '48000', '-F', synth, sf, srcMidi]);
+run('ffmpeg', ['-v', 'error', '-y', '-i', synth, '-af', 'areverse,silenceremove=start_periods=1:start_threshold=-60dB:start_silence=2,areverse', raw]);
 const duration = Number(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', raw]));
 
 // 2. two-pass loudness normalisation → AAC

@@ -1,6 +1,6 @@
-// LINKBEAT app controller: screens, import pipeline, library, modes, results, ranking, settings.
+// Maestro's Beats app controller: screens, free play (built-in + imported songs), modes, results, ranking, settings.
 import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, generateChart } from './analyzer.js';
-import { unlockAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic } from './audio.js';
+import { unlockAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, hasHaptics, haptic } from './audio.js';
 import { Game, JUDGE, laneColors, keyLabel } from './game.js';
 import { bgm } from './bgm.js';
 import { loadSettings, saveSettings, defaultLevelSettings, loadBests, saveBest, putSong, getSong, deleteSong, listSongs } from './store.js';
@@ -10,7 +10,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const fmtScore = (n) => n.toLocaleString('en-US');
-const LEVEL_TAG = { 1: 'EASY', 2: 'HARD', 3: 'INSANE' };
+const LEVEL_TAG = { 1: 'NORMAL', 2: 'HARD', 3: 'VIRTUOSO' };
 
 const S = {
   settings: loadSettings(),
@@ -56,7 +56,6 @@ const needsLandscape = (level) => isTouch() && Math.min(window.innerWidth, windo
 
 function enterPlayMode(level) {
   if (!isTouch()) return;
-  if (NATIVE) { try { NATIVE.setOrientation(needsLandscape(level) ? 'landscape' : 'auto'); } catch { /* old app */ } return; }
   try {
     const el = document.documentElement;
     const req = el.requestFullscreen || el.webkitRequestFullscreen;
@@ -65,7 +64,6 @@ function enterPlayMode(level) {
   } catch { /* not supported */ }
 }
 function exitPlayMode() {
-  if (NATIVE) { try { NATIVE.setOrientation('auto'); } catch { /* noop */ } return; }
   try { screen.orientation?.unlock?.(); } catch { /* noop */ }
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
 }
@@ -98,22 +96,12 @@ async function sha(bytes) {
   }
 }
 
-// Inside the Android app the local server is replaced by a native bridge with the same API.
-const NATIVE = window.LinkbeatNative || null;
-
 async function api(path, body) {
-  if (NATIVE) {
-    const res = JSON.parse(NATIVE.request(body ? 'POST' : 'GET', path, body ? JSON.stringify(body) : ''));
-    if (res.status >= 400) throw new Error(res.body?.error || `HTTP ${res.status}`);
-    return res.body;
-  }
   const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
   return j;
 }
-
-if (NATIVE && NATIVE.haptic) setHapticBridge((s) => NATIVE.haptic(s));
 
 // ================================================================ server status
 
@@ -235,7 +223,7 @@ async function loadCatalog() {
 
 function renderCredits() {
   $('#creditsField').hidden = !catalog.length;
-  $('#credits').innerHTML = catalog.map(c => `<li><b>${esc(c.title)}</b> — ${esc(c.artist)}<br>
+  $('#credits').innerHTML = catalog.filter(c => !c.variantOf).map(c => `<li><b>${esc(c.title)}</b> — ${esc(c.artist)}<br>
     ${c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license)}
     ${c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">출처</a>` : ''}${c.attribution ? `<br>${esc(c.attribution)}` : ''}</li>`).join('');
 }
@@ -265,7 +253,10 @@ async function playBuiltin(file) {
 
 $('#builtinGrid').addEventListener('click', (e) => {
   const card = e.target.closest('.song-card');
-  if (card) playBuiltin(card.dataset.file);
+  if (!card) return;
+  if (card.dataset.locked) { toast(card.dataset.locked); return; }
+  const v = e.target.closest('[data-play]');
+  playBuiltin(v ? v.dataset.play : card.dataset.file);
 });
 
 // ================================================================ story mode
@@ -313,27 +304,70 @@ function leaveToSong() {
 $('#storyNextBtn').addEventListener('click', () => { if (S.storyRun) S.storyRun.resolve(S.lastResult); });
 $('#btnFree').addEventListener('click', () => { show('home'); renderLibrary(); });
 $('#homeBack').addEventListener('click', () => show('title'));
+// desktop build (Electron preload): the title screen gets a quit button
+if (window.maestroDesktop) {
+  $('#btnQuit').hidden = false;
+  $('#btnQuit').addEventListener('click', () => window.maestroDesktop.quit());
+}
 
 // ================================================================ library
 
 const isBuiltin = (s) => String(s.source || '').startsWith('builtin:');
 const bestMinis = (b = {}) => [1, 2, 3].map(l => `<span class="mini-grade ${b[l] ? 'has' : ''}">Lv.${l} ${b[l] ? b[l].grade : '—'}</span>`).join('');
 
+// Free play lists the story's songs in story order; each one unlocks once its episode is cleared
+// at any difficulty. Songs outside the story (BGM sources) are not offered here.
+let storyData = null;
+async function storySongs() {
+  if (!storyData) {
+    try { storyData = await (await fetch('data/story.json', { cache: 'no-store' })).json(); } catch { return []; }
+  }
+  const out = [];
+  for (const ch of storyData.chapters || []) {
+    for (const ep of ch.episodes || []) if (ep.song) out.push({ file: ep.song, ep, act: ch });
+  }
+  return out;
+}
+
 async function renderLibrary() {
   const all = await listSongs();
   const bests = loadBests();
   const played = new Map(all.filter(isBuiltin).map(s => [s.source.slice('builtin:'.length), s]));
-  $('#builtinSection').hidden = !catalog.length;
+  const cleared = S.settings.story?.cleared || {};
+  const entries = (await storySongs()).map(x => ({ ...x, c: catalog.find(c => c.file === x.file) })).filter(x => x.c);
+  const open = entries.filter(x => cleared[x.ep.id] && Object.keys(cleared[x.ep.id]).length);
+  $('#builtinSection').hidden = !entries.length;
+  $('#builtinCount').textContent = entries.length ? `${open.length} / ${entries.length}곡 해금 · 스토리에서 클리어한 곡이 열립니다` : '';
   const bgrid = $('#builtinGrid');
-  bgrid.innerHTML = catalog.map(c => {
+  bgrid.innerHTML = entries.map(({ c, ep, act }) => {
     const s = played.get(c.file);
+    const unlocked = open.some(x => x.ep.id === ep.id);
+    const full = c.variantOf ? catalog.find(x => x.file === c.variantOf) : null;
+    const title = full ? full.title : c.title;
+    // the card itself is a <button>, so the variant switches are spans (the parser drops nested buttons)
+    const variants = full ? `<div class="variants seg" role="group" aria-label="버전">
+        <span role="button" tabindex="0" data-play="${esc(c.file)}" class="on">하이라이트 <small>${fmtTime(c.duration)}</small></span>
+        <span role="button" tabindex="0" data-play="${esc(full.file)}">전곡 <small>${fmtTime(full.duration)}</small></span>
+      </div>` : '';
+    const where = `${act.act ? `ACT ${act.act}` : act.title} · ${ep.title}`;
+    if (!unlocked) {
+      return `<button class="song-card locked" data-file="${esc(c.file)}" data-locked="${esc(`스토리 ACT ${act.act} 「${ep.title}」 클리어 시 열립니다`)}">
+      <div class="lock-art" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h4>${esc(ep.songTitle || title)}</h4>
+      <div class="by">${esc(ep.composer || '')}</div>
+      <div class="meta"><span>${esc(where)}</span></div>
+    </button>`;
+    }
+    // the waveform exists once the song has been played; until then a note mark holds its place
+    const art = s?.peaks ? `<canvas width="520" height="88" data-bpeaks="${esc(c.file)}"></canvas>`
+      : '<div class="lock-art note-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>';
     return `<button class="song-card" data-file="${esc(c.file)}">
-      <canvas width="520" height="88" data-bpeaks="${esc(c.file)}"></canvas>
-      <h4 title="${esc(c.title)}">${esc(c.title)}</h4>
+      ${art}
+      <h4 title="${esc(title)}">${esc(title)}</h4>
       <div class="by">${esc(c.artist)}</div>
-      <div class="meta"><span>${s?.analysis?.bpm ?? c.bpm ?? '?'} BPM</span><span>${fmtTime(s?.analysis?.duration || c.duration || 0)}</span></div>
+      <div class="meta"><span>${s?.analysis?.bpm ?? c.bpm ?? '?'} BPM</span>${full ? '' : `<span>${fmtTime(s?.analysis?.duration || c.duration || 0)}</span>`}<span>${esc(where)}</span></div>
+      ${variants}
       <div class="bests">${bestMinis(s && bests[s.id])}</div>
-      <span class="lic">${esc(c.license)}</span>
     </button>`;
   }).join('');
   for (const [file, s] of played) {
@@ -344,7 +378,6 @@ async function renderLibrary() {
   const songs = all.filter(s => !isBuiltin(s));
   const grid = $('#libGrid');
   $('#libCount').textContent = songs.length ? `${songs.length}곡` : '';
-  $('#libEmpty').hidden = songs.length > 0;
   grid.innerHTML = songs.map(s => {
     const minis = bestMinis(bests[s.id]);
     return `<button class="song-card" data-id="${s.id}">
@@ -387,7 +420,7 @@ function drawPeaks(canvas, peaks, alpha = 1, startFrac = -1) {
   const W = canvas.width, H = canvas.height;
   g.clearRect(0, 0, W, H);
   const grad = g.createLinearGradient(0, 0, W, 0);
-  grad.addColorStop(0, '#3ef0ff'); grad.addColorStop(0.55, '#8b5cff'); grad.addColorStop(1, '#ff4fa8');
+  grad.addColorStop(0, '#ffe7ad'); grad.addColorStop(0.45, '#ffcf6b'); grad.addColorStop(1, '#ff7fa3');
   // aggregate to bars of ~5 device px with 2 px gaps for a clean, crisp look
   const bars = Math.max(20, Math.min(peaks.length, Math.floor(W / 7)));
   const bw = W / bars;
@@ -423,14 +456,13 @@ function sourceChip(source) {
   const src = String(source || '');
   if (src.startsWith('builtin:')) {
     const c = catalog.find(x => x.file === src.slice('builtin:'.length));
-    return `<span class="chip">기본 수록곡${c ? ' · ' + esc(c.license) : ''}</span>`;
+    return `<span class="chip">수록곡${c?.variantOf ? ' · 하이라이트' : ''}${c ? ' · ' + esc(c.license) : ''}</span>`;
   }
   return '<span class="chip">내 파일</span>';
 }
 
 function openSong(song) {
   S.song = song;
-  try { localStorage.setItem('linkbeat.lastSong', song.id); } catch { /* storage unavailable */ }
   S.startFrac = 0;
   $('#songTitle').textContent = song.title;
   const a = song.analysis;
@@ -546,11 +578,11 @@ function renderBoard(ol, rows, me, meId) {
 }
 
 function gradeColor(g) {
-  return { SSS: '#ffe27a', SS: '#7df9ff', S: '#3ef0ff', A: '#8dff9a', B: '#b8a6ff', C: '#ffb86b', D: '#ff6b83' }[g] || '#fff';
+  return { SSS: '#ffe27a', SS: '#c9ecff', S: '#8fd4ff', A: '#8dff9a', B: '#b8a6ff', C: '#ffb86b', D: '#ff6b83' }[g] || '#fff';
 }
 
 // song screen events
-$('#songBack').addEventListener('click', () => { try { localStorage.removeItem('linkbeat.lastSong'); } catch { /* ignore */ } show('home'); renderLibrary(); });
+$('#songBack').addEventListener('click', () => { show('home'); renderLibrary(); });
 $$('.mode-tab').forEach(b => b.addEventListener('click', () => { S.mode = b.dataset.mode; renderSong(); }));
 $('#levelCards').addEventListener('click', (e) => {
   const c = e.target.closest('.lv');
@@ -645,7 +677,7 @@ function waitForLandscape(level) {
   if (!needsLandscape(level) || !isPortrait()) return Promise.resolve();
   const hint = $('#rotateHint');
   $('#rotateMsg').textContent = level === 3
-    ? '7키(INSANE)는 세로 화면에서 레인이 너무 좁습니다. 가로 모드를 강력히 권장합니다.'
+    ? '7키(VIRTUOSO)는 세로 화면에서 레인이 너무 좁습니다. 가로 모드를 강력히 권장합니다.'
     : `${LEVELS[level].lanes}키 채보는 가로 화면에서 훨씬 치기 쉽습니다.`;
   $('#rotateSkip').textContent = level === 3 ? '그래도 세로로 하기' : '세로로 계속하기';
   hint.hidden = false;
@@ -810,7 +842,7 @@ function drawHistogram(res) {
     g.fillRect(i * bw + 1, H - 16 - h, bw - 2, h);
   }
   g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(W / 2 - 0.5, 0, 1, H - 16);
-  g.fillStyle = '#ff4fa8'; g.fillRect(zx(res.meanErr) - 1, 0, 2, H - 16);
+  g.fillStyle = '#ff7fa3'; g.fillRect(zx(res.meanErr) - 1, 0, 2, H - 16);
   g.fillStyle = 'rgba(255,255,255,0.45)';
   g.font = '11px "Chakra Petch", sans-serif';
   g.textAlign = 'left'; g.fillText(`-${Math.round(range)}ms`, 2, H - 3);
@@ -915,7 +947,7 @@ function renderSettings() {
     setRange('#sCover', s.laneCover, v => `${Math.round(v * 100)}%`);
     $('#sHitOn').checked = s.hitSound;
     const canBuzz = hasHaptics();
-    $('#hapticField').hidden = !(isTouch() || NATIVE);
+    $('#hapticField').hidden = !isTouch();
     $('#hapticNote').textContent = canBuzz ? '' : '이 기기는 진동을 지원하지 않습니다';
     $('#sHaptic').checked = s.haptics && canBuzz;
     $('#sHaptic').disabled = !canBuzz;
@@ -1113,23 +1145,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-async function restoreAfterRecovery() {
-  if (!new URLSearchParams(location.search).has('restored')) return;
-  history.replaceState(null, '', location.pathname);
-  let id = null;
-  try { id = localStorage.getItem('linkbeat.lastSong'); } catch { /* ignore */ }
-  const song = id && await getSong(id);
-  if (!song || job) return;
-  const my = job = { cancelled: false };
-  loadingStart(song.title);
-  try {
-    await processBytes(song.bytes, { title: song.title, source: song.source }, my);
-    toast('메모리 정리 후 화면을 복구했습니다');
-  } catch { loadingEnd(); }
-}
-
 // initial
-restoreAfterRecovery();
 $$('input[type=range]').forEach(r => r.addEventListener('input', () => fillRange(r)));
 applyVolumes();
 if ($('#title').classList.contains('active')) bgm.play('title');
@@ -1137,47 +1153,18 @@ checkServer();
 renderLibrary();
 loadCatalog();
 
-// ================================================================ Android app integration
-
-if (NATIVE && NATIVE.diagLog) {
-  $('#diagField').hidden = false;
-  $('#buildInfo').textContent = NATIVE.buildInfo();
-  const text = () => `LINKBEAT ${NATIVE.buildInfo()}\n${NATIVE.diagLog()}`;
-  $('#diagShow').addEventListener('click', () => { const t = $('#diagText'); t.hidden = !t.hidden; t.value = text(); t.scrollTop = t.scrollHeight; });
-  $('#diagCopy').addEventListener('click', () => { NATIVE.copyText(text()); toast('진단 로그를 복사했습니다'); });
-  $('#diagShare').addEventListener('click', () => NATIVE.shareText(text()));
-  document.addEventListener('visibilitychange', () => NATIVE.diagNote(`visibility=${document.visibilityState} screen=${document.querySelector('.screen.active')?.id} game=${S.game?.state || '-'}`));
-  window.addEventListener('error', (e) => NATIVE.diagNote(`JS error: ${e.message} @${(e.filename || '').split('/').pop()}:${e.lineno}`));
-  window.addEventListener('unhandledrejection', (e) => NATIVE.diagNote(`JS rejection: ${e.reason?.message || e.reason}`));
-}
-
-// Android back button: returns true when handled, false lets the app close.
-window.__lbBack = () => {
-  const openM = $$('.modal').find(m => !m.hidden);
-  if (openM) { if (openM.id !== 'loadingModal') { if (openM.id === 'calibModal') calibReset(); openM.hidden = true; listening = -1; } return true; }
-  if ($('#play').classList.contains('active')) {
-    const g = S.game;
-    if (g && g.state === 'playing') { g.pause(); return true; }
-    if (g && g.state === 'paused') { $('#quitBtn').click(); return true; }
-    return true;
-  }
-  if ($('#result').classList.contains('active')) { leaveToSong(); return true; }
-  if ($('#song').classList.contains('active')) { show('home'); renderLibrary(); return true; }
-  return false;
-};
-
 // debug handle (read-only use from devtools)
-window.__linkbeat = S;
+window.__maestro = S;
 
-window.LINKBEAT_API = {
+window.MAESTRO_API = {
   openSong,
   startGame,
   show,
   getCatalog: () => catalog
 };
 
-window.LINKBEAT_API.playBuiltin = playBuiltin;
-window.LINKBEAT_API.playStoryEpisode = playStoryEpisode;
-window.LINKBEAT_API.settings = () => S.settings;
-window.LINKBEAT_API.persist = persist;
-window.LINKBEAT_API.toast = toast;
+window.MAESTRO_API.playBuiltin = playBuiltin;
+window.MAESTRO_API.playStoryEpisode = playStoryEpisode;
+window.MAESTRO_API.settings = () => S.settings;
+window.MAESTRO_API.persist = persist;
+window.MAESTRO_API.toast = toast;

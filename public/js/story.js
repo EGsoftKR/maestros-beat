@@ -1,6 +1,6 @@
 // Story mode: title lobby (difficulty), act/episode map, visual-novel dialogue, and the play loop.
 // Progress lives in settings.story (store.js). Song loading and the game itself are app.js's job,
-// reached through window.LINKBEAT_API.
+// reached through window.MAESTRO_API.
 import { LEVELS } from './analyzer.js';
 import { bgm } from './bgm.js';
 
@@ -35,7 +35,7 @@ class StoryManager {
     this.load().then(() => this.renderTitle());
   }
 
-  get api() { return window.LINKBEAT_API; }
+  get api() { return window.MAESTRO_API; }
   get st() { return this.api.settings().story; }
   save() { this.api.persist(); }
 

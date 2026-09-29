@@ -1,11 +1,13 @@
 {
-  "name": "LINKBEAT",
-  "short_name": "LINKBEAT",
+  "name": "Maestro's Beats: Conquer Classic",
+  "short_name": "Maestro's Beats",
+  "description": "클래식 명곡을 당신의 비트로 깨우는 스토리 리듬게임",
+  "lang": "ko",
   "start_url": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#07060d",
-  "theme_color": "#07060d",
+  "background_color": "#0a0710",
+  "theme_color": "#0a0710",
   "icons": [
     { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }

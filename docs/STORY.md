@@ -1,4 +1,4 @@
-# Maestro's Beat: Conquer Classic — 5막 스토리 바이블
+# Maestro's Beats: Conquer Classic — 5막 스토리 바이블
 
 > 기준: `public/data/story.json`(프롤로그 + Act 1~4, 캐릭터 2명)과 초기 기획서(4막 80노드).
 > 이 문서는 **5막 구성**으로 재편하고, 빌런 1명과 러브라인 1명을 추가한 보강안입니다.

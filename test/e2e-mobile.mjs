@@ -6,7 +6,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
-const OUT = process.argv[2] || path.join(os.tmpdir(), 'linkbeat-e2e');
+const OUT = process.argv[2] || path.join(os.tmpdir(), 'maestros-beats-e2e');
 fs.mkdirSync(OUT, { recursive: true });
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9334;
@@ -96,7 +96,7 @@ try {
   await send('Emulation.setEmitTouchEventsForMouse', { enabled: true, configuration: 'mobile' });
   await setView(390, 844);
   await send('Page.navigate', { url: BASE });
-  await waitFor(`document.readyState === 'complete' && !!window.__linkbeat`);
+  await waitFor(`document.readyState === 'complete' && !!window.__maestro`);
   await sleep(1200);
   check('coarse pointer detected', await ev(`matchMedia('(pointer: coarse)').matches`));
   await shot('m01-home-portrait');
@@ -119,26 +119,26 @@ try {
   await ev(`document.querySelector('#playBtn').click(); true`);
   await sleep(1200);
   await shot('m04-rotate-hint');
-  const waiting = await ev(`({ hint: !document.querySelector('#rotateHint').hidden, state: __linkbeat.game && __linkbeat.game.state })`);
+  const waiting = await ev(`({ hint: !document.querySelector('#rotateHint').hidden, state: __maestro.game && __maestro.game.state })`);
   check('portrait shows rotate hint and holds the game', waiting.hint && waiting.state === 'idle', JSON.stringify(waiting));
 
   // rotate → starts automatically
   await setView(844, 390);
-  await waitFor(`__linkbeat.game && __linkbeat.game.state === 'playing'`, 5000, 'auto start after rotate');
+  await waitFor(`__maestro.game && __maestro.game.state === 'playing'`, 5000, 'auto start after rotate');
   check('rotating to landscape starts the game', true);
   await sleep(4500);
   await shot('m05-play-landscape');
 
   // real touch taps at the right moment on the right lane
   const tapped = await ev(`(async () => {
-    const g = __linkbeat.game; const before = g.counts.perfect + g.counts.great + g.counts.good;
+    const g = __maestro.game; const before = g.counts.perfect + g.counts.great + g.counts.good;
     return { before, laneW: g.laneW, hwX: g.hwX, hitY: g.hitY, touch: g.touch };
   })()`);
   check('touch layout (big pads)', tapped.touch && tapped.laneW >= 100, `laneW ${tapped.laneW}px`);
   let hits = 0;
   for (let i = 0; i < 12; i++) {
     // wait until the next note is ~0 ms from the line, then tap its lane
-    const info = await ev(`(async () => { const g = __linkbeat.game; if (!g || g.state !== 'playing') return null;
+    const info = await ev(`(async () => { const g = __maestro.game; if (!g || g.state !== 'playing') return null;
       const t = g.gameTime(); const n = g.notes.find(n => !n.head && n.t > t + 0.12); if (!n) return null;
       return { wait: (n.t - t) / g.rate, x: g.hwX + (n.lane + 0.5) * g.laneW, y: g.hitY + 20 }; })()`);
     if (!info) break;
@@ -146,7 +146,7 @@ try {
     await tap(info.x, info.y);
   }
   await sleep(300);
-  const after = await ev(`(() => { const g = __linkbeat.game; return g ? { ...g.counts } : null; })()`);
+  const after = await ev(`(() => { const g = __maestro.game; return g ? { ...g.counts } : null; })()`);
   hits = after ? after.perfect + after.great + after.good : 0;
   check('touch taps are judged as hits', hits - tapped.before >= 6, JSON.stringify(after));
   await shot('m06-play-touch');
@@ -154,7 +154,7 @@ try {
   // back to portrait mid-song → auto pause + hint
   await setView(390, 844);
   await sleep(600);
-  const paused = await ev(`({ state: __linkbeat.game && __linkbeat.game.state, hint: !document.querySelector('#rotateHint').hidden })`);
+  const paused = await ev(`({ state: __maestro.game && __maestro.game.state, hint: !document.querySelector('#rotateHint').hidden })`);
   check('rotating to portrait mid-song pauses', paused.state === 'paused' && paused.hint, JSON.stringify(paused));
   await shot('m07-paused-portrait');
   await setView(844, 390);

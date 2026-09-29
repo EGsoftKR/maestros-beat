@@ -1,4 +1,4 @@
-// LINKBEAT desktop backend: the same HTTP API as server.py, served from inside the Electron app
+// Maestro's Beats desktop backend: the same HTTP API as server.py, served from inside the Electron app
 // on 127.0.0.1 with a random port. Nothing leaves the machine.
 const http = require('http');
 const fs = require('fs');
@@ -10,6 +10,7 @@ const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.flac': 'audio/flac',
+  '.webmanifest': 'application/manifest+json; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.jpg': 'image/jpeg', '.ico': 'image/x-icon',
 };
 
 function startServer({ publicDir, dataDir }) {

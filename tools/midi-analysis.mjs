@@ -1,4 +1,4 @@
-// Builds a LINKBEAT analysis object straight from a MIDI file, so charts for score-based songs
+// Builds a Maestro's Beats analysis object straight from a MIDI file, so charts for score-based songs
 // come from the actual notes instead of audio onset detection.
 //   node tools/midi-analysis.mjs <song.mid> [--duration <sec>] [--out <analysis.json>]
 // The output has the same shape as analyze() in public/js/analyzer.js and is consumed unchanged by

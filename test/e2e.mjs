@@ -6,7 +6,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
-const OUT = process.argv[2] || path.join(os.tmpdir(), 'linkbeat-e2e');
+const OUT = process.argv[2] || path.join(os.tmpdir(), 'maestros-beats-e2e');
 fs.mkdirSync(OUT, { recursive: true });
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9333;
@@ -80,7 +80,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
 
 // In-page bot: presses lanes exactly at note times through real KeyboardEvents.
 const BOT = `(() => {
-  const S = window.__linkbeat, g = S.game;
+  const S = window.__maestro, g = S.game;
   const notes = g.notes.slice();
   let i = 0; const holds = [];
   const perfFor = (t) => {
@@ -111,15 +111,16 @@ try {
   await send('Page.enable'); await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
   await send('Page.navigate', { url: BASE });
-  await waitFor(`document.readyState === 'complete' && !!window.__linkbeat`);
+  await waitFor(`document.readyState === 'complete' && !!window.__maestro`);
   await sleep(1200);
   await shot('01-home');
 
   // ---------------------------------------------------------- built-in songs
   console.log('\n▶ built-in songs');
   await waitFor(`document.querySelectorAll('#builtinGrid .song-card').length > 0`, 5000, 'built-in cards');
-  const bi = await ev(`({ cards: document.querySelectorAll('#builtinGrid .song-card').length, credits: document.querySelectorAll('#credits li').length, link: !!document.querySelector('#linkInput') })`);
-  check('built-in songs listed with credits, no link input', bi.cards >= 1 && bi.credits === bi.cards && !bi.link, JSON.stringify(bi));
+  // free play lists every story song (locked until cleared); credits cover the whole catalog, BGM sources included
+  const bi = await ev(`(async () => { const st = await (await fetch('data/story.json')).json(); return { cards: document.querySelectorAll('#builtinGrid .song-card').length, locked: document.querySelectorAll('#builtinGrid .song-card.locked').length, storySongs: st.chapters.flatMap(c => c.episodes).filter(e => e.song).length, credits: document.querySelectorAll('#credits li').length }; })()`);
+  check('free play lists story songs with credits', bi.cards === bi.storySongs && bi.credits >= bi.cards, JSON.stringify(bi));
 
   // ---------------------------------------------------------- file import
   console.log('\n▶ file → analyse');
@@ -128,7 +129,7 @@ try {
   await shot('02-loading');
   await waitFor(`document.querySelector('#song').classList.contains('active')`, 30000, 'song screen');
   await sleep(500);
-  const an = await ev(`({ bpm: __linkbeat.song.analysis.bpm, constant: __linkbeat.song.analysis.constantTempo, dur: __linkbeat.song.analysis.duration })`);
+  const an = await ev(`({ bpm: __maestro.song.analysis.bpm, constant: __maestro.song.analysis.constantTempo, dur: __maestro.song.analysis.duration })`);
   check('BPM detected in browser', Math.abs(an.bpm - 128) < 0.1, `${an.bpm} BPM, ${an.constant ? 'constant' : 'variable'}`);
   await shot('03-song-rank');
 
@@ -136,13 +137,13 @@ try {
   console.log('\n▶ rank Lv.1 with in-page bot');
   await key('Digit1'); await sleep(200);
   await key('Enter');
-  await waitFor(`__linkbeat.game && __linkbeat.game.state === 'playing' && __linkbeat.game.clock.off !== null`, 10000, 'game start');
+  await waitFor(`__maestro.game && __maestro.game.state === 'playing' && __maestro.game.clock.off !== null`, 10000, 'game start');
   const nNotes = await ev(BOT);
   await sleep(9000);
   await shot('04-play-lv1');
   await waitFor(`document.querySelector('#result').classList.contains('active')`, 90000, 'result screen');
   await sleep(1300);
-  const r1 = await ev(`({ ...__linkbeat.lastResult, errors: undefined, errStats: (() => { const e = __linkbeat.lastResult.errors; const a = e.map(Math.abs).sort((x,y)=>x-y); return { n: e.length, p50: a[a.length>>1], p95: a[Math.floor(a.length*0.95)], max: a[a.length-1] }; })() })`);
+  const r1 = await ev(`({ ...__maestro.lastResult, errors: undefined, errStats: (() => { const e = __maestro.lastResult.errors; const a = e.map(Math.abs).sort((x,y)=>x-y); return { n: e.length, p50: a[a.length>>1], p95: a[Math.floor(a.length*0.95)], max: a[a.length-1] }; })() })`);
   check('all notes hit by bot', r1.counts.miss === 0, JSON.stringify(r1.counts));
   check('timing pipeline accurate (p95 < 12ms)', r1.errStats.p95 < 12, `p50 ${r1.errStats.p50.toFixed(2)}ms p95 ${r1.errStats.p95.toFixed(2)}ms max ${r1.errStats.max.toFixed(2)}ms`);
   check('score ≥ 990,000', r1.score >= 990000, `${r1.score} ${r1.grade} acc ${r1.acc}%`);
@@ -161,11 +162,11 @@ try {
   await key('Digit3'); await sleep(300);
   await shot('07-song-lv3');
   await key('Enter');
-  await waitFor(`__linkbeat.game && __linkbeat.game.state === 'playing'`, 10000);
+  await waitFor(`__maestro.game && __maestro.game.state === 'playing'`, 10000);
   await sleep(4000);
   await shot('08-play-lv3');
-  await waitFor(`__linkbeat.game && __linkbeat.game.state === 'failed'`, 60000, 'fail');
-  const fg = await ev(`({ lost: __linkbeat.game.lost, units: __linkbeat.game.units, overall: __linkbeat.game.weightSum / __linkbeat.game.units })`);
+  await waitFor(`__maestro.game && __maestro.game.state === 'failed'`, 60000, 'fail');
+  const fg = await ev(`({ lost: __maestro.game.lost, units: __maestro.game.units, overall: __maestro.game.weightSum / __maestro.game.units })`);
   // a missed hold loses 2 units at once, so the crossing step can be 1 or 2
   check('fails exactly when 65% becomes unreachable', fg.lost > 0.35 * fg.units && fg.lost - 2 <= 0.35 * fg.units + 1e-9, `lost ${fg.lost} of ${fg.units}`);
   await sleep(450); await shot('09-gameover-a');
@@ -182,9 +183,9 @@ try {
   await shot('12-song-practice');
   await ev(`(() => { const r = document.querySelector('#pRate'); r.value = 0.75; r.dispatchEvent(new Event('input')); const a = document.querySelector('#pAuto'); a.checked = true; a.dispatchEvent(new Event('change')); return true; })()`);
   await key('Enter');
-  await waitFor(`__linkbeat.game && __linkbeat.game.state === 'playing'`, 10000);
+  await waitFor(`__maestro.game && __maestro.game.state === 'playing'`, 10000);
   await sleep(6000);
-  const pg = await ev(`({ rate: __linkbeat.game.rate, auto: __linkbeat.game.autoplay, miss: __linkbeat.game.counts.miss, perfect: __linkbeat.game.counts.perfect })`);
+  const pg = await ev(`({ rate: __maestro.game.rate, auto: __maestro.game.autoplay, miss: __maestro.game.counts.miss, perfect: __maestro.game.counts.perfect })`);
   check('practice: 0.75× autoplay running', pg.rate === 0.75 && pg.auto && pg.perfect > 0 && pg.miss === 0, JSON.stringify(pg));
   await shot('13-play-practice');
   await key('Escape'); await sleep(500);
@@ -202,7 +203,7 @@ try {
   await sleep(200);
   await ev(`document.querySelector('#keybind button[data-lane="0"]').click(); true`);
   await key('KeyA'); await sleep(200);
-  const k2 = await ev(`__linkbeat.settings.levels[2].keys.join(',')`);
+  const k2 = await ev(`__maestro.settings.levels[2].keys.join(',')`);
   check('key rebinding (lane 1 → A)', k2.startsWith('KeyA'), k2);
   await key('Escape');
   await shot('16-settings-level2');

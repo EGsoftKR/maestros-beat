@@ -1,7 +1,7 @@
 {
-  "name": "maestros-beat",
+  "name": "maestros-beats",
   "version": "1.0.0",
   "private": true,
-  "description": "Maestro's Beat: Conquer Classic — Solo Story Neo-Classical Rhythm Game",
+  "description": "Maestro's Beats: Conquer Classic — Solo Story Neo-Classical Rhythm Game",
   "type": "module"
 }
