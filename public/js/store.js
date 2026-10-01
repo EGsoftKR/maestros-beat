@@ -52,6 +52,37 @@ function readKey(key, legacy) {
   return v !== null ? v : localStorage.getItem(legacy);
 }
 
+// The local server (desktop app / dev server) keeps a copy of the save in a file, because browser
+// storage belongs to the page's origin and is lost if that ever changes. On start the file copy is
+// loaded into localStorage before anything reads it (top-level await); every save is mirrored back.
+// Without a server (static hosting) the game just runs on localStorage.
+let serverSave = false;
+async function hydrateFromServer() {
+  try {
+    const r = await fetch('/api/save', { cache: 'no-store' });
+    if (!r.ok) return;
+    const data = await r.json();
+    serverSave = true;
+    if (data.settings) localStorage.setItem(SKEY, JSON.stringify(data.settings));
+    if (data.bests) localStorage.setItem(BKEY, JSON.stringify(data.bests));
+    // first run with a file-backed save: push whatever this origin already had
+    if (!data.settings && localStorage.getItem(SKEY) !== null) mirror('settings', JSON.parse(localStorage.getItem(SKEY)));
+    if (!data.bests && localStorage.getItem(BKEY) !== null) mirror('bests', JSON.parse(localStorage.getItem(BKEY)));
+  } catch { /* no server or storage blocked */ }
+}
+const pending = new Map();
+function mirror(key, value) {
+  if (!serverSave) return;
+  clearTimeout(pending.get(key));
+  // settings sliders fire many times a second; story clears go out right away
+  pending.set(key, setTimeout(() => {
+    pending.delete(key);
+    fetch('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, value }), keepalive: true }).catch(() => {});
+  }, 250));
+}
+// flush on close so the last change is never lost
+globalThis.addEventListener?.('pagehide', () => { for (const [key, t] of pending) { clearTimeout(t); pending.delete(key); const raw = localStorage.getItem(key === 'settings' ? SKEY : BKEY); if (raw) navigator.sendBeacon?.('/api/save', new Blob([JSON.stringify({ key, value: JSON.parse(raw) })], { type: 'application/json' })); } });
+
 export function loadSettings() {
   const def = defaultSettings();
   try {
@@ -69,6 +100,7 @@ export function loadSettings() {
 
 export function saveSettings(s) {
   try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch { /* storage unavailable */ }
+  mirror('settings', s);
 }
 
 // ---------------------------------------------------------------- personal bests
@@ -83,6 +115,7 @@ export function saveBest(songId, level, res) {
   if (cur && cur.score >= res.score) return false;
   all[songId] = { ...(all[songId] || {}), [level]: { score: res.score, grade: res.grade, acc: res.acc, fc: res.fc } };
   try { localStorage.setItem(BKEY, JSON.stringify(all)); } catch { /* ignore */ }
+  mirror('bests', all);
   return true;
 }
 
@@ -137,3 +170,5 @@ export async function listSongs() {
     } catch { resolve([]); }
   });
 }
+
+await hydrateFromServer();

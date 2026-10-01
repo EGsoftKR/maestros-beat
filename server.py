@@ -23,6 +23,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(ROOT, "public")
 DATA = os.path.join(ROOT, "data")
 SCORES_FILE = os.path.join(DATA, "scores.json")
+SAVE_FILE = os.path.join(DATA, "save.json")  # player save (settings, story progress, personal bests)
+SAVE_KEYS = ("settings", "bests")
 os.makedirs(DATA, exist_ok=True)
 mimetypes.add_type("text/javascript", ".js")
 mimetypes.add_type("audio/mp4", ".m4a")
@@ -153,6 +155,13 @@ class Handler(SimpleHTTPRequestHandler):
         q = urllib.parse.parse_qs(u.query)
         if u.path == "/api/status":
             return self.send_json({"ok": True})
+        if u.path == "/api/save":
+            with SCORES_LOCK:
+                try:
+                    with open(SAVE_FILE, encoding="utf-8") as f:
+                        return self.send_json(json.load(f))
+                except (OSError, ValueError):
+                    return self.send_json({})
         if u.path == "/api/scores":
             song = q.get("song", [""])[0]
             level = int(q.get("level", ["0"])[0] or 0)
@@ -171,6 +180,22 @@ class Handler(SimpleHTTPRequestHandler):
             payload = self.read_json()
         except (ValueError, json.JSONDecodeError):
             return self.send_json({"error": "잘못된 요청"}, 400)
+        if u.path == "/api/save":
+            key = str(payload.get("key", ""))
+            if key not in SAVE_KEYS:
+                return self.send_json({"error": "잘못된 저장 항목"}, 400)
+            with SCORES_LOCK:
+                try:
+                    with open(SAVE_FILE, encoding="utf-8") as f:
+                        db = json.load(f)
+                except (OSError, ValueError):
+                    db = {}
+                db[key] = payload.get("value")
+                tmp = SAVE_FILE + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump(db, f, ensure_ascii=False)
+                os.replace(tmp, SAVE_FILE)
+            return self.send_json({"ok": True})
         if u.path == "/api/scores":
             try:
                 entry = clean_entry(payload)

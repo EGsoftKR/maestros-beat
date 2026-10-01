@@ -709,3 +709,5 @@ body.playing { overflow: hidden; overscroll-behavior: none; }
 .song-card .variants button, .song-card .variants [role=button] { padding: 4px 10px; font-size: 12px; }
 .song-card .variants small { font-family: var(--display); color: var(--dim); margin-left: 4px; font-size: 11px; }
 .song-card .variants .on small { color: var(--muted); }
+.dev-badge { font-family: var(--display); font-size: 11px; letter-spacing: .1em; padding: 2px 8px; border-radius: 999px; color: #0a0710; background: var(--pink); }
+#title .logo { user-select: none; -webkit-user-select: none; }

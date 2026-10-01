@@ -15,6 +15,17 @@ const MIME = {
 
 function startServer({ publicDir, dataDir }) {
   const scoresFile = path.join(dataDir, 'scores.json');
+  // player save (story progress, settings, personal bests): kept as a file so it survives any change
+  // of the page's origin, which is where browser storage lives
+  const saveFile = path.join(dataDir, 'save.json');
+  const SAVE_KEYS = ['settings', 'bests'];
+  const readSave = () => { try { return JSON.parse(fs.readFileSync(saveFile, 'utf8')); } catch { return {}; } };
+  const writeSave = (key, value) => {
+    if (!SAVE_KEYS.includes(key)) throw new Error('잘못된 저장 항목');
+    const all = readSave(); all[key] = value;
+    fs.writeFileSync(saveFile + '.tmp', JSON.stringify(all)); fs.renameSync(saveFile + '.tmp', saveFile);
+    return { ok: true };
+  };
   fs.mkdirSync(dataDir, { recursive: true });
 
   // ---------------------------------------------------------------- scores
@@ -95,6 +106,8 @@ function startServer({ publicDir, dataDir }) {
           body = JSON.parse(Buffer.concat(chunks).toString() || '{}');
         }
         if (p === '/api/status') return send(res, 200, { desktop: true });
+        if (p === '/api/save' && req.method === 'GET') return send(res, 200, readSave());
+        if (p === '/api/save') return send(res, 200, writeSave(String(body.key), body.value));
         if (p === '/api/scores' && req.method === 'GET') {
           return send(res, 200, { rows: songBoard(readScores(), u.searchParams.get('song') || '', Number(u.searchParams.get('level')) || 0) });
         }
@@ -118,8 +131,13 @@ function startServer({ publicDir, dataDir }) {
     }
   });
 
+  // a fixed port keeps the page's origin (and so its browser storage) the same on every launch;
+  // if it is taken, fall back to a random one — the save file above still carries the progress
+  const FIXED_PORT = 47815;
   return new Promise((resolve) => {
-    server.listen(0, '127.0.0.1', () => resolve({ port: server.address().port, server }));
+    const ready = () => resolve({ port: server.address().port, server });
+    server.once('error', () => server.listen(0, '127.0.0.1', ready));
+    server.listen(FIXED_PORT, '127.0.0.1', ready);
   });
 }
 

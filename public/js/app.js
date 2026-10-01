@@ -304,6 +304,38 @@ function leaveToSong() {
 $('#storyNextBtn').addEventListener('click', () => { if (S.storyRun) S.storyRun.resolve(S.lastResult); });
 $('#btnFree').addEventListener('click', () => { show('home'); renderLibrary(); });
 $('#homeBack').addEventListener('click', () => show('title'));
+// ---------------------------------------------------------------- developer unlock (testing)
+// Unlocks every act, episode and free-play song without touching real clear records, so turning it
+// off restores the player's own progress. Toggle: type "maestro" on the title screen, click the title
+// logo 7 times within 3 s, or call MAESTRO_DEV.unlockAll(true|false) from the devtools console.
+function setDevUnlock(on) {
+  S.settings.devUnlock = !!on;
+  persist();
+  $('#devBadge').hidden = !S.settings.devUnlock;
+  window.dispatchEvent(new Event('maestro:dev'));
+  if ($('#home').classList.contains('active')) renderLibrary();
+  toast(S.settings.devUnlock ? '개발자 모드: 전체 해금 ON' : '개발자 모드: 전체 해금 OFF (원래 진행으로 복귀)');
+  return S.settings.devUnlock;
+}
+{
+  const CODE = 'maestro';
+  let typed = '';
+  window.addEventListener('keydown', (e) => {
+    if (!$('#title').classList.contains('active') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target instanceof Element && e.target.matches('input, select, textarea')) return;
+    typed = (typed + (e.key.length === 1 ? e.key.toLowerCase() : '|')).slice(-CODE.length);
+    if (typed === CODE) { typed = ''; setDevUnlock(!S.settings.devUnlock); }
+  });
+  let clicks = [];
+  $('#title .logo').addEventListener('click', () => {
+    const now = Date.now();
+    clicks = [...clicks.filter(t => now - t < 3000), now];
+    if (clicks.length >= 7) { clicks = []; setDevUnlock(!S.settings.devUnlock); }
+  });
+  $('#devBadge').hidden = !S.settings.devUnlock;
+}
+window.MAESTRO_DEV = { unlockAll: (on = true) => setDevUnlock(on), status: () => !!S.settings.devUnlock };
+
 // desktop build (Electron preload): the title screen gets a quit button
 if (window.maestroDesktop) {
   $('#btnQuit').hidden = false;
@@ -335,7 +367,7 @@ async function renderLibrary() {
   const played = new Map(all.filter(isBuiltin).map(s => [s.source.slice('builtin:'.length), s]));
   const cleared = S.settings.story?.cleared || {};
   const entries = (await storySongs()).map(x => ({ ...x, c: catalog.find(c => c.file === x.file) })).filter(x => x.c);
-  const open = entries.filter(x => cleared[x.ep.id] && Object.keys(cleared[x.ep.id]).length);
+  const open = entries.filter(x => S.settings.devUnlock || (cleared[x.ep.id] && Object.keys(cleared[x.ep.id]).length));
   $('#builtinSection').hidden = !entries.length;
   $('#builtinCount').textContent = entries.length ? `${open.length} / ${entries.length}곡 해금 · 스토리에서 클리어한 곡이 열립니다` : '';
   const bgrid = $('#builtinGrid');

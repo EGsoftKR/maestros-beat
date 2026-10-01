@@ -3,6 +3,7 @@
 // reached through window.MAESTRO_API.
 import { LEVELS } from './analyzer.js';
 import { bgm } from './bgm.js';
+import './app.js'; // app.js waits for the save file to load; this makes story mode start after it (and its API)
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -33,10 +34,14 @@ class StoryManager {
     });
 
     this.load().then(() => this.renderTitle());
+    // developer unlock toggled (app.js): redraw whatever is showing
+    window.addEventListener('maestro:dev', () => { if (!this.data) return; this.renderTitle(); if ($('#storyMap').classList.contains('active')) this.renderMap(); });
   }
 
   get api() { return window.MAESTRO_API; }
   get st() { return this.api.settings().story; }
+  // developer unlock: every act and episode is playable; real clear records are untouched
+  get dev() { return !!this.api.settings().devUnlock; }
   save() { this.api.persist(); }
 
   async load() {
@@ -57,10 +62,11 @@ class StoryManager {
   }
   minis(ch) { return ch.episodes.filter(e => !e.isBoss && this.hasSong(e)); }
   boss(ch) { return ch.episodes.find(e => e.isBoss); }
-  actUnlocked(i) { if (i === 0) return true; const prev = this.data.chapters[i - 1]; const b = this.boss(prev); return !b || !this.hasSong(b) ? this.minis(prev).every(e => this.clearedAny(e)) : this.clearedAny(b); }
+  actUnlocked(i) { if (i === 0 || this.dev) return true; const prev = this.data.chapters[i - 1]; const b = this.boss(prev); return !b || !this.hasSong(b) ? this.minis(prev).every(e => this.clearedAny(e)) : this.clearedAny(b); }
   actDone(ch) { const b = this.boss(ch); return b && this.hasSong(b) ? this.clearedAny(b) : this.minis(ch).every(e => this.clearedAny(e)); }
   // minis unlock in order (skipping episodes whose song is not shipped yet); the boss needs every mini
   epUnlocked(ch, ep) {
+    if (this.dev) return true;
     const ms = this.minis(ch);
     if (ep.isBoss) return ms.every(e => this.clearedAny(e));
     const k = ms.indexOf(ep);
@@ -265,4 +271,7 @@ class StoryManager {
   }
 }
 
-window.addEventListener('DOMContentLoaded', () => { window.storyManager = new StoryManager(); });
+// module scripts run after parsing, and this one also waits for app.js (save loading), so
+// DOMContentLoaded may already have fired by now
+const startStory = () => { window.storyManager = new StoryManager(); };
+if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', startStory); else startStory();
