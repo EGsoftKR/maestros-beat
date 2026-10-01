@@ -1,0 +1,598 @@
+{
+  "act1_sub1_bach_prelude.m4a": {
+    "title": {
+      "src": "평균율 1권 전주곡 C장조 (Prelude in C, BWV 846)",
+      "text": "《平均律钢琴曲集》第一卷 C大调前奏曲（Prelude in C, BWV 846）"
+    },
+    "artist": {
+      "src": "J.S. 바흐 · 연주: Kimiko Ishizaka",
+      "text": "J.S. 巴赫 · 演奏：Kimiko Ishizaka"
+    }
+  },
+  "act1_sub2_satie_gnossienne.m4a": {
+    "title": {
+      "src": "그노시엔느 1번 (Gnossienne No. 1)",
+      "text": "《玄秘曲》第1号（Gnossienne No. 1）"
+    },
+    "artist": {
+      "src": "에릭 사티 · 연주: Jaan Patterson",
+      "text": "埃里克·萨蒂 · 演奏：Jaan Patterson"
+    }
+  },
+  "act1_sub2_satie_gnossienne_hl.m4a": {
+    "title": {
+      "src": "그노시엔느 1번 (Gnossienne No. 1) (하이라이트)",
+      "text": "《玄秘曲》第1号（Gnossienne No. 1）（精华版）"
+    },
+    "artist": {
+      "src": "에릭 사티 · 연주: Jaan Patterson",
+      "text": "埃里克·萨蒂 · 演奏：Jaan Patterson"
+    }
+  },
+  "act1_boss_fur_elise.m4a": {
+    "title": {
+      "src": "엘리제를 위하여 (Für Elise)",
+      "text": "《致爱丽丝》（Für Elise）"
+    },
+    "artist": {
+      "src": "베토벤 · 연주: V. Gao",
+      "text": "贝多芬 · 演奏：V. Gao"
+    }
+  },
+  "act1_boss_fur_elise_score.m4a": {
+    "title": {
+      "src": "엘리제를 위하여 (악보 연주판, Für Elise — score render)",
+      "text": "《致爱丽丝》（乐谱演奏版，Für Elise — score render）"
+    },
+    "artist": {
+      "src": "베토벤 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "贝多芬 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "act2_sub1_gossec_gavotte.m4a": {
+    "title": {
+      "src": "가보트 (Gavotte)",
+      "text": "《加沃特舞曲》（Gavotte）"
+    },
+    "artist": {
+      "src": "고섹 · 연주: M. Michailow (바이올린), 1921년 Okeh 78회전 음반",
+      "text": "戈塞克 · 演奏：M. Michailow（小提琴），1921 年 Okeh 78 转唱片"
+    }
+  },
+  "act2_sub2_schubert_marche.m4a": {
+    "title": {
+      "src": "군대 행진곡 D. 733 (Marche militaire, 타우지히 편곡)",
+      "text": "《军队进行曲》D. 733（Marche militaire，陶西格改编）"
+    },
+    "artist": {
+      "src": "슈베르트 · 연주: Eugen d'Albert (피아노), 1913년 Odeon 음반",
+      "text": "舒伯特 · 演奏：Eugen d'Albert（钢琴），1913 年 Odeon 唱片"
+    }
+  },
+  "act2_sub2_schubert_marche_hl.m4a": {
+    "title": {
+      "src": "군대 행진곡 D. 733 (Marche militaire, 타우지히 편곡) (하이라이트)",
+      "text": "《军队进行曲》D. 733（Marche militaire，陶西格改编）（精华版）"
+    },
+    "artist": {
+      "src": "슈베르트 · 연주: Eugen d'Albert (피아노), 1913년 Odeon 음반",
+      "text": "舒伯特 · 演奏：Eugen d'Albert（钢琴），1913 年 Odeon 唱片"
+    }
+  },
+  "act2_boss_turkish_march.m4a": {
+    "title": {
+      "src": "터키 행진곡 (Rondo alla turca, K. 331 3악장)",
+      "text": "《土耳其进行曲》（Rondo alla turca，K. 331 第三乐章）"
+    },
+    "artist": {
+      "src": "모차르트 · 연주: Mugur G. Anghelache",
+      "text": "莫扎特 · 演奏：Mugur G. Anghelache"
+    }
+  },
+  "act2_boss_turkish_march_hl.m4a": {
+    "title": {
+      "src": "터키 행진곡 (Rondo alla turca, K. 331 3악장) (하이라이트)",
+      "text": "《土耳其进行曲》（Rondo alla turca，K. 331 第三乐章）（精华版）"
+    },
+    "artist": {
+      "src": "모차르트 · 연주: Mugur G. Anghelache",
+      "text": "莫扎特 · 演奏：Mugur G. Anghelache"
+    }
+  },
+  "act3_sub1_grieg_morning.m4a": {
+    "title": {
+      "src": "아침의 기분 (Morning Mood, 페르 귄트 모음곡 1번)",
+      "text": "《晨景》（Morning Mood，《培尔·金特》第一组曲）"
+    },
+    "artist": {
+      "src": "그리그 · 연주: Musopen Symphony Orchestra (체코 국립 교향악단)",
+      "text": "格里格 · 演奏：Musopen Symphony Orchestra（捷克国家交响乐团）"
+    }
+  },
+  "act3_sub1_grieg_morning_hl.m4a": {
+    "title": {
+      "src": "아침의 기분 (Morning Mood, 페르 귄트 모음곡 1번) (하이라이트)",
+      "text": "《晨景》（Morning Mood，《培尔·金特》第一组曲）（精华版）"
+    },
+    "artist": {
+      "src": "그리그 · 연주: Musopen Symphony Orchestra (체코 국립 교향악단)",
+      "text": "格里格 · 演奏：Musopen Symphony Orchestra（捷克国家交响乐团）"
+    }
+  },
+  "act3_sub2_tchaikovsky_sugar_plum.m4a": {
+    "title": {
+      "src": "사탕요정의 춤 (Dance of the Sugar Plum Fairy)",
+      "text": "《糖梅仙子之舞》（Dance of the Sugar Plum Fairy）"
+    },
+    "artist": {
+      "src": "차이콥스키 · 연주: Kevin MacLeod",
+      "text": "柴可夫斯基 · 演奏：Kevin MacLeod"
+    }
+  },
+  "act3_boss_beethoven_5th.m4a": {
+    "title": {
+      "src": "교향곡 5번 '운명' 1악장 (Symphony No. 5, Op. 67 — I. Allegro con brio)",
+      "text": "第五交响曲“命运”第一乐章（Symphony No. 5, Op. 67 — I. Allegro con brio）"
+    },
+    "artist": {
+      "src": "베토벤 · 연주: Skidmore College Orchestra (Musopen)",
+      "text": "贝多芬 · 演奏：Skidmore College Orchestra (Musopen)"
+    }
+  },
+  "act3_boss_beethoven_5th_hl.m4a": {
+    "title": {
+      "src": "교향곡 5번 '운명' 1악장 (Symphony No. 5, Op. 67 — I. Allegro con brio) (하이라이트)",
+      "text": "第五交响曲“命运”第一乐章（Symphony No. 5, Op. 67 — I. Allegro con brio）（精华版）"
+    },
+    "artist": {
+      "src": "베토벤 · 연주: Skidmore College Orchestra (Musopen)",
+      "text": "贝多芬 · 演奏：Skidmore College Orchestra (Musopen)"
+    }
+  },
+  "act4_sub1_vivaldi_winter.m4a": {
+    "title": {
+      "src": "사계 중 '겨울' 1악장 (Winter — I. Allegro non molto)",
+      "text": "《四季》之《冬》第一乐章（Winter — I. Allegro non molto）"
+    },
+    "artist": {
+      "src": "비발디 · 연주: United States Air Force Band, Air Force Strings (1999)",
+      "text": "维瓦尔第 · 演奏：United States Air Force Band, Air Force Strings (1999)"
+    }
+  },
+  "act4_sub1_vivaldi_winter_hl.m4a": {
+    "title": {
+      "src": "사계 중 '겨울' 1악장 (Winter — I. Allegro non molto) (하이라이트)",
+      "text": "《四季》之《冬》第一乐章（Winter — I. Allegro non molto）（精华版）"
+    },
+    "artist": {
+      "src": "비발디 · 연주: United States Air Force Band, Air Force Strings (1999)",
+      "text": "维瓦尔第 · 演奏：United States Air Force Band, Air Force Strings (1999)"
+    }
+  },
+  "act4_sub2_liszt_campanella.m4a": {
+    "title": {
+      "src": "라 캄파넬라 (La Campanella)",
+      "text": "《钟》（La Campanella）"
+    },
+    "artist": {
+      "src": "리스트 · 연주: Romuald Greiss (1850년산 Budynowicz 피아노, 자브제 필하모니 실황)",
+      "text": "李斯特 · 演奏：Romuald Greiss（1850 年产 Budynowicz 钢琴，扎布热爱乐厅现场录音）"
+    }
+  },
+  "act4_sub2_liszt_campanella_hl.m4a": {
+    "title": {
+      "src": "라 캄파넬라 (La Campanella) (하이라이트)",
+      "text": "《钟》（La Campanella）（精华版）"
+    },
+    "artist": {
+      "src": "리스트 · 연주: Romuald Greiss (1850년산 Budynowicz 피아노, 자브제 필하모니 실황)",
+      "text": "李斯特 · 演奏：Romuald Greiss（1850 年产 Budynowicz 钢琴，扎布热爱乐厅现场录音）"
+    }
+  },
+  "act4_boss_bumblebee.m4a": {
+    "title": {
+      "src": "왕벌의 비행 (Flight of the Bumblebee)",
+      "text": "《野蜂飞舞》（Flight of the Bumblebee）"
+    },
+    "artist": {
+      "src": "림스키-코르사코프 · 연주: United States Army Band (Army Strings)",
+      "text": "里姆斯基-科萨科夫 · 演奏：United States Army Band (Army Strings)"
+    }
+  },
+  "a1e2_schumann_op15_1.m4a": {
+    "title": {
+      "src": "어린이 정경 1번 〈미지의 나라와 사람들〉 (악보 연주판)",
+      "text": "《童年情景》第1首《异国和异乡人》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "슈만 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "舒曼 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a1e3_burgmuller_arabesque.m4a": {
+    "title": {
+      "src": "25 연습곡 2번 〈아라베스크〉 (악보 연주판)",
+      "text": "《25首练习曲》第2首《阿拉伯风格曲》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "부르크뮐러 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "布格缪勒 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a1e5_burgmuller_ballade.m4a": {
+    "title": {
+      "src": "25 연습곡 15번 〈발라드〉 (악보 연주판)",
+      "text": "《25首练习曲》第15首《叙事曲》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "부르크뮐러 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "布格缪勒 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a1e6_schumann_traumerei.m4a": {
+    "title": {
+      "src": "어린이 정경 7번 〈트로이메라이〉 (악보 연주판)",
+      "text": "《童年情景》第7首《梦幻曲》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "슈만 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "舒曼 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a1e7_burgmuller_courant.m4a": {
+    "title": {
+      "src": "25 연습곡 7번 〈맑은 시냇물〉 (악보 연주판)",
+      "text": "《25首练习曲》第7首《清澈的小溪》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "부르크뮐러 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "布格缪勒 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a2e2_chopin_waltz_op69_2.m4a": {
+    "title": {
+      "src": "왈츠 Op.69-2 (악보 연주판)",
+      "text": "圆舞曲 Op.69-2（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "쇼팽 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "肖邦 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a2e4_kuhlau_op20_1_rondo.m4a": {
+    "title": {
+      "src": "소나티네 Op.20-1 3악장 론도 (악보 연주판)",
+      "text": "小奏鸣曲 Op.20-1 第三乐章 回旋曲（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "쿨라우 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "库劳 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a2e5_schubert_ungarische_d817.m4a": {
+    "title": {
+      "src": "헝가리 멜로디 D.817 (악보 연주판)",
+      "text": "《匈牙利旋律》D.817（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "슈베르트 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "舒伯特 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a2e6_grieg_troldtog.m4a": {
+    "title": {
+      "src": "서정 소품집 〈트롤의 행진〉 (악보 연주판)",
+      "text": "抒情小品集《山妖进行曲》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "그리그 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "格里格 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a2e6_grieg_troldtog_hl.m4a": {
+    "title": {
+      "src": "서정 소품집 〈트롤의 행진〉 (악보 연주판) (하이라이트)",
+      "text": "抒情小品集《山妖进行曲》（乐谱演奏版）（精华版）"
+    },
+    "artist": {
+      "src": "그리그 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "格里格 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a2e7_mozart_fantasia_k397.m4a": {
+    "title": {
+      "src": "환상곡 d단조 K.397 (악보 연주판)",
+      "text": "d小调幻想曲 K.397（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "모차르트 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "莫扎特 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a2e7_mozart_fantasia_k397_hl.m4a": {
+    "title": {
+      "src": "환상곡 d단조 K.397 (악보 연주판) (하이라이트)",
+      "text": "d小调幻想曲 K.397（乐谱演奏版）（精华版）"
+    },
+    "artist": {
+      "src": "모차르트 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "莫扎特 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a3e3_chopin_prelude_op28_4.m4a": {
+    "title": {
+      "src": "전주곡 Op.28-4 (악보 연주판)",
+      "text": "前奏曲 Op.28-4（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "쇼팽 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "肖邦 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a3e4_beethoven_tempest_1.m4a": {
+    "title": {
+      "src": "소나타 17번 〈템페스트〉 1악장 (악보 연주판)",
+      "text": "第17钢琴奏鸣曲《暴风雨》第一乐章（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "베토벤 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "贝多芬 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a3e4_beethoven_tempest_1_hl.m4a": {
+    "title": {
+      "src": "소나타 17번 〈템페스트〉 1악장 (악보 연주판) (하이라이트)",
+      "text": "第17钢琴奏鸣曲《暴风雨》第一乐章（乐谱演奏版）（精华版）"
+    },
+    "artist": {
+      "src": "베토벤 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "贝多芬 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a3e5_schubert_an_die_musik.m4a": {
+    "title": {
+      "src": "〈음악에게〉 D.547 (악보 연주판)",
+      "text": "《致音乐》D.547（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "슈베르트 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "舒伯特 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a3e6_mussorgsky_bald_mountain.m4a": {
+    "title": {
+      "src": "민둥산의 하룻밤 (악보 연주판)",
+      "text": "《荒山之夜》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "무소륵스키 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "穆索尔斯基 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a3e6_mussorgsky_bald_mountain_hl.m4a": {
+    "title": {
+      "src": "민둥산의 하룻밤 (악보 연주판) (하이라이트)",
+      "text": "《荒山之夜》（乐谱演奏版）（精华版）"
+    },
+    "artist": {
+      "src": "무소륵스키 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "穆索尔斯基 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a3e7_chopin_prelude_op28_20.m4a": {
+    "title": {
+      "src": "전주곡 Op.28-20 (악보 연주판)",
+      "text": "前奏曲 Op.28-20（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "쇼팽 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "肖邦 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a4e2_mendelssohn_scherzo_op16_2.m4a": {
+    "title": {
+      "src": "스케르초 e단조 Op.16-2 (악보 연주판)",
+      "text": "e小调谐谑曲 Op.16-2（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "멘델스존 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "门德尔松 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a4e3_liszt_consolation_3.m4a": {
+    "title": {
+      "src": "위안 3번 (악보 연주판)",
+      "text": "《安慰曲》第3首（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "리스트 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "李斯特 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a4e3_liszt_consolation_3_hl.m4a": {
+    "title": {
+      "src": "위안 3번 (악보 연주판) (하이라이트)",
+      "text": "《安慰曲》第3首（乐谱演奏版）（精华版）"
+    },
+    "artist": {
+      "src": "리스트 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "李斯特 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a4e4_brahms_waltz_op39_15.m4a": {
+    "title": {
+      "src": "왈츠 Op.39-15 (악보 연주판)",
+      "text": "圆舞曲 Op.39-15（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "브람스 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "勃拉姆斯 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a4e5_chopin_etude_op10_5.m4a": {
+    "title": {
+      "src": "연습곡 Op.10-5 〈흑건〉 (악보 연주판)",
+      "text": "练习曲 Op.10-5《黑键》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "쇼팽 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "肖邦 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    },
+    "attribution": {
+      "src": "Score: 연습곡 Op.10-5 〈흑건〉 typeset by the Mutopia Project for the Mutopia Project (Public Domain). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
+      "text": "Score: 练习曲 Op.10-5《黑键》 typeset by the Mutopia Project for the Mutopia Project (Public Domain). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins."
+    }
+  },
+  "a4e6_chopin_etude_op25_1.m4a": {
+    "title": {
+      "src": "연습곡 Op.25-1 〈에올리언 하프〉 (악보 연주판)",
+      "text": "练习曲 Op.25-1《伊奥利亚竖琴》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "쇼팽 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "肖邦 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a4e7_chopin_etude_op10_12.m4a": {
+    "title": {
+      "src": "연습곡 Op.10-12 〈혁명〉 (악보 연주판)",
+      "text": "练习曲 Op.10-12《革命》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "쇼팽 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "肖邦 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a5e1_bach_bwv533.m4a": {
+    "title": {
+      "src": "전주곡과 푸가 e단조 '대성당' BWV 533 (악보 연주판)",
+      "text": "e小调前奏曲与赋格“大教堂” BWV 533（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "J.S. 바흐 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "J.S. 巴赫 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a5e1_bach_bwv533_hl.m4a": {
+    "title": {
+      "src": "전주곡과 푸가 e단조 '대성당' BWV 533 (악보 연주판) (하이라이트)",
+      "text": "e小调前奏曲与赋格“大教堂” BWV 533（乐谱演奏版）（精华版）"
+    },
+    "artist": {
+      "src": "J.S. 바흐 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "J.S. 巴赫 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a5e2_bach_bwv650.m4a": {
+    "title": {
+      "src": "코랄 전주곡 BWV 650 〈하늘에서 내려오시는가〉 (악보 연주판)",
+      "text": "众赞歌前奏曲 BWV 650《你是否从天降临》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "J.S. 바흐 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "J.S. 巴赫 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a5e2_bach_bwv650_hl.m4a": {
+    "title": {
+      "src": "코랄 전주곡 BWV 650 〈하늘에서 내려오시는가〉 (악보 연주판) (하이라이트)",
+      "text": "众赞歌前奏曲 BWV 650《你是否从天降临》（乐谱演奏版）（精华版）"
+    },
+    "artist": {
+      "src": "J.S. 바흐 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "J.S. 巴赫 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a5e3_grieg_mountain_king.m4a": {
+    "title": {
+      "src": "페르 귄트 〈산왕의 궁전에서〉 (악보 연주판)",
+      "text": "《培尔·金特》之《在山魔王的宫殿里》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "그리그 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "格里格 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a5e4_schubert_erlkonig.m4a": {
+    "title": {
+      "src": "〈마왕〉 (리스트 편곡) (악보 연주판)",
+      "text": "《魔王》（李斯特改编）（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "슈베르트 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "舒伯特 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a5e4_schubert_erlkonig_hl.m4a": {
+    "title": {
+      "src": "〈마왕〉 (리스트 편곡) (악보 연주판) (하이라이트)",
+      "text": "《魔王》（李斯特改编）（乐谱演奏版）（精华版）"
+    },
+    "artist": {
+      "src": "슈베르트 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "舒伯特 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a5e5_chopin_etude_op25_2.m4a": {
+    "title": {
+      "src": "연습곡 Op.25-2 〈벌〉 (악보 연주판)",
+      "text": "练习曲 Op.25-2《蜜蜂》（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "쇼팽 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "肖邦 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    },
+    "attribution": {
+      "src": "Score: 연습곡 Op.25-2 〈벌〉 typeset by the Mutopia Project for the Mutopia Project (Public Domain). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
+      "text": "Score: 练习曲 Op.25-2《蜜蜂》 typeset by the Mutopia Project for the Mutopia Project (Public Domain). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins."
+    }
+  },
+  "a5e6_mozart_fantasia_k594_duet.m4a": {
+    "title": {
+      "src": "환상곡 f단조 K.594 (네 손을 위한) (악보 연주판)",
+      "text": "f小调幻想曲 K.594（四手联弹）（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "모차르트 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "莫扎特 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    },
+    "attribution": {
+      "src": "Score: 환상곡 f단조 K.594 (네 손을 위한) typeset by the Mutopia Project for the Mutopia Project (Public Domain). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
+      "text": "Score: f小调幻想曲 K.594（四手联弹） typeset by the Mutopia Project for the Mutopia Project (Public Domain). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins."
+    }
+  },
+  "a5e6_mozart_fantasia_k594_duet_hl.m4a": {
+    "title": {
+      "src": "환상곡 f단조 K.594 (네 손을 위한) (악보 연주판) (하이라이트)",
+      "text": "f小调幻想曲 K.594（四手联弹）（乐谱演奏版）（精华版）"
+    },
+    "artist": {
+      "src": "모차르트 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "莫扎特 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    },
+    "attribution": {
+      "src": "Score: 환상곡 f단조 K.594 (네 손을 위한) typeset by the Mutopia Project for the Mutopia Project (Public Domain). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
+      "text": "Score: f小调幻想曲 K.594（四手联弹） typeset by the Mutopia Project for the Mutopia Project (Public Domain). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins."
+    }
+  },
+  "a5e7_beethoven_variations_op76.m4a": {
+    "title": {
+      "src": "6개의 변주곡 Op.76 (악보 연주판)",
+      "text": "六段变奏曲 Op.76（乐谱演奏版）"
+    },
+    "artist": {
+      "src": "베토벤 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "贝多芬 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  },
+  "a5e7_beethoven_variations_op76_hl.m4a": {
+    "title": {
+      "src": "6개의 변주곡 Op.76 (악보 연주판) (하이라이트)",
+      "text": "六段变奏曲 Op.76（乐谱演奏版）（精华版）"
+    },
+    "artist": {
+      "src": "베토벤 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "text": "贝多芬 · 乐谱演奏：Maestro's Beats (FluidSynth + MuseScore General)"
+    }
+  }
+}

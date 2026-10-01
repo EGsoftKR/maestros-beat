@@ -3,6 +3,7 @@ const { app, BrowserWindow, shell, Menu, ipcMain, dialog } = require('electron')
 const path = require('path');
 const { startServer } = require('./server.cjs');
 const { updateBeforeLaunch } = require('./updater.cjs');
+const { tr } = require('./i18n.cjs');
 
 const TITLE = "Maestro's Beats: Conquer Classic";
 
@@ -80,8 +81,8 @@ function createWindow() {
   const devTools = app.isPackaged ? [] : [{ type: 'separator' }, { role: 'reload' }, { role: 'toggleDevTools' }];
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     ...(isWindows ? [] : [{ role: 'appMenu' }]),
-    { label: '보기', submenu: [
-      { label: '전체 화면', accelerator: isWindows ? 'F11' : 'Ctrl+Cmd+F', click: () => win.setFullScreen(!win.isFullScreen()) },
+    { label: tr('view'), submenu: [
+      { label: tr('fullscreen'), accelerator: isWindows ? 'F11' : 'Ctrl+Cmd+F', click: () => win.setFullScreen(!win.isFullScreen()) },
       ...devTools,
     ] },
   ]));
@@ -98,9 +99,9 @@ function createWindow() {
     crashes = [...crashes.filter(t => now - t < 60000), now];
     if (crashes.length <= 3) { recoverPage(`renderer ${details.reason}`); return; }
     const choice = dialog.showMessageBoxSync(win, {
-      type: 'error', title: TITLE, buttons: ['다시 시도', '종료'], defaultId: 0, cancelId: 1,
-      message: '게임 화면이 계속 종료되고 있습니다.',
-      detail: '그래픽 드라이버나 메모리 문제일 수 있습니다. 진행 상황은 저장되어 있습니다.',
+      type: 'error', title: TITLE, buttons: [tr('retry'), tr('quit')], defaultId: 0, cancelId: 1,
+      message: tr('crashTitle'),
+      detail: tr('crashDetail'),
     });
     if (choice === 0) { crashes = []; recoverPage('user retry'); } else app.quit();
   });
@@ -113,9 +114,9 @@ function createWindow() {
     hangTimer = setTimeout(() => {
       if (!hung || win.isDestroyed()) return;
       const choice = dialog.showMessageBoxSync(win, {
-        type: 'warning', title: TITLE, buttons: ['다시 불러오기', '기다리기'], defaultId: 0, cancelId: 1,
-        message: '게임이 응답하지 않습니다.',
-        detail: '다시 불러와도 스토리 진행과 설정은 그대로 남아 있습니다.',
+        type: 'warning', title: TITLE, buttons: [tr('reload'), tr('wait')], defaultId: 0, cancelId: 1,
+        message: tr('hangTitle'),
+        detail: tr('hangDetail'),
       });
       if (choice === 0 && hung) recoverPage('unresponsive');
     }, 3000);

@@ -86,6 +86,26 @@ cd desktop && npm run build:win
 gh release create v1.0.3 release/MaestrosBeats-1.0.3-win-x64-setup.exe release/MaestrosBeats-1.0.3-win-x64-setup.exe.blockmap release/latest.yml -R yunch0315/maestros-beats-demo --latest
 ```
 
+### 다국어 (한국어 · English · 日本語 · 简体中文)
+
+언어는 저장된 설정 → OS/브라우저 언어 → 영어 순으로 정해지고, 설정 → 일반 → 언어에서 바꿀 수 있습니다(`?lang=en`으로 강제 가능). 한국어가 원문이자 번역 키이며, 번역이 없는 문장은 한국어로 표시됩니다.
+
+| 위치 | 내용 |
+|---|---|
+| `i18n/GLOSSARY.md` | 용어집 · 캐릭터 말투 · 표기 규칙 (번역 전에 반드시 확인) |
+| `i18n/source/` | 추출된 원문 (UI 문자열, 스토리 대사, 수록곡 제목) |
+| `i18n/<lang>/` | 번역 원본 (`ui.json`, `story.json`, `catalog.json`) |
+| `public/locales/`, `public/data/i18n/` | 빌드 결과 (게임이 읽는 파일) |
+| `desktop/i18n.cjs` | 데스크톱 메뉴·복구 창·업데이트 창 문구 |
+
+```bash
+node tools/i18n.mjs extract   # 한국어 문구·스토리·곡 정보를 고친 뒤 원문 다시 추출
+node tools/i18n.mjs check     # 언어별 누락·{자리표시자}/태그 불일치 검사
+node tools/i18n.mjs build     # 번역 원본 → 게임용 파일
+```
+
+스토리 번역은 원문과 함께 저장되므로, 한국어 대사를 고치면 그 줄만 번역이 빠지고(한국어로 표시) 나머지는 그대로 유지됩니다.
+
 ### 개발자 전체 해금
 
 테스트용으로 모든 막·에피소드·자유 연주 곡을 엽니다. 실제 클리어 기록은 건드리지 않아서 끄면 원래 진행으로 돌아갑니다. 켜져 있으면 타이틀 로고 옆에 `DEV` 표시가 붙습니다.

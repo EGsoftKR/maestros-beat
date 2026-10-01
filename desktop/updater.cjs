@@ -5,10 +5,11 @@
 // block play: the game just starts on the current version.
 const { BrowserWindow } = require('electron');
 const { autoUpdater } = require('electron-updater');
+const { tr, lang } = require('./i18n.cjs');
 
 const CHECK_TIMEOUT = 8000;  // ms to find out whether there is an update at all
 
-const SPLASH = `<!doctype html><meta charset="utf-8"><style>
+const SPLASH = () => `<!doctype html><html lang="${lang()}"><meta charset="utf-8"><style>
   html,body{margin:0;height:100%;background:#0a0710;color:#f7f1e6;font:14px "Pretendard Variable",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
   body{display:grid;place-items:center;-webkit-app-region:drag}
   .c{width:300px;text-align:center}
@@ -19,7 +20,7 @@ const SPLASH = `<!doctype html><meta charset="utf-8"><style>
   .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe7ad,#ffcf6b 40%,#ff7fa3);transition:width .2s}
   .bar.wait i{width:30%;animation:w 1.1s ease-in-out infinite alternate}
   @keyframes w{to{margin-left:70%}}
-</style><div class="c"><h1>MAESTRO'S <b>BEATS</b></h1><p id="t">업데이트 확인 중…</p><div class="bar wait" id="b"><i id="i"></i></div></div>`;
+</style><div class="c"><h1>MAESTRO'S <b>BEATS</b></h1><p id="t">${tr('checking')}</p><div class="bar wait" id="b"><i id="i"></i></div></div>`;
 
 function splash() {
   const w = new BrowserWindow({
@@ -27,7 +28,7 @@ function splash() {
     backgroundColor: '#0a0710', skipTaskbar: false, title: "Maestro's Beats",
     webPreferences: { contextIsolation: true, nodeIntegration: false },
   });
-  w.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(SPLASH));
+  w.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(SPLASH()));
   w.once('ready-to-show', () => w.show());
   const set = (text, pct) => {
     if (w.isDestroyed()) return;
@@ -52,13 +53,13 @@ async function updateBeforeLaunch() {
     ]);
     if (!result || !result.isUpdateAvailable) { ui.close(); return; }
     const next = result.updateInfo.version;
-    ui.set(`새 버전 ${next} 내려받는 중…`, 0);
+    ui.set(tr('downloading', { v: next }), 0);
     autoUpdater.on('download-progress', (p) => {
       const mb = (n) => (n / 1048576).toFixed(0);
-      ui.set(`새 버전 ${next} 내려받는 중… ${mb(p.transferred)} / ${mb(p.total)} MB`, Math.round(p.percent));
+      ui.set(tr('downloadingMb', { v: next, done: mb(p.transferred), total: mb(p.total) }), Math.round(p.percent));
     });
     await autoUpdater.downloadUpdate();
-    ui.set(`${next} 설치 후 다시 시작합니다…`, 100);
+    ui.set(tr('installing', { v: next }), 100);
     // silent install into the same folder, then start the game again; saves live in the app data
     // folder, which the installer does not touch
     setTimeout(() => autoUpdater.quitAndInstall(true, true), 600);

@@ -1,0 +1,572 @@
+{
+  "16분·셋잇단": {
+    "where": "index.html"
+  },
+  "7키(VIRTUOSO)는 세로 화면에서 레인이 너무 좁습니다. 가로 모드를 강력히 권장합니다.": {
+    "where": "app.js"
+  },
+  "<b style=\"color:var(--gold)\">{rank}위</b> / {total}명 — 등록 완료!": {
+    "where": "app.js"
+  },
+  "<b>오디오 파일</b>을 끌어다 놓거나 <u>선택</u>하세요 <em>mp3 · m4a · wav · ogg · flac — 박자를 분석해 채보를 자동으로 만듭니다</em>": {
+    "where": "index.html"
+  },
+  "BPM 추정 중…": {
+    "where": "app.js"
+  },
+  "FAST / SLOW 표시": {
+    "where": "index.html"
+  },
+  "Lv.{level} 설정을 기본값으로 되돌렸습니다": {
+    "where": "app.js"
+  },
+  "{bpm} BPM × {speed} — 노트가 약 {sec}초 ({beats}박) 동안 내려옵니다": {
+    "where": "app.js"
+  },
+  "{diff} · 에피소드 {done} / {all} 클리어": {
+    "where": "story.js"
+  },
+  "{grade} (다른 난이도)": {
+    "where": "story.js"
+  },
+  "{keys}키 채보는 가로 화면에서 훨씬 치기 쉽습니다.": {
+    "where": "app.js"
+  },
+  "{keys}키는 플레이할 때 <b>가로 화면</b>으로 전환됩니다. 레인 아무 곳이나 손가락으로 탭하세요.": {
+    "where": "app.js"
+  },
+  "{n}곡": {
+    "where": "app.js"
+  },
+  "{n}번 칸": {
+    "where": "app.js"
+  },
+  "{open} / {all}곡 해금 · 스토리에서 클리어한 곡이 열립니다": {
+    "where": "app.js"
+  },
+  "▼ 클릭하여 진행": {
+    "where": "index.html"
+  },
+  "가로 모드로 돌려주세요": {
+    "where": "index.html"
+  },
+  "가변 템포 · 적응형 박자": {
+    "where": "app.js"
+  },
+  "강": {
+    "where": "index.html"
+  },
+  "개발자 모드: 전체 해금": {
+    "where": "index.html"
+  },
+  "개발자 모드: 전체 해금 OFF (원래 진행으로 복귀)": {
+    "where": "app.js"
+  },
+  "개발자 모드: 전체 해금 ON": {
+    "where": "app.js"
+  },
+  "개인 최고 기록입니다! 이름을 입력해 순위에 등록하세요.": {
+    "where": "app.js"
+  },
+  "건너뛰기": {
+    "where": "index.html"
+  },
+  "게임 종료": {
+    "where": "index.html"
+  },
+  "계속하기 <kbd>Esc</kbd>": {
+    "where": "index.html"
+  },
+  "고정 템포 · 정밀 격자": {
+    "where": "app.js"
+  },
+  "고품질 이펙트": {
+    "where": "index.html"
+  },
+  "곡 선택": {
+    "where": "index.html"
+  },
+  "곡 선택으로": {
+    "where": "index.html"
+  },
+  "곡 전체 정확도 65% 달성 불가 — 탈락": {
+    "where": "game.js"
+  },
+  "곡 전체 정확도가 65%에 못 미치게 되는 순간 탈락합니다. 판정·채보는 표준으로 고정됩니다.": {
+    "where": "index.html"
+  },
+  "곡 준비 중": {
+    "where": "story.js"
+  },
+  "곡별": {
+    "where": "index.html"
+  },
+  "관대": {
+    "where": "app.js"
+  },
+  "괜찮아요. 한 번 멈췄다고 곡이 사라지진 않아요. 숨 고르고 다시 가요.": {
+    "where": "story.js"
+  },
+  "그래도 세로로 하기": {
+    "where": "app.js"
+  },
+  "난이도": {
+    "where": "index.html"
+  },
+  "난이도를 고르면 시작할 수 있어요.": {
+    "where": "story.js"
+  },
+  "내 음악으로 연주하기": {
+    "where": "index.html"
+  },
+  "내 음악으로 채보를 만들어 연주하거나, 스토리에서 깨운 명곡을 원하는 난이도로 다시 연주하세요.": {
+    "where": "index.html"
+  },
+  "내 파일": {
+    "where": "app.js"
+  },
+  "노트 밀도": {
+    "where": "index.html"
+  },
+  "노트가 소리보다 먼저 오면 <b>+</b>, 늦게 오면 <b>−</b>. 블루투스 이어폰은 보통 +150~250ms.": {
+    "where": "index.html"
+  },
+  "다시 시작": {
+    "where": "app.js"
+  },
+  "다시 하기": {
+    "where": "index.html"
+  },
+  "닫기": {
+    "where": "index.html"
+  },
+  "동시치기": {
+    "where": "index.html"
+  },
+  "뒤로": {
+    "where": "index.html"
+  },
+  "등급": {
+    "where": "index.html"
+  },
+  "등록": {
+    "where": "index.html"
+  },
+  "등록 실패: {msg}": {
+    "where": "app.js"
+  },
+  "등록 완료. 이 곡의 내 최고 순위는 <b>{rank}위</b>입니다.": {
+    "where": "app.js"
+  },
+  "디코딩": {
+    "where": "index.html"
+  },
+  "라이브러리가 비어 있습니다": {
+    "where": "app.js"
+  },
+  "랭크 기록 없음": {
+    "where": "app.js"
+  },
+  "랭크 모드": {
+    "where": "index.html"
+  },
+  "랭크 모드는 표준값 고정": {
+    "where": "index.html"
+  },
+  "랭킹": {
+    "where": "index.html"
+  },
+  "랭킹 {rank}위!": {
+    "where": "app.js"
+  },
+  "랭킹 서버에 연결되지 않아 등록할 수 없습니다.": {
+    "where": "app.js"
+  },
+  "랭킹 서버에 연결되지 않았습니다.": {
+    "where": "app.js"
+  },
+  "랭킹에 표시될 이름": {
+    "where": "index.html"
+  },
+  "레벨 가중치(Lv.1 ×1.0 · Lv.2 ×1.25 · Lv.3 ×1.5)를 곱한 곡·레벨별 최고 점수의 합계": {
+    "where": "index.html"
+  },
+  "레벨별 채보 생성 중…": {
+    "where": "app.js"
+  },
+  "레인 아무 곳이나 손가락으로 탭하세요. 여러 손가락 동시 입력을 지원합니다.": {
+    "where": "app.js"
+  },
+  "레인 커버 (위쪽 가림)": {
+    "where": "index.html"
+  },
+  "레인이 많은 리듬게임은 가로 화면에서 훨씬 치기 쉽습니다.": {
+    "where": "index.html"
+  },
+  "롱노트": {
+    "where": "index.html"
+  },
+  "먼저 난이도를 골라 주세요.": {
+    "where": "story.js"
+  },
+  "모드": {
+    "where": "index.html"
+  },
+  "미니 스토리를 모두 클리어": {
+    "where": "story.js"
+  },
+  "박자 격자 정밀 보정 중…": {
+    "where": "app.js"
+  },
+  "배경 어둡게": {
+    "where": "index.html"
+  },
+  "배경음악(BGM) 볼륨": {
+    "where": "index.html"
+  },
+  "버전": {
+    "where": "app.js"
+  },
+  "보통": {
+    "where": "app.js"
+  },
+  "분석용 신호 준비 중…": {
+    "where": "app.js"
+  },
+  "불러오기 실패: {msg}": {
+    "where": "app.js, i18n.js"
+  },
+  "불러오는 중…": {
+    "where": "app.js"
+  },
+  "불러오지 못했습니다.": {
+    "where": "app.js"
+  },
+  "삭제": {
+    "where": "app.js"
+  },
+  "설정": {
+    "where": "index.html"
+  },
+  "세로로 계속하기": {
+    "where": "app.js"
+  },
+  "수록곡": {
+    "where": "app.js"
+  },
+  "수록곡 불러오는 중…": {
+    "where": "app.js"
+  },
+  "수록곡 정보 · 라이선스": {
+    "where": "index.html"
+  },
+  "순위 등록": {
+    "where": "index.html"
+  },
+  "순위를 불러오지 못했습니다.": {
+    "where": "app.js"
+  },
+  "순위표": {
+    "where": "index.html"
+  },
+  "스크롤 속도": {
+    "where": "index.html"
+  },
+  "스크롤 속도 배율": {
+    "where": "index.html"
+  },
+  "스토리 ACT {act} 「{title}」 클리어 시 열립니다": {
+    "where": "app.js"
+  },
+  "스토리 시작": {
+    "where": "story.js"
+  },
+  "스토리 전체에 적용됩니다. 언제든 바꿀 수 있어요.": {
+    "where": "index.html"
+  },
+  "스펙트럼 분석": {
+    "where": "index.html"
+  },
+  "슬라이드 롱노트": {
+    "where": "index.html"
+  },
+  "시작": {
+    "where": "app.js"
+  },
+  "시작 위치": {
+    "where": "index.html"
+  },
+  "실제 속도 = 곡 BPM × 배율. 빠른 곡일수록 빠르게 내려옵니다.": {
+    "where": "index.html"
+  },
+  "실제 플레이할 이어폰/스피커로 들으면서, 박자 소리에 맞춰 <b>아무 키</b>나 탭하세요. 16번 탭하면 자동으로 계산됩니다.": {
+    "where": "index.html"
+  },
+  "싱크 보정": {
+    "where": "index.html"
+  },
+  "싱크 보정 테스트": {
+    "where": "index.html"
+  },
+  "싱크 오프셋": {
+    "where": "index.html"
+  },
+  "싱크 오프셋 {ms}ms 적용": {
+    "where": "app.js"
+  },
+  "아직 기록이 없습니다. 첫 번째 주인공이 되어 보세요!": {
+    "where": "app.js"
+  },
+  "아직 등록된 기록이 없습니다.": {
+    "where": "app.js"
+  },
+  "약": {
+    "where": "index.html"
+  },
+  "언어 · Language": {
+    "where": "index.html"
+  },
+  "엄격": {
+    "where": "app.js"
+  },
+  "연습 모드": {
+    "where": "index.html"
+  },
+  "연습 모드 기록은 순위에 반영되지 않습니다. 랭크 모드로 도전해 보세요.": {
+    "where": "app.js"
+  },
+  "연습 모드 채보 옵션": {
+    "where": "index.html"
+  },
+  "연습 설정": {
+    "where": "index.html"
+  },
+  "오디오 디코딩 중…": {
+    "where": "app.js"
+  },
+  "오프셋 {from}ms → {to}ms 적용": {
+    "where": "app.js"
+  },
+  "오프셋을 <b>{ms}ms</b>로 적용했습니다. 다음 플레이부터 반영됩니다.": {
+    "where": "app.js"
+  },
+  "온셋 검출 · 격자 스냅 중…": {
+    "where": "app.js"
+  },
+  "음악 볼륨": {
+    "where": "index.html"
+  },
+  "음원 불러오기": {
+    "where": "index.html"
+  },
+  "이 곡에서 노트를 만들 수 있는 박자를 찾지 못했습니다.": {
+    "where": "app.js"
+  },
+  "이 기기는 진동을 지원하지 않습니다": {
+    "where": "app.js"
+  },
+  "이 레벨 기본값으로": {
+    "where": "index.html"
+  },
+  "이 레벨에는 아직 기록이 없습니다.": {
+    "where": "app.js"
+  },
+  "이름을 입력하세요": {
+    "where": "server"
+  },
+  "이름을 입력해 순위에 등록하세요.": {
+    "where": "app.js"
+  },
+  "이야기 계속": {
+    "where": "index.html"
+  },
+  "이어서 하기 · {act}": {
+    "where": "story.js"
+  },
+  "이용 권리가 있는 음원만 사용하세요. 불러온 파일은 이 기기 안에서만 분석·보관되며 어디에도 업로드되지 않습니다.": {
+    "where": "index.html"
+  },
+  "일반": {
+    "where": "index.html"
+  },
+  "일시정지": {
+    "where": "index.html"
+  },
+  "자동 플레이": {
+    "where": "index.html"
+  },
+  "자유 연주": {
+    "where": "index.html"
+  },
+  "잘못된 곡 ID": {
+    "where": "server"
+  },
+  "잘못된 레벨": {
+    "where": "server"
+  },
+  "잘못된 요청": {
+    "where": "server"
+  },
+  "잘못된 저장 항목": {
+    "where": "server"
+  },
+  "잘못된 점수": {
+    "where": "server"
+  },
+  "재생 속도": {
+    "where": "index.html"
+  },
+  "적용": {
+    "where": "index.html"
+  },
+  "전곡": {
+    "where": "app.js"
+  },
+  "전체 정확도 <b>{v}%</b>": {
+    "where": "app.js"
+  },
+  "전체 플레이어": {
+    "where": "index.html"
+  },
+  "점수": {
+    "where": "index.html"
+  },
+  "정확도": {
+    "where": "index.html"
+  },
+  "정확도 <b>{v}%</b>": {
+    "where": "app.js"
+  },
+  "주파수 대역별 에너지 변화 계산 중…": {
+    "where": "app.js"
+  },
+  "준비 중": {
+    "where": "index.html"
+  },
+  "중": {
+    "where": "index.html"
+  },
+  "진동 피드백": {
+    "where": "index.html"
+  },
+  "차트": {
+    "where": "index.html"
+  },
+  "채보 생성": {
+    "where": "index.html"
+  },
+  "채보·판정·속도 자유 설정 · 기록 없음": {
+    "where": "index.html"
+  },
+  "총점": {
+    "where": "index.html"
+  },
+  "최고 <b>{grade}</b> · <b>{score}</b>": {
+    "where": "app.js"
+  },
+  "최대 콤보 <b>{v}</b>": {
+    "where": "app.js"
+  },
+  "출처": {
+    "where": "app.js"
+  },
+  "취소": {
+    "where": "index.html"
+  },
+  "측정 오프셋 <b style=\"color:var(--cyan)\">{ms}ms</b> <span class=\"muted\">(편차 ±{sd}ms)</span>": {
+    "where": "app.js"
+  },
+  "칸을 누른 뒤 원하는 키를 누르세요": {
+    "where": "index.html"
+  },
+  "콤보": {
+    "where": "index.html"
+  },
+  "클라라 (Clara)": {
+    "where": "index.html"
+  },
+  "클리어 {n}": {
+    "where": "story.js"
+  },
+  "키 배치": {
+    "where": "index.html"
+  },
+  "키를 누를 때 진동": {
+    "where": "index.html"
+  },
+  "타격음 (소리 피드백)": {
+    "where": "index.html"
+  },
+  "타격음 볼륨": {
+    "where": "index.html"
+  },
+  "타이밍 분포 <small>빠름 ← → 느림</small>": {
+    "where": "index.html"
+  },
+  "타이밍이 잘 맞고 있습니다.": {
+    "where": "app.js"
+  },
+  "타이밍이 잘 맞고 있습니다. 싱크 보정이 필요 없습니다.": {
+    "where": "app.js"
+  },
+  "타이틀로": {
+    "where": "index.html"
+  },
+  "탈락한 기록은 순위에 등록되지 않습니다.": {
+    "where": "app.js"
+  },
+  "탭이 부족합니다. 다시 시도해 주세요.": {
+    "where": "app.js"
+  },
+  "템포 · 박자 추적": {
+    "where": "index.html"
+  },
+  "파형": {
+    "where": "index.html"
+  },
+  "판정": {
+    "where": "index.html"
+  },
+  "판정 폭": {
+    "where": "index.html"
+  },
+  "판정된 노트 정확도 <b>{v}%</b>": {
+    "where": "app.js"
+  },
+  "평균 {mean}ms · 편차 {sd}ms": {
+    "where": "app.js"
+  },
+  "평균 정확도": {
+    "where": "index.html"
+  },
+  "평균적으로 <b>{ms}ms 늦게</b> 쳤습니다.": {
+    "where": "app.js"
+  },
+  "평균적으로 <b>{ms}ms 빠르게</b> 쳤습니다.": {
+    "where": "app.js"
+  },
+  "표시할 곡이 없습니다.": {
+    "where": "app.js"
+  },
+  "표준 채보 · 순위 기록 · 정확도 65% 미만 탈락": {
+    "where": "index.html"
+  },
+  "플레이": {
+    "where": "index.html"
+  },
+  "플레이 ▶": {
+    "where": "story.js"
+  },
+  "플레이어": {
+    "where": "index.html"
+  },
+  "플레이어 이름": {
+    "where": "index.html"
+  },
+  "하이라이트": {
+    "where": "app.js"
+  },
+  "한 번 더 누르면 라이브러리에서 삭제됩니다": {
+    "where": "app.js"
+  }
+}

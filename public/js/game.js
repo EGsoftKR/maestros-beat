@@ -1,5 +1,6 @@
 // Maestro's Beats game engine: canvas renderer, input judgement, scoring.
 import { getCtx, musicOut, AudioClock, playHit, haptic } from './audio.js';
+import { t } from './i18n.js';
 
 export const JUDGE = {
   strict: { perfect: 0.045, great: 0.085, good: 0.125 },
@@ -806,7 +807,7 @@ export class Game {
         g.textAlign = 'center'; g.textBaseline = 'middle';
         g.font = '600 15px "Chakra Petch", Pretendard, system-ui, sans-serif';
         g.fillStyle = 'rgba(255,200,210,0.9)';
-        g.fillText('곡 전체 정확도 65% 달성 불가 — 탈락', W / 2, cy + size * 0.75);
+        g.fillText(t('곡 전체 정확도 65% 달성 불가 — 탈락'), W / 2, cy + size * 0.75);
         g.globalAlpha = 1;
       }
     }

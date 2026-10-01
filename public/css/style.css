@@ -711,3 +711,14 @@ body.playing { overflow: hidden; overscroll-behavior: none; }
 .song-card .variants .on small { color: var(--muted); }
 .dev-badge { font-family: var(--display); font-size: 11px; letter-spacing: .1em; padding: 2px 8px; border-radius: 999px; color: #0a0710; background: var(--pink); }
 #title .logo { user-select: none; -webkit-user-select: none; }
+
+/* Japanese / Chinese: use native CJK fonts (Pretendard's Han glyphs are Korean-shaped) */
+:root[data-lang="ja"] {
+  --body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif;
+  --display: "Chakra Petch", "Hiragino Sans", "Yu Gothic UI", Meiryo, "Noto Sans JP", system-ui, sans-serif;
+}
+:root[data-lang="zh-CN"] {
+  --body: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+  --display: "Chakra Petch", "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
+}
+:root[data-lang="ja"] body, :root[data-lang="zh-CN"] body { word-break: normal; line-break: strict; }

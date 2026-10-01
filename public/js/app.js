@@ -3,6 +3,7 @@ import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, generateChart } from './analy
 import { unlockAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, hasHaptics, haptic } from './audio.js';
 import { Game, JUDGE, laneColors, keyLabel } from './game.js';
 import { bgm } from './bgm.js';
+import { t, lang, LANGS, localizeStory, localizeCatalog } from './i18n.js';
 import { loadSettings, saveSettings, defaultLevelSettings, loadBests, saveBest, putSong, getSong, deleteSong, listSongs } from './store.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -151,7 +152,7 @@ async function importFromFile(file) {
     const bytes = await file.arrayBuffer();
     await processBytes(bytes, { title, source: 'file' }, my);
   } catch (e) {
-    if (!my.cancelled) { loadingEnd(); toast('불러오기 실패: ' + e.message, true); }
+    if (!my.cancelled) { loadingEnd(); toast(t('불러오기 실패: {msg}', { msg: t(e.message) }), true); }
   }
 }
 
@@ -163,7 +164,7 @@ function runAnalysis(samples, my) {
       const m = e.data;
       if (m.type === 'progress') {
         const step = m.stage === 'spectrum' ? 'spectrum' : 'beats';
-        setLoad(step, 0.15 + m.p * 0.8, m.stage === 'spectrum' ? '주파수 대역별 에너지 변화 계산 중…' : m.stage === 'tempo' ? 'BPM 추정 중…' : m.stage === 'beats' ? '박자 격자 정밀 보정 중…' : '온셋 검출 · 격자 스냅 중…');
+        setLoad(step, 0.15 + m.p * 0.8, m.stage === 'spectrum' ? t('주파수 대역별 에너지 변화 계산 중…') : m.stage === 'tempo' ? t('BPM 추정 중…') : m.stage === 'beats' ? t('박자 격자 정밀 보정 중…') : t('온셋 검출 · 격자 스냅 중…'));
       } else if (m.type === 'done') { w.terminate(); resolve(m.result); }
       else { w.terminate(); reject(new Error(m.message)); }
     };
@@ -175,7 +176,7 @@ function runAnalysis(samples, my) {
 async function processBytes(bytes, meta, my) {
   await unlockAudio();
   applyVolumes();
-  setLoad('decode', 0.08, '오디오 디코딩 중…');
+  setLoad('decode', 0.08, t('오디오 디코딩 중…'));
   const id = await sha(bytes);
   const existing = await getSong(id);
   const buffer = await decodeAudio(bytes);
@@ -184,14 +185,14 @@ async function processBytes(bytes, meta, my) {
   let analysis = meta.analysis?.version === ANALYZER_VERSION ? meta.analysis
     : existing?.analysis?.version === ANALYZER_VERSION ? existing.analysis : null;
   if (!analysis) {
-    setLoad('spectrum', 0.12, '분석용 신호 준비 중…');
+    setLoad('spectrum', 0.12, t('분석용 신호 준비 중…'));
     const samples = await toAnalysisSamples(buffer);
     if (my.cancelled) return;
     // copy: the resampled buffer may be backed by memory we must not detach
     analysis = await runAnalysis(new Float32Array(samples), my);
     if (my.cancelled) return;
   }
-  setLoad('chart', 0.97, '레벨별 채보 생성 중…');
+  setLoad('chart', 0.97, t('레벨별 채보 생성 중…'));
   const peaks = Array.from(waveformPeaks(buffer, 480), v => Math.round(v * 1000) / 1000);
   const song = {
     id, title: existing?.title || meta.title, source: existing?.source || meta.source,
@@ -214,7 +215,7 @@ let catalog = [];
 async function loadCatalog() {
   try {
     const r = await fetch('songs/catalog.json', { cache: 'no-store' });
-    catalog = r.ok ? (await r.json()).songs || [] : [];
+    catalog = await localizeCatalog(r.ok ? (await r.json()).songs || [] : []);
   } catch { catalog = []; }
   renderCredits();
   renderLibrary();
@@ -225,7 +226,7 @@ function renderCredits() {
   $('#creditsField').hidden = !catalog.length;
   $('#credits').innerHTML = catalog.filter(c => !c.variantOf).map(c => `<li><b>${esc(c.title)}</b> — ${esc(c.artist)}<br>
     ${c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license)}
-    ${c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">출처</a>` : ''}${c.attribution ? `<br>${esc(c.attribution)}` : ''}</li>`).join('');
+    ${c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${t('출처')}</a>` : ''}${c.attribution ? `<br>${esc(c.attribution)}` : ''}</li>`).join('');
 }
 
 async function playBuiltin(file) {
@@ -234,7 +235,7 @@ async function playBuiltin(file) {
   const my = job = { cancelled: false };
   loadingStart(c.title, true);
   try {
-    setLoad('download', 0.02, '수록곡 불러오는 중…');
+    setLoad('download', 0.02, t('수록곡 불러오는 중…'));
     const r = await fetch('songs/' + c.file);
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const bytes = await r.arrayBuffer();
@@ -247,7 +248,7 @@ async function playBuiltin(file) {
     }
     await processBytes(bytes, { title: c.title, source: 'builtin:' + c.file, analysis }, my);
   } catch (e) {
-    if (!my.cancelled) { loadingEnd(); toast('불러오기 실패: ' + e.message, true); }
+    if (!my.cancelled) { loadingEnd(); toast(t('불러오기 실패: {msg}', { msg: t(e.message) }), true); }
   }
 }
 
@@ -270,7 +271,7 @@ async function playStoryEpisode({ file, title, level, onClear }) {
   loadingStart(title || c.title, true);
   let song = null;
   try {
-    setLoad('download', 0.02, '수록곡 불러오는 중…');
+    setLoad('download', 0.02, t('수록곡 불러오는 중…'));
     const r = await fetch('songs/' + c.file);
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const bytes = await r.arrayBuffer();
@@ -283,7 +284,7 @@ async function playStoryEpisode({ file, title, level, onClear }) {
     }
     song = await processBytes(bytes, { title: title || c.title, source: 'builtin:' + c.file, analysis, quiet: true }, my);
   } catch (e) {
-    if (!my.cancelled) { loadingEnd(); toast('불러오기 실패: ' + e.message, true); }
+    if (!my.cancelled) { loadingEnd(); toast(t('불러오기 실패: {msg}', { msg: t(e.message) }), true); }
     return null;
   }
   if (!song) return null;
@@ -304,6 +305,13 @@ function leaveToSong() {
 $('#storyNextBtn').addEventListener('click', () => { if (S.storyRun) S.storyRun.resolve(S.lastResult); });
 $('#btnFree').addEventListener('click', () => { show('home'); renderLibrary(); });
 $('#homeBack').addEventListener('click', () => show('title'));
+// language: saved, then the page reloads so every screen (and the story text) comes back in it
+$('#sLang').addEventListener('change', (e) => {
+  S.settings.lang = e.target.value;
+  persist();
+  setTimeout(() => location.reload(), 300); // let the save reach the save file first
+});
+
 // ---------------------------------------------------------------- developer unlock (testing)
 // Unlocks every act, episode and free-play song without touching real clear records, so turning it
 // off restores the player's own progress. Toggle: type "maestro" on the title screen, click the title
@@ -314,7 +322,7 @@ function setDevUnlock(on) {
   $('#devBadge').hidden = !S.settings.devUnlock;
   window.dispatchEvent(new Event('maestro:dev'));
   if ($('#home').classList.contains('active')) renderLibrary();
-  toast(S.settings.devUnlock ? '개발자 모드: 전체 해금 ON' : '개발자 모드: 전체 해금 OFF (원래 진행으로 복귀)');
+  toast(S.settings.devUnlock ? t('개발자 모드: 전체 해금 ON') : t('개발자 모드: 전체 해금 OFF (원래 진행으로 복귀)'));
   return S.settings.devUnlock;
 }
 {
@@ -352,7 +360,7 @@ const bestMinis = (b = {}) => [1, 2, 3].map(l => `<span class="mini-grade ${b[l]
 let storyData = null;
 async function storySongs() {
   if (!storyData) {
-    try { storyData = await (await fetch('data/story.json', { cache: 'no-store' })).json(); } catch { return []; }
+    try { storyData = await localizeStory(await (await fetch('data/story.json', { cache: 'no-store' })).json()); } catch { return []; }
   }
   const out = [];
   for (const ch of storyData.chapters || []) {
@@ -369,7 +377,7 @@ async function renderLibrary() {
   const entries = (await storySongs()).map(x => ({ ...x, c: catalog.find(c => c.file === x.file) })).filter(x => x.c);
   const open = entries.filter(x => S.settings.devUnlock || (cleared[x.ep.id] && Object.keys(cleared[x.ep.id]).length));
   $('#builtinSection').hidden = !entries.length;
-  $('#builtinCount').textContent = entries.length ? `${open.length} / ${entries.length}곡 해금 · 스토리에서 클리어한 곡이 열립니다` : '';
+  $('#builtinCount').textContent = entries.length ? t('{open} / {all}곡 해금 · 스토리에서 클리어한 곡이 열립니다', { open: open.length, all: entries.length }) : '';
   const bgrid = $('#builtinGrid');
   bgrid.innerHTML = entries.map(({ c, ep, act }) => {
     const s = played.get(c.file);
@@ -377,13 +385,13 @@ async function renderLibrary() {
     const full = c.variantOf ? catalog.find(x => x.file === c.variantOf) : null;
     const title = full ? full.title : c.title;
     // the card itself is a <button>, so the variant switches are spans (the parser drops nested buttons)
-    const variants = full ? `<div class="variants seg" role="group" aria-label="버전">
-        <span role="button" tabindex="0" data-play="${esc(c.file)}" class="on">하이라이트 <small>${fmtTime(c.duration)}</small></span>
-        <span role="button" tabindex="0" data-play="${esc(full.file)}">전곡 <small>${fmtTime(full.duration)}</small></span>
+    const variants = full ? `<div class="variants seg" role="group" aria-label="${t('버전')}">
+        <span role="button" tabindex="0" data-play="${esc(c.file)}" class="on">${t('하이라이트')} <small>${fmtTime(c.duration)}</small></span>
+        <span role="button" tabindex="0" data-play="${esc(full.file)}">${t('전곡')} <small>${fmtTime(full.duration)}</small></span>
       </div>` : '';
     const where = `${act.act ? `ACT ${act.act}` : act.title} · ${ep.title}`;
     if (!unlocked) {
-      return `<button class="song-card locked" data-file="${esc(c.file)}" data-locked="${esc(`스토리 ACT ${act.act} 「${ep.title}」 클리어 시 열립니다`)}">
+      return `<button class="song-card locked" data-file="${esc(c.file)}" data-locked="${esc(t('스토리 ACT {act} 「{title}」 클리어 시 열립니다', { act: act.act, title: ep.title }))}">
       <div class="lock-art" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
       <h4>${esc(ep.songTitle || title)}</h4>
       <div class="by">${esc(ep.composer || '')}</div>
@@ -409,7 +417,7 @@ async function renderLibrary() {
 
   const songs = all.filter(s => !isBuiltin(s));
   const grid = $('#libGrid');
-  $('#libCount').textContent = songs.length ? `${songs.length}곡` : '';
+  $('#libCount').textContent = songs.length ? t('{n}곡', { n: songs.length }) : '';
   grid.innerHTML = songs.map(s => {
     const minis = bestMinis(bests[s.id]);
     return `<button class="song-card" data-id="${s.id}">
@@ -417,7 +425,7 @@ async function renderLibrary() {
       <h4 title="${esc(s.title)}">${esc(s.title)}</h4>
       <div class="meta"><span>${s.analysis?.bpm ?? '?'} BPM</span><span>${fmtTime(s.analysis?.duration || 0)}</span></div>
       <div class="bests">${minis}</div>
-      <span class="del" role="button" tabindex="0" data-del="${s.id}" aria-label="삭제"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></span>
+      <span class="del" role="button" tabindex="0" data-del="${s.id}" aria-label="${t('삭제')}"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></span>
     </button>`;
   }).join('');
   for (const s of songs) {
@@ -432,7 +440,7 @@ $('#libGrid').addEventListener('click', async (e) => {
     e.stopPropagation();
     const id = del.dataset.del;
     const card = del.closest('.song-card');
-    if (card.dataset.confirm !== '1') { card.dataset.confirm = '1'; toast('한 번 더 누르면 라이브러리에서 삭제됩니다'); setTimeout(() => { card.dataset.confirm = ''; }, 2500); return; }
+    if (card.dataset.confirm !== '1') { card.dataset.confirm = '1'; toast(t('한 번 더 누르면 라이브러리에서 삭제됩니다')); setTimeout(() => { card.dataset.confirm = ''; }, 2500); return; }
     await deleteSong(id);
     renderLibrary();
     return;
@@ -444,7 +452,7 @@ $('#libGrid').addEventListener('click', async (e) => {
   if (!song) return;
   loadingStart(song.title);
   try { await processBytes(song.bytes, { title: song.title, source: song.source }, my); }
-  catch (err) { loadingEnd(); toast('불러오기 실패: ' + err.message, true); }
+  catch (err) { loadingEnd(); toast(t('불러오기 실패: {msg}', { msg: t(err.message) }), true); }
 });
 
 function drawPeaks(canvas, peaks, alpha = 1, startFrac = -1) {
@@ -488,9 +496,9 @@ function sourceChip(source) {
   const src = String(source || '');
   if (src.startsWith('builtin:')) {
     const c = catalog.find(x => x.file === src.slice('builtin:'.length));
-    return `<span class="chip">수록곡${c?.variantOf ? ' · 하이라이트' : ''}${c ? ' · ' + esc(c.license) : ''}</span>`;
+    return `<span class="chip">${t('수록곡')}${c?.variantOf ? ' · ' + t('하이라이트') : ''}${c ? ' · ' + esc(c.license) : ''}</span>`;
   }
-  return '<span class="chip">내 파일</span>';
+  return `<span class="chip">${t('내 파일')}</span>`;
 }
 
 function openSong(song) {
@@ -501,7 +509,7 @@ function openSong(song) {
   $('#songMeta').innerHTML = `
     <span class="chip">${a.bpm} BPM</span>
     <span class="chip">${fmtTime(a.duration)}</span>
-    <span class="chip">${a.constantTempo ? '고정 템포 · 정밀 격자' : '가변 템포 · 적응형 박자'}</span>
+    <span class="chip">${a.constantTempo ? t('고정 템포 · 정밀 격자') : t('가변 템포 · 적응형 박자')}</span>
     ${sourceChip(song.source)}`;
   show('song');
   renderSong();
@@ -521,15 +529,15 @@ function renderSong() {
       <div class="lv-num">${ratings[i]}<small>/ ${maxR}</small></div>
       <div class="lv-bar"><i style="width:${Math.min(100, ratings[i] / maxR * 100)}%"></i></div>
       <div class="lv-stats"><span>${ch.notes.length} notes</span><span>${ch.nps} NPS</span><span>${ch.notes.filter(n => n.d > 0 && n.slideFrom === undefined).length} LN</span></div>
-      <div class="lv-best">${b ? `최고 <b>${b.grade}</b> · <b>${fmtScore(b.score)}</b>${b.fc ? ' · FC' : ''}` : '랭크 기록 없음'}</div>
+      <div class="lv-best">${b ? t('최고 <b>{grade}</b> · <b>{score}</b>', { grade: b.grade, score: fmtScore(b.score) }) + (b.fc ? ' · FC' : '') : t('랭크 기록 없음')}</div>
     </button>`;
   }).join('');
 
   const isRank = S.mode === 'rank';
   $('#mobileTip').hidden = !isTouch();
   $('#mobileTipText').innerHTML = needsLandscape(S.level)
-    ? `${LEVELS[S.level].lanes}키는 플레이할 때 <b>가로 화면</b>으로 전환됩니다. 레인 아무 곳이나 손가락으로 탭하세요.`
-    : '레인 아무 곳이나 손가락으로 탭하세요. 여러 손가락 동시 입력을 지원합니다.';
+    ? t('{keys}키는 플레이할 때 <b>가로 화면</b>으로 전환됩니다. 레인 아무 곳이나 손가락으로 탭하세요.', { keys: LEVELS[S.level].lanes })
+    : t('레인 아무 곳이나 손가락으로 탭하세요. 여러 손가락 동시 입력을 지원합니다.');
   $('#practicePanel').hidden = isRank;
   $('#rankPanel').hidden = !isRank;
   $('#waveStart').hidden = isRank;
@@ -564,7 +572,7 @@ function updateSpeedHint() {
   const cfg = levelCfg(S.level);
   const bpm = S.song.analysis.bpm;
   const beatsVisible = 1 / (0.45 * cfg.speed); // must match Game.pxPerSec()
-  $('#speedHint').textContent = `${bpm} BPM × ${cfg.speed.toFixed(1)} — 노트가 약 ${(beatsVisible * 60 / bpm).toFixed(2)}초 (${beatsVisible.toFixed(1)}박) 동안 내려옵니다`;
+  $('#speedHint').textContent = t('{bpm} BPM × {speed} — 노트가 약 {sec}초 ({beats}박) 동안 내려옵니다', { bpm, speed: cfg.speed.toFixed(1), sec: (beatsVisible * 60 / bpm).toFixed(2), beats: beatsVisible.toFixed(1) });
 }
 
 function drawWave() {
@@ -591,19 +599,19 @@ function segSet(sel, v) { $$(sel + ' button').forEach(b => b.classList.toggle('o
 
 async function loadSongBoard() {
   const ol = $('#songBoard');
-  if (!S.server.ok) { ol.innerHTML = '<span class="none">랭킹 서버에 연결되지 않았습니다.</span>'; return; }
+  if (!S.server.ok) { ol.innerHTML = `<span class="none">${t('랭킹 서버에 연결되지 않았습니다.')}</span>`; return; }
   const want = `${S.song.id}|${S.level}`;
   ol.dataset.want = want;
-  ol.innerHTML = '<span class="none">불러오는 중…</span>';
+  ol.innerHTML = `<span class="none">${t('불러오는 중…')}</span>`;
   try {
     const { rows } = await api(`/api/scores?song=${S.song.id}&level=${S.level}`);
     if (ol.dataset.want !== want) return;
     renderBoard(ol, rows.slice(0, 10), S.settings.player);
-  } catch { ol.innerHTML = '<span class="none">순위를 불러오지 못했습니다.</span>'; }
+  } catch { ol.innerHTML = `<span class="none">${t('순위를 불러오지 못했습니다.')}</span>`; }
 }
 
 function renderBoard(ol, rows, me, meId) {
-  if (!rows.length) { ol.innerHTML = '<span class="none">아직 기록이 없습니다. 첫 번째 주인공이 되어 보세요!</span>'; return; }
+  if (!rows.length) { ol.innerHTML = `<span class="none">${t('아직 기록이 없습니다. 첫 번째 주인공이 되어 보세요!')}</span>`; return; }
   ol.innerHTML = rows.map((r, i) => `<li class="${(meId ? r.id === meId : r.name === me) ? 'me' : ''}">
     <span class="rk">${i + 1}</span><span class="nm">${esc(r.name)}</span>
     <span class="sc">${fmtScore(r.score)}</span><span class="gr" style="color:${gradeColor(r.grade)}">${esc(r.grade)}</span></li>`).join('');
@@ -656,7 +664,7 @@ async function startGame(run) {
   const cfg = levelCfg(level);
   const rank = mode === 'rank';
   const chart = chartFor(level, mode);
-  if (!chart.notes.length) { toast('이 곡에서 노트를 만들 수 있는 박자를 찾지 못했습니다.', true); return; }
+  if (!chart.notes.length) { toast(t('이 곡에서 노트를 만들 수 있는 박자를 찾지 못했습니다.'), true); return; }
   const r = {
     mode, level,
     rate: rank ? 1 : S.settings.practice.rate,
@@ -670,7 +678,7 @@ async function startGame(run) {
   $('#hudBadges').innerHTML = `<span class="badge ${mode}">${rank ? 'RANK' : 'PRACTICE'}</span><span class="badge">LV.${level} ${LEVELS[level].name}</span>`
     + (r.rate !== 1 ? `<span class="badge">${r.rate.toFixed(2)}×</span>` : '')
     + (r.autoplay ? '<span class="badge">AUTO</span>' : '')
-    + (!rank ? `<span class="badge">${{ lenient: '관대', normal: '보통', strict: '엄격' }[r.judge]}</span>` : '');
+    + (!rank ? `<span class="badge">${t({ lenient: '관대', normal: '보통', strict: '엄격' }[r.judge])}</span>` : '');
   $('#hudScore').textContent = '0';
   $('#hudAcc').textContent = '100.00%';
   $('#hudProgress').style.width = '0';
@@ -709,9 +717,9 @@ function waitForLandscape(level) {
   if (!needsLandscape(level) || !isPortrait()) return Promise.resolve();
   const hint = $('#rotateHint');
   $('#rotateMsg').textContent = level === 3
-    ? '7키(VIRTUOSO)는 세로 화면에서 레인이 너무 좁습니다. 가로 모드를 강력히 권장합니다.'
-    : `${LEVELS[level].lanes}키 채보는 가로 화면에서 훨씬 치기 쉽습니다.`;
-  $('#rotateSkip').textContent = level === 3 ? '그래도 세로로 하기' : '세로로 계속하기';
+    ? t('7키(VIRTUOSO)는 세로 화면에서 레인이 너무 좁습니다. 가로 모드를 강력히 권장합니다.')
+    : t('{keys}키 채보는 가로 화면에서 훨씬 치기 쉽습니다.', { keys: LEVELS[level].lanes });
+  $('#rotateSkip').textContent = level === 3 ? t('그래도 세로로 하기') : t('세로로 계속하기');
   hint.hidden = false;
   return new Promise((resolve) => {
     const done = () => { window.removeEventListener('resize', check); $('#rotateSkip').onclick = null; hint.hidden = true; resolve(); };
@@ -768,12 +776,12 @@ function showResult(res) {
     + (run.autoplay ? '<span class="badge">AUTO</span>' : '');
   countUp($('#resScore'), res.score);
   $('#resSub').innerHTML = failed
-    ? `<span>전체 정확도 <b>${res.overallAcc.toFixed(2)}%</b></span><span>판정된 노트 정확도 <b>${res.acc.toFixed(2)}%</b></span><span>최대 콤보 <b>${res.maxCombo}</b></span>`
-    : `<span>정확도 <b>${res.acc.toFixed(2)}%</b></span><span>최대 콤보 <b>${res.maxCombo}</b> / ${res.units}</span>`;
+    ? `<span>${t('전체 정확도 <b>{v}%</b>', { v: res.overallAcc.toFixed(2) })}</span><span>${t('판정된 노트 정확도 <b>{v}%</b>', { v: res.acc.toFixed(2) })}</span><span>${t('최대 콤보 <b>{v}</b>', { v: res.maxCombo })}</span>`
+    : `<span>${t('정확도 <b>{v}%</b>', { v: res.acc.toFixed(2) })}</span><span>${t('최대 콤보 <b>{v}</b>', { v: res.maxCombo })} / ${res.units}</span>`;
   const c = res.counts;
   $('#resCounts').innerHTML = [['PERFECT', c.perfect, '#7df9ff'], ['GREAT', c.great, '#8dff9a'], ['GOOD', c.good, '#ffd166'], ['MISS', c.miss, '#ff5c7a']]
     .map(([n, v, col]) => `<div><span style="color:${col}">${n}</span><span>${v}</span></div>`).join('');
-  $('#resFastSlow').innerHTML = `<span style="color:#6ecbff">FAST ${res.fast}</span><span>평균 ${res.meanErr >= 0 ? '+' : ''}${res.meanErr.toFixed(1)}ms · 편차 ${res.sdErr.toFixed(1)}ms</span><span style="color:#ff9d6e">SLOW ${res.slow}</span>`;
+  $('#resFastSlow').innerHTML = `<span style="color:#6ecbff">FAST ${res.fast}</span><span>${t('평균 {mean}ms · 편차 {sd}ms', { mean: (res.meanErr >= 0 ? '+' : '') + res.meanErr.toFixed(1), sd: res.sdErr.toFixed(1) })}</span><span style="color:#ff9d6e">SLOW ${res.slow}</span>`;
   $('#backSongBtn').hidden = !!S.storyRun;
   $('#storyNextBtn').hidden = !S.storyRun;
   show('result');
@@ -787,19 +795,19 @@ function showResult(res) {
   $('#resBoard').innerHTML = '';
   if (!rank) {
     panel.hidden = false; form.hidden = true;
-    msg.textContent = '연습 모드 기록은 순위에 반영되지 않습니다. 랭크 모드로 도전해 보세요.';
+    msg.textContent = t('연습 모드 기록은 순위에 반영되지 않습니다. 랭크 모드로 도전해 보세요.');
   } else if (failed) {
     panel.hidden = false; form.hidden = true;
-    msg.textContent = '탈락한 기록은 순위에 등록되지 않습니다.';
+    msg.textContent = t('탈락한 기록은 순위에 등록되지 않습니다.');
     loadResultBoard();
   } else {
     const newBest = saveBest(S.song.id, run.level, res);
     panel.hidden = false; form.hidden = false;
-    msg.textContent = newBest ? '개인 최고 기록입니다! 이름을 입력해 순위에 등록하세요.' : '이름을 입력해 순위에 등록하세요.';
+    msg.textContent = newBest ? t('개인 최고 기록입니다! 이름을 입력해 순위에 등록하세요.') : t('이름을 입력해 순위에 등록하세요.');
     $('#playerName').value = S.settings.player || '';
     form.dataset.submitted = '';
     loadResultBoard();
-    if (!S.server.ok) { form.hidden = true; msg.textContent = '랭킹 서버에 연결되지 않아 등록할 수 없습니다.'; }
+    if (!S.server.ok) { form.hidden = true; msg.textContent = t('랭킹 서버에 연결되지 않아 등록할 수 없습니다.'); }
   }
 }
 
@@ -827,14 +835,14 @@ $('#submitForm').addEventListener('submit', async (e) => {
     S.settings.player = name; persist();
     form.hidden = true;
     $('#submitMsg').innerHTML = out.personalBest
-      ? `<b style="color:var(--gold)">${out.rank}위</b> / ${out.total}명 — 등록 완료!`
-      : `등록 완료. 이 곡의 내 최고 순위는 <b>${out.rank}위</b>입니다.`;
+      ? t('<b style="color:var(--gold)">{rank}위</b> / {total}명 — 등록 완료!', { rank: out.rank, total: out.total })
+      : t('등록 완료. 이 곡의 내 최고 순위는 <b>{rank}위</b>입니다.', { rank: out.rank });
     const mine = out.rows.find(r => r.name === name);
     renderBoard($('#resBoard'), out.rows.slice(0, 10), name, mine?.id);
-    toast(`랭킹 ${out.rank}위!`);
+    toast(t('랭킹 {rank}위!', { rank: out.rank }));
   } catch (err) {
     form.dataset.submitted = '';
-    toast('등록 실패: ' + err.message, true);
+    toast(t('등록 실패: {msg}', { msg: t(err.message) }), true);
   }
 });
 
@@ -888,7 +896,7 @@ function drawHistogram(res) {
 function offsetSuggestion(res) {
   const el = $('#offsetSuggest');
   if (res.autoplay || res.errors.length < 20 || Math.abs(res.meanErr) < 4) {
-    el.innerHTML = res.errors.length >= 20 ? '타이밍이 잘 맞고 있습니다. 싱크 보정이 필요 없습니다.' : '';
+    el.innerHTML = res.errors.length >= 20 ? t('타이밍이 잘 맞고 있습니다. 싱크 보정이 필요 없습니다.') : '';
     return;
   }
   // trimmed mean is robust against a few wild hits
@@ -897,13 +905,13 @@ function offsetSuggestion(res) {
   const core = s.slice(cut, s.length - cut);
   const m = core.reduce((a, b) => a + b, 0) / core.length;
   const delta = Math.round(m);
-  if (Math.abs(delta) < 4) { el.innerHTML = '타이밍이 잘 맞고 있습니다.'; return; }
+  if (Math.abs(delta) < 4) { el.innerHTML = t('타이밍이 잘 맞고 있습니다.'); return; }
   const next = Math.max(-250, Math.min(250, (S.settings.offset || 0) + delta));
-  el.innerHTML = `평균적으로 <b>${Math.abs(delta)}ms ${delta > 0 ? '늦게' : '빠르게'}</b> 쳤습니다.
-    <button class="btn small" id="applyOffset">오프셋 ${S.settings.offset}ms → ${next}ms 적용</button>`;
+  el.innerHTML = (delta > 0 ? t('평균적으로 <b>{ms}ms 늦게</b> 쳤습니다.', { ms: Math.abs(delta) }) : t('평균적으로 <b>{ms}ms 빠르게</b> 쳤습니다.', { ms: Math.abs(delta) })) +
+    `\n    <button class="btn small" id="applyOffset">${t('오프셋 {from}ms → {to}ms 적용', { from: S.settings.offset, to: next })}</button>`;
   $('#applyOffset').addEventListener('click', () => {
     S.settings.offset = next; persist();
-    el.innerHTML = `오프셋을 <b>${next}ms</b>로 적용했습니다. 다음 플레이부터 반영됩니다.`;
+    el.innerHTML = t('오프셋을 <b>{ms}ms</b>로 적용했습니다. 다음 플레이부터 반영됩니다.', { ms: next });
   });
 }
 
@@ -918,7 +926,7 @@ async function openRanking() {
   rkTab('overall');
   const songs = await listSongs();
   const sel = $('#rkSongSel');
-  sel.innerHTML = songs.map(s => `<option value="${s.id}">${esc(s.title)}</option>`).join('') || '<option value="">라이브러리가 비어 있습니다</option>';
+  sel.innerHTML = songs.map(s => `<option value="${s.id}">${esc(s.title)}</option>`).join('') || `<option value="">${t('라이브러리가 비어 있습니다')}</option>`;
   if (S.song) sel.value = S.song.id;
   rkLevel = S.level;
   segSet('#rkLevelSeg', rkLevel);
@@ -934,23 +942,23 @@ function rkTab(t) {
 
 async function loadOverall() {
   const tb = $('#rkOverallBody');
-  if (!S.server.ok) { tb.innerHTML = '<tr class="empty-row"><td colspan="6">랭킹 서버에 연결되지 않았습니다.</td></tr>'; return; }
+  if (!S.server.ok) { tb.innerHTML = `<tr class="empty-row"><td colspan="6">${t('랭킹 서버에 연결되지 않았습니다.')}</td></tr>`; return; }
   try {
     const { rows } = await api('/api/ranking');
     tb.innerHTML = rows.length ? rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${fmtScore(r.total)}</td><td>${r.charts}</td><td>${r.avgAcc.toFixed(2)}%</td><td>${r.fc}</td></tr>`).join('')
-      : '<tr class="empty-row"><td colspan="6">아직 등록된 기록이 없습니다.</td></tr>';
-  } catch { tb.innerHTML = '<tr class="empty-row"><td colspan="6">불러오지 못했습니다.</td></tr>'; }
+      : `<tr class="empty-row"><td colspan="6">${t('아직 등록된 기록이 없습니다.')}</td></tr>`;
+  } catch { tb.innerHTML = `<tr class="empty-row"><td colspan="6">${t('불러오지 못했습니다.')}</td></tr>`; }
 }
 
 async function loadRkSong() {
   const tb = $('#rkSongBody');
   const id = $('#rkSongSel').value;
-  if (!id || !S.server.ok) { tb.innerHTML = '<tr class="empty-row"><td colspan="6">표시할 곡이 없습니다.</td></tr>'; return; }
+  if (!id || !S.server.ok) { tb.innerHTML = `<tr class="empty-row"><td colspan="6">${t('표시할 곡이 없습니다.')}</td></tr>`; return; }
   try {
     const { rows } = await api(`/api/scores?song=${id}&level=${rkLevel}`);
     tb.innerHTML = rows.length ? rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${fmtScore(r.score)}</td><td>${r.acc.toFixed(2)}%</td><td>${r.maxCombo}${r.fc ? ' FC' : ''}</td><td style="color:${gradeColor(r.grade)}">${esc(r.grade)}</td></tr>`).join('')
-      : '<tr class="empty-row"><td colspan="6">이 레벨에는 아직 기록이 없습니다.</td></tr>';
-  } catch { tb.innerHTML = '<tr class="empty-row"><td colspan="6">불러오지 못했습니다.</td></tr>'; }
+      : `<tr class="empty-row"><td colspan="6">${t('이 레벨에는 아직 기록이 없습니다.')}</td></tr>`;
+  } catch { tb.innerHTML = `<tr class="empty-row"><td colspan="6">${t('불러오지 못했습니다.')}</td></tr>`; }
 }
 
 $$('[data-rtab]').forEach(b => b.addEventListener('click', () => rkTab(b.dataset.rtab)));
@@ -968,6 +976,9 @@ function openSettings() {
 }
 
 function renderSettings() {
+  const sl = $('#sLang');
+  if (!sl.options.length) sl.innerHTML = Object.entries(LANGS).map(([k, name]) => `<option value="${k}">${name}</option>`).join('');
+  sl.value = lang();
   $$('#settingsModal .tab').forEach(b => b.classList.toggle('active', b.dataset.tab === String(setTab)));
   $('#tabGeneral').hidden = setTab !== 'general';
   $('#tabLevel').hidden = setTab === 'general';
@@ -983,7 +994,7 @@ function renderSettings() {
     $('#sHitOn').checked = s.hitSound;
     const canBuzz = hasHaptics();
     $('#hapticField').hidden = !isTouch();
-    $('#hapticNote').textContent = canBuzz ? '' : '이 기기는 진동을 지원하지 않습니다';
+    $('#hapticNote').textContent = canBuzz ? '' : t('이 기기는 진동을 지원하지 않습니다');
     $('#sHaptic').checked = s.haptics && canBuzz;
     $('#sHaptic').disabled = !canBuzz;
     segSet('#sHapticStrength', s.hapticStrength);
@@ -992,7 +1003,7 @@ function renderSettings() {
   } else {
     const l = Number(setTab), cfg = levelCfg(l);
     const colors = laneColors(LEVELS[l].lanes);
-    $('#keybind').innerHTML = cfg.keys.map((k, i) => `<button data-lane="${i}" style="--kc:${colors[i]}" class="${listening === i ? 'listen' : ''}">${listening === i ? '…' : esc(keyLabel(k))}<small>${i + 1}번 칸</small></button>`).join('');
+    $('#keybind').innerHTML = cfg.keys.map((k, i) => `<button data-lane="${i}" style="--kc:${colors[i]}" class="${listening === i ? 'listen' : ''}">${listening === i ? '…' : esc(keyLabel(k))}<small>${t('{n}번 칸', { n: i + 1 })}</small></button>`).join('');
     setRange('#lSpeed', cfg.speed, v => `${Number(v).toFixed(1)}×`);
     setRange('#lDensity', cfg.density, v => `${v}%`);
     segSet('#lJudge', cfg.judge);
@@ -1048,7 +1059,7 @@ $('#lJudge').addEventListener('click', (e) => { const b = e.target.closest('butt
 for (const [id, key] of [['#lChords', 'chords'], ['#lHolds', 'holds'], ['#lSlides', 'slides'], ['#lSixteenths', 'sixteenths']]) {
   $(id).addEventListener('change', (e) => { levelCfg(Number(setTab))[key] = e.target.checked; levelChanged(); });
 }
-$('#lReset').addEventListener('click', () => { S.settings.levels[setTab] = defaultLevelSettings(Number(setTab)); levelChanged(); renderSettings(); toast(`Lv.${setTab} 설정을 기본값으로 되돌렸습니다`); });
+$('#lReset').addEventListener('click', () => { S.settings.levels[setTab] = defaultLevelSettings(Number(setTab)); levelChanged(); renderSettings(); toast(t('Lv.{level} 설정을 기본값으로 되돌렸습니다', { level: setTab })); });
 
 // ================================================================ calibration
 
@@ -1068,7 +1079,7 @@ function calibReset() {
   $('#calibDots').innerHTML = '';
   $('#calibResult').textContent = '';
   $('#calibApply').disabled = true;
-  $('#calibStart').textContent = '시작';
+  $('#calibStart').textContent = t('시작');
 }
 async function calibStart() {
   calibReset();
@@ -1081,7 +1092,7 @@ async function calibStart() {
   for (let i = 0; i < 28; i++) { calib.clicks.push(t0 + i * P); calib.sources.push(scheduleClick(t0 + i * P, i % 4 === 0)); }
   calib.running = true;
   calib.clock.reset();
-  $('#calibStart').textContent = '다시 시작';
+  $('#calibStart').textContent = t('다시 시작');
   const ring = $('#calibRing');
   const loop = () => {
     if (!calib.running) return;
@@ -1111,14 +1122,14 @@ function calibFinish() {
   calib.running = false;
   calib.sources.forEach(s => { try { s.stop(); } catch { /* noop */ } });
   $('#calibRing').classList.remove('beat');
-  if (calib.taps.length < 8) { $('#calibResult').textContent = '탭이 부족합니다. 다시 시도해 주세요.'; return; }
+  if (calib.taps.length < 8) { $('#calibResult').textContent = t('탭이 부족합니다. 다시 시도해 주세요.'); return; }
   const s = calib.taps.slice(2).sort((a, b) => a - b);
   const cut = Math.floor(s.length * 0.15);
   const core = s.slice(cut, s.length - cut);
   const m = Math.round(core.reduce((a, b) => a + b, 0) / core.length);
   const sd = Math.sqrt(core.reduce((a, b) => a + (b - m) ** 2, 0) / core.length);
   calib.result = m;
-  $('#calibResult').innerHTML = `측정 오프셋 <b style="color:var(--cyan)">${m > 0 ? '+' : ''}${m}ms</b> <span class="muted">(편차 ±${sd.toFixed(0)}ms)</span>`;
+  $('#calibResult').innerHTML = t('측정 오프셋 <b style="color:var(--cyan)">{ms}ms</b> <span class="muted">(편차 ±{sd}ms)</span>', { ms: (m > 0 ? '+' : '') + m, sd: sd.toFixed(0) });
   $('#calibApply').disabled = false;
 }
 $('#calibStart').addEventListener('click', calibStart);
@@ -1127,7 +1138,7 @@ $('#calibApply').addEventListener('click', () => {
   persist();
   renderSettings();
   closeModal('calibModal');
-  toast(`싱크 오프셋 ${S.settings.offset}ms 적용`);
+  toast(t('싱크 오프셋 {ms}ms 적용', { ms: S.settings.offset }));
 });
 $('#calibBtn').addEventListener('click', openCalib);
 window.addEventListener('keydown', (e) => {

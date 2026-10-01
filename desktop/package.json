@@ -1,6 +1,6 @@
 {
   "name": "maestros-beats-desktop",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Maestro's Beats: Conquer Classic — story-mode classical rhythm game",
   "main": "main.cjs",
@@ -26,6 +26,7 @@
       "server.cjs",
       "preload.cjs",
       "updater.cjs",
+      "i18n.cjs",
       "build/icon.png",
       "package.json"
     ],
@@ -73,10 +74,11 @@
       "createDesktopShortcut": true,
       "uninstallDisplayName": "Maestro's Beats: Conquer Classic",
       "unicode": true,
-      "language": "1042",
       "installerLanguages": [
         "ko_KR",
-        "en_US"
+        "en_US",
+        "ja_JP",
+        "zh_CN"
       ],
       "displayLanguageSelector": false
     },

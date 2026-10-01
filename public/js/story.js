@@ -3,7 +3,8 @@
 // reached through window.MAESTRO_API.
 import { LEVELS } from './analyzer.js';
 import { bgm } from './bgm.js';
-import './app.js'; // app.js waits for the save file to load; this makes story mode start after it (and its API)
+import './app.js';
+import { t, localizeStory } from './i18n.js'; // app.js waits for the save file to load; this makes story mode start after it (and its API)
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -46,7 +47,7 @@ class StoryManager {
 
   async load() {
     if (this.data) return;
-    try { this.data = await (await fetch('data/story.json', { cache: 'no-store' })).json(); }
+    try { this.data = await localizeStory(await (await fetch('data/story.json', { cache: 'no-store' })).json()); }
     catch (err) { console.error('스토리 데이터 로드 실패:', err); }
   }
 
@@ -97,7 +98,7 @@ class StoryManager {
         <div class="lv-top"><span class="lv-name">${def.name}</span><span class="lv-keys">${LEVELS[l].lanes}K</span></div>
         <div class="lv-num">Lv.${l}</div>
         <div class="lv-desc">${esc(def.desc)}</div>
-        ${done ? `<div class="lv-done">클리어 ${done}</div>` : ''}
+        ${done ? `<div class="lv-done">${t('클리어 {n}', { n: done })}</div>` : ''}
       </button>`;
     }).join('');
     $$('#mapDiff button').forEach(b => b.classList.toggle('on', Number(b.dataset.v) === d));
@@ -107,14 +108,14 @@ class StoryManager {
     const d = this.st.difficulty;
     const { done, all } = this.totals();
     const btn = $('#btnStory span');
-    if (!d) { $('#titleProgress').textContent = '난이도를 고르면 시작할 수 있어요.'; btn.textContent = '스토리 시작'; return; }
+    if (!d) { $('#titleProgress').textContent = t('난이도를 고르면 시작할 수 있어요.'); btn.textContent = t('스토리 시작'); return; }
     const act = this.data.chapters[this.currentAct()];
-    btn.textContent = done ? `이어서 하기 · ${act.title.split(':')[0]}` : '스토리 시작';
-    $('#titleProgress').textContent = `${this.data.difficulties[d].name} · 에피소드 ${done} / ${all} 클리어`;
+    btn.textContent = done ? t('이어서 하기 · {act}', { act: act.title.split(':')[0] }) : t('스토리 시작');
+    $('#titleProgress').textContent = t('{diff} · 에피소드 {done} / {all} 클리어', { diff: this.data.difficulties[d].name, done, all });
   }
   async startStory() {
     if (!this.data) await this.load();
-    if (!this.st.difficulty) { this.api.toast('먼저 난이도를 골라 주세요.'); return; }
+    if (!this.st.difficulty) { this.api.toast(t('먼저 난이도를 골라 주세요.')); return; }
     if (!this.st.seenPrologue) {
       await this.dialogue(this.data.prologue.dialogues, this.data.prologue.bg, { bgm: 'title' });
       this.st.seenPrologue = true; this.save();
@@ -154,10 +155,10 @@ class StoryManager {
       const cur = this.clearedAt(ep);
       const cls = ep.isBoss ? 'boss' : '';
       let state, label;
-      if (!has) { state = 'soon'; label = '곡 준비 중'; }
-      else if (grade) { state = 'cleared'; label = cur ? `${cur.grade} · ${cur.acc.toFixed(1)}%` : `${grade} (다른 난이도)`; }
-      else if (unlocked) { state = 'ready'; label = ep.isBoss ? 'BOSS ▶' : '플레이 ▶'; }
-      else { state = 'locked'; label = ep.isBoss ? '미니 스토리를 모두 클리어' : '🔒'; }
+      if (!has) { state = 'soon'; label = t('곡 준비 중'); }
+      else if (grade) { state = 'cleared'; label = cur ? `${cur.grade} · ${cur.acc.toFixed(1)}%` : t('{grade} (다른 난이도)', { grade }); }
+      else if (unlocked) { state = 'ready'; label = ep.isBoss ? 'BOSS ▶' : t('플레이 ▶'); }
+      else { state = 'locked'; label = ep.isBoss ? t('미니 스토리를 모두 클리어') : '🔒'; }
       const num = ep.isBoss ? 'BOSS' : String(++no).padStart(2, '0');
       return `<li><button class="ep ${cls} ${state}" data-id="${ep.id}" ${state === 'ready' || state === 'cleared' ? '' : 'disabled'}>
         <span class="ep-no">${num}</span>
@@ -188,7 +189,7 @@ class StoryManager {
     const res = await this.api.playStoryEpisode({ file: ep.song, title: `${ep.title} — ${ep.songTitle}`, level, onClear: record });
     if (!res) { this.openMap(); return; }
     if (res.failed) {
-      const fails = ch.fail?.length ? ch.fail : [{ speaker: 'clara', text: '괜찮아요. 한 번 멈췄다고 곡이 사라지진 않아요. 숨 고르고 다시 가요.' }];
+      const fails = ch.fail?.length ? ch.fail : [{ speaker: 'clara', text: t('괜찮아요. 한 번 멈췄다고 곡이 사라지진 않아요. 숨 고르고 다시 가요.') }];
       await this.dialogue([fails[Math.floor(Math.random() * fails.length)]], ch.bg, scene);
       this.openMap(); return;
     }
