@@ -73,6 +73,19 @@ npm run build:mac     # desktop/release/MaestrosBeats-<버전>-mac-arm64.dmg
 
 세이브(스토리 진행·설정·기록)는 OS의 앱 데이터 폴더에 저장되며, 제거해도 지워지지 않습니다.
 
+### 체험판 배포와 자동 업데이트
+
+설치된 Windows 빌드는 실행할 때 공개 저장소 [`yunch0315/maestros-beats-demo`](https://github.com/yunch0315/maestros-beats-demo/releases/latest)의 최신 릴리스를 확인하고, 새 버전이 있으면 내려받아 조용히 설치한 뒤 다시 시작합니다(`desktop/updater.cjs`, electron-updater). 오프라인이거나 8초 안에 확인이 안 되면 현재 버전으로 그냥 실행합니다.
+
+새 버전 배포:
+
+```bash
+# 1. desktop/package.json과 package.json의 version을 올린다 (예: 1.0.3)
+cd desktop && npm run build:win
+# 2. 태그는 v + 버전 그대로(접미사 없이). 세 파일 모두 올려야 자동 업데이트가 동작한다
+gh release create v1.0.3 release/MaestrosBeats-1.0.3-win-x64-setup.exe release/MaestrosBeats-1.0.3-win-x64-setup.exe.blockmap release/latest.yml -R yunch0315/maestros-beats-demo --latest
+```
+
 ### 개발자 전체 해금
 
 테스트용으로 모든 막·에피소드·자유 연주 곡을 엽니다. 실제 클리어 기록은 건드리지 않아서 끄면 원래 진행으로 돌아갑니다. 켜져 있으면 타이틀 로고 옆에 `DEV` 표시가 붙습니다.

@@ -1,13 +1,13 @@
 {
   "name": "maestros-beats-desktop",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Maestro's Beats: Conquer Classic — story-mode classical rhythm game",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
-    "build:mac": "electron-builder --mac dmg --arm64",
-    "build:win": "electron-builder --win nsis --x64"
+    "build:mac": "electron-builder --mac dmg --arm64 --publish never",
+    "build:win": "electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
     "electron": "44.4.2",
@@ -25,6 +25,7 @@
       "main.cjs",
       "server.cjs",
       "preload.cjs",
+      "updater.cjs",
       "build/icon.png",
       "package.json"
     ],
@@ -80,7 +81,18 @@
       "displayLanguageSelector": false
     },
     "compression": "maximum",
-    "copyright": "© 2026 Lee Yun Chang"
+    "copyright": "© 2026 Lee Yun Chang",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "yunch0315",
+        "repo": "maestros-beats-demo",
+        "releaseType": "release"
+      }
+    ]
   },
-  "author": "Lee Yun Chang"
+  "author": "Lee Yun Chang",
+  "dependencies": {
+    "electron-updater": "^6.8.9"
+  }
 }

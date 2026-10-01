@@ -263,7 +263,7 @@ $('#builtinGrid').addEventListener('click', (e) => {
 // Loads a built-in song without opening the song screen and starts a rank-mode game at the chosen
 // level. Resolves with the result once the player continues from the result screen, or with null when
 // they quit (pause menu, rotate hint, back button). Retrying keeps the promise pending.
-async function playStoryEpisode({ file, title, level }) {
+async function playStoryEpisode({ file, title, level, onClear }) {
   const c = catalog.find(x => x.file === file);
   if (!c || job) return null;
   const my = job = { cancelled: false };
@@ -291,7 +291,7 @@ async function playStoryEpisode({ file, title, level }) {
   S.mode = 'rank';
   S.level = level;
   return new Promise((resolve) => {
-    S.storyRun = { resolve: (res) => { S.storyRun = null; resolve(res); } };
+    S.storyRun = { onClear, resolve: (res) => { S.storyRun = null; resolve(res); } };
     startGame({ mode: 'rank', level });
   });
 }
@@ -752,6 +752,9 @@ document.addEventListener('visibilitychange', () => {
 function showResult(res) {
   exitPlayMode();
   S.lastResult = res;
+  // story clears are recorded the moment the result appears, not when the player presses
+  // "이야기 계속": leaving, retrying or closing the game from here must not lose the clear
+  if (S.storyRun?.onClear && !res.failed) { try { S.storyRun.onClear(res); } catch (e) { console.error(e); } }
   const run = S.lastRun;
   const rank = run.mode === 'rank';
   const failed = !!res.failed;

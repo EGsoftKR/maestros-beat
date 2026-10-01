@@ -178,17 +178,19 @@ class StoryManager {
     const opening = !(this.st.seenActs || []).includes(ch.id) && ch.open?.length;
     await this.dialogue(opening ? [...ch.open, ...ep.intro] : ep.intro, ch.bg, scene);
     if (opening) { this.st.seenActs = [...(this.st.seenActs || []), ch.id]; this.save(); }
-    const res = await this.api.playStoryEpisode({ file: ep.song, title: `${ep.title} — ${ep.songTitle}`, level });
+    // every successful run is recorded as soon as its result shows (keeps the best of retries)
+    const record = (r) => {
+      const prev = this.st.cleared[ep.id]?.[level];
+      if (prev && prev.score >= r.score) return;
+      this.st.cleared[ep.id] = { ...(this.st.cleared[ep.id] || {}), [level]: { grade: r.grade, acc: r.acc, score: r.score } };
+      this.save();
+    };
+    const res = await this.api.playStoryEpisode({ file: ep.song, title: `${ep.title} — ${ep.songTitle}`, level, onClear: record });
     if (!res) { this.openMap(); return; }
     if (res.failed) {
       const fails = ch.fail?.length ? ch.fail : [{ speaker: 'clara', text: '괜찮아요. 한 번 멈췄다고 곡이 사라지진 않아요. 숨 고르고 다시 가요.' }];
       await this.dialogue([fails[Math.floor(Math.random() * fails.length)]], ch.bg, scene);
       this.openMap(); return;
-    }
-    const prev = this.st.cleared[ep.id]?.[level];
-    if (!prev || prev.score < res.score) {
-      this.st.cleared[ep.id] = { ...(this.st.cleared[ep.id] || {}), [level]: { grade: res.grade, acc: res.acc, score: res.score } };
-      this.save();
     }
     await this.dialogue(ep.clear, ch.bg, scene);
     const last = this.actIndex === this.data.chapters.length - 1;

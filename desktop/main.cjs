@@ -2,6 +2,7 @@
 const { app, BrowserWindow, shell, Menu, ipcMain, dialog } = require('electron');
 const path = require('path');
 const { startServer } = require('./server.cjs');
+const { updateBeforeLaunch } = require('./updater.cjs');
 
 const TITLE = "Maestro's Beats: Conquer Classic";
 
@@ -52,6 +53,8 @@ function recoverPage(why) {
 }
 
 async function boot() {
+  // installed Windows builds update themselves before the game opens (see updater.cjs)
+  if (app.isPackaged && isWindows && !process.argv.includes('--no-update')) await updateBeforeLaunch();
   const resources = app.isPackaged ? process.resourcesPath : __dirname;
   const publicDir = app.isPackaged ? path.join(resources, 'public') : path.join(__dirname, '..', 'public');
 
