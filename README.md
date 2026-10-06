@@ -12,12 +12,12 @@
 
 시간의 악보 도서관 '템포리아'에서 깨어난 음악의 정령 **클라라**와, 클래식이 지루하다던 소년 **레오**. 침묵의 마에스트로 **실렌티오**가 박제해 버린 명곡들을 한 곡씩 연주해 되살리는 여정입니다.
 
-- **스토리 모드**: 5막 × 8곡(미니 7 + 보스 1) = 40개 에피소드. 비주얼 노벨식 대사, 막마다 다른 배경과 BGM.
+- **스토리 모드**: 5막 × 8곡(미니 7 + 보스 1) = 40개 에피소드. 비주얼 노벨식 대사, 막마다 다른 배경과 BGM. 채보 밀도가 1막 85%에서 5막 보스 120%까지 조금씩 올라가 뒤로 갈수록 어려워집니다(`docs/EPISODES.md`).
 - **난이도**: 타이틀에서 한 번 고르면 스토리 전체에 적용되며 언제든 바꿀 수 있습니다.
 
   | 난이도 | 레인 | 기본 키 | 특징 |
   |:---:|:---:|:---:|:---|
-  | NORMAL | 3 | `F` `Space` `J` | 기본 박자 위주, 단타·롱노트 |
+  | NORMAL | 3 | `F` `Space` `J` | 기본 박자 위주, 단타·롱노트, 가끔 2동시치기 |
   | HARD | 5 | `D` `F` `Space` `J` `K` | 16분·셋잇단, 2동시치기, 슬라이드 롱노트 |
   | VIRTUOSO | 7 | `S` `D` `F` `Space` `J` `K` `L` | 고속 스트림, 3동시치기, 복합 슬라이드 |
 
@@ -146,6 +146,13 @@ node test/e2e-desktop.mjs     # 패키징된 macOS 앱 검증
 ```bash
 node tools/midi-bars.mjs songs-src/midi/<곡>.mid   # 악보 곡: 마디 번호·반복 구간 보기
 node tools/make-highlights.mjs [곡 이름…]           # highlights.json대로 잘라 렌더하고 catalog·story에 등록
+```
+
+### 채보 난이도 점검
+
+```bash
+node tools/story-difficulty.mjs [--md]   # 에피소드별 NORMAL/HARD/VIRTUOSO 초당 노트 (스토리 밀도 반영)
+node tools/align-analysis.mjs [--dry]    # 악보 연주판 분석을 실제 들리는 온셋에 맞춤 (render-midi가 자동 실행)
 ```
 
 © 2026 Lee Yun Chang. All rights reserved. 수록곡의 권리는 곡마다 `public/songs/catalog.json`에 적힌 라이선스를 따릅니다.

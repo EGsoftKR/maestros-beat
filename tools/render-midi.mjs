@@ -10,6 +10,7 @@ import path from 'path';
 import { execFileSync, spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { parseMidi, midiToAnalysis } from './midi-analysis.mjs';
+import { measureLag, alignAnalysis } from './align-analysis.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -78,12 +79,14 @@ const af = `loudnorm=${T}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:meas
 const m4a = path.join(outDir, outName + '.m4a');
 run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-af', af, '-ar', '48000', '-c:a', 'aac', '-b:a', bitrate, '-movflags', '+faststart', m4a]);
 
-// 3. analysis from the notes themselves
+// 3. analysis from the notes themselves, shifted onto the audible onsets of the rendered audio
 const an = midiToAnalysis(parseMidi(fs.readFileSync(srcMidi)), { duration }); // same tempo map as the audio
+const lag = measureLag(m4a, an);
+if (lag.matched >= 20 && Math.abs(lag.lagMs) >= 2) alignAnalysis(an, lag.lagMs);
 const json = path.join(outDir, outName + '.analysis.json');
 fs.writeFileSync(json, JSON.stringify(an));
 fs.rmSync(tmp, { recursive: true, force: true });
 
-console.log(`${outName}: ${duration.toFixed(1)}s, ${an.bpm} BPM ${an.gridQuality.meter}, ${an.cands.length} onsets`);
+console.log(`${outName}: ${duration.toFixed(1)}s, ${an.bpm} BPM ${an.gridQuality.meter}, ${an.cands.length} onsets, audio lag ${lag.lagMs} ms${an.audioLag ? ' (analysis shifted)' : ''}`);
 console.log(`  ${path.relative(root, m4a)} (${(fs.statSync(m4a).size / 1048576).toFixed(1)} MB)`);
 console.log(`  ${path.relative(root, json)} (${(fs.statSync(json).size / 1024).toFixed(0)} KB)`);

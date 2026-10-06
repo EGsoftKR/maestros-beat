@@ -467,11 +467,19 @@ export class Game {
   frame(now) {
     if (this.state === 'dead') return;
     this.raf = requestAnimationFrame(this.frame);
-    let t = this.gameTime();
+    // refresh interval (smoothed): what is drawn in this callback reaches the screen about one
+    // frame later, so the picture is rendered for that moment while judgement uses the real clock
+    if (this.lastFrameNow !== undefined) {
+      const dt = (now - this.lastFrameNow) / 1000;
+      if (dt > 0.004 && dt < 0.05) this.frameDt = this.frameDt === undefined ? dt : this.frameDt * 0.9 + dt * 0.1;
+    }
+    this.lastFrameNow = now;
+    const t = this.gameTime();
+    let td = t + Math.min(0.034, this.frameDt || 1 / 60) * this.rate;
     // never let displayed time run backwards (clock filter jitter)
-    if (this.state === 'playing') { if (this.lastDrawT !== undefined && t < this.lastDrawT && this.lastDrawT - t < 0.03) t = this.lastDrawT; this.lastDrawT = t; }
+    if (this.state === 'playing') { if (this.lastDrawT !== undefined && td < this.lastDrawT && this.lastDrawT - td < 0.03) td = this.lastDrawT; this.lastDrawT = td; }
     if (this.state === 'playing') this.update(t);
-    this.draw(t, now);
+    this.draw(td, now);
     this.o.onFrame && this.o.onFrame(this, t);
   }
 

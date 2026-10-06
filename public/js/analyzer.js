@@ -617,14 +617,18 @@ export function analyze(samples, opts = {}) {
 // ---------------------------------------------------------------- chart generation
 
 // Ranked definitions of the three levels. Practice mode may override the `LEVEL_DEFAULTS` keys.
+// 2026-10-06 retune from playtest feedback: NORMAL (3 keys) was too easy and HARD (5 keys) too hard.
+//   NORMAL  1.6 → 2.3 nps, tighter gaps, short 8th-note runs walk across neighbouring lanes, and a
+//           few two-key chords on strong beats.
+//   HARD    4.2 → 3.4 nps, wider gaps, fewer chords and slides.
 export const LEVELS = {
-  1: { name: 'NORMAL', lanes: 3, nps: 1.6, minGap: 0.3, chordPct: 0, maxChord: 1, jackGap: 0.6, streamGap: 0, holdPct: 0.12, holdOverlap: false, fill: false, maxHolds: 1, slidePct: 0 },
-  2: { name: 'HARD', lanes: 5, nps: 4.2, minGap: 0.125, chordPct: 0.1, maxChord: 2, jackGap: 0.24, streamGap: 0.16, holdPct: 0.1, holdOverlap: true, fill: false, maxHolds: 1, slidePct: 0.4 },
+  1: { name: 'NORMAL', lanes: 3, nps: 2.3, minGap: 0.21, chordPct: 0.05, maxChord: 2, jackGap: 0.42, streamGap: 0.2, holdPct: 0.14, holdOverlap: false, fill: false, maxHolds: 1, slidePct: 0 },
+  2: { name: 'HARD', lanes: 5, nps: 3.4, minGap: 0.15, chordPct: 0.08, maxChord: 2, jackGap: 0.28, streamGap: 0.17, holdPct: 0.1, holdOverlap: true, fill: false, maxHolds: 1, slidePct: 0.3 },
   3: { name: 'VIRTUOSO', lanes: 7, nps: 8.0, minGap: 0.07, chordPct: 0.22, maxChord: 3, jackGap: 0.14, streamGap: 0.135, holdPct: 0.1, holdOverlap: true, fill: true, maxHolds: 2, slidePct: 0.65 },
 };
 
 export const LEVEL_DEFAULTS = {
-  1: { density: 100, chords: false, holds: true, slides: false, sixteenths: false, judge: 'normal' },
+  1: { density: 100, chords: true, holds: true, slides: false, sixteenths: false, judge: 'normal' },
   2: { density: 100, chords: true, holds: true, slides: true, sixteenths: true, judge: 'normal' },
   3: { density: 100, chords: true, holds: true, slides: true, sixteenths: true, judge: 'normal' },
 };

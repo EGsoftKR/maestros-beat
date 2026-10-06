@@ -186,7 +186,8 @@ class StoryManager {
       this.st.cleared[ep.id] = { ...(this.st.cleared[ep.id] || {}), [level]: { grade: r.grade, acc: r.acc, score: r.score } };
       this.save();
     };
-    const res = await this.api.playStoryEpisode({ file: ep.song, title: `${ep.title} — ${ep.songTitle}`, level, onClear: record });
+    // ep.density (percent) scales the chart so the story gets harder episode by episode (docs/EPISODES.md)
+    const res = await this.api.playStoryEpisode({ file: ep.song, title: `${ep.title} — ${ep.songTitle}`, level, onClear: record, density: ep.density });
     if (!res) { this.openMap(); return; }
     if (res.failed) {
       const fails = ch.fail?.length ? ch.fail : [{ speaker: 'clara', text: t('괜찮아요. 한 번 멈췄다고 곡이 사라지진 않아요. 숨 고르고 다시 가요.') }];

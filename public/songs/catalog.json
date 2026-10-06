@@ -380,22 +380,6 @@
       }
     },
     {
-      "file": "a1e6_schumann_traumerei.m4a",
-      "analysis": "a1e6_schumann_traumerei.analysis.json",
-      "title": "어린이 정경 7번 〈트로이메라이〉 (악보 연주판)",
-      "artist": "슈만 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
-      "bpm": 54,
-      "duration": 114,
-      "license": "All rights reserved (Maestro's Beats)",
-      "sourceUrl": "https://www.mutopiaproject.org/ftp/SchumannR/O15/SchumannOp15No07/",
-      "attribution": "Score: Kinderscenen typeset by Ying-Chun Liu for the Mutopia Project (Public Domain, Mutopia-2005/12/27-504). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
-      "rights": {
-        "type": "original",
-        "holder": "Maestro's Beats 프로젝트 (직접 렌더링한 녹음). 악보: Mutopia Public Domain 조판(Ying-Chun Liu), 음색: MuseScore_General.sf3 (MIT)",
-        "evidence": "2026-09-22 Mutopia 목록 및 .ly 헤더 라이선스 확인(docs/licenses/mutopia-picks.json, songs-src/midi/a1e6_schumann_traumerei.ly). 원본 MIDI: songs-src/midi/a1e6_schumann_traumerei.mid, 렌더 도구: tools/render-midi.mjs"
-      }
-    },
-    {
       "file": "a1e7_burgmuller_courant.m4a",
       "analysis": "a1e7_burgmuller_courant.analysis.json",
       "title": "25 연습곡 7번 〈맑은 시냇물〉 (악보 연주판)",
@@ -626,22 +610,6 @@
       },
       "variantOf": "a3e6_mussorgsky_bald_mountain.m4a",
       "edit": "악보 마디 1-36,261-300,361-380,443-458 (tools/cut-midi.mjs)"
-    },
-    {
-      "file": "a3e7_chopin_prelude_op28_20.m4a",
-      "analysis": "a3e7_chopin_prelude_op28_20.analysis.json",
-      "title": "전주곡 Op.28-20 (악보 연주판)",
-      "artist": "쇼팽 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
-      "bpm": 84,
-      "duration": 77,
-      "license": "All rights reserved (Maestro's Beats)",
-      "sourceUrl": "https://www.mutopiaproject.org/ftp/ChopinFF/O28/Chop-28-20/",
-      "attribution": "Score: Prelude typeset by Magnus Lewis-Smith for the Mutopia Project (Public Domain, Mutopia-2011/06/19-472). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
-      "rights": {
-        "type": "original",
-        "holder": "Maestro's Beats 프로젝트 (직접 렌더링한 녹음). 악보: Mutopia Public Domain 조판(Magnus Lewis-Smith), 음색: MuseScore_General.sf3 (MIT)",
-        "evidence": "2026-09-22 Mutopia 목록 및 .ly 헤더 라이선스 확인(docs/licenses/mutopia-picks.json, songs-src/midi/a3e7_chopin_prelude_op28_20.ly). 원본 MIDI: songs-src/midi/a3e7_chopin_prelude_op28_20.mid, 렌더 도구: tools/render-midi.mjs"
-      }
     },
     {
       "file": "a4e2_mendelssohn_scherzo_op16_2.m4a",
@@ -958,6 +926,122 @@
       },
       "variantOf": "a5e7_beethoven_variations_op76.m4a",
       "edit": "악보 마디 1-18,51-70,105-124,164-188 (tools/cut-midi.mjs)"
+    },
+    {
+      "file": "a1e8_tchaikovsky_napolitan.m4a",
+      "analysis": "a1e8_tchaikovsky_napolitan.analysis.json",
+      "title": "백조의 호수 〈나폴리 춤곡〉 (악보 연주판)",
+      "artist": "차이콥스키 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "bpm": 72,
+      "duration": 91,
+      "license": "All rights reserved (Maestro's Beats)",
+      "sourceUrl": "https://www.mutopiaproject.org/ftp/TchaikovskyPI/dansenapolitaine/",
+      "attribution": "Score: Napolitan Dance (Swan Lake) typeset by Laurence Sardain for the Mutopia Project (Public Domain, Mutopia-2006/12/22-896). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
+      "rights": {
+        "type": "original",
+        "holder": "Maestro's Beats 프로젝트 (직접 렌더링한 녹음). 악보: Mutopia Public Domain 조판(Laurence Sardain), 음색: MuseScore_General.sf3 (MIT)",
+        "evidence": "2026-10-06 Mutopia 목록 및 .ly 헤더 라이선스 확인(docs/licenses/mutopia-picks.json, songs-src/midi/a1e8_tchaikovsky_napolitan.ly). 원본 MIDI: songs-src/midi/a1e8_tchaikovsky_napolitan.mid, 렌더 도구: tools/render-midi.mjs"
+      }
+    },
+    {
+      "file": "a1e9_schumann_romanze_op28_2.m4a",
+      "analysis": "a1e9_schumann_romanze_op28_2.analysis.json",
+      "title": "로망스 Op.28-2 (악보 연주판)",
+      "artist": "슈만 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "bpm": 100,
+      "duration": 124,
+      "license": "All rights reserved (Maestro's Beats)",
+      "sourceUrl": "https://www.mutopiaproject.org/ftp/SchumannR/O28/romanze-op28-2/",
+      "attribution": "Score: Romanzen typeset by Rune Zedeler for the Mutopia Project (Public Domain, Mutopia-2014/11/20-314). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
+      "rights": {
+        "type": "original",
+        "holder": "Maestro's Beats 프로젝트 (직접 렌더링한 녹음). 악보: Mutopia Public Domain 조판(Rune Zedeler), 음색: MuseScore_General.sf3 (MIT)",
+        "evidence": "2026-10-06 Mutopia 목록 및 .ly 헤더 라이선스 확인(docs/licenses/mutopia-picks.json, songs-src/midi/a1e9_schumann_romanze_op28_2.ly). 원본 MIDI: songs-src/midi/a1e9_schumann_romanze_op28_2.mid, 렌더 도구: tools/render-midi.mjs"
+      }
+    },
+    {
+      "file": "a3e8_chopin_waltz_op64_1.m4a",
+      "analysis": "a3e8_chopin_waltz_op64_1.analysis.json",
+      "title": "왈츠 Op.64-1 〈강아지 왈츠〉 (악보 연주판)",
+      "artist": "쇼팽 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "bpm": 140,
+      "duration": 92,
+      "license": "All rights reserved (Maestro's Beats)",
+      "sourceUrl": "https://www.mutopiaproject.org/ftp/ChopinFF/O64/chopin_valse_op64_no1/",
+      "attribution": "Score: Valse Op. 64, No. 1 ('Minute Waltz') typeset by Magnus Lewis-Smith for the Mutopia Project (Public Domain, Mutopia-2015/01/17-483). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
+      "rights": {
+        "type": "original",
+        "holder": "Maestro's Beats 프로젝트 (직접 렌더링한 녹음). 악보: Mutopia Public Domain 조판(Magnus Lewis-Smith), 음색: MuseScore_General.sf3 (MIT)",
+        "evidence": "2026-10-06 Mutopia 목록 및 .ly 헤더 라이선스 확인(docs/licenses/mutopia-picks.json, songs-src/midi/a3e8_chopin_waltz_op64_1.ly). 원본 MIDI: songs-src/midi/a3e8_chopin_waltz_op64_1.mid, 렌더 도구: tools/render-midi.mjs"
+      }
+    },
+    {
+      "file": "a3e9_chopin_prelude_op28_15.m4a",
+      "analysis": "a3e9_chopin_prelude_op28_15.analysis.json",
+      "title": "전주곡 Op.28-15 〈빗방울〉 (악보 연주판)",
+      "artist": "쇼팽 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "bpm": 80,
+      "duration": 269,
+      "license": "All rights reserved (Maestro's Beats)",
+      "sourceUrl": "https://www.mutopiaproject.org/ftp/ChopinFF/O28/Chop-28-15/",
+      "attribution": "Score: Prelude: Op. 28, No. 15 typeset by Magnus Lewis-Smith for the Mutopia Project (Public Domain, Mutopia-2015/01/16-471). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
+      "rights": {
+        "type": "original",
+        "holder": "Maestro's Beats 프로젝트 (직접 렌더링한 녹음). 악보: Mutopia Public Domain 조판(Magnus Lewis-Smith), 음색: MuseScore_General.sf3 (MIT)",
+        "evidence": "2026-10-06 Mutopia 목록 및 .ly 헤더 라이선스 확인(docs/licenses/mutopia-picks.json, songs-src/midi/a3e9_chopin_prelude_op28_15.ly). 원본 MIDI: songs-src/midi/a3e9_chopin_prelude_op28_15.mid, 렌더 도구: tools/render-midi.mjs"
+      }
+    },
+    {
+      "file": "a3e9_chopin_prelude_op28_15_hl.m4a",
+      "analysis": "a3e9_chopin_prelude_op28_15_hl.analysis.json",
+      "title": "전주곡 Op.28-15 〈빗방울〉 (악보 연주판) (하이라이트)",
+      "artist": "쇼팽 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "bpm": 80,
+      "duration": 161,
+      "license": "All rights reserved (Maestro's Beats)",
+      "sourceUrl": "https://www.mutopiaproject.org/ftp/ChopinFF/O28/Chop-28-15/",
+      "attribution": "Score: Prelude: Op. 28, No. 15 typeset by Magnus Lewis-Smith for the Mutopia Project (Public Domain, Mutopia-2015/01/16-471). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
+      "rights": {
+        "type": "original",
+        "holder": "Maestro's Beats 프로젝트 (직접 렌더링한 녹음). 악보: Mutopia Public Domain 조판(Magnus Lewis-Smith), 음색: MuseScore_General.sf3 (MIT)",
+        "evidence": "2026-10-06 Mutopia 목록 및 .ly 헤더 라이선스 확인(docs/licenses/mutopia-picks.json, songs-src/midi/a3e9_chopin_prelude_op28_15.ly). 원본 MIDI: songs-src/midi/a3e9_chopin_prelude_op28_15.mid, 렌더 도구: tools/render-midi.mjs"
+      },
+      "variantOf": "a3e9_chopin_prelude_op28_15.m4a",
+      "edit": "악보 마디 1-19,28-43,72-89 (tools/cut-midi.mjs)"
+    },
+    {
+      "file": "a4e8_schubert_impromptu_d899_3.m4a",
+      "analysis": "a4e8_schubert_impromptu_d899_3.analysis.json",
+      "title": "즉흥곡 Op.90-3 D.899 (악보 연주판)",
+      "artist": "슈베르트 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "bpm": 59,
+      "duration": 356,
+      "license": "All rights reserved (Maestro's Beats)",
+      "sourceUrl": "https://www.mutopiaproject.org/ftp/SchubertF/D899/SchubertF-D899-3-Impromptu/",
+      "attribution": "Score: Impromptu in Ges-dur typeset by Ph. Raynaud for the Mutopia Project (Public Domain, Mutopia-2015/11/26-1193). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
+      "rights": {
+        "type": "original",
+        "holder": "Maestro's Beats 프로젝트 (직접 렌더링한 녹음). 악보: Mutopia Public Domain 조판(Ph. Raynaud), 음색: MuseScore_General.sf3 (MIT)",
+        "evidence": "2026-10-06 Mutopia 목록 및 .ly 헤더 라이선스 확인(docs/licenses/mutopia-picks.json, songs-src/midi/a4e8_schubert_impromptu_d899_3.ly). 원본 MIDI: songs-src/midi/a4e8_schubert_impromptu_d899_3.mid, 렌더 도구: tools/render-midi.mjs"
+      }
+    },
+    {
+      "file": "a4e8_schubert_impromptu_d899_3_hl.m4a",
+      "analysis": "a4e8_schubert_impromptu_d899_3_hl.analysis.json",
+      "title": "즉흥곡 Op.90-3 D.899 (악보 연주판) (하이라이트)",
+      "artist": "슈베르트 · 악보 연주: Maestro's Beats (FluidSynth + MuseScore General)",
+      "bpm": 59,
+      "duration": 156,
+      "license": "All rights reserved (Maestro's Beats)",
+      "sourceUrl": "https://www.mutopiaproject.org/ftp/SchubertF/D899/SchubertF-D899-3-Impromptu/",
+      "attribution": "Score: Impromptu in Ges-dur typeset by Ph. Raynaud for the Mutopia Project (Public Domain, Mutopia-2015/11/26-1193). Sounds: MuseScore_General SoundFont (MIT) — FluidR3 by Frank Wen, adaptation by S. Christian Collins.",
+      "rights": {
+        "type": "original",
+        "holder": "Maestro's Beats 프로젝트 (직접 렌더링한 녹음). 악보: Mutopia Public Domain 조판(Ph. Raynaud), 음색: MuseScore_General.sf3 (MIT)",
+        "evidence": "2026-10-06 Mutopia 목록 및 .ly 헤더 라이선스 확인(docs/licenses/mutopia-picks.json, songs-src/midi/a4e8_schubert_impromptu_d899_3.ly). 원본 MIDI: songs-src/midi/a4e8_schubert_impromptu_d899_3.mid, 렌더 도구: tools/render-midi.mjs"
+      },
+      "variantOf": "a4e8_schubert_impromptu_d899_3.m4a",
+      "edit": "악보 마디 1-24,75-87 (tools/cut-midi.mjs)"
     }
   ]
 }

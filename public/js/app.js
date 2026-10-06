@@ -264,7 +264,7 @@ $('#builtinGrid').addEventListener('click', (e) => {
 // Loads a built-in song without opening the song screen and starts a rank-mode game at the chosen
 // level. Resolves with the result once the player continues from the result screen, or with null when
 // they quit (pause menu, rotate hint, back button). Retrying keeps the promise pending.
-async function playStoryEpisode({ file, title, level, onClear }) {
+async function playStoryEpisode({ file, title, level, onClear, density }) {
   const c = catalog.find(x => x.file === file);
   if (!c || job) return null;
   const my = job = { cancelled: false };
@@ -292,7 +292,7 @@ async function playStoryEpisode({ file, title, level, onClear }) {
   S.mode = 'rank';
   S.level = level;
   return new Promise((resolve) => {
-    S.storyRun = { onClear, resolve: (res) => { S.storyRun = null; resolve(res); } };
+    S.storyRun = { onClear, density: density || 0, resolve: (res) => { S.storyRun = null; resolve(res); } };
     startGame({ mode: 'rank', level });
   });
 }
@@ -486,7 +486,10 @@ function levelCfg(l) { return S.settings.levels[l]; }
 function chartFor(level, mode = S.mode) {
   const a = S.song.analysis;
   const cfg = levelCfg(level);
-  const opts = mode === 'rank' ? {} : { density: cfg.density, chords: cfg.chords, holds: cfg.holds, slides: cfg.slides, sixteenths: cfg.sixteenths };
+  // rank charts are the standard ones; story episodes carry their own density so the campaign ramps
+  // from easy to hard independently of how dense each piece happens to be
+  const storyDensity = S.storyRun?.density;
+  const opts = mode === 'rank' ? (storyDensity ? { density: storyDensity } : {}) : { density: cfg.density, chords: cfg.chords, holds: cfg.holds, slides: cfg.slides, sixteenths: cfg.sixteenths };
   const key = `${S.song.id}|${level}|${JSON.stringify(opts)}`;
   if (!S.chartCache.has(key)) S.chartCache.set(key, generateChart(a, level, opts));
   return S.chartCache.get(key);

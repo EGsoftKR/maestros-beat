@@ -2,22 +2,84 @@
   "_note": "Highlight edits of the songs longer than 3:00 (story mode plays these; free play offers both). Score songs list bar ranges for tools/cut-midi.mjs (bar numbers from tools/midi-bars.mjs) plus the render flags the full version used; recordings list second ranges for tools/cut-audio.mjs. Build with: node tools/make-highlights.mjs [name…]",
   "target": "minis ≈ 2:30, bosses 3:00–3:30",
   "songs": {
-    "a3e6_mussorgsky_bald_mountain": { "bars": "1-36,261-300,361-380,443-458", "plan": "intro + first theme → return of the fury and the climax → end of the fury → dawn bells" },
-    "a3e4_beethoven_tempest_1": { "bars": "1-42,105-116,177-234", "plan": "Largo/Allegro opening and first theme → development stretto → second theme recap and coda" },
-    "a5e6_mozart_fantasia_k594_duet": { "bars": "41-80,89-119", "plan": "the Allegro fugato only, without its written-out repeat (the framing Adagio is too sparse to chart)" },
-    "a5e7_beethoven_variations_op76": { "bars": "1-18,51-70,105-124,164-188", "plan": "theme → 6/8 variation → 3/4 variation opening → 2/4 coda" },
-    "a2e7_mozart_fantasia_k397": { "bars": "1-6,12-28,62-122", "plan": "arpeggio intro → Adagio theme and first presto run (ends on the rest bar) → Allegretto" },
-    "a5e1_bach_bwv533": { "bars": "1-13,32-43,56-67", "plan": "prelude opening → fugue exposition → fugue close" },
-    "a4e3_liszt_consolation_3": { "bars": "1-18,33-41,50-61", "plan": "theme → climax → calm ending" },
-    "a5e4_schubert_erlkonig": { "bars": "1-34,57-72,105-148", "render": ["--piano"], "plan": "gallop intro and narrator → the Erlking's first lure → the chase and the ending" },
-    "a2e6_grieg_troldtog": { "bars": "1-109,167-194", "plan": "march + first half of the trio → second half of the da capo and coda" },
-    "a5e2_bach_bwv650": { "bars": "1-18,34-66", "plan": "drop the repeated middle ritornello" },
-    "act3_boss_beethoven_5th": { "seconds": "0-102.0,394.6-end", "plan": "exposition once (splice = the repeat bar line) → coda" },
-    "act4_sub2_liszt_campanella": { "seconds": "0-37.2,56.5-94.2,243.5-end", "plan": "theme once (drop its restatement) → first variation → final build-up and coda" },
-    "act2_boss_turkish_march": { "seconds": "0-119.8,151.8-end", "plan": "drop the last restatement of the A theme" },
-    "act1_sub2_satie_gnossienne": { "seconds": "0-106.6,209.2-end", "plan": "first half → the matching passage in the second half (splice on identical bars)" },
-    "act3_sub1_grieg_morning": { "seconds": "0-112.0,191.7-end", "plan": "dawn and climax → final sunrise" },
-    "act2_sub2_schubert_marche": { "seconds": "0-65.0,110.8-end", "plan": "march → march return and coda (trio dropped)" },
-    "act4_sub1_vivaldi_winter": { "seconds": "0-106.5,154.3-end", "plan": "opening ritornelli and first solo → final ritornello" }
+    "a3e6_mussorgsky_bald_mountain": {
+      "bars": "1-36,261-300,361-380,443-458",
+      "plan": "intro + first theme → return of the fury and the climax → end of the fury → dawn bells"
+    },
+    "a3e4_beethoven_tempest_1": {
+      "bars": "1-42,105-116,177-234",
+      "plan": "Largo/Allegro opening and first theme → development stretto → second theme recap and coda"
+    },
+    "a5e6_mozart_fantasia_k594_duet": {
+      "bars": "41-80,89-119",
+      "plan": "the Allegro fugato only, without its written-out repeat (the framing Adagio is too sparse to chart)"
+    },
+    "a5e7_beethoven_variations_op76": {
+      "bars": "1-18,51-70,105-124,164-188",
+      "plan": "theme → 6/8 variation → 3/4 variation opening → 2/4 coda"
+    },
+    "a2e7_mozart_fantasia_k397": {
+      "bars": "1-6,12-28,62-122",
+      "plan": "arpeggio intro → Adagio theme and first presto run (ends on the rest bar) → Allegretto"
+    },
+    "a5e1_bach_bwv533": {
+      "bars": "1-13,32-43,56-67",
+      "plan": "prelude opening → fugue exposition → fugue close"
+    },
+    "a4e3_liszt_consolation_3": {
+      "bars": "1-18,33-41,50-61",
+      "plan": "theme → climax → calm ending"
+    },
+    "a5e4_schubert_erlkonig": {
+      "bars": "1-34,57-72,105-148",
+      "render": [
+        "--piano"
+      ],
+      "plan": "gallop intro and narrator → the Erlking's first lure → the chase and the ending"
+    },
+    "a2e6_grieg_troldtog": {
+      "bars": "1-109,167-194",
+      "plan": "march + first half of the trio → second half of the da capo and coda"
+    },
+    "a5e2_bach_bwv650": {
+      "bars": "1-18,34-66",
+      "plan": "drop the repeated middle ritornello"
+    },
+    "act3_boss_beethoven_5th": {
+      "seconds": "0-102.0,394.6-end",
+      "plan": "exposition once (splice = the repeat bar line) → coda"
+    },
+    "act4_sub2_liszt_campanella": {
+      "seconds": "0-37.2,56.5-94.2,243.5-end",
+      "plan": "theme once (drop its restatement) → first variation → final build-up and coda"
+    },
+    "act2_boss_turkish_march": {
+      "seconds": "0-119.8,151.8-end",
+      "plan": "drop the last restatement of the A theme"
+    },
+    "act1_sub2_satie_gnossienne": {
+      "seconds": "0-106.6,209.2-end",
+      "plan": "first half → the matching passage in the second half (splice on identical bars)"
+    },
+    "act3_sub1_grieg_morning": {
+      "seconds": "0-112.0,191.7-end",
+      "plan": "dawn and climax → final sunrise"
+    },
+    "act2_sub2_schubert_marche": {
+      "seconds": "0-65.0,110.8-end",
+      "plan": "march → march return and coda (trio dropped)"
+    },
+    "act4_sub1_vivaldi_winter": {
+      "seconds": "0-106.5,154.3-end",
+      "plan": "opening ritornelli and first solo → final ritornello"
+    },
+    "a3e9_chopin_prelude_op28_15": {
+      "bars": "1-19,28-43,72-89",
+      "plan": "raindrop theme (without its first reprise) → first statement of the C♯-minor storm → end of the storm and the return"
+    },
+    "a4e8_schubert_impromptu_d899_3": {
+      "bars": "1-24,75-87",
+      "plan": "theme (first section) → coda; the E♭-minor middle section and the reprise are dropped"
+    }
   }
 }

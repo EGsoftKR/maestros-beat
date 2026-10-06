@@ -85,6 +85,8 @@
 | `act4_sub2_liszt_campanella.m4a` | 리스트 라 캄파넬라 | Romuald Greiss (VRT 티켓 2007072210009728) | Public Domain (연주자 기증) | 권장 |
 | `act4_boss_bumblebee.m4a` | 림스키-코르사코프 왕벌의 비행 | US Army Band | Public Domain (미 연방정부 저작물) | 권장 |
 
+악보 연주판(`a1e*`~`a5e*`, `rights.type: original`)은 Mutopia의 Public Domain / CC BY 조판을 직접 렌더한 것으로, 조판자와 라이선스는 `docs/licenses/mutopia-picks.json`에 곡별로 적혀 있습니다. 2026-10-06에 추가한 5곡(나폴리 춤곡, 로망스 Op.28-2, 강아지 왈츠, 빗방울 전주곡, 즉흥곡 Op.90-3)은 모두 Public Domain 조판입니다. 트로이메라이(`a1e6`)와 전주곡 Op.28-20(`a3e7`)은 같은 날 수록에서 뺐습니다.
+
 **주의**
 - CC BY 두 곡(터키 행진곡, 사탕요정의 춤)은 `catalog.json`의 `attribution` 문구를 스팀 스토어 페이지 또는 게임 내 크레딧에 반드시 그대로 표시해야 합니다. 현재 앱의 설정 → 수록곡 정보에 자동 표시됩니다.
 - 1913·1921년 78회전 음반 두 곡(군대 행진곡, 가보트)은 권리는 확실하지만 음질이 낮습니다. 음질을 원하면 퍼블릭 도메인 악보를 직접 연주·녹음해 `original`로 교체하는 것을 권장합니다.
@@ -105,6 +107,8 @@ node tools/render-midi.mjs songs-src/midi/<곡>.mid <출력이름>
 ```
 
 - `catalog.json` 항목에 `"analysis": "<출력이름>.analysis.json"`을 넣으면 앱이 그 파일을 읽어 채보를 만듭니다.
+- 렌더가 끝나면 `tools/align-analysis.mjs`가 자동으로 실행되어, 실제 들리는 온셋(음색 어택·합성 지연 때문에 MIDI 음표보다 보통 10ms쯤 늦음)에 맞춰 분석 파일을 밀어 둡니다(`audioLag` 필드). 이미 수록된 곡을 다시 맞추려면 `node tools/align-analysis.mjs [이름…] [--dry]`.
+- 스토리 전체의 채보 밀도 표는 `node tools/story-difficulty.mjs [--md]`로 뽑습니다(`docs/EPISODES.md`).
 - MIDI 출처는 라이선스가 명시된 곳만 씁니다: Mutopia(곡마다 Public Domain / CC 표기), 직접 입력한 악보. 출처 불명 MIDI 사이트와 CC BY-SA MIDI는 쓰지 않습니다.
 - 크레딧에는 조판자(Mutopia maintainer)와 사운드폰트 라이선스(MuseScore_General: MIT, FluidR3 by Frank Wen)를 표기합니다.
 - 원본 MIDI·LilyPond 소스는 `songs-src/midi/`에 보관합니다.
