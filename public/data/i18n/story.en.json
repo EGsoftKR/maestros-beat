@@ -95,139 +95,139 @@
     "src": "느리고 단순한 박자의 곡으로 기본기를 다지며, 클래식에 대한 편견을 부순다.",
     "text": "Build the basics on slow, simple rhythms — and break down your prejudices about classical music."
   },
-  "/chapters/0/episodes/3/title": {
+  "/chapters/0/episodes/0/title": {
     "src": "잠든 서가의 첫 소리",
     "text": "First Sound from the Sleeping Shelves"
   },
-  "/chapters/0/episodes/3/composer": {
+  "/chapters/0/episodes/0/composer": {
     "src": "J.S. 바흐",
     "text": "J.S. Bach"
   },
-  "/chapters/0/episodes/3/songTitle": {
+  "/chapters/0/episodes/0/songTitle": {
     "src": "평균율 1권 전주곡 C장조",
     "text": "Prelude in C Major, BWV 846"
   },
-  "/chapters/0/episodes/3/intro/0/text": {
+  "/chapters/0/episodes/0/intro/0/text": {
     "src": "가장 가까운 서가 한 칸. 빛바랜 악보가 반쯤 펼쳐져 있다.",
     "text": "The nearest shelf. A faded score lies half open."
   },
-  "/chapters/0/episodes/3/intro/1/text": {
+  "/chapters/0/episodes/0/intro/1/text": {
     "src": "첫 곡은 바흐의 전주곡이에요. 같은 모양의 분산화음이 마디마다 되풀이돼요.",
     "text": "Our first piece is Bach’s Prelude. The same broken-chord shape repeats in every bar."
   },
-  "/chapters/0/episodes/3/intro/2/text": {
+  "/chapters/0/episodes/0/intro/2/text": {
     "src": "되풀이? 그럼 패턴만 외우면 되겠네.",
     "text": "Repeats? So I just memorize the pattern."
   },
-  "/chapters/0/episodes/3/intro/3/text": {
+  "/chapters/0/episodes/0/intro/3/text": {
     "src": "외우지 말고 느껴요. 심장박동처럼, 일정하게.",
     "text": "Don’t memorize it — feel it. Steady, like a heartbeat."
   },
-  "/chapters/0/episodes/3/intro/4/text": {
+  "/chapters/0/episodes/0/intro/4/text": {
     "src": "오케이. 한 번 들어나 보자고.",
     "text": "Okay. Let’s hear what it’s got."
   },
-  "/chapters/0/episodes/3/clear/0/text": {
+  "/chapters/0/episodes/0/clear/0/text": {
     "src": "…이게 바흐라고? 이거 그냥 루프잖아. 완전 비트야.",
     "text": "…This is Bach? It’s basically a loop. That’s a straight-up beat."
   },
-  "/chapters/0/episodes/3/clear/1/text": {
+  "/chapters/0/episodes/0/clear/1/text": {
     "src": "그걸 300년 전에 만든 거예요.",
     "text": "And he made it three hundred years ago."
   },
-  "/chapters/0/episodes/3/clear/2/text": {
+  "/chapters/0/episodes/0/clear/2/text": {
     "src": "서가 한 칸에 불이 켜진다. 잠들어 있던 악보가 한 장 넘어간다.",
     "text": "A light flickers on along the shelf. A sleeping score turns a page."
   },
-  "/chapters/0/episodes/3/clear/3/text": {
+  "/chapters/0/episodes/0/clear/3/text": {
     "src": "봐요, 도서관이 당신 박자에 반응했어요!",
     "text": "See? The library’s responding to your beat!"
   },
-  "/chapters/0/episodes/0/title": {
+  "/chapters/0/episodes/1/title": {
     "src": "먼 나라에서 온 사람",
     "text": "A Visitor from Far Away"
   },
-  "/chapters/0/episodes/0/composer": {
+  "/chapters/0/episodes/1/composer": {
     "src": "차이콥스키",
     "text": "Tchaikovsky"
   },
-  "/chapters/0/episodes/0/songTitle": {
+  "/chapters/0/episodes/1/songTitle": {
     "src": "백조의 호수 〈나폴리 춤곡〉",
     "text": "Swan Lake: Neapolitan Dance"
   },
-  "/chapters/0/episodes/0/intro/0/text": {
+  "/chapters/0/episodes/1/intro/0/text": {
     "src": "그래서 이 도서관은 뭐야? 책이 아니라 곡이 꽂혀 있는 거야?",
     "text": "So what is this library, anyway? Songs on the shelves instead of books?"
   },
-  "/chapters/0/episodes/0/intro/1/text": {
+  "/chapters/0/episodes/1/intro/1/text": {
     "src": "네. 사람들이 사랑한 만큼 곡은 이곳에서 살아 숨쉬어요. 누가 한 번 연주할 때마다 서가가 따뜻해지죠.",
     "text": "Yes. Here, a piece lives and breathes as much as people have loved it. Every time someone plays one, the shelves grow a little warmer."
   },
-  "/chapters/0/episodes/0/intro/2/text": {
+  "/chapters/0/episodes/1/intro/2/text": {
     "src": "그럼 지금은 왜 이렇게 조용해?",
     "text": "Then why’s it so quiet now?"
   },
-  "/chapters/0/episodes/0/intro/3/text": {
+  "/chapters/0/episodes/1/intro/3/text": {
     "src": "…누가 곡들을 멈춰 세웠어요. 그 얘기는 천천히 할게요.",
     "text": "…Someone brought all the music to a halt. I’ll tell you about it, little by little."
   },
-  "/chapters/0/episodes/0/intro/4/text": {
+  "/chapters/0/episodes/1/intro/4/text": {
     "src": "이번 곡은 차이콥스키의 〈나폴리 춤곡〉. 먼 바다 건너에서 온 춤이에요. 트럼펫처럼 또렷하게, 박자를 놓치지 말고 따라와요. 뒤로 갈수록 빨라져요!",
     "text": "This one is Tchaikovsky’s “Neapolitan Dance” — a dance from across a faraway sea. Keep up with the beat, bright as a trumpet. It speeds up toward the end!"
   },
-  "/chapters/0/episodes/0/clear/0/text": {
+  "/chapters/0/episodes/1/clear/0/text": {
     "src": "낯선 곳인데 낯설지가 않네.",
     "text": "It’s a strange place, but it doesn’t feel strange."
   },
-  "/chapters/0/episodes/0/clear/1/text": {
+  "/chapters/0/episodes/1/clear/1/text": {
     "src": "리듬은 어디서나 통하니까요. 당신이 이 도서관 말을 벌써 하나 배운 거예요.",
     "text": "Rhythm speaks every language. You’ve already picked up your first word of the library’s."
   },
-  "/chapters/0/episodes/2/title": {
+  "/chapters/0/episodes/3/title": {
     "src": "클라라의 옛 기억",
     "text": "Clara’s Old Memory"
   },
-  "/chapters/0/episodes/2/composer": {
+  "/chapters/0/episodes/3/composer": {
     "src": "슈만",
     "text": "Schumann"
   },
-  "/chapters/0/episodes/2/songTitle": {
+  "/chapters/0/episodes/3/songTitle": {
     "src": "로망스 Op.28-2",
     "text": "Romance, Op. 28 No. 2"
   },
-  "/chapters/0/episodes/2/intro/0/text": {
+  "/chapters/0/episodes/3/intro/0/text": {
     "src": "정원 가운데 작은 분수대. 물이 멈춘 채 얼어 있다.",
     "text": "A small fountain at the heart of the garden. Its water hangs frozen in midair."
   },
-  "/chapters/0/episodes/2/intro/1/text": {
+  "/chapters/0/episodes/3/intro/1/text": {
     "src": "클라라라는 이름, 누가 지어준 거야?",
     "text": "Hey, Clara — who gave you that name?"
   },
-  "/chapters/0/episodes/2/intro/2/text": {
+  "/chapters/0/episodes/3/intro/2/text": {
     "src": "…옛날에, 이 도서관을 아주 사랑하던 사람이요.",
     "text": "…Someone, long ago. Someone who loved this library very much."
   },
-  "/chapters/0/episodes/2/intro/3/text": {
+  "/chapters/0/episodes/3/intro/3/text": {
     "src": "그 사람은 지금 어디 있는데?",
     "text": "And where are they now?"
   },
-  "/chapters/0/episodes/2/intro/4/text": {
+  "/chapters/0/episodes/3/intro/4/text": {
     "src": "나중에 얘기할게요. 지금은… 두 손이 한 노래를 나눠 부르는 곡이에요. 가운데 선율을 따라가요. 노래하듯 길게, 서두르지 말고.",
     "text": "I’ll tell you later. For now… this is a piece where two hands share one song. Follow the melody in the middle. Sing it long, don’t rush."
   },
-  "/chapters/0/episodes/2/clear/0/text": {
+  "/chapters/0/episodes/3/clear/0/text": {
     "src": "분수에서 물 한 줄기가 솟는다.",
     "text": "A single jet of water rises from the fountain."
   },
-  "/chapters/0/episodes/2/clear/1/text": {
+  "/chapters/0/episodes/3/clear/1/text": {
     "src": "(작게) 그 사람도 이 곡을 좋아했어요. 로베르트 슈만이 쓴 로망스… 아내 클라라가 크리스마스 선물로 달라고 했던 곡이래요.",
     "text": "(softly) That person loved this piece too. A romance by Robert Schumann… they say his wife Clara asked for it as a Christmas present."
   },
-  "/chapters/0/episodes/2/clear/2/text": {
+  "/chapters/0/episodes/3/clear/2/text": {
     "src": "이름이 같네.",
     "text": "Same name as you."
   },
-  "/chapters/0/episodes/2/clear/3/text": {
+  "/chapters/0/episodes/3/clear/3/text": {
     "src": "…우연이에요. 아마도.",
     "text": "…A coincidence. Probably."
   },
@@ -351,47 +351,47 @@
     "src": "…그 장갑, 가지고 있어요. 언젠가 돌려줄 일이 생길 거예요.",
     "text": "…Hold on to that glove. Someday you’ll have a reason to give it back."
   },
-  "/chapters/0/episodes/1/title": {
+  "/chapters/0/episodes/2/title": {
     "src": "안개 속 미로",
     "text": "Maze in the Mist"
   },
-  "/chapters/0/episodes/1/composer": {
+  "/chapters/0/episodes/2/composer": {
     "src": "에릭 사티",
     "text": "Erik Satie"
   },
-  "/chapters/0/episodes/1/songTitle": {
+  "/chapters/0/episodes/2/songTitle": {
     "src": "그노시엔느 1번",
     "text": "Gnossienne No. 1"
   },
-  "/chapters/0/episodes/1/intro/0/text": {
+  "/chapters/0/episodes/2/intro/0/text": {
     "src": "정원의 마지막 길목이 짙은 안개에 잠겨 있다. 문은 그 너머에 있다.",
     "text": "The garden’s last path lies buried in thick fog. The gate is somewhere beyond."
   },
-  "/chapters/0/episodes/1/intro/1/text": {
+  "/chapters/0/episodes/2/intro/1/text": {
     "src": "안개 미로예요. 이 곡은 마디 줄이 없어요. 박자를 세지 말고, 숨을 세요.",
     "text": "A maze of mist. This piece has no bar lines. Don’t count beats — count breaths."
   },
-  "/chapters/0/episodes/1/intro/2/text": {
+  "/chapters/0/episodes/2/intro/2/text": {
     "src": "박자가 없는 곡을 리듬게임으로 친다고?",
     "text": "A song with no beat? In a rhythm game?"
   },
-  "/chapters/0/episodes/1/intro/3/text": {
+  "/chapters/0/episodes/2/intro/3/text": {
     "src": "박자가 없는 게 아니라 숨어 있는 거예요. 정원에서 제일 긴 곡이니까 끝까지 호흡을 유지해요.",
     "text": "The beat isn’t missing — it’s hiding. This is the longest piece in the garden, so keep your breathing steady to the end."
   },
-  "/chapters/0/episodes/1/clear/0/text": {
+  "/chapters/0/episodes/2/clear/0/text": {
     "src": "박자가 없는데 왜 이렇게 맞아떨어지지.",
     "text": "No beat, and yet it all lines up. How?"
   },
-  "/chapters/0/episodes/1/clear/1/text": {
+  "/chapters/0/episodes/2/clear/1/text": {
     "src": "리듬은 규칙이 아니라 호흡이니까요.",
     "text": "Because rhythm isn’t a rule. It’s breath."
   },
-  "/chapters/0/episodes/1/clear/2/text": {
+  "/chapters/0/episodes/2/clear/2/text": {
     "src": "안개가 걷히고, 넝쿨에 감긴 거대한 문이 모습을 드러낸다.",
     "text": "The fog lifts, revealing an enormous gate wrapped in vines."
   },
-  "/chapters/0/episodes/1/clear/3/text": {
+  "/chapters/0/episodes/2/clear/3/text": {
     "src": "정원이 완전히 깨어났어요. 이제 문만 남았어요.",
     "text": "The garden’s fully awake. All that’s left is the gate."
   },
@@ -927,103 +927,103 @@
     "src": "폭풍 치는 대연주홀. 레오의 트라우마와 클라라의 정체, 그리고 실렌티오의 등장.",
     "text": "A storm-lashed concert hall. Leo’s trauma, the truth about Clara, and the arrival of Silentio."
   },
-  "/chapters/2/episodes/0/title": {
+  "/chapters/2/episodes/1/title": {
     "src": "폭풍 전야",
     "text": "The Calm Before the Storm"
   },
-  "/chapters/2/episodes/0/composer": {
+  "/chapters/2/episodes/1/composer": {
     "src": "쇼팽",
     "text": "Chopin"
   },
-  "/chapters/2/episodes/0/songTitle": {
+  "/chapters/2/episodes/1/songTitle": {
     "src": "전주곡 Op.28-15 〈빗방울〉",
     "text": "Prelude, Op. 28 No. 15 “Raindrop”"
   },
-  "/chapters/2/episodes/0/intro/0/text": {
+  "/chapters/2/episodes/1/intro/0/text": {
     "src": "홀 창밖으로 번개가 소리 없이 번쩍인다. 공기가 무겁다.",
     "text": "Lightning flashes soundlessly beyond the hall’s windows. The air is heavy."
   },
-  "/chapters/2/episodes/0/intro/1/text": {
+  "/chapters/2/episodes/1/intro/1/text": {
     "src": "폭풍이 오기 전엔 늘 이렇게 조용해요. 쇼팽의 전주곡 15번 〈빗방울〉. 한 음이 빗방울처럼 처음부터 끝까지 떨어져요.",
     "text": "It’s always this quiet before a storm. Chopin’s Prelude No. 15, “Raindrop”. One note keeps falling like a raindrop from the first bar to the last."
   },
-  "/chapters/2/episodes/0/intro/2/text": {
+  "/chapters/2/episodes/1/intro/2/text": {
     "src": "클라라의 지휘봉 빛이 다시 깜박였다. 이번엔 조금 더 길게.",
     "text": "The light of Clara’s baton flickers again. Longer, this time."
   },
-  "/chapters/2/episodes/0/intro/3/text": {
+  "/chapters/2/episodes/1/intro/3/text": {
     "src": "너 괜찮아?",
     "text": "You okay?"
   },
-  "/chapters/2/episodes/0/intro/4/text": {
+  "/chapters/2/episodes/1/intro/4/text": {
     "src": "괜찮아요. 조금 피곤한 것뿐. …자, 가운데서 빗방울이 천둥으로 바뀌어요. 그때 왼손 화음을 놓치지 마요.",
     "text": "I’m fine. Just a little tired. …Now, in the middle the raindrops turn into thunder. Don’t miss the left-hand chords when they do."
   },
-  "/chapters/2/episodes/0/clear/0/text": {
+  "/chapters/2/episodes/1/clear/0/text": {
     "src": "정령의 빛이 약해지고 있어요. 알고 있죠?",
     "text": "The spirit’s light is fading. You know that, do you not?"
   },
-  "/chapters/2/episodes/0/clear/1/text": {
+  "/chapters/2/episodes/1/clear/1/text": {
     "src": "…뭐?",
     "text": "…What?"
   },
-  "/chapters/2/episodes/0/clear/2/text": {
+  "/chapters/2/episodes/1/clear/2/text": {
     "src": "아리아 씨. 그 얘기는 제가 할게요. 나중에.",
     "text": "Miss Aria. I’ll be the one to tell him. Later."
   },
-  "/chapters/2/episodes/0/clear/3/text": {
+  "/chapters/2/episodes/1/clear/3/text": {
     "src": "창밖에서 첫 천둥이 울린다.",
     "text": "The first thunder rolls beyond the windows."
   },
-  "/chapters/2/episodes/3/title": {
+  "/chapters/2/episodes/0/title": {
     "src": "깨진 샹들리에",
     "text": "The Shattered Chandelier"
   },
-  "/chapters/2/episodes/3/composer": {
+  "/chapters/2/episodes/0/composer": {
     "src": "차이콥스키",
     "text": "Tchaikovsky"
   },
-  "/chapters/2/episodes/3/songTitle": {
+  "/chapters/2/episodes/0/songTitle": {
     "src": "호두까기 인형 〈사탕요정의 춤〉",
     "text": "The Nutcracker: “Dance of the Sugar Plum Fairy”"
   },
-  "/chapters/2/episodes/3/intro/0/text": {
+  "/chapters/2/episodes/0/intro/0/text": {
     "src": "천둥에 홀의 샹들리에가 흔들리다 떨어진다. 수천 개의 유리 조각이 바닥에 흩어진다.",
     "text": "Thunder shakes the hall’s chandelier loose. It crashes down, scattering thousands of glass shards across the floor."
   },
-  "/chapters/2/episodes/3/intro/1/text": {
+  "/chapters/2/episodes/0/intro/1/text": {
     "src": "샹들리에 파편이 첼레스타처럼 울려요. 영롱하고 날카로운 노트들이 엇박자로 떨어져요!",
     "text": "The shards are ringing like a celesta! Bright, sharp notes falling on the offbeats!"
   },
-  "/chapters/2/episodes/3/intro/2/text": {
+  "/chapters/2/episodes/0/intro/2/text": {
     "src": "…차이콥스키의 사탕요정. 제가 처음 무대에 섰을 때 친 곡이에요. 그땐 즐거웠는데.",
     "text": "…Tchaikovsky’s Sugar Plum Fairy. The piece I played the first time I stood on a stage. It was fun, back then."
   },
-  "/chapters/2/episodes/3/intro/3/text": {
+  "/chapters/2/episodes/0/intro/3/text": {
     "src": "지금은?",
     "text": "And now?"
   },
-  "/chapters/2/episodes/3/intro/4/text": {
+  "/chapters/2/episodes/0/intro/4/text": {
     "src": "묻지 마세요.",
     "text": "Do not ask."
   },
-  "/chapters/2/episodes/3/clear/0/text": {
+  "/chapters/2/episodes/0/clear/0/text": {
     "src": "파편들이 음표처럼 튀어 올라 제자리로 돌아간다. 샹들리에가 다시 빛난다.",
     "text": "The shards leap up like musical notes and fall back into place. The chandelier shines once more."
   },
-  "/chapters/2/episodes/3/clear/1/text": {
+  "/chapters/2/episodes/0/clear/1/text": {
     "src": "처음 무대가 이 곡이었다고? 몇 살 때?",
     "text": "This was your first stage piece? How old were you?"
   },
-  "/chapters/2/episodes/3/clear/2/text": {
+  "/chapters/2/episodes/0/clear/2/text": {
     "src": "일곱 살. …그땐 틀려도 박수 받았어요.",
     "text": "Seven. …Back then, I got applause even when I made mistakes."
   },
-  "/chapters/2/episodes/3/clear/3/text": {
+  "/chapters/2/episodes/0/clear/3/text": {
     "src": "지금도 받을걸.",
     "text": "Bet you still would."
   },
-  "/chapters/2/episodes/3/clear/4/text": {
+  "/chapters/2/episodes/0/clear/4/text": {
     "src": "스승님 앞에서는 아니에요.",
     "text": "Not in front of my master."
   },
@@ -1171,119 +1171,119 @@
     "src": "(숨을 고르며) …이제 말할 때가 됐네요.",
     "text": "(catching her breath) …I guess it’s time I told you."
   },
-  "/chapters/2/episodes/1/title": {
+  "/chapters/2/episodes/2/title": {
     "src": "클라라의 이름",
     "text": "Clara’s Name"
   },
-  "/chapters/2/episodes/1/composer": {
+  "/chapters/2/episodes/2/composer": {
     "src": "슈베르트",
     "text": "Schubert"
   },
-  "/chapters/2/episodes/1/songTitle": {
+  "/chapters/2/episodes/2/songTitle": {
     "src": "〈음악에게〉 D.547",
     "text": "“An die Musik” (To Music), D. 547"
   },
-  "/chapters/2/episodes/1/intro/0/text": {
+  "/chapters/2/episodes/2/intro/0/text": {
     "src": "클라라의 빛이 눈에 띄게 약해졌다. 날개가 반쯤 투명하다.",
     "text": "Clara’s light has visibly dimmed. Her wings are half transparent."
   },
-  "/chapters/2/episodes/1/intro/1/text": {
+  "/chapters/2/episodes/2/intro/1/text": {
     "src": "말할게요. 저는… 스승님이 아직 음악을 사랑하던 시절, 그 마음이 형태를 얻은 정령이에요. 그분이 저를 만들었어요.",
     "text": "All right. I’m… the spirit of the Master’s heart, from back when he still loved music. That feeling took shape and became me. He made me."
   },
-  "/chapters/2/episodes/1/intro/2/text": {
+  "/chapters/2/episodes/2/intro/2/text": {
     "src": "그 스승님이 도서관을 잠재운 사람이라며.",
     "text": "Wait. Isn’t the Master the one who put the library to sleep?"
   },
-  "/chapters/2/episodes/1/intro/3/text": {
+  "/chapters/2/episodes/2/intro/3/text": {
     "src": "네. 그래서 곡들이 멈출수록 저도 약해져요. 그리고… 그래서 그분을 미워하지 못해요.",
     "text": "Yes. So the more the music stops, the weaker I get. And… that’s why I can’t bring myself to hate him."
   },
-  "/chapters/2/episodes/1/intro/4/text": {
+  "/chapters/2/episodes/2/intro/4/text": {
     "src": "(작게) …스승님께 정령이 있었다는 건 몰랐어요.",
     "text": "(quietly) …I never knew my master had a spirit."
   },
-  "/chapters/2/episodes/1/intro/5/text": {
+  "/chapters/2/episodes/2/intro/5/text": {
     "src": "슈베르트의 〈음악에게〉. 음악에게 고맙다고 부르는 노래예요. 제가 태어난 마음 그 자체죠. 천천히, 노래하듯이 쳐 줘요.",
     "text": "Schubert’s “An die Musik.” A song that thanks music itself. It’s the very feeling I was born from. Play it slowly, like you’re singing."
   },
-  "/chapters/2/episodes/1/clear/0/text": {
+  "/chapters/2/episodes/2/clear/0/text": {
     "src": "고마워요. 이 곡을 당신 손으로 들으니… 조금 힘이 나요.",
     "text": "Thank you. Hearing this piece through your hands… gives me a little strength."
   },
-  "/chapters/2/episodes/1/clear/1/text": {
+  "/chapters/2/episodes/2/clear/1/text": {
     "src": "그럼 계속 쳐 줄게. 몇 곡이든.",
     "text": "Then I’ll keep playing. As many as it takes."
   },
-  "/chapters/2/episodes/1/clear/2/text": {
+  "/chapters/2/episodes/2/clear/2/text": {
     "src": "저도요. …아, 아니, 정령이 쓰러지면 도서관이 곤란하니까요.",
     "text": "As will I. …That is — if the spirit collapses, the library will be in trouble."
   },
-  "/chapters/2/episodes/1/clear/3/text": {
+  "/chapters/2/episodes/2/clear/3/text": {
     "src": "둘 다 고마워요. 이유는 안 물을게요.",
     "text": "Thank you, both of you. I won’t ask why."
   },
-  "/chapters/2/episodes/2/title": {
+  "/chapters/2/episodes/3/title": {
     "src": "불협화음의 그림자",
     "text": "The Shadow of Dissonance"
   },
-  "/chapters/2/episodes/2/composer": {
+  "/chapters/2/episodes/3/composer": {
     "src": "무소륵스키",
     "text": "Mussorgsky"
   },
-  "/chapters/2/episodes/2/songTitle": {
+  "/chapters/2/episodes/3/songTitle": {
     "src": "민둥산의 하룻밤",
     "text": "Night on Bald Mountain"
   },
-  "/chapters/2/episodes/2/intro/0/text": {
+  "/chapters/2/episodes/3/intro/0/text": {
     "src": "홀의 모든 소리가 한순간에 사라진다. 흰 가면, 검은 연미복, 소리 없는 지휘봉.",
     "text": "In an instant, every sound in the hall vanishes. A white mask, a black tailcoat, a soundless baton."
   },
-  "/chapters/2/episodes/2/intro/1/text": {
+  "/chapters/2/episodes/3/intro/1/text": {
     "src": "네가 깨운 곡들은 이제 다시 상처 입을 것이다. 나는 이 곡들을 지키려는 것뿐이다.",
     "text": "The pieces you have woken will only be wounded once more. I seek merely to protect them."
   },
-  "/chapters/2/episodes/2/intro/2/text": {
+  "/chapters/2/episodes/3/intro/2/text": {
     "src": "스승님… 지키는 게 아니라 가두는 거예요.",
     "text": "Master… You’re not protecting them. You’re locking them away."
   },
-  "/chapters/2/episodes/2/intro/3/text": {
+  "/chapters/2/episodes/3/intro/3/text": {
     "src": "클라라. 너는 내가 버린 마음이다. 입 다물어라.",
     "text": "Clara. You are the heart I cast aside. Be silent."
   },
-  "/chapters/2/episodes/2/intro/4/text": {
+  "/chapters/2/episodes/3/intro/4/text": {
     "src": "지휘봉이 한 번 휘둘러진다. 서가를 침식하던 노이즈가 홀로 들이치고, 클라라가 쓰러진다.",
     "text": "The baton sweeps once. The noise that has been eating away at the shelves floods the hall, and Clara collapses."
   },
-  "/chapters/2/episodes/2/intro/5/text": {
+  "/chapters/2/episodes/3/intro/5/text": {
     "src": "(건반 앞에 서며) …레오, 왼쪽을 맡을게요. 이건 스승님이 잘못한 거예요.",
     "text": "(stepping up to the keys) …Leo, I will take the left side. My master is in the wrong."
   },
-  "/chapters/2/episodes/2/intro/6/text": {
+  "/chapters/2/episodes/3/intro/6/text": {
     "src": "민둥산의 하룻밤? 길고 시끄러운 곡이네. 좋아, 끝까지 가 보자.",
     "text": "Night on Bald Mountain? Long and loud. Good — let’s take it all the way."
   },
-  "/chapters/2/episodes/2/clear/0/text": {
+  "/chapters/2/episodes/3/clear/0/text": {
     "src": "새벽 종소리와 함께 노이즈가 걷힌다.",
     "text": "With the toll of the dawn bell, the noise clears."
   },
-  "/chapters/2/episodes/2/clear/1/text": {
+  "/chapters/2/episodes/3/clear/1/text": {
     "src": "너 방금 내 편 들었어.",
     "text": "You just took my side."
   },
-  "/chapters/2/episodes/2/clear/2/text": {
+  "/chapters/2/episodes/3/clear/2/text": {
     "src": "그림자 편을 든 게 아닐 뿐이에요.",
     "text": "I simply did not take the shadow’s."
   },
-  "/chapters/2/episodes/2/clear/3/text": {
+  "/chapters/2/episodes/3/clear/3/text": {
     "src": "…아리아. 네 손이 떨리는구나.",
     "text": "…Aria. Your hands are trembling."
   },
-  "/chapters/2/episodes/2/clear/4/text": {
+  "/chapters/2/episodes/3/clear/4/text": {
     "src": "떨리는 게 아니라, 연주한 거예요. 스승님.",
     "text": "They are not trembling. They were playing, Master."
   },
-  "/chapters/2/episodes/2/clear/5/text": {
+  "/chapters/2/episodes/3/clear/5/text": {
     "src": "그렇다면 보여 봐라. 운명 앞에서도 그 잡음이 버티는지.",
     "text": "Then show me. Let us see whether that noise holds firm before Fate itself."
   },
@@ -1547,95 +1547,95 @@
     "src": "(작게) 악보에 없는 게 제일 좋은 부분이에요.",
     "text": "(tiny voice) What’s not in the score is always the best part."
   },
-  "/chapters/3/episodes/2/title": {
+  "/chapters/3/episodes/1/title": {
     "src": "검은 건반",
     "text": "The Black Keys"
-  },
-  "/chapters/3/episodes/2/composer": {
-    "src": "쇼팽",
-    "text": "Chopin"
-  },
-  "/chapters/3/episodes/2/songTitle": {
-    "src": "연습곡 Op.10-5 〈흑건〉",
-    "text": "Étude, Op. 10 No. 5 “Black Key”"
-  },
-  "/chapters/3/episodes/2/intro/0/text": {
-    "src": "두 번째 계단참. 벽에 박힌 거대한 건반이 얼어붙어, 검은 건반만 남았다.",
-    "text": "The second landing. A giant keyboard set into the wall is frozen over; only the black keys remain."
-  },
-  "/chapters/3/episodes/2/intro/1/text": {
-    "src": "쇼팽의 〈흑건〉. 오른손이 검은 건반만 치는 곡이에요. 고음 스트림, 빠르게.",
-    "text": "Chopin’s “Black Key” Étude. The right hand plays only the black keys. A high stream — fast."
-  },
-  "/chapters/3/episodes/2/intro/2/text": {
-    "src": "흰 건반 없이 곡이 된다고?",
-    "text": "You can make a song without the white keys?"
-  },
-  "/chapters/3/episodes/2/intro/3/text": {
-    "src": "(작게) 된다는 걸 쇼팽이 증명했죠. 노트가 연달아 쏟아지니까 손목 힘을 빼요!",
-    "text": "(tiny voice) Chopin proved you can. The notes pour down back to back, so loosen your wrists!"
-  },
-  "/chapters/3/episodes/2/clear/0/text": {
-    "src": "검은 건반만으로도 곡이 되네.",
-    "text": "Huh. Black keys alone make a whole song."
-  },
-  "/chapters/3/episodes/2/clear/1/text": {
-    "src": "제약이 있어야 자유로워지기도 해요.",
-    "text": "Sometimes constraints are what set you free."
-  },
-  "/chapters/3/episodes/2/clear/2/text": {
-    "src": "그거 너 얘기야?",
-    "text": "You talking about yourself?"
-  },
-  "/chapters/3/episodes/2/clear/3/text": {
-    "src": "…계단이나 올라요.",
-    "text": "…Just climb the stairs."
-  },
-  "/chapters/3/episodes/1/title": {
-    "src": "한숨",
-    "text": "A Sigh"
   },
   "/chapters/3/episodes/1/composer": {
     "src": "쇼팽",
     "text": "Chopin"
   },
   "/chapters/3/episodes/1/songTitle": {
+    "src": "연습곡 Op.10-5 〈흑건〉",
+    "text": "Étude, Op. 10 No. 5 “Black Key”"
+  },
+  "/chapters/3/episodes/1/intro/0/text": {
+    "src": "두 번째 계단참. 벽에 박힌 거대한 건반이 얼어붙어, 검은 건반만 남았다.",
+    "text": "The second landing. A giant keyboard set into the wall is frozen over; only the black keys remain."
+  },
+  "/chapters/3/episodes/1/intro/1/text": {
+    "src": "쇼팽의 〈흑건〉. 오른손이 검은 건반만 치는 곡이에요. 고음 스트림, 빠르게.",
+    "text": "Chopin’s “Black Key” Étude. The right hand plays only the black keys. A high stream — fast."
+  },
+  "/chapters/3/episodes/1/intro/2/text": {
+    "src": "흰 건반 없이 곡이 된다고?",
+    "text": "You can make a song without the white keys?"
+  },
+  "/chapters/3/episodes/1/intro/3/text": {
+    "src": "(작게) 된다는 걸 쇼팽이 증명했죠. 노트가 연달아 쏟아지니까 손목 힘을 빼요!",
+    "text": "(tiny voice) Chopin proved you can. The notes pour down back to back, so loosen your wrists!"
+  },
+  "/chapters/3/episodes/1/clear/0/text": {
+    "src": "검은 건반만으로도 곡이 되네.",
+    "text": "Huh. Black keys alone make a whole song."
+  },
+  "/chapters/3/episodes/1/clear/1/text": {
+    "src": "제약이 있어야 자유로워지기도 해요.",
+    "text": "Sometimes constraints are what set you free."
+  },
+  "/chapters/3/episodes/1/clear/2/text": {
+    "src": "그거 너 얘기야?",
+    "text": "You talking about yourself?"
+  },
+  "/chapters/3/episodes/1/clear/3/text": {
+    "src": "…계단이나 올라요.",
+    "text": "…Just climb the stairs."
+  },
+  "/chapters/3/episodes/2/title": {
+    "src": "한숨",
+    "text": "A Sigh"
+  },
+  "/chapters/3/episodes/2/composer": {
+    "src": "쇼팽",
+    "text": "Chopin"
+  },
+  "/chapters/3/episodes/2/songTitle": {
     "src": "연습곡 Op.25-1 〈에올리언 하프〉",
     "text": "Étude, Op. 25 No. 1 “Aeolian Harp”"
   },
-  "/chapters/3/episodes/1/intro/0/text": {
+  "/chapters/3/episodes/2/intro/0/text": {
     "src": "(종탑 전체에 울리는 목소리) 아리아. 마지막 기회다. 저 잡음을 침묵시켜라.",
     "text": "(his voice echoing through the whole tower) Aria. This is your last chance. Silence that noise."
   },
-  "/chapters/3/episodes/1/intro/1/text": {
+  "/chapters/3/episodes/2/intro/1/text": {
     "src": "아리아가 건반 앞에서 멈춘다. 긴 한숨.",
     "text": "Aria stops before the keys. A long sigh."
   },
-  "/chapters/3/episodes/1/intro/2/text": {
+  "/chapters/3/episodes/2/intro/2/text": {
     "src": "…쇼팽의 〈에올리언 하프〉. 바람이 하프를 타는 것 같은 아르페지오예요.",
     "text": "…Chopin’s “Aeolian Harp.” Arpeggios like the wind playing upon a harp."
   },
-  "/chapters/3/episodes/1/intro/3/text": {
+  "/chapters/3/episodes/2/intro/3/text": {
     "src": "저 대신 쳐 줘요. 지금은… 못 치겠어요.",
     "text": "Play it for me. Right now… I cannot."
   },
-  "/chapters/3/episodes/1/intro/4/text": {
+  "/chapters/3/episodes/2/intro/4/text": {
     "src": "알았어. 옆에서 듣기만 해.",
     "text": "Got it. Just stay by me and listen."
   },
-  "/chapters/3/episodes/1/intro/5/text": {
+  "/chapters/3/episodes/2/intro/5/text": {
     "src": "(작게) 파도처럼 오르내리는 노트예요. 한 음 한 음이 아니라 물결을 타요.",
     "text": "(tiny voice) The notes rise and fall like waves. Don’t take them one by one — ride the swell."
   },
-  "/chapters/3/episodes/1/clear/0/text": {
+  "/chapters/3/episodes/2/clear/0/text": {
     "src": "고마워요. …결정했어요.",
     "text": "Thank you. …I have made my decision."
   },
-  "/chapters/3/episodes/1/clear/1/text": {
+  "/chapters/3/episodes/2/clear/1/text": {
     "src": "뭘?",
     "text": "About what?"
   },
-  "/chapters/3/episodes/1/clear/2/text": {
+  "/chapters/3/episodes/2/clear/2/text": {
     "src": "꼭대기에 가면 말할게요.",
     "text": "I will tell you when we reach the top."
   },
@@ -1887,47 +1887,47 @@
     "src": "문이 열렸어요. …벌 떼 소리예요.",
     "text": "It’s open. …That’s the sound of the swarm."
   },
-  "/chapters/4/episodes/2/title": {
+  "/chapters/4/episodes/1/title": {
     "src": "여섯 개의 변주",
     "text": "Six Variations"
   },
-  "/chapters/4/episodes/2/composer": {
+  "/chapters/4/episodes/1/composer": {
     "src": "베토벤",
     "text": "Beethoven"
   },
-  "/chapters/4/episodes/2/songTitle": {
+  "/chapters/4/episodes/1/songTitle": {
     "src": "6개의 변주곡 Op.76",
     "text": "Six Variations, Op. 76"
   },
-  "/chapters/4/episodes/2/intro/0/text": {
+  "/chapters/4/episodes/1/intro/0/text": {
     "src": "(오르간 위에서) 여기까지 왔나. 그렇다면 시험을 치러라.",
     "text": "(from atop the organ) So, you have come this far. Then submit to the trial."
   },
-  "/chapters/4/episodes/2/intro/1/text": {
+  "/chapters/4/episodes/1/intro/1/text": {
     "src": "베토벤의 여섯 개의 변주. 하나의 주제가 여섯 번 모습을 바꾼다. 하나라도 완벽하지 않으면 벌 떼가 삼킨다.",
     "text": "Beethoven’s six variations. One theme, changing its form six times. Should even one fall short of perfection, the swarm shall devour you."
   },
-  "/chapters/4/episodes/2/intro/2/text": {
+  "/chapters/4/episodes/1/intro/2/text": {
     "src": "실수도 연주의 일부야. 당신이 제일 무서워한 거.",
     "text": "Mistakes are part of playing. The thing you’ve always been most afraid of."
   },
-  "/chapters/4/episodes/2/intro/3/text": {
+  "/chapters/4/episodes/1/intro/3/text": {
     "src": "변주마다 성격이 달라요. 주제를 기억해 두면 어디서 바뀌는지 들려요.",
     "text": "Each variation has its own character. Remember the theme, and you will hear where it changes."
   },
-  "/chapters/4/episodes/2/clear/0/text": {
+  "/chapters/4/episodes/1/clear/0/text": {
     "src": "…왜 실수를 하고도 무너지지 않지.",
     "text": "…Why do you not crumble, even after a mistake?"
   },
-  "/chapters/4/episodes/2/clear/1/text": {
+  "/chapters/4/episodes/1/clear/1/text": {
     "src": "무너지지 않는 법을, 이 사람한테 배웠어요.",
     "text": "He taught me how not to crumble."
   },
-  "/chapters/4/episodes/2/clear/2/text": {
+  "/chapters/4/episodes/1/clear/2/text": {
     "src": "배운 것이 아니라 물든 것이다.",
     "text": "You did not learn it. You have been colored by him."
   },
-  "/chapters/4/episodes/2/clear/3/text": {
+  "/chapters/4/episodes/1/clear/3/text": {
     "src": "스승님. 물드는 게 음악이에요.",
     "text": "Master. Being colored by each other — that’s what music is."
   },
@@ -2011,51 +2011,51 @@
     "src": "스승님이 대답을 못 하시는 건 처음 봐요.",
     "text": "I have never seen my master at a loss for words."
   },
-  "/chapters/4/episodes/1/title": {
+  "/chapters/4/episodes/2/title": {
     "src": "벌 떼의 전조",
     "text": "Omen of the Swarm"
   },
-  "/chapters/4/episodes/1/composer": {
+  "/chapters/4/episodes/2/composer": {
     "src": "쇼팽",
     "text": "Chopin"
   },
-  "/chapters/4/episodes/1/songTitle": {
+  "/chapters/4/episodes/2/songTitle": {
     "src": "연습곡 Op.25-2 〈벌〉",
     "text": "Étude, Op. 25 No. 2 “The Bees”"
   },
-  "/chapters/4/episodes/1/intro/0/text": {
+  "/chapters/4/episodes/2/intro/0/text": {
     "src": "벌 떼의 전조. 성당 유리창이 웅웅거리며 떨린다.",
     "text": "An omen of the swarm. The cathedral’s windows hum and tremble."
   },
-  "/chapters/4/episodes/1/intro/1/text": {
+  "/chapters/4/episodes/2/intro/1/text": {
     "src": "쇼팽의 연습곡 〈벌〉. 쉼 없는 셋잇단 오른손! 아리아 씨, 여긴 당신 전문이죠?",
     "text": "Chopin’s “Bees” Étude. Nonstop triplets in the right hand! Miss Aria, this is your specialty, isn’t it?"
   },
-  "/chapters/4/episodes/1/intro/2/text": {
+  "/chapters/4/episodes/2/intro/2/text": {
     "src": "…레오, 왼손은 맡길게. 나는 오른손.",
     "text": "…Leo, you take the left hand. I’ve got the right."
   },
-  "/chapters/4/episodes/1/intro/3/text": {
+  "/chapters/4/episodes/2/intro/3/text": {
     "src": "지금 반말했지.",
     "text": "You did it again. Dropped the formal act."
   },
-  "/chapters/4/episodes/1/intro/4/text": {
+  "/chapters/4/episodes/2/intro/4/text": {
     "src": "…집중해.",
     "text": "…Focus."
   },
-  "/chapters/4/episodes/1/clear/0/text": {
+  "/chapters/4/episodes/2/clear/0/text": {
     "src": "둘이 한 곡을 나눠 쳤어요. 이게 되네요?",
     "text": "You two split one piece between you. And it works?"
   },
-  "/chapters/4/episodes/1/clear/1/text": {
+  "/chapters/4/episodes/2/clear/1/text": {
     "src": "아까 반말한 거 다시 한 번만.",
     "text": "Say it like that again. The casual way."
   },
-  "/chapters/4/episodes/1/clear/2/text": {
+  "/chapters/4/episodes/2/clear/2/text": {
     "src": "싫어.",
     "text": "Nope."
   },
-  "/chapters/4/episodes/1/clear/3/text": {
+  "/chapters/4/episodes/2/clear/3/text": {
     "src": "했다.",
     "text": "There. You did it."
   },

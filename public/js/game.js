@@ -22,10 +22,29 @@ export function gradeOf(acc, counts) {
   return 'D';
 }
 
+export const BASE_BPM = 110;
+
+// Songs slower than the original first song (Bach Prelude, ~110 BPM) receive a gentle playback
+// tempo boost (up to +18%) so the music itself feels livelier without noticeable pitch distortion.
+export function baseTempoRate(bpm) {
+  const b = Math.max(40, Number.isFinite(bpm) && bpm > 0 ? bpm : BASE_BPM);
+  if (b >= BASE_BPM) return 1;
+  return Math.round(Math.min(1.18, 1 + (BASE_BPM - b) / 280) * 100) / 100;
+}
+
+// Effective scroll BPM: never slower than the original first song (110 BPM).
+// Songs < 110 BPM map monotonically into (110.2..115.0) so every song is >= baseline while staying ordered.
+export function scrollSpeedBpm(bpm) {
+  const b = Math.max(40, Number.isFinite(bpm) && bpm > 0 ? bpm : BASE_BPM);
+  if (b >= BASE_BPM) return b;
+  const frac = Math.max(0, Math.min(1, (b - 55) / (BASE_BPM - 55)));
+  return Math.round((110.2 + frac * 4.8) * 100) / 100;
+}
+
 export function effectiveScrollBpm(bpm) {
-  const b = Math.max(40, Number.isFinite(bpm) && bpm > 0 ? bpm : 120);
-  // Lift slow pieces so notes never crawl, while preserving faster scroll for higher-BPM tracks
-  return 105 + Math.max(0, b - 55) * 0.65;
+  const sb = scrollSpeedBpm(bpm);
+  // 110 BPM baseline -> 141 effBpm (~0.77s fall time at 1.0x), 208 BPM -> 205 effBpm (~0.53s)
+  return 141 + Math.max(0, sb - BASE_BPM) * 0.65;
 }
 
 export function laneColors(K) {

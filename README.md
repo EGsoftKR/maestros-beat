@@ -6,10 +6,10 @@
   <em>클래식 명곡을 당신의 비트로 깨우는 스토리 리듬게임 · Android / Windows / macOS</em>
 </p>
 
-## 다운로드 (v1.0.6)
+## 다운로드 (v1.0.7)
 
-- **Android APK (직접 다운로드)**: [`MaestrosBeats-1.0.6-android.apk`](https://github.com/EGsoftKR/maestros-beat/releases/download/v1.0.6/MaestrosBeats-1.0.6-android.apk) (Android 9.0 이상)
-- **전체 릴리스 페이지**: [GitHub Releases (`v1.0.6`)](https://github.com/EGsoftKR/maestros-beat/releases/tag/v1.0.6)
+- **Android APK (직접 다운로드)**: [`MaestrosBeats-1.0.7-android.apk`](https://github.com/EGsoftKR/maestros-beat/releases/download/v1.0.7/MaestrosBeats-1.0.7-android.apk) (Android 9.0 이상)
+- **전체 릴리스 페이지**: [GitHub Releases (`v1.0.7`)](https://github.com/EGsoftKR/maestros-beat/releases/tag/v1.0.7)
 
 > Android 기기에서 APK를 내려받은 뒤 실행하고, "알 수 없는 앱 설치" 허용 안내가 나오면 허용해 설치하세요.
 

@@ -1,7 +1,7 @@
 // Maestro's Beats app controller: screens, free play (built-in + imported songs), modes, results, ranking, settings.
 import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, analyze, generateChart } from './analyzer.js';
 import { unlockAudio, suspendAudio, resumeAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic } from './audio.js';
-import { Game, JUDGE, laneColors, keyLabel, effectiveScrollBpm } from './game.js';
+import { Game, JUDGE, laneColors, keyLabel, baseTempoRate, scrollSpeedBpm, effectiveScrollBpm } from './game.js';
 import { bgm } from './bgm.js';
 import { t, lang, LANGS, localizeStory, localizeCatalog } from './i18n.js';
 import { loadSettings, saveSettings, defaultLevelSettings, loadBests, saveBest, putSong, getSong, deleteSong, listSongs } from './store.js';
@@ -402,7 +402,7 @@ async function renderLibrary() {
   const entries = (await storySongs())
     .map(x => ({ ...x, c: catalog.find(c => c.file === x.file) }))
     .filter(x => x.c)
-    .sort((a, b) => (a.c.bpm || 120) - (b.c.bpm || 120));
+    .sort((a, b) => scrollSpeedBpm(a.c.bpm || 120) - scrollSpeedBpm(b.c.bpm || 120));
   const open = entries.filter(x => S.settings.devUnlock || (cleared[x.ep.id] && Object.keys(cleared[x.ep.id]).length));
   $('#builtinSection').hidden = !entries.length;
   $('#builtinCount').textContent = entries.length ? t('{open} / {all}곡 해금 · 스토리에서 클리어한 곡이 열립니다', { open: open.length, all: entries.length }) : '';
@@ -705,9 +705,10 @@ async function startGame(run) {
   const rank = mode === 'rank';
   const chart = chartFor(level, mode);
   if (!chart.notes.length) { toast(t('이 곡에서 노트를 만들 수 있는 박자를 찾지 못했습니다.'), true); return; }
+  const baseRate = baseTempoRate(S.song.analysis.bpm);
   const r = {
     mode, level,
-    rate: rank ? 1 : S.settings.practice.rate,
+    rate: (rank ? 1 : S.settings.practice.rate) * baseRate,
     startAt: rank ? 0 : (run?.startAt ?? S.startFrac * S.song.analysis.duration),
     judge: rank ? LEVEL_DEFAULTS[level].judge : cfg.judge,
     autoplay: rank ? false : S.settings.practice.autoplay,
