@@ -16,7 +16,7 @@ import kotlin.concurrent.thread
  * Checks GitHub Releases on launch; if a newer APK is published, downloads it and opens the installer.
  */
 object Updater {
-    private const val REPO = "yunch0315/maestros-beats-demo"
+    private const val REPO = "EGsoftKR/maestros-beat"
 
     private class Release(val tag: String, val url: String, val size: Long)
 

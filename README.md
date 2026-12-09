@@ -8,8 +8,8 @@
 
 ## 다운로드 (v1.0.4)
 
-- **Android APK (직접 다운로드)**: [`MaestrosBeats-1.0.4-android.apk`](https://github.com/yunch0315/maestros-beats-demo/releases/download/v1.0.4/MaestrosBeats-1.0.4-android.apk) (Android 9.0 이상)
-- **전체 릴리스 페이지**: [GitHub Releases (`v1.0.4`)](https://github.com/yunch0315/maestros-beats-demo/releases/tag/v1.0.4)
+- **Android APK (직접 다운로드)**: [`MaestrosBeats-1.0.4-android.apk`](https://github.com/EGsoftKR/maestros-beat/releases/download/v1.0.4/MaestrosBeats-1.0.4-android.apk) (Android 9.0 이상)
+- **전체 릴리스 페이지**: [GitHub Releases (`v1.0.4`)](https://github.com/EGsoftKR/maestros-beat/releases/tag/v1.0.4)
 
 > Android 기기에서 APK를 내려받은 뒤 실행하고, "알 수 없는 앱 설치" 허용 안내가 나오면 허용해 설치하세요.
 
