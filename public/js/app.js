@@ -1,6 +1,6 @@
 // Maestro's Beats app controller: screens, free play (built-in + imported songs), modes, results, ranking, settings.
 import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, generateChart } from './analyzer.js';
-import { unlockAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, hasHaptics, haptic } from './audio.js';
+import { unlockAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic } from './audio.js';
 import { Game, JUDGE, laneColors, keyLabel } from './game.js';
 import { bgm } from './bgm.js';
 import { t, lang, LANGS, localizeStory, localizeCatalog } from './i18n.js';
@@ -57,6 +57,7 @@ const needsLandscape = (level) => isTouch() && Math.min(window.innerWidth, windo
 
 function enterPlayMode(level) {
   if (!isTouch()) return;
+  if (NATIVE) { try { NATIVE.setOrientation(needsLandscape(level) ? 'landscape' : 'auto'); } catch { /* noop */ } return; }
   try {
     const el = document.documentElement;
     const req = el.requestFullscreen || el.webkitRequestFullscreen;
@@ -65,6 +66,7 @@ function enterPlayMode(level) {
   } catch { /* not supported */ }
 }
 function exitPlayMode() {
+  if (NATIVE) { try { NATIVE.setOrientation('auto'); } catch { /* noop */ } return; }
   try { screen.orientation?.unlock?.(); } catch { /* noop */ }
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
 }
@@ -97,12 +99,21 @@ async function sha(bytes) {
   }
 }
 
+const NATIVE = window.MaestroNative || null;
+
 async function api(path, body) {
+  if (NATIVE) {
+    const res = JSON.parse(NATIVE.request(body ? 'POST' : 'GET', path, body ? JSON.stringify(body) : ''));
+    if (res.status >= 400) throw new Error(res.body?.error || `HTTP ${res.status}`);
+    return res.body;
+  }
   const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
   return j;
 }
+
+if (NATIVE && NATIVE.haptic) setHapticBridge((s) => NATIVE.haptic(s), NATIVE.hasHaptics ? NATIVE.hasHaptics() : true);
 
 // ================================================================ server status
 
@@ -996,7 +1007,7 @@ function renderSettings() {
     setRange('#sCover', s.laneCover, v => `${Math.round(v * 100)}%`);
     $('#sHitOn').checked = s.hitSound;
     const canBuzz = hasHaptics();
-    $('#hapticField').hidden = !isTouch();
+    $('#hapticField').hidden = !(isTouch() || NATIVE);
     $('#hapticNote').textContent = canBuzz ? '' : t('이 기기는 진동을 지원하지 않습니다');
     $('#sHaptic').checked = s.haptics && canBuzz;
     $('#sHaptic').disabled = !canBuzz;
@@ -1201,6 +1212,24 @@ if ($('#title').classList.contains('active')) bgm.play('title');
 checkServer();
 renderLibrary();
 loadCatalog();
+
+// Android back button: returns true when handled, false lets the app move to background.
+window.__mbBack = () => {
+  const openM = $$('.modal').find(m => !m.hidden);
+  if (openM) { if (openM.id !== 'loadingModal') { if (openM.id === 'calibModal') calibReset(); openM.hidden = true; listening = -1; } return true; }
+  if ($('#play').classList.contains('active')) {
+    const g = S.game;
+    if (g && g.state === 'playing') { g.pause(); return true; }
+    if (g && g.state === 'paused') { $('#quitBtn').click(); return true; }
+    return true;
+  }
+  if ($('#result').classList.contains('active')) { leaveToSong(); return true; }
+  if ($('#storyScreen').classList.contains('active')) { window.storyManager?.finishDialogue(); return true; }
+  if ($('#storyMap').classList.contains('active')) { $('#mapBack').click(); return true; }
+  if ($('#song').classList.contains('active')) { show('home'); renderLibrary(); return true; }
+  if ($('#home').classList.contains('active')) { show('title'); return true; }
+  return false;
+};
 
 // debug handle (read-only use from devtools)
 window.__maestro = S;

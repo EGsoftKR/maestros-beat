@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Maestro's Beats gold beamed eighth notes + three lane bars, scaled inside the 66dp safe zone -->
+    <group
+        android:translateX="14.06"
+        android:translateY="14.45"
+        android:scaleX="0.078"
+        android:scaleY="0.078">
+
+        <!-- Beam and stems -->
+        <path android:pathData="M372,236 L726,160 V262 L372,338 Z M372,236 H428 V634 H372 Z M670,160 H726 V558 H670 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="220"
+                    android:startY="170"
+                    android:endX="760"
+                    android:endY="720">
+                    <item android:offset="0" android:color="#FFFFF0C2" />
+                    <item android:offset="0.5" android:color="#FFFFC94D" />
+                    <item android:offset="1" android:color="#FFFF7AA8" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Left notehead (rx=106, ry=78, rotated -22 deg) -->
+        <group
+            android:pivotX="316"
+            android:pivotY="646"
+            android:rotation="-22">
+            <path android:pathData="M210,646 A106,78 0 1,0 422,646 A106,78 0 1,0 210,646 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:type="linear"
+                        android:startX="220"
+                        android:startY="170"
+                        android:endX="760"
+                        android:endY="720">
+                        <item android:offset="0" android:color="#FFFFF0C2" />
+                        <item android:offset="0.5" android:color="#FFFFC94D" />
+                        <item android:offset="1" android:color="#FFFF7AA8" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+        </group>
+
+        <!-- Right notehead (rx=106, ry=78, rotated -22 deg) -->
+        <group
+            android:pivotX="614"
+            android:pivotY="570"
+            android:rotation="-22">
+            <path android:pathData="M508,570 A106,78 0 1,0 720,570 A106,78 0 1,0 508,570 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:type="linear"
+                        android:startX="220"
+                        android:startY="170"
+                        android:endX="760"
+                        android:endY="720">
+                        <item android:offset="0" android:color="#FFFFF0C2" />
+                        <item android:offset="0.5" android:color="#FFFFC94D" />
+                        <item android:offset="1" android:color="#FFFF7AA8" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+        </group>
+
+        <!-- Three rhythm lane bars -->
+        <path
+            android:fillAlpha="0.92"
+            android:pathData="M217,812 H351 A21,21 0 0,1 351,854 H217 A21,21 0 0,1 217,812 Z M445,812 H579 A21,21 0 0,1 579,854 H445 A21,21 0 0,1 445,812 Z M673,812 H807 A21,21 0 0,1 807,854 H673 A21,21 0 0,1 673,812 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="196"
+                    android:startY="833"
+                    android:endX="828"
+                    android:endY="833">
+                    <item android:offset="0" android:color="#FFFFC94D" />
+                    <item android:offset="1" android:color="#FFFF7AA8" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

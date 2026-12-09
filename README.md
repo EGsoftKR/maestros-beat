@@ -3,8 +3,15 @@
 <p align="center">
   <img src="public/icon-512.png" width="128" height="128" alt="Maestro's Beats" /><br>
   <strong>마에스트로 비츠: 컨커 클래식</strong><br>
-  <em>클래식 명곡을 당신의 비트로 깨우는 스토리 리듬게임 · Windows / macOS</em>
+  <em>클래식 명곡을 당신의 비트로 깨우는 스토리 리듬게임 · Android / Windows / macOS</em>
 </p>
+
+## 다운로드 (v1.0.4)
+
+- **Android APK (직접 다운로드)**: [`MaestrosBeats-1.0.4-android.apk`](https://github.com/yunch0315/maestros-beats-demo/releases/download/v1.0.4/MaestrosBeats-1.0.4-android.apk) (Android 9.0 이상)
+- **전체 릴리스 페이지**: [GitHub Releases (`v1.0.4`)](https://github.com/yunch0315/maestros-beats-demo/releases/tag/v1.0.4)
+
+> Android 기기에서 APK를 내려받은 뒤 실행하고, "알 수 없는 앱 설치" 허용 안내가 나오면 허용해 설치하세요.
 
 ---
 
@@ -47,6 +54,7 @@
 | `public/songs/catalog.json` | 수록곡 목록과 곡별 라이선스 근거 |
 | `public/bgm/` | 메뉴·스토리 BGM (수록곡 발췌 루프) |
 | `desktop/` | Electron 데스크톱 셸과 내장 로컬 서버 |
+| `android/` | Android WebView 앱 셸 및 APK 빌드 스크립트 (`./android/build.sh`) |
 | `songs-src/`, `tools/` | 악보(MIDI) → 음원·분석 데이터 렌더 도구 |
 | `docs/` | 스토리 바이블, 에피소드 선곡, 수록곡 기준, 라이선스 원문 |
 | `test/` | 수록곡 검사, 분석 정확도, E2E 테스트 |
@@ -59,6 +67,12 @@
 
 ```bash
 ./start.sh            # http://127.0.0.1:8765
+```
+
+### Android 앱 (APK)
+
+```bash
+./android/build.sh    # dist/MaestrosBeats-<버전>-android.apk
 ```
 
 ### 데스크톱 앱

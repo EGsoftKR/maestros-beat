@@ -34,8 +34,16 @@ __pycache__/
 songs-src/soundfonts/*.sf2
 songs-src/soundfonts/*.sf3
 
-# Leftover LINKBEAT Android build folder (signing key + toolchain) — not part of this game
-android/
+# Android local toolchain, caches, build outputs, and signing keys
+android/.toolchain/
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/app/build/
+android/build/
+android/keystore/*.jks
+android/keystore/*.keystore
+android/keystore/*.properties
 
 # Packaged builds handed to testers (exe + zip)
 /dist/

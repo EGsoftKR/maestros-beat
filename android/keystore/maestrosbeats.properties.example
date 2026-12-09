@@ -1,0 +1,3 @@
+# Copy to maestrosbeats.properties (git-ignored). build.sh creates both the keystore and this file automatically.
+storePassword=change-me
+keyPassword=change-me
