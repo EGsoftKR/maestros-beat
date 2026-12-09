@@ -23,6 +23,7 @@ export function gradeOf(acc, counts) {
 }
 
 export const BASE_BPM = 110;
+export const LEVEL_SPEED = { 1: 1.0, 2: 1.18, 3: 1.36 };
 
 // Songs slower than the original first song (Bach Prelude, ~110 BPM) receive a gentle playback
 // tempo boost (up to +18%) so the music itself feels livelier without noticeable pitch distortion.
@@ -105,6 +106,7 @@ export class Game {
     }
     this.o = o;
     this.buffer = o.buffer;
+    this.level = o.level || o.chart.level || 1;
     this.K = o.chart.lanes;
     this.cfg = o.levelCfg;
     this.global = o.global;
@@ -261,9 +263,10 @@ export class Game {
   gameTime(perfMs) { return this.songTime(perfMs) - this.offset; }
 
   pxPerSec() {
-    // scroll speed scales smoothly with effective BPM (slow tracks lifted so notes stay brisk)
+    // scroll speed scales with effective BPM and increases strictly with difficulty level (Lv.1 < Lv.2 < Lv.3)
     const hitY = this.hitY > 0 ? this.hitY : Math.max(360, (window.innerHeight || 700) * 0.76);
-    return (effectiveScrollBpm(this.bpm) / 60) * hitY * 0.55 * (this.cfg.speed || 1);
+    const lvMul = LEVEL_SPEED[this.level] || 1;
+    return (effectiveScrollBpm(this.bpm) / 60) * hitY * 0.55 * lvMul * (this.cfg.speed || 1);
   }
   visibleTime() {
     const hitY = this.hitY > 0 ? this.hitY : Math.max(360, (window.innerHeight || 700) * 0.76);

@@ -1,7 +1,7 @@
 // Maestro's Beats app controller: screens, free play (built-in + imported songs), modes, results, ranking, settings.
 import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, analyze, generateChart } from './analyzer.js';
 import { unlockAudio, suspendAudio, resumeAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic } from './audio.js';
-import { Game, JUDGE, laneColors, keyLabel, baseTempoRate, scrollSpeedBpm, effectiveScrollBpm } from './game.js';
+import { Game, JUDGE, laneColors, keyLabel, LEVEL_SPEED, baseTempoRate, scrollSpeedBpm, effectiveScrollBpm } from './game.js';
 import { bgm } from './bgm.js';
 import { t, lang, LANGS, localizeStory, localizeCatalog } from './i18n.js';
 import { loadSettings, saveSettings, defaultLevelSettings, loadBests, saveBest, putSong, getSong, deleteSong, listSongs } from './store.js';
@@ -604,7 +604,8 @@ function updateSpeedHint() {
   const cfg = levelCfg(S.level);
   const bpm = S.song.analysis.bpm;
   const eff = effectiveScrollBpm(bpm);
-  const sec = 60 / (eff * 0.55 * cfg.speed); // must match Game.pxPerSec()
+  const lvMul = LEVEL_SPEED[S.level] || 1;
+  const sec = 60 / (eff * 0.55 * lvMul * cfg.speed); // must match Game.pxPerSec()
   const beatsVisible = sec * bpm / 60;
   $('#speedHint').textContent = t('{bpm} BPM × {speed} — 노트가 약 {sec}초 ({beats}박) 동안 내려옵니다', { bpm, speed: cfg.speed.toFixed(1), sec: sec.toFixed(2), beats: beatsVisible.toFixed(1) });
 }
