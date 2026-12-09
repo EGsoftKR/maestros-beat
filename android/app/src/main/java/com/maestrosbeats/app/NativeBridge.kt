@@ -39,6 +39,9 @@ class NativeBridge(private val activity: MainActivity) {
     @JavascriptInterface
     fun setOrientation(mode: String) = activity.setPlayOrientation(mode)
 
+    @JavascriptInterface
+    fun checkUpdate() = Updater.check(activity, manual = true)
+
     // ------------------------------------------------------------------ diagnostics
 
     @JavascriptInterface

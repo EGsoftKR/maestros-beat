@@ -95,91 +95,91 @@
     "src": "느리고 단순한 박자의 곡으로 기본기를 다지며, 클래식에 대한 편견을 부순다.",
     "text": "以缓慢简单的节拍打好基础，打破对古典音乐的偏见。"
   },
-  "/chapters/0/episodes/0/title": {
+  "/chapters/0/episodes/3/title": {
     "src": "잠든 서가의 첫 소리",
     "text": "沉睡书架的第一声"
   },
-  "/chapters/0/episodes/0/composer": {
+  "/chapters/0/episodes/3/composer": {
     "src": "J.S. 바흐",
     "text": "J.S. 巴赫"
   },
-  "/chapters/0/episodes/0/songTitle": {
+  "/chapters/0/episodes/3/songTitle": {
     "src": "평균율 1권 전주곡 C장조",
     "text": "《平均律钢琴曲集》第一卷 C大调前奏曲"
   },
-  "/chapters/0/episodes/0/intro/0/text": {
+  "/chapters/0/episodes/3/intro/0/text": {
     "src": "가장 가까운 서가 한 칸. 빛바랜 악보가 반쯤 펼쳐져 있다.",
     "text": "离得最近的一格书架。一份褪色的乐谱半摊开着。"
   },
-  "/chapters/0/episodes/0/intro/1/text": {
+  "/chapters/0/episodes/3/intro/1/text": {
     "src": "첫 곡은 바흐의 전주곡이에요. 같은 모양의 분산화음이 마디마다 되풀이돼요.",
     "text": "第一首是巴赫的前奏曲。同样形状的分解和弦，每一小节都在重复哦。"
   },
-  "/chapters/0/episodes/0/intro/2/text": {
+  "/chapters/0/episodes/3/intro/2/text": {
     "src": "되풀이? 그럼 패턴만 외우면 되겠네.",
     "text": "重复？那只要背下套路就行了呗。"
   },
-  "/chapters/0/episodes/0/intro/3/text": {
+  "/chapters/0/episodes/3/intro/3/text": {
     "src": "외우지 말고 느껴요. 심장박동처럼, 일정하게.",
     "text": "别背，去感受。像心跳一样，稳稳的。"
   },
-  "/chapters/0/episodes/0/intro/4/text": {
+  "/chapters/0/episodes/3/intro/4/text": {
     "src": "오케이. 한 번 들어나 보자고.",
     "text": "行吧。那就先听听看。"
   },
-  "/chapters/0/episodes/0/clear/0/text": {
+  "/chapters/0/episodes/3/clear/0/text": {
     "src": "…이게 바흐라고? 이거 그냥 루프잖아. 완전 비트야.",
     "text": "……这就是巴赫？这不就是个循环嘛。完全就是节拍啊。"
   },
-  "/chapters/0/episodes/0/clear/1/text": {
+  "/chapters/0/episodes/3/clear/1/text": {
     "src": "그걸 300년 전에 만든 거예요.",
     "text": "那可是三百年前写出来的哦。"
   },
-  "/chapters/0/episodes/0/clear/2/text": {
+  "/chapters/0/episodes/3/clear/2/text": {
     "src": "서가 한 칸에 불이 켜진다. 잠들어 있던 악보가 한 장 넘어간다.",
     "text": "一格书架亮起了灯。沉睡的乐谱翻过了一页。"
   },
-  "/chapters/0/episodes/0/clear/3/text": {
+  "/chapters/0/episodes/3/clear/3/text": {
     "src": "봐요, 도서관이 당신 박자에 반응했어요!",
     "text": "你看，图书馆回应你的节拍了！"
   },
-  "/chapters/0/episodes/1/title": {
+  "/chapters/0/episodes/0/title": {
     "src": "먼 나라에서 온 사람",
     "text": "来自远方的人"
   },
-  "/chapters/0/episodes/1/composer": {
+  "/chapters/0/episodes/0/composer": {
     "src": "차이콥스키",
     "text": "柴可夫斯基"
   },
-  "/chapters/0/episodes/1/songTitle": {
+  "/chapters/0/episodes/0/songTitle": {
     "src": "백조의 호수 〈나폴리 춤곡〉",
     "text": "《天鹅湖》之《那不勒斯舞曲》"
   },
-  "/chapters/0/episodes/1/intro/0/text": {
+  "/chapters/0/episodes/0/intro/0/text": {
     "src": "그래서 이 도서관은 뭐야? 책이 아니라 곡이 꽂혀 있는 거야?",
     "text": "所以这图书馆到底是什么地方？架子上放的不是书，是曲子？"
   },
-  "/chapters/0/episodes/1/intro/1/text": {
+  "/chapters/0/episodes/0/intro/1/text": {
     "src": "네. 사람들이 사랑한 만큼 곡은 이곳에서 살아 숨쉬어요. 누가 한 번 연주할 때마다 서가가 따뜻해지죠.",
     "text": "对。人们有多爱一首曲子，它在这里就活得多鲜活。每当有人演奏一次，书架就会暖和起来呢。"
   },
-  "/chapters/0/episodes/1/intro/2/text": {
+  "/chapters/0/episodes/0/intro/2/text": {
     "src": "그럼 지금은 왜 이렇게 조용해?",
     "text": "那现在怎么这么安静？"
   },
-  "/chapters/0/episodes/1/intro/3/text": {
+  "/chapters/0/episodes/0/intro/3/text": {
     "src": "…누가 곡들을 멈춰 세웠어요. 그 얘기는 천천히 할게요.",
     "text": "……有人让曲子们停下来了。这件事，我慢慢再跟你说。"
   },
-  "/chapters/0/episodes/1/intro/4/text": {
+  "/chapters/0/episodes/0/intro/4/text": {
     "src": "이번 곡은 차이콥스키의 〈나폴리 춤곡〉. 먼 바다 건너에서 온 춤이에요. 트럼펫처럼 또렷하게, 박자를 놓치지 말고 따라와요. 뒤로 갈수록 빨라져요!",
     "text": "这次是柴可夫斯基的《那不勒斯舞曲》，一支从遥远海那边来的舞。像小号一样清亮，别丢了节拍。越到后面越快哦！"
   },
-  "/chapters/0/episodes/1/clear/0/text": {
+  "/chapters/0/episodes/0/clear/0/text": {
     "src": "낯선 곳인데 낯설지가 않네.",
     "text": "明明是陌生的地方，却一点都不觉得陌生。"
   },
-  "/chapters/0/episodes/1/clear/1/text": {
+  "/chapters/0/episodes/0/clear/1/text": {
     "src": "리듬은 어디서나 통하니까요. 당신이 이 도서관 말을 벌써 하나 배운 거예요.",
     "text": "因为节奏到哪儿都通用呀。你已经学会这座图书馆的一句话了哦。"
   },
@@ -231,167 +231,167 @@
     "src": "…우연이에요. 아마도.",
     "text": "……是巧合啦。大概。"
   },
-  "/chapters/0/episodes/3/title": {
+  "/chapters/0/episodes/4/title": {
     "src": "시계태엽 나비",
     "text": "发条蝴蝶"
-  },
-  "/chapters/0/episodes/3/composer": {
-    "src": "부르크뮐러",
-    "text": "布格缪勒"
-  },
-  "/chapters/0/episodes/3/songTitle": {
-    "src": "25 연습곡 2번 〈아라베스크〉",
-    "text": "《25首练习曲》第2首《阿拉伯风格曲》"
-  },
-  "/chapters/0/episodes/3/intro/0/text": {
-    "src": "덩굴 사이에서 태엽 달린 나비들이 하나둘 날개를 편다.",
-    "text": "藤蔓之间，上了发条的蝴蝶一只接一只张开翅膀。"
-  },
-  "/chapters/0/episodes/3/intro/1/text": {
-    "src": "정원의 기계 나비들이에요. 날갯짓이 빨라요. 16분음표가 팔랑거릴 거예요.",
-    "text": "这是花园里的机械蝴蝶。它们扇翅膀可快了，十六分音符会扑棱扑棱地飞过来哦。"
-  },
-  "/chapters/0/episodes/3/intro/2/text": {
-    "src": "빠른 건 내 전문이지.",
-    "text": "快？那可是我的强项。"
-  },
-  "/chapters/0/episodes/3/intro/3/text": {
-    "src": "빠르다고 세게 치면 안 돼요. 나비는 가볍게 잡아야 날아가지 않아요.",
-    "text": "快可不代表要用力敲哦。抓蝴蝶得轻轻的，它才不会飞走。"
-  },
-  "/chapters/0/episodes/3/clear/0/text": {
-    "src": "…재밌네. 방금 나 재밌다고 했어?",
-    "text": "……还挺好玩。等等，我刚才说好玩了？"
-  },
-  "/chapters/0/episodes/3/clear/1/text": {
-    "src": "들었어요. 기록해 둘게요.",
-    "text": "听见啦。我记下来了。"
-  },
-  "/chapters/0/episodes/3/clear/2/text": {
-    "src": "지워.",
-    "text": "删掉。"
-  },
-  "/chapters/0/episodes/3/clear/3/text": {
-    "src": "영구 보존이에요.",
-    "text": "永久保存哦。"
-  },
-  "/chapters/0/episodes/4/title": {
-    "src": "깨어난 시냇물",
-    "text": "苏醒的小溪"
   },
   "/chapters/0/episodes/4/composer": {
     "src": "부르크뮐러",
     "text": "布格缪勒"
   },
   "/chapters/0/episodes/4/songTitle": {
-    "src": "25 연습곡 7번 〈맑은 시냇물〉",
-    "text": "《25首练习曲》第7首《清澈的小溪》"
+    "src": "25 연습곡 2번 〈아라베스크〉",
+    "text": "《25首练习曲》第2首《阿拉伯风格曲》"
   },
   "/chapters/0/episodes/4/intro/0/text": {
-    "src": "정원의 시냇물이 다시 흐르기 시작했어요! 잎사귀들이 물살에 맞춰 박자를 타요.",
-    "text": "花园的小溪又开始流动了！叶子们随着水流打起了拍子。"
+    "src": "덩굴 사이에서 태엽 달린 나비들이 하나둘 날개를 편다.",
+    "text": "藤蔓之间，上了发条的蝴蝶一只接一只张开翅膀。"
   },
   "/chapters/0/episodes/4/intro/1/text": {
-    "src": "물소리 위에 내 리듬 좀 얹어볼까.",
-    "text": "在水声上面叠点我的节奏吧。"
+    "src": "정원의 기계 나비들이에요. 날갯짓이 빨라요. 16분음표가 팔랑거릴 거예요.",
+    "text": "这是花园里的机械蝴蝶。它们扇翅膀可快了，十六分音符会扑棱扑棱地飞过来哦。"
   },
   "/chapters/0/episodes/4/intro/2/text": {
-    "src": "좋아요. 짧고 맑은 곡이에요. 물결처럼 오르내리는 노트를 따라가요.",
-    "text": "好呀。这首曲子短小清亮，跟着像水波一样起伏的音符走吧。"
+    "src": "빠른 건 내 전문이지.",
+    "text": "快？那可是我的强项。"
+  },
+  "/chapters/0/episodes/4/intro/3/text": {
+    "src": "빠르다고 세게 치면 안 돼요. 나비는 가볍게 잡아야 날아가지 않아요.",
+    "text": "快可不代表要用力敲哦。抓蝴蝶得轻轻的，它才不会飞走。"
   },
   "/chapters/0/episodes/4/clear/0/text": {
-    "src": "이 정도면 개울 말고 강도 되겠는데.",
-    "text": "照这水平，别说小溪，大河都不在话下。"
+    "src": "…재밌네. 방금 나 재밌다고 했어?",
+    "text": "……还挺好玩。等等，我刚才说好玩了？"
   },
   "/chapters/0/episodes/4/clear/1/text": {
-    "src": "자신감은 합격. 다음은… 저쪽 벤치예요.",
-    "text": "自信满分。下一站是……那边的长椅。"
+    "src": "들었어요. 기록해 둘게요.",
+    "text": "听见啦。我记下来了。"
   },
   "/chapters/0/episodes/4/clear/2/text": {
-    "src": "레오는 등 뒤에서 누군가의 시선을 느낀다.",
-    "text": "里奥感到背后有一道视线。"
+    "src": "지워.",
+    "text": "删掉。"
+  },
+  "/chapters/0/episodes/4/clear/3/text": {
+    "src": "영구 보존이에요.",
+    "text": "永久保存哦。"
   },
   "/chapters/0/episodes/5/title": {
-    "src": "누군가 지켜보는 벤치",
-    "text": "有人注视的长椅"
+    "src": "깨어난 시냇물",
+    "text": "苏醒的小溪"
   },
   "/chapters/0/episodes/5/composer": {
     "src": "부르크뮐러",
     "text": "布格缪勒"
   },
   "/chapters/0/episodes/5/songTitle": {
+    "src": "25 연습곡 7번 〈맑은 시냇물〉",
+    "text": "《25首练习曲》第7首《清澈的小溪》"
+  },
+  "/chapters/0/episodes/5/intro/0/text": {
+    "src": "정원의 시냇물이 다시 흐르기 시작했어요! 잎사귀들이 물살에 맞춰 박자를 타요.",
+    "text": "花园的小溪又开始流动了！叶子们随着水流打起了拍子。"
+  },
+  "/chapters/0/episodes/5/intro/1/text": {
+    "src": "물소리 위에 내 리듬 좀 얹어볼까.",
+    "text": "在水声上面叠点我的节奏吧。"
+  },
+  "/chapters/0/episodes/5/intro/2/text": {
+    "src": "좋아요. 짧고 맑은 곡이에요. 물결처럼 오르내리는 노트를 따라가요.",
+    "text": "好呀。这首曲子短小清亮，跟着像水波一样起伏的音符走吧。"
+  },
+  "/chapters/0/episodes/5/clear/0/text": {
+    "src": "이 정도면 개울 말고 강도 되겠는데.",
+    "text": "照这水平，别说小溪，大河都不在话下。"
+  },
+  "/chapters/0/episodes/5/clear/1/text": {
+    "src": "자신감은 합격. 다음은… 저쪽 벤치예요.",
+    "text": "自信满分。下一站是……那边的长椅。"
+  },
+  "/chapters/0/episodes/5/clear/2/text": {
+    "src": "레오는 등 뒤에서 누군가의 시선을 느낀다.",
+    "text": "里奥感到背后有一道视线。"
+  },
+  "/chapters/0/episodes/6/title": {
+    "src": "누군가 지켜보는 벤치",
+    "text": "有人注视的长椅"
+  },
+  "/chapters/0/episodes/6/composer": {
+    "src": "부르크뮐러",
+    "text": "布格缪勒"
+  },
+  "/chapters/0/episodes/6/songTitle": {
     "src": "25 연습곡 15번 〈발라드〉",
     "text": "《25首练习曲》第15首《叙事曲》"
   },
-  "/chapters/0/episodes/5/intro/0/text": {
+  "/chapters/0/episodes/6/intro/0/text": {
     "src": "정원 그늘의 벤치. 검은 드레스의 실루엣이 레오를 지켜본다. 아무 말도 없이.",
     "text": "花园阴影下的长椅。一个身穿黑裙的身影注视着里奥，一言不发。"
   },
-  "/chapters/0/episodes/5/intro/1/text": {
+  "/chapters/0/episodes/6/intro/1/text": {
     "src": "저기 누가 있는데.",
     "text": "那边有人。"
   },
-  "/chapters/0/episodes/5/intro/2/text": {
+  "/chapters/0/episodes/6/intro/2/text": {
     "src": "(속삭이며) …신경 쓰지 말고 연주에 집중해요. 이번 곡은 어둡고 빠른 발라드예요.",
     "text": "（低声）……别管她，专心演奏。这次是一首又暗又快的叙事曲。"
   },
-  "/chapters/0/episodes/5/intro/3/text": {
+  "/chapters/0/episodes/6/intro/3/text": {
     "src": "같은 음을 여러 번 두드리는 부분이 많아요. 서두르지 말고 박자에 맞춰 한 번씩.",
     "text": "同一个音连敲好几次的地方很多。别着急，跟着节拍一下一下来。"
   },
-  "/chapters/0/episodes/5/clear/0/text": {
+  "/chapters/0/episodes/6/clear/0/text": {
     "src": "실루엣이 사라졌다. 벤치 위에 흰 장갑 한 짝이 남아 있다.",
     "text": "身影消失了。长椅上留下一只白手套。"
   },
-  "/chapters/0/episodes/5/clear/1/text": {
+  "/chapters/0/episodes/6/clear/1/text": {
     "src": "장갑? 누가 흘리고 갔나.",
     "text": "手套？谁落下的吧。"
   },
-  "/chapters/0/episodes/5/clear/2/text": {
+  "/chapters/0/episodes/6/clear/2/text": {
     "src": "…그 장갑, 가지고 있어요. 언젠가 돌려줄 일이 생길 거예요.",
     "text": "……那只手套，你收着吧。总有一天会有机会还给她的。"
   },
-  "/chapters/0/episodes/6/title": {
+  "/chapters/0/episodes/1/title": {
     "src": "안개 속 미로",
     "text": "雾中迷宫"
   },
-  "/chapters/0/episodes/6/composer": {
+  "/chapters/0/episodes/1/composer": {
     "src": "에릭 사티",
     "text": "埃里克·萨蒂"
   },
-  "/chapters/0/episodes/6/songTitle": {
+  "/chapters/0/episodes/1/songTitle": {
     "src": "그노시엔느 1번",
     "text": "《玄秘曲》第1号"
   },
-  "/chapters/0/episodes/6/intro/0/text": {
+  "/chapters/0/episodes/1/intro/0/text": {
     "src": "정원의 마지막 길목이 짙은 안개에 잠겨 있다. 문은 그 너머에 있다.",
     "text": "花园最后的路口沉在浓雾里。门就在雾的那一头。"
   },
-  "/chapters/0/episodes/6/intro/1/text": {
+  "/chapters/0/episodes/1/intro/1/text": {
     "src": "안개 미로예요. 이 곡은 마디 줄이 없어요. 박자를 세지 말고, 숨을 세요.",
     "text": "这是雾之迷宫。这首曲子没有小节线哦。别数拍子，数呼吸。"
   },
-  "/chapters/0/episodes/6/intro/2/text": {
+  "/chapters/0/episodes/1/intro/2/text": {
     "src": "박자가 없는 곡을 리듬게임으로 친다고?",
     "text": "没有拍子的曲子，拿来打音游？"
   },
-  "/chapters/0/episodes/6/intro/3/text": {
+  "/chapters/0/episodes/1/intro/3/text": {
     "src": "박자가 없는 게 아니라 숨어 있는 거예요. 정원에서 제일 긴 곡이니까 끝까지 호흡을 유지해요.",
     "text": "不是没有拍子，是拍子藏起来了。这是花园里最长的一首，要一直稳住呼吸哦。"
   },
-  "/chapters/0/episodes/6/clear/0/text": {
+  "/chapters/0/episodes/1/clear/0/text": {
     "src": "박자가 없는데 왜 이렇게 맞아떨어지지.",
     "text": "明明没有拍子，怎么就这么对得上呢。"
   },
-  "/chapters/0/episodes/6/clear/1/text": {
+  "/chapters/0/episodes/1/clear/1/text": {
     "src": "리듬은 규칙이 아니라 호흡이니까요.",
     "text": "因为节奏不是规则，是呼吸呀。"
   },
-  "/chapters/0/episodes/6/clear/2/text": {
+  "/chapters/0/episodes/1/clear/2/text": {
     "src": "안개가 걷히고, 넝쿨에 감긴 거대한 문이 모습을 드러낸다.",
     "text": "雾气散去，一扇缠满藤蔓的巨门显露出来。"
   },
-  "/chapters/0/episodes/6/clear/3/text": {
+  "/chapters/0/episodes/1/clear/3/text": {
     "src": "정원이 완전히 깨어났어요. 이제 문만 남았어요.",
     "text": "花园完全苏醒了。现在只剩这扇门了。"
   },
@@ -491,343 +491,343 @@
     "src": "행진곡과 춤곡으로 16분음표와 유연한 템포(루바토)를 익힌다. 라이벌 아리아가 등장한다.",
     "text": "通过进行曲与舞曲，掌握十六分音符与灵活的速度（弹性速度）。劲敌艾莉娅登场。"
   },
-  "/chapters/1/episodes/0/title": {
+  "/chapters/1/episodes/6/title": {
     "src": "분수대의 왈츠",
     "text": "喷泉边的圆舞曲"
   },
-  "/chapters/1/episodes/0/composer": {
+  "/chapters/1/episodes/6/composer": {
     "src": "쇼팽",
     "text": "肖邦"
   },
-  "/chapters/1/episodes/0/songTitle": {
+  "/chapters/1/episodes/6/songTitle": {
     "src": "왈츠 Op.69-2",
     "text": "圆舞曲 Op.69-2"
   },
-  "/chapters/1/episodes/0/intro/0/text": {
+  "/chapters/1/episodes/6/intro/0/text": {
     "src": "멈춘 분수 옆. 검은 드레스에 흰 장갑 한 짝. 그녀가 기다리고 있었다.",
     "text": "停止的喷泉旁。黑色长裙，一只白手套。她一直在等。"
   },
-  "/chapters/1/episodes/0/intro/1/text": {
+  "/chapters/1/episodes/6/intro/1/text": {
     "src": "레오 씨. 악보도 못 읽는 분이 도서관을 깨우고 다닌다고 들었어요.",
     "text": "里奥先生。听说一个连乐谱都看不懂的人，正在到处唤醒图书馆。"
   },
-  "/chapters/1/episodes/0/intro/2/text": {
+  "/chapters/1/episodes/6/intro/2/text": {
     "src": "악보는 못 읽어도 귀는 있거든. …장갑, 여기.",
     "text": "乐谱看不懂，耳朵可还在。……手套，给。"
   },
-  "/chapters/1/episodes/0/intro/3/text": {
+  "/chapters/1/episodes/6/intro/3/text": {
     "src": "(장갑을 받아 끼며) 아리아예요. 귀만으로 되는 건 놀이예요. 음악이 아니라.",
     "text": "（接过手套戴上）我叫艾莉娅。只靠耳朵，那叫游戏，不叫音乐。"
   },
-  "/chapters/1/episodes/0/intro/4/text": {
+  "/chapters/1/episodes/6/intro/4/text": {
     "src": "(속삭이며) 저 사람… 스승님의 제자예요. 조심해요.",
     "text": "（低声）她是……老师的弟子。小心点。"
   },
-  "/chapters/1/episodes/0/intro/5/text": {
+  "/chapters/1/episodes/6/intro/5/text": {
     "src": "이 분수에선 유령 무도회가 열리곤 했죠. 쇼팽의 왈츠예요. 하나-둘-셋. 춤도 못 추는 분이 칠 수 있을까요?",
     "text": "这座喷泉以前常办幽灵舞会。这是肖邦的圆舞曲。一、二、三。连舞都不会跳的人，弹得了吗？"
   },
-  "/chapters/1/episodes/0/clear/0/text": {
+  "/chapters/1/episodes/6/clear/0/text": {
     "src": "분수가 다시 물을 뿜고, 물보라 속에서 유령 커플들이 한 바퀴 돈다.",
     "text": "喷泉重新喷出水来，幽灵情侣们在水雾中转了一圈。"
   },
-  "/chapters/1/episodes/0/clear/1/text": {
+  "/chapters/1/episodes/6/clear/1/text": {
     "src": "춤은 못 춰도 박자는 타지.",
     "text": "舞是不会跳，拍子我可踩得准。"
   },
-  "/chapters/1/episodes/0/clear/2/text": {
+  "/chapters/1/episodes/6/clear/2/text": {
     "src": "…3박의 첫 박이 조금 무거웠어요. 그것만 빼면.",
     "text": "……三拍子的第一拍有点重。除此之外还行。"
   },
-  "/chapters/1/episodes/0/clear/3/text": {
+  "/chapters/1/episodes/6/clear/3/text": {
     "src": "그거 칭찬이에요, 레오. 저 사람 기준으로는.",
     "text": "这是在夸你哦，里奥。按她的标准来说。"
   },
-  "/chapters/1/episodes/1/title": {
+  "/chapters/1/episodes/4/title": {
     "src": "아리아의 첫 시험",
     "text": "艾莉娅的第一场考验"
   },
-  "/chapters/1/episodes/1/composer": {
+  "/chapters/1/episodes/4/composer": {
     "src": "쿨라우",
     "text": "库劳"
   },
-  "/chapters/1/episodes/1/songTitle": {
+  "/chapters/1/episodes/4/songTitle": {
     "src": "소나티네 Op.20-1 3악장 론도",
     "text": "小奏鸣曲 Op.20-1 第三乐章 回旋曲"
   },
-  "/chapters/1/episodes/1/intro/0/text": {
+  "/chapters/1/episodes/4/intro/0/text": {
     "src": "운이 좋았을 수도 있죠. 그러니까 시험을 보겠어요.",
     "text": "也许只是运气好。所以，我要考考你。"
   },
-  "/chapters/1/episodes/1/intro/1/text": {
+  "/chapters/1/episodes/4/intro/1/text": {
     "src": "시험이면 시험이라고 처음부터 말하든가.",
     "text": "要考试就早说嘛。"
   },
-  "/chapters/1/episodes/1/intro/2/text": {
+  "/chapters/1/episodes/4/intro/2/text": {
     "src": "쿨라우의 소나티네, 론도 악장. 피아노를 배우는 아이들이 반드시 거치는 곡이에요. 스케일이 빠르죠.",
     "text": "库劳的小奏鸣曲，回旋曲乐章。学钢琴的孩子都绕不开的曲子。音阶很快。"
   },
-  "/chapters/1/episodes/1/intro/3/text": {
+  "/chapters/1/episodes/4/intro/3/text": {
     "src": "같은 주제가 여러 번 돌아와요. 처음 나올 때 손에 익혀 두면 뒤가 편해요!",
     "text": "同一个主题会反复出现好几次哦！第一次出现时练熟了，后面就轻松了！"
   },
-  "/chapters/1/episodes/1/clear/0/text": {
+  "/chapters/1/episodes/4/clear/0/text": {
     "src": "(표정이 굳는다) …통과예요.",
     "text": "（表情一僵）……合格。"
   },
-  "/chapters/1/episodes/1/clear/1/text": {
+  "/chapters/1/episodes/4/clear/1/text": {
     "src": "기초 없다며?",
     "text": "不是说我没基础吗？"
   },
-  "/chapters/1/episodes/1/clear/2/text": {
+  "/chapters/1/episodes/4/clear/2/text": {
     "src": "기초가 없는데 통과하니까 문제인 거예요. 어떻게 된 거죠?",
     "text": "没有基础却能合格，这才是问题。你是怎么做到的？"
   },
-  "/chapters/1/episodes/1/clear/3/text": {
+  "/chapters/1/episodes/4/clear/3/text": {
     "src": "몰라. 그냥 재밌게 쳤는데.",
     "text": "不知道。就是弹得挺开心的。"
   },
-  "/chapters/1/episodes/2/title": {
+  "/chapters/1/episodes/3/title": {
     "src": "행진하는 병정 인형",
     "text": "行进的士兵人偶"
   },
-  "/chapters/1/episodes/2/composer": {
+  "/chapters/1/episodes/3/composer": {
     "src": "슈베르트",
     "text": "舒伯特"
   },
-  "/chapters/1/episodes/2/songTitle": {
+  "/chapters/1/episodes/3/songTitle": {
     "src": "군대 행진곡 D.733",
     "text": "《军队进行曲》D.733"
   },
-  "/chapters/1/episodes/2/intro/0/text": {
+  "/chapters/1/episodes/3/intro/0/text": {
     "src": "광장 가장자리의 청동 병정들이 삐걱거리며 발을 든다.",
     "text": "广场边缘的青铜士兵嘎吱作响地抬起了脚。"
   },
-  "/chapters/1/episodes/2/intro/1/text": {
+  "/chapters/1/episodes/3/intro/1/text": {
     "src": "광장의 병정 인형들이 행진해요! 여러 노트를 동시에, 강하게 눌러야 해요!",
     "text": "广场上的士兵人偶在行进！要同时用力按下好几个音符哦！"
   },
-  "/chapters/1/episodes/2/intro/2/text": {
+  "/chapters/1/episodes/3/intro/2/text": {
     "src": "슈베르트는 이 곡을 네 손을 위해 썼어요. 두 사람이 한 피아노에서. 혼자서는 완성이 안 돼요.",
     "text": "舒伯特写这首曲子是给四只手的。两个人，一架钢琴。一个人是完成不了的。"
   },
-  "/chapters/1/episodes/2/intro/3/text": {
+  "/chapters/1/episodes/3/intro/3/text": {
     "src": "그럼 네가 나머지 두 손 해주든가.",
     "text": "那剩下两只手你来呗。"
   },
-  "/chapters/1/episodes/2/intro/4/text": {
+  "/chapters/1/episodes/3/intro/4/text": {
     "src": "…농담이라도 그런 말은 하지 마세요.",
     "text": "……就算是玩笑，也请别说这种话。"
   },
-  "/chapters/1/episodes/2/clear/0/text": {
+  "/chapters/1/episodes/3/clear/0/text": {
     "src": "병정들이 광장을 한 바퀴 돌고 제자리에서 경례한다.",
     "text": "士兵们绕广场走了一圈，在原地敬礼。"
   },
-  "/chapters/1/episodes/2/clear/1/text": {
+  "/chapters/1/episodes/3/clear/1/text": {
     "src": "행진곡이 이렇게 신날 줄은.",
     "text": "没想到进行曲也能这么带劲。"
   },
-  "/chapters/1/episodes/2/clear/2/text": {
+  "/chapters/1/episodes/3/clear/2/text": {
     "src": "혼자서 네 손 곡을 치는 사람은 처음 봤어요. …반은 틀렸지만.",
     "text": "一个人弹四手联弹的曲子，你是我见过的第一个。……虽然错了一半。"
   },
-  "/chapters/1/episodes/2/clear/3/text": {
+  "/chapters/1/episodes/3/clear/3/text": {
     "src": "반은 맞았다는 뜻이죠!",
     "text": "那就是对了一半嘛！"
   },
-  "/chapters/1/episodes/3/title": {
+  "/chapters/1/episodes/5/title": {
     "src": "트롤의 가장행렬",
     "text": "山妖的化装游行"
   },
-  "/chapters/1/episodes/3/composer": {
+  "/chapters/1/episodes/5/composer": {
     "src": "그리그",
     "text": "格里格"
   },
-  "/chapters/1/episodes/3/songTitle": {
+  "/chapters/1/episodes/5/songTitle": {
     "src": "서정 소품집 〈트롤의 행진〉",
     "text": "抒情小品集《山妖进行曲》"
   },
-  "/chapters/1/episodes/3/intro/0/text": {
+  "/chapters/1/episodes/5/intro/0/text": {
     "src": "광장에 이국의 트롤들이 가장행렬을 벌여요! 쿵쿵 발 구르는 리듬, 엇박에 조심!",
     "text": "广场上来了一群异国山妖，在搞化装游行！咚咚跺脚的节奏，小心反拍！"
   },
-  "/chapters/1/episodes/3/intro/1/text": {
+  "/chapters/1/episodes/5/intro/1/text": {
     "src": "트롤이 행진을 해? 여기 진짜 아무거나 다 있네.",
     "text": "山妖还会游行？这地方真是什么都有啊。"
   },
-  "/chapters/1/episodes/3/intro/2/text": {
+  "/chapters/1/episodes/5/intro/2/text": {
     "src": "그리그는 노르웨이의 산에서 이런 걸 들었대요. 전 믿지 않지만.",
     "text": "据说格里格在挪威的山里听到过这样的声音。我是不信。"
   },
-  "/chapters/1/episodes/3/intro/3/text": {
+  "/chapters/1/episodes/5/intro/3/text": {
     "src": "그렇게 말하면서도, 아리아는 무심코 발끝으로 박자를 맞추고 있다.",
     "text": "嘴上这么说，艾莉娅却不自觉地用脚尖打着拍子。"
   },
-  "/chapters/1/episodes/3/clear/0/text": {
+  "/chapters/1/episodes/5/clear/0/text": {
     "src": "봤어요. 아리아 씨, 발 구르고 있었죠?",
     "text": "我看见啦。艾莉娅小姐，你刚才在跺脚吧？"
   },
-  "/chapters/1/episodes/3/clear/1/text": {
+  "/chapters/1/episodes/5/clear/1/text": {
     "src": "안 그랬어요.",
     "text": "我没有。"
   },
-  "/chapters/1/episodes/3/clear/2/text": {
+  "/chapters/1/episodes/5/clear/2/text": {
     "src": "그랬는데.",
     "text": "明明就有。"
   },
-  "/chapters/1/episodes/3/clear/3/text": {
+  "/chapters/1/episodes/5/clear/3/text": {
     "src": "…트롤이 시끄러워서 바닥이 울린 거예요.",
     "text": "……是山妖太吵，地板在震。"
   },
-  "/chapters/1/episodes/4/title": {
+  "/chapters/1/episodes/2/title": {
     "src": "멈춘 시계탑",
     "text": "停摆的钟楼"
   },
-  "/chapters/1/episodes/4/composer": {
+  "/chapters/1/episodes/2/composer": {
     "src": "고섹",
     "text": "戈塞克"
   },
-  "/chapters/1/episodes/4/songTitle": {
+  "/chapters/1/episodes/2/songTitle": {
     "src": "가보트",
     "text": "加沃特舞曲"
   },
-  "/chapters/1/episodes/4/intro/0/text": {
+  "/chapters/1/episodes/2/intro/0/text": {
     "src": "광장 한가운데 시계탑. 바늘이 열두 시 일 분 전에 멈춰 있다.",
     "text": "广场正中的钟楼。指针停在十二点差一分。"
   },
-  "/chapters/1/episodes/4/intro/1/text": {
+  "/chapters/1/episodes/2/intro/1/text": {
     "src": "이 시계탑이 멈춘 뒤로 광장의 시간도 멈췄어요. 깨울 수 있다면 깨워 보세요.",
     "text": "自从这座钟楼停摆，广场的时间也停了。能唤醒的话，就试试看吧。"
   },
-  "/chapters/1/episodes/4/intro/2/text": {
+  "/chapters/1/episodes/2/intro/2/text": {
     "src": "고섹의 가보트예요. 톡톡 끊어 치는 스타카토 발걸음! 누르고 있지 말고 짧게!",
     "text": "戈塞克的加沃特舞曲！轻快的断奏步伐！别按住不放，要短促！"
   },
-  "/chapters/1/episodes/4/intro/3/text": {
+  "/chapters/1/episodes/2/intro/3/text": {
     "src": "째깍째깍. 시계 소리랑 똑같네.",
     "text": "嘀嗒嘀嗒。跟钟声一模一样嘛。"
   },
-  "/chapters/1/episodes/4/intro/4/text": {
+  "/chapters/1/episodes/2/intro/4/text": {
     "src": "시계는 틀리지 않아요. 당신은 틀리고요.",
     "text": "钟不会出错。你会。"
   },
-  "/chapters/1/episodes/4/clear/0/text": {
+  "/chapters/1/episodes/2/clear/0/text": {
     "src": "댕— 시계탑이 열두 시를 친다. 광장의 비둘기들이 일제히 날아오른다.",
     "text": "当——钟楼敲响十二点。广场上的鸽子一齐飞起。"
   },
-  "/chapters/1/episodes/4/clear/1/text": {
+  "/chapters/1/episodes/2/clear/1/text": {
     "src": "…리듬은 정확하네요. 우연이겠지만.",
     "text": "……节奏倒是很准。大概是巧合吧。"
   },
-  "/chapters/1/episodes/4/clear/2/text": {
+  "/chapters/1/episodes/2/clear/2/text": {
     "src": "이번이 다섯 번째 우연인데.",
     "text": "这都第五次巧合了。"
   },
-  "/chapters/1/episodes/4/clear/3/text": {
+  "/chapters/1/episodes/2/clear/3/text": {
     "src": "세고 있었어요?",
     "text": "你一直在数？"
   },
-  "/chapters/1/episodes/4/clear/4/text": {
+  "/chapters/1/episodes/2/clear/4/text": {
     "src": "너도 세고 있었잖아.",
     "text": "你不也在数嘛。"
   },
-  "/chapters/1/episodes/5/title": {
+  "/chapters/1/episodes/1/title": {
     "src": "노점의 헝가리 악사",
     "text": "摊位上的匈牙利乐师"
   },
-  "/chapters/1/episodes/5/composer": {
+  "/chapters/1/episodes/1/composer": {
     "src": "슈베르트",
     "text": "舒伯特"
   },
-  "/chapters/1/episodes/5/songTitle": {
+  "/chapters/1/episodes/1/songTitle": {
     "src": "헝가리 멜로디 D.817",
     "text": "《匈牙利旋律》D.817"
   },
-  "/chapters/1/episodes/5/intro/0/text": {
+  "/chapters/1/episodes/1/intro/0/text": {
     "src": "광장 구석의 노점. 모자를 눌러쓴 유령 악사가 레오를 손짓해 부른다.",
     "text": "广场角落的摊位。一个压低帽檐的幽灵乐师朝里奥招了招手。"
   },
-  "/chapters/1/episodes/5/intro/1/text": {
+  "/chapters/1/episodes/1/intro/1/text": {
     "src": "집시 악사 유령이에요. 이 곡은 템포가 살아있는 생물처럼 늘고 줄어요.",
     "text": "是吉普赛乐师的幽灵。这首曲子的速度像活物一样，忽快忽慢哦。"
   },
-  "/chapters/1/episodes/5/intro/2/text": {
+  "/chapters/1/episodes/1/intro/2/text": {
     "src": "악보에 얽매이지 말고 호흡을 타요! 느려지면 같이 느려지고, 달리면 같이 달려요!",
     "text": "别被乐谱束缚，顺着呼吸走！它慢下来你就跟着慢，它跑起来你就跟着跑！"
   },
-  "/chapters/1/episodes/5/intro/3/text": {
+  "/chapters/1/episodes/1/intro/3/text": {
     "src": "루바토예요. 악보에 없는 시간을 연주자가 훔쳐 쓰는 거죠. 스승님은 싫어하셨지만.",
     "text": "这叫弹性速度。由演奏者偷来乐谱上没有的时间。……虽然老师很讨厌。"
   },
-  "/chapters/1/episodes/5/clear/0/text": {
+  "/chapters/1/episodes/1/clear/0/text": {
     "src": "루바토를… 악보 없이 따라갔어요? 어떻게.",
     "text": "弹性速度……你没看谱就跟上了？怎么做到的。"
   },
-  "/chapters/1/episodes/5/clear/1/text": {
+  "/chapters/1/episodes/1/clear/1/text": {
     "src": "그냥 들었는데. 저 아저씨 숨 쉬는 거.",
     "text": "就是听呗。听那大叔怎么喘气。"
   },
-  "/chapters/1/episodes/5/clear/2/text": {
+  "/chapters/1/episodes/1/clear/2/text": {
     "src": "유령 악사가 모자를 벗어 인사하고, 동전 한 닢을 레오에게 던져 준다.",
     "text": "幽灵乐师摘下帽子致意，朝里奥抛来一枚硬币。"
   },
-  "/chapters/1/episodes/5/clear/3/text": {
+  "/chapters/1/episodes/1/clear/3/text": {
     "src": "(작게) …나도 예전엔 저렇게 쳤는데.",
     "text": "（小声）……我以前也是那样弹的。"
   },
-  "/chapters/1/episodes/6/title": {
+  "/chapters/1/episodes/0/title": {
     "src": "시계탑의 그림자",
     "text": "钟楼的阴影"
   },
-  "/chapters/1/episodes/6/composer": {
+  "/chapters/1/episodes/0/composer": {
     "src": "모차르트",
     "text": "莫扎特"
   },
-  "/chapters/1/episodes/6/songTitle": {
+  "/chapters/1/episodes/0/songTitle": {
     "src": "환상곡 d단조 K.397",
     "text": "d小调幻想曲 K.397"
   },
-  "/chapters/1/episodes/6/intro/0/text": {
+  "/chapters/1/episodes/0/intro/0/text": {
     "src": "해가 기운다. 다시 움직이기 시작한 시계탑의 그림자가 광장을 가로질러 일렁인다. 목소리만 들린다.",
     "text": "夕阳西斜。重新走动的钟楼投下阴影，横过广场轻轻摇曳。只听得见一个声音。"
   },
-  "/chapters/1/episodes/6/intro/1/text": {
+  "/chapters/1/episodes/0/intro/1/text": {
     "src": "아리아. 돌아와라. 잡음과 어울리지 마라.",
     "text": "艾莉娅。回来。不要与噪音为伍。"
   },
-  "/chapters/1/episodes/6/intro/2/text": {
+  "/chapters/1/episodes/0/intro/2/text": {
     "src": "(굳은 채) …스승님.",
     "text": "（僵住）……老师。"
   },
-  "/chapters/1/episodes/6/intro/3/text": {
+  "/chapters/1/episodes/0/intro/3/text": {
     "src": "누구야? 어디 있어?",
     "text": "谁？在哪儿？"
   },
-  "/chapters/1/episodes/6/intro/4/text": {
+  "/chapters/1/episodes/0/intro/4/text": {
     "src": "그림자예요… 저 목소리, 스승님이에요. 도서관을 잠재운 사람.",
     "text": "是影子……那个声音，是老师。让图书馆沉睡的人。"
   },
-  "/chapters/1/episodes/6/intro/5/text": {
+  "/chapters/1/episodes/0/intro/5/text": {
     "src": "이 곡은 어두운 서주로 시작해서 갑자기 밝아져요. 템포가 바뀌는 순간을 놓치지 말고, 그림자를 밀어내요!",
     "text": "这首曲子以阴暗的引子开始，然后突然明亮起来。别错过速度变化的瞬间，把影子推开！"
   },
-  "/chapters/1/episodes/6/clear/0/text": {
+  "/chapters/1/episodes/0/clear/0/text": {
     "src": "그림자가 흩어진다. 아리아는 한참 동안 시계탑을 올려다본다.",
     "text": "阴影散去。艾莉娅久久仰望着钟楼。"
   },
-  "/chapters/1/episodes/6/clear/1/text": {
+  "/chapters/1/episodes/0/clear/1/text": {
     "src": "…내일, 광장 한가운데서 겨뤄요. 제가 이기면 도서관에서 나가 주세요.",
     "text": "……明天，在广场中央一决高下。如果我赢了，请你离开图书馆。"
   },
-  "/chapters/1/episodes/6/clear/2/text": {
+  "/chapters/1/episodes/0/clear/2/text": {
     "src": "스승님이 시켜서?",
     "text": "你老师让的？"
   },
-  "/chapters/1/episodes/6/clear/3/text": {
+  "/chapters/1/episodes/0/clear/3/text": {
     "src": "스승님이 원하시니까요. 그게 제 이유예요.",
     "text": "因为老师希望如此。这就是我的理由。"
   },
-  "/chapters/1/episodes/6/clear/4/text": {
+  "/chapters/1/episodes/0/clear/4/text": {
     "src": "(작게) 자기 이유는 아니라는 얘기네요.",
     "text": "（小声）意思是，那不是她自己的理由呢。"
   },
@@ -975,155 +975,155 @@
     "src": "창밖에서 첫 천둥이 울린다.",
     "text": "窗外响起第一声惊雷。"
   },
-  "/chapters/2/episodes/1/title": {
+  "/chapters/2/episodes/3/title": {
     "src": "깨진 샹들리에",
     "text": "破碎的吊灯"
   },
-  "/chapters/2/episodes/1/composer": {
+  "/chapters/2/episodes/3/composer": {
     "src": "차이콥스키",
     "text": "柴可夫斯基"
   },
-  "/chapters/2/episodes/1/songTitle": {
+  "/chapters/2/episodes/3/songTitle": {
     "src": "호두까기 인형 〈사탕요정의 춤〉",
     "text": "《胡桃夹子》之《糖梅仙子之舞》"
   },
-  "/chapters/2/episodes/1/intro/0/text": {
+  "/chapters/2/episodes/3/intro/0/text": {
     "src": "천둥에 홀의 샹들리에가 흔들리다 떨어진다. 수천 개의 유리 조각이 바닥에 흩어진다.",
     "text": "雷声中，大厅的吊灯摇晃着坠落。数千块玻璃碎片散落一地。"
   },
-  "/chapters/2/episodes/1/intro/1/text": {
+  "/chapters/2/episodes/3/intro/1/text": {
     "src": "샹들리에 파편이 첼레스타처럼 울려요. 영롱하고 날카로운 노트들이 엇박자로 떨어져요!",
     "text": "吊灯的碎片像钢片琴一样作响。清脆尖利的音符会踩着反拍落下来！"
   },
-  "/chapters/2/episodes/1/intro/2/text": {
+  "/chapters/2/episodes/3/intro/2/text": {
     "src": "…차이콥스키의 사탕요정. 제가 처음 무대에 섰을 때 친 곡이에요. 그땐 즐거웠는데.",
     "text": "……柴可夫斯基的糖梅仙子。我第一次登台时弹的曲子。那时候很快乐。"
   },
-  "/chapters/2/episodes/1/intro/3/text": {
+  "/chapters/2/episodes/3/intro/3/text": {
     "src": "지금은?",
     "text": "现在呢？"
   },
-  "/chapters/2/episodes/1/intro/4/text": {
+  "/chapters/2/episodes/3/intro/4/text": {
     "src": "묻지 마세요.",
     "text": "别问。"
   },
-  "/chapters/2/episodes/1/clear/0/text": {
+  "/chapters/2/episodes/3/clear/0/text": {
     "src": "파편들이 음표처럼 튀어 올라 제자리로 돌아간다. 샹들리에가 다시 빛난다.",
     "text": "碎片如音符般弹起，回到原位。吊灯再次亮起。"
   },
-  "/chapters/2/episodes/1/clear/1/text": {
+  "/chapters/2/episodes/3/clear/1/text": {
     "src": "처음 무대가 이 곡이었다고? 몇 살 때?",
     "text": "你第一次登台就是这首？几岁的时候？"
   },
-  "/chapters/2/episodes/1/clear/2/text": {
+  "/chapters/2/episodes/3/clear/2/text": {
     "src": "일곱 살. …그땐 틀려도 박수 받았어요.",
     "text": "七岁。……那时候弹错了也有掌声。"
   },
-  "/chapters/2/episodes/1/clear/3/text": {
+  "/chapters/2/episodes/3/clear/3/text": {
     "src": "지금도 받을걸.",
     "text": "现在也会有的。"
   },
-  "/chapters/2/episodes/1/clear/4/text": {
+  "/chapters/2/episodes/3/clear/4/text": {
     "src": "스승님 앞에서는 아니에요.",
     "text": "在老师面前不会。"
   },
-  "/chapters/2/episodes/2/title": {
+  "/chapters/2/episodes/5/title": {
     "src": "콩쿠르의 기억",
     "text": "比赛的记忆"
   },
-  "/chapters/2/episodes/2/composer": {
+  "/chapters/2/episodes/5/composer": {
     "src": "쇼팽",
     "text": "肖邦"
   },
-  "/chapters/2/episodes/2/songTitle": {
+  "/chapters/2/episodes/5/songTitle": {
     "src": "왈츠 Op.64-1 〈강아지 왈츠〉",
     "text": "圆舞曲 Op.64-1《小狗圆舞曲》"
   },
-  "/chapters/2/episodes/2/intro/0/text": {
+  "/chapters/2/episodes/5/intro/0/text": {
     "src": "무대 위, 빈 피아노 한 대. 조명 하나가 건반을 비춘다.",
     "text": "舞台上，一架空荡荡的钢琴。一束灯光照着琴键。"
   },
-  "/chapters/2/episodes/2/intro/1/text": {
+  "/chapters/2/episodes/5/intro/1/text": {
     "src": "…열두 살 때 콩쿠르. 저기랑 똑같은 무대였어.",
     "text": "……十二岁那年的比赛。就是跟这儿一模一样的舞台。"
   },
-  "/chapters/2/episodes/2/intro/2/text": {
+  "/chapters/2/episodes/5/intro/2/text": {
     "src": "앉자마자 손이 멈췄어. 한 음도 못 치고 내려왔지. 그날부터 클래식이 싫었어. 아니, 무서웠던 거겠지.",
     "text": "一坐下手就僵住了。一个音都没弹出来就下了台。从那天起我就讨厌古典乐。不，应该说是害怕吧。"
   },
-  "/chapters/2/episodes/2/intro/3/text": {
+  "/chapters/2/episodes/5/intro/3/text": {
     "src": "…그럼 오늘은 한 음만 쳐요. 그다음은 저절로 따라와요.",
     "text": "……那今天就只弹一个音。剩下的，自然会跟上来的。"
   },
-  "/chapters/2/episodes/2/intro/4/text": {
+  "/chapters/2/episodes/5/intro/4/text": {
     "src": "쇼팽의 왈츠 Op.64-1. 강아지가 제 꼬리를 쫓는 곡이에요. 빠르지만 3박자는 한 번도 안 바뀌어요. 첫 박만 세요.",
     "text": "肖邦的圆舞曲 Op.64-1，一只小狗追着自己的尾巴。很快，但三拍子从头到尾不变。只数第一拍就好。"
   },
-  "/chapters/2/episodes/2/clear/0/text": {
+  "/chapters/2/episodes/5/clear/0/text": {
     "src": "…쳤네. 끝까지.",
     "text": "……弹完了。一直到最后。"
   },
-  "/chapters/2/episodes/2/clear/1/text": {
+  "/chapters/2/episodes/5/clear/1/text": {
     "src": "네. 끝까지요.",
     "text": "嗯。一直到最后。"
   },
-  "/chapters/2/episodes/2/clear/2/text": {
+  "/chapters/2/episodes/5/clear/2/text": {
     "src": "(객석 뒤에서) 그 곡, 1분 안에 쳐야 한다고들 하죠. 그런데 방금 건… 시간이 아니라 숨을 세는 것 같았어요.",
     "text": "（从观众席后方）人们说那首曲子要在一分钟内弹完。可刚才那一遍……像是在数呼吸，而不是数时间。"
   },
-  "/chapters/2/episodes/2/clear/3/text": {
+  "/chapters/2/episodes/5/clear/3/text": {
     "src": "언제부터 거기 있었어?",
     "text": "你什么时候来的？"
   },
-  "/chapters/2/episodes/2/clear/4/text": {
+  "/chapters/2/episodes/5/clear/4/text": {
     "src": "처음부터요.",
     "text": "从一开始。"
   },
-  "/chapters/2/episodes/3/title": {
+  "/chapters/2/episodes/6/title": {
     "src": "폭풍의 문",
     "text": "风暴之门"
   },
-  "/chapters/2/episodes/3/composer": {
+  "/chapters/2/episodes/6/composer": {
     "src": "베토벤",
     "text": "贝多芬"
   },
-  "/chapters/2/episodes/3/songTitle": {
+  "/chapters/2/episodes/6/songTitle": {
     "src": "소나타 17번 〈템페스트〉 1악장",
     "text": "第17钢琴奏鸣曲《暴风雨》第一乐章"
   },
-  "/chapters/2/episodes/3/intro/0/text": {
+  "/chapters/2/episodes/6/intro/0/text": {
     "src": "쾅— 홀의 정문이 폭풍에 열린다. 비바람이 객석으로 들이친다.",
     "text": "轰——大厅正门被风暴吹开。风雨灌进观众席。"
   },
-  "/chapters/2/episodes/3/intro/1/text": {
+  "/chapters/2/episodes/6/intro/1/text": {
     "src": "베토벤의 〈템페스트〉! 쉼 없는 파도 같은 곡이에요. 긴 곡이니까 체력 배분 잘해요!",
     "text": "贝多芬的《暴风雨》！像永不停歇的海浪一样的曲子。曲子很长，要分配好体力哦！"
   },
-  "/chapters/2/episodes/3/intro/2/text": {
+  "/chapters/2/episodes/6/intro/2/text": {
     "src": "예전 같으면 여기서 뛰쳐나갔겠지.",
     "text": "换作以前，我早就从这儿逃出去了。"
   },
-  "/chapters/2/episodes/3/intro/3/text": {
+  "/chapters/2/episodes/6/intro/3/text": {
     "src": "지금은… 도망치지 않네요.",
     "text": "现在……你没有逃呢。"
   },
-  "/chapters/2/episodes/3/intro/4/text": {
+  "/chapters/2/episodes/6/intro/4/text": {
     "src": "…어.",
     "text": "……嗯。"
   },
-  "/chapters/2/episodes/3/clear/0/text": {
+  "/chapters/2/episodes/6/clear/0/text": {
     "src": "문이 닫히고 빗소리가 멀어진다.",
     "text": "门关上了，雨声渐渐远去。"
   },
-  "/chapters/2/episodes/3/clear/1/text": {
+  "/chapters/2/episodes/6/clear/1/text": {
     "src": "폭풍 속에서 웃는 사람은 처음 봐요.",
     "text": "在暴风雨里笑的人，我还是第一次见。"
   },
-  "/chapters/2/episodes/3/clear/2/text": {
+  "/chapters/2/episodes/6/clear/2/text": {
     "src": "웃었어? 내가?",
     "text": "我笑了？"
   },
-  "/chapters/2/episodes/3/clear/3/text": {
+  "/chapters/2/episodes/6/clear/3/text": {
     "src": "계속 웃었어요. 기록해 뒀어요.",
     "text": "一直在笑哦。我记下来了。"
   },
@@ -1171,119 +1171,119 @@
     "src": "(숨을 고르며) …이제 말할 때가 됐네요.",
     "text": "（调整呼吸）……是时候说出来了。"
   },
-  "/chapters/2/episodes/5/title": {
+  "/chapters/2/episodes/1/title": {
     "src": "클라라의 이름",
     "text": "克拉拉的名字"
   },
-  "/chapters/2/episodes/5/composer": {
+  "/chapters/2/episodes/1/composer": {
     "src": "슈베르트",
     "text": "舒伯特"
   },
-  "/chapters/2/episodes/5/songTitle": {
+  "/chapters/2/episodes/1/songTitle": {
     "src": "〈음악에게〉 D.547",
     "text": "《致音乐》D.547"
   },
-  "/chapters/2/episodes/5/intro/0/text": {
+  "/chapters/2/episodes/1/intro/0/text": {
     "src": "클라라의 빛이 눈에 띄게 약해졌다. 날개가 반쯤 투명하다.",
     "text": "克拉拉的光明显减弱了。翅膀已经半透明。"
   },
-  "/chapters/2/episodes/5/intro/1/text": {
+  "/chapters/2/episodes/1/intro/1/text": {
     "src": "말할게요. 저는… 스승님이 아직 음악을 사랑하던 시절, 그 마음이 형태를 얻은 정령이에요. 그분이 저를 만들었어요.",
     "text": "我说吧。我……是老师还热爱音乐的时候，那份心意化成的精灵。是他创造了我。"
   },
-  "/chapters/2/episodes/5/intro/2/text": {
+  "/chapters/2/episodes/1/intro/2/text": {
     "src": "그 스승님이 도서관을 잠재운 사람이라며.",
     "text": "你说的那位老师，不就是让图书馆沉睡的人吗。"
   },
-  "/chapters/2/episodes/5/intro/3/text": {
+  "/chapters/2/episodes/1/intro/3/text": {
     "src": "네. 그래서 곡들이 멈출수록 저도 약해져요. 그리고… 그래서 그분을 미워하지 못해요.",
     "text": "嗯。所以曲子停下得越多，我就越虚弱。而且……正因如此，我没办法恨他。"
   },
-  "/chapters/2/episodes/5/intro/4/text": {
+  "/chapters/2/episodes/1/intro/4/text": {
     "src": "(작게) …스승님께 정령이 있었다는 건 몰랐어요.",
     "text": "（小声）……我不知道老师曾经有过精灵。"
   },
-  "/chapters/2/episodes/5/intro/5/text": {
+  "/chapters/2/episodes/1/intro/5/text": {
     "src": "슈베르트의 〈음악에게〉. 음악에게 고맙다고 부르는 노래예요. 제가 태어난 마음 그 자체죠. 천천히, 노래하듯이 쳐 줘요.",
     "text": "舒伯特的《致音乐》。一首向音乐道谢的歌，也正是我诞生的那份心意。慢慢地，像唱歌一样弹给我听吧。"
   },
-  "/chapters/2/episodes/5/clear/0/text": {
+  "/chapters/2/episodes/1/clear/0/text": {
     "src": "고마워요. 이 곡을 당신 손으로 들으니… 조금 힘이 나요.",
     "text": "谢谢你。用你的手听到这首曲子……我有点力气了。"
   },
-  "/chapters/2/episodes/5/clear/1/text": {
+  "/chapters/2/episodes/1/clear/1/text": {
     "src": "그럼 계속 쳐 줄게. 몇 곡이든.",
     "text": "那我就一直弹下去。多少首都行。"
   },
-  "/chapters/2/episodes/5/clear/2/text": {
+  "/chapters/2/episodes/1/clear/2/text": {
     "src": "저도요. …아, 아니, 정령이 쓰러지면 도서관이 곤란하니까요.",
     "text": "我也是。……啊，不是，是因为精灵倒下的话，图书馆会很麻烦。"
   },
-  "/chapters/2/episodes/5/clear/3/text": {
+  "/chapters/2/episodes/1/clear/3/text": {
     "src": "둘 다 고마워요. 이유는 안 물을게요.",
     "text": "谢谢你们两个。理由我就不问了。"
   },
-  "/chapters/2/episodes/6/title": {
+  "/chapters/2/episodes/2/title": {
     "src": "불협화음의 그림자",
     "text": "不谐之影"
   },
-  "/chapters/2/episodes/6/composer": {
+  "/chapters/2/episodes/2/composer": {
     "src": "무소륵스키",
     "text": "穆索尔斯基"
   },
-  "/chapters/2/episodes/6/songTitle": {
+  "/chapters/2/episodes/2/songTitle": {
     "src": "민둥산의 하룻밤",
     "text": "《荒山之夜》"
   },
-  "/chapters/2/episodes/6/intro/0/text": {
+  "/chapters/2/episodes/2/intro/0/text": {
     "src": "홀의 모든 소리가 한순간에 사라진다. 흰 가면, 검은 연미복, 소리 없는 지휘봉.",
     "text": "大厅里的所有声音在一瞬间消失。白色面具，黑色燕尾服，无声的指挥棒。"
   },
-  "/chapters/2/episodes/6/intro/1/text": {
+  "/chapters/2/episodes/2/intro/1/text": {
     "src": "네가 깨운 곡들은 이제 다시 상처 입을 것이다. 나는 이 곡들을 지키려는 것뿐이다.",
     "text": "你唤醒的曲子，将再次受到伤害。我只是在守护它们。"
   },
-  "/chapters/2/episodes/6/intro/2/text": {
+  "/chapters/2/episodes/2/intro/2/text": {
     "src": "스승님… 지키는 게 아니라 가두는 거예요.",
     "text": "老师……那不是守护，是囚禁。"
   },
-  "/chapters/2/episodes/6/intro/3/text": {
+  "/chapters/2/episodes/2/intro/3/text": {
     "src": "클라라. 너는 내가 버린 마음이다. 입 다물어라.",
     "text": "克拉拉。你是我舍弃的心。住口。"
   },
-  "/chapters/2/episodes/6/intro/4/text": {
+  "/chapters/2/episodes/2/intro/4/text": {
     "src": "지휘봉이 한 번 휘둘러진다. 서가를 침식하던 노이즈가 홀로 들이치고, 클라라가 쓰러진다.",
     "text": "指挥棒挥动一次。侵蚀书架的噪声涌进大厅，克拉拉倒下了。"
   },
-  "/chapters/2/episodes/6/intro/5/text": {
+  "/chapters/2/episodes/2/intro/5/text": {
     "src": "(건반 앞에 서며) …레오, 왼쪽을 맡을게요. 이건 스승님이 잘못한 거예요.",
     "text": "（站到琴键前）……里奥先生，左边交给我。这是老师做错了。"
   },
-  "/chapters/2/episodes/6/intro/6/text": {
+  "/chapters/2/episodes/2/intro/6/text": {
     "src": "민둥산의 하룻밤? 길고 시끄러운 곡이네. 좋아, 끝까지 가 보자.",
     "text": "《荒山之夜》？又长又吵的曲子嘛。好，一口气弹到底。"
   },
-  "/chapters/2/episodes/6/clear/0/text": {
+  "/chapters/2/episodes/2/clear/0/text": {
     "src": "새벽 종소리와 함께 노이즈가 걷힌다.",
     "text": "随着黎明的钟声，噪声消散了。"
   },
-  "/chapters/2/episodes/6/clear/1/text": {
+  "/chapters/2/episodes/2/clear/1/text": {
     "src": "너 방금 내 편 들었어.",
     "text": "你刚才站在我这边了。"
   },
-  "/chapters/2/episodes/6/clear/2/text": {
+  "/chapters/2/episodes/2/clear/2/text": {
     "src": "그림자 편을 든 게 아닐 뿐이에요.",
     "text": "我只是没有站在影子那边而已。"
   },
-  "/chapters/2/episodes/6/clear/3/text": {
+  "/chapters/2/episodes/2/clear/3/text": {
     "src": "…아리아. 네 손이 떨리는구나.",
     "text": "……艾莉娅。你的手在发抖。"
   },
-  "/chapters/2/episodes/6/clear/4/text": {
+  "/chapters/2/episodes/2/clear/4/text": {
     "src": "떨리는 게 아니라, 연주한 거예요. 스승님.",
     "text": "不是在发抖，是在演奏。老师。"
   },
-  "/chapters/2/episodes/6/clear/5/text": {
+  "/chapters/2/episodes/2/clear/5/text": {
     "src": "그렇다면 보여 봐라. 운명 앞에서도 그 잡음이 버티는지.",
     "text": "那就证明给我看。在命运面前，那噪音是否还撑得住。"
   },
@@ -1395,343 +1395,343 @@
     "src": "얼어붙은 종탑. 고난도 기교곡과 아리아의 배신.",
     "text": "冰封的钟楼。高难度炫技曲与艾莉娅的背叛。"
   },
-  "/chapters/3/episodes/0/title": {
+  "/chapters/3/episodes/3/title": {
     "src": "아리아의 발 구르기",
     "text": "艾莉娅的跺脚"
   },
-  "/chapters/3/episodes/0/composer": {
+  "/chapters/3/episodes/3/composer": {
     "src": "브람스",
     "text": "勃拉姆斯"
   },
-  "/chapters/3/episodes/0/songTitle": {
+  "/chapters/3/episodes/3/songTitle": {
     "src": "왈츠 Op.39-15",
     "text": "圆舞曲 Op.39-15"
   },
-  "/chapters/3/episodes/0/intro/0/text": {
+  "/chapters/3/episodes/3/intro/0/text": {
     "src": "종탑 입구. 얼어붙은 오르골 하나가 느릿하게 태엽을 푼다.",
     "text": "钟楼入口。一只冰封的八音盒慢悠悠地松开了发条。"
   },
-  "/chapters/3/episodes/0/intro/1/text": {
+  "/chapters/3/episodes/3/intro/1/text": {
     "src": "(작게) 브람스의 왈츠예요! 광장의 헝가리 멜로디 기억나요? 브람스도 그런 곡을 좋아했대요. 이번엔 3박자!",
     "text": "（小声）是勃拉姆斯的圆舞曲！还记得广场上的匈牙利旋律吗？勃拉姆斯也很喜欢那类曲子哦。这次是三拍子！"
   },
-  "/chapters/3/episodes/0/intro/2/text": {
+  "/chapters/3/episodes/3/intro/2/text": {
     "src": "짧고 쉬운 곡이에요. 몸 풀기로 딱이죠.",
     "text": "短小简单的曲子。正适合热身。"
   },
-  "/chapters/3/episodes/0/intro/3/text": {
+  "/chapters/3/episodes/3/intro/3/text": {
     "src": "아리아가 또 발을 구르고 있다.",
     "text": "艾莉娅又在跺脚了。"
   },
-  "/chapters/3/episodes/0/intro/4/text": {
+  "/chapters/3/episodes/3/intro/4/text": {
     "src": "너 지금—",
     "text": "你现在——"
   },
-  "/chapters/3/episodes/0/intro/5/text": {
+  "/chapters/3/episodes/3/intro/5/text": {
     "src": "안 그랬어.",
     "text": "才没有。"
   },
-  "/chapters/3/episodes/0/clear/0/text": {
+  "/chapters/3/episodes/3/clear/0/text": {
     "src": "(작게) 그랬어요.",
     "text": "（小声）有哦。"
   },
-  "/chapters/3/episodes/0/clear/1/text": {
+  "/chapters/3/episodes/3/clear/1/text": {
     "src": "…둘 다 조용히 해.",
     "text": "……你们俩，安静。"
   },
-  "/chapters/3/episodes/0/clear/2/text": {
+  "/chapters/3/episodes/3/clear/2/text": {
     "src": "방금 반말했다?",
     "text": "哟，刚才这口气，可一点都不客气嘛？"
   },
-  "/chapters/3/episodes/0/clear/3/text": {
+  "/chapters/3/episodes/3/clear/3/text": {
     "src": "(얼굴을 돌리며) 추워서 말이 짧아진 거예요.",
     "text": "（别过脸）天太冷，话才说得短。"
   },
-  "/chapters/3/episodes/1/title": {
+  "/chapters/3/episodes/0/title": {
     "src": "위로",
     "text": "慰藉"
   },
-  "/chapters/3/episodes/1/composer": {
+  "/chapters/3/episodes/0/composer": {
     "src": "슈베르트",
     "text": "舒伯特"
   },
-  "/chapters/3/episodes/1/songTitle": {
+  "/chapters/3/episodes/0/songTitle": {
     "src": "즉흥곡 Op.90-3",
     "text": "即兴曲 Op.90-3"
   },
-  "/chapters/3/episodes/1/intro/0/text": {
+  "/chapters/3/episodes/0/intro/0/text": {
     "src": "첫 번째 계단참. 두 사람이 벽에 기대 숨을 고른다.",
     "text": "第一个楼梯平台。两人靠着墙喘口气。"
   },
-  "/chapters/3/episodes/1/intro/1/text": {
+  "/chapters/3/episodes/0/intro/1/text": {
     "src": "너는 언제 마지막으로 재밌었어? 피아노 치면서.",
     "text": "你上一次觉得好玩是什么时候？弹钢琴的时候。"
   },
-  "/chapters/3/episodes/1/intro/2/text": {
+  "/chapters/3/episodes/0/intro/2/text": {
     "src": "…기억 안 나요. 아뇨. 열 살 때. 종소리가 예뻐서 시작했어요.",
     "text": "……不记得了。不，是十岁的时候。因为钟声很好听，我才开始弹的。"
   },
-  "/chapters/3/episodes/1/intro/3/text": {
+  "/chapters/3/episodes/0/intro/3/text": {
     "src": "종소리?",
     "text": "钟声？"
   },
-  "/chapters/3/episodes/1/intro/4/text": {
+  "/chapters/3/episodes/0/intro/4/text": {
     "src": "이 종탑의 종이요. 스승님을 만나기 전에, 밖에서 들었어요.",
     "text": "就是这座钟楼的钟。在遇见老师之前，我在外面听到的。"
   },
-  "/chapters/3/episodes/1/intro/5/text": {
+  "/chapters/3/episodes/0/intro/5/text": {
     "src": "(작게) 슈베르트의 즉흥곡이에요. 물결 같은 왼손 위로 노래가 흘러요. 천천히, 노래만 따라가요.",
     "text": "（轻声）这是舒伯特的即兴曲。歌声在水波般的左手上流淌。慢慢来，只跟着歌走。"
   },
-  "/chapters/3/episodes/1/clear/0/text": {
+  "/chapters/3/episodes/0/clear/0/text": {
     "src": "아리아가 처음으로 웃었다. 아주 잠깐.",
     "text": "艾莉娅第一次笑了。只有短短一瞬。"
   },
-  "/chapters/3/episodes/1/clear/1/text": {
+  "/chapters/3/episodes/0/clear/1/text": {
     "src": "방금—",
     "text": "你刚才——"
   },
-  "/chapters/3/episodes/1/clear/2/text": {
+  "/chapters/3/episodes/0/clear/2/text": {
     "src": "봤으면 잊어요.",
     "text": "看见了就忘掉。"
   },
-  "/chapters/3/episodes/1/clear/3/text": {
+  "/chapters/3/episodes/0/clear/3/text": {
     "src": "(작게) 저는 기록했어요.",
     "text": "（小声）我记下来了哦。"
   },
-  "/chapters/3/episodes/2/title": {
+  "/chapters/3/episodes/5/title": {
     "src": "얼어붙은 계단",
     "text": "冰封的阶梯"
   },
-  "/chapters/3/episodes/2/composer": {
+  "/chapters/3/episodes/5/composer": {
     "src": "비발디",
     "text": "维瓦尔第"
   },
-  "/chapters/3/episodes/2/songTitle": {
+  "/chapters/3/episodes/5/songTitle": {
     "src": "사계 〈겨울〉 1악장",
     "text": "《四季》之《冬》第一乐章"
   },
-  "/chapters/3/episodes/2/intro/0/text": {
+  "/chapters/3/episodes/5/intro/0/text": {
     "src": "종탑의 중간. 계단 전체가 통째로 얼어 있다. 발을 디딜 때마다 얼음이 운다.",
     "text": "钟楼中段。整段楼梯被彻底冰封。每踩一步，冰都在呜咽。"
   },
-  "/chapters/3/episodes/2/intro/1/text": {
+  "/chapters/3/episodes/5/intro/1/text": {
     "src": "비발디 〈겨울〉. 얼어붙을 것 같은 추위 속에서 미친 듯이 떨리는 바이올린 트릴. 손가락이 굳으면 끝이에요.",
     "text": "维瓦尔第的《冬》。在几乎冻僵的严寒中疯狂颤抖的小提琴颤音。手指一僵就完了。"
   },
-  "/chapters/3/episodes/2/intro/2/text": {
+  "/chapters/3/episodes/5/intro/2/text": {
     "src": "(작은 목소리) 제 대사 뺏지 마요…",
     "text": "（小小的声音）别抢我的台词嘛……"
   },
-  "/chapters/3/episodes/2/intro/3/text": {
+  "/chapters/3/episodes/5/intro/3/text": {
     "src": "넌 주머니에서 쉬어. 이번엔 우리가 할게.",
     "text": "你在口袋里歇着吧。这次交给我们。"
   },
-  "/chapters/3/episodes/2/clear/0/text": {
+  "/chapters/3/episodes/5/clear/0/text": {
     "src": "얼음이 녹아내리며 계단이 드러난다.",
     "text": "冰层融化，楼梯显露出来。"
   },
-  "/chapters/3/episodes/2/clear/1/text": {
+  "/chapters/3/episodes/5/clear/1/text": {
     "src": "따뜻하네요. 겨울 곡인데.",
     "text": "好温暖。明明是冬天的曲子。"
   },
-  "/chapters/3/episodes/2/clear/2/text": {
+  "/chapters/3/episodes/5/clear/2/text": {
     "src": "네가 옆에 있어서겠지.",
     "text": "大概是因为你在旁边吧。"
   },
-  "/chapters/3/episodes/2/clear/3/text": {
+  "/chapters/3/episodes/5/clear/3/text": {
     "src": "…그런 말은 악보에 없어요.",
     "text": "……乐谱上可没有这种话。"
   },
-  "/chapters/3/episodes/2/clear/4/text": {
+  "/chapters/3/episodes/5/clear/4/text": {
     "src": "(작게) 악보에 없는 게 제일 좋은 부분이에요.",
     "text": "（小声）乐谱上没有的，才是最好的部分哦。"
   },
-  "/chapters/3/episodes/3/title": {
+  "/chapters/3/episodes/2/title": {
     "src": "검은 건반",
     "text": "黑色琴键"
   },
-  "/chapters/3/episodes/3/composer": {
+  "/chapters/3/episodes/2/composer": {
     "src": "쇼팽",
     "text": "肖邦"
   },
-  "/chapters/3/episodes/3/songTitle": {
+  "/chapters/3/episodes/2/songTitle": {
     "src": "연습곡 Op.10-5 〈흑건〉",
     "text": "练习曲 Op.10-5《黑键》"
   },
-  "/chapters/3/episodes/3/intro/0/text": {
+  "/chapters/3/episodes/2/intro/0/text": {
     "src": "두 번째 계단참. 벽에 박힌 거대한 건반이 얼어붙어, 검은 건반만 남았다.",
     "text": "第二个楼梯平台。嵌在墙上的巨大键盘被冻住了，只剩下黑键。"
   },
-  "/chapters/3/episodes/3/intro/1/text": {
+  "/chapters/3/episodes/2/intro/1/text": {
     "src": "쇼팽의 〈흑건〉. 오른손이 검은 건반만 치는 곡이에요. 고음 스트림, 빠르게.",
     "text": "肖邦的《黑键》。右手只弹黑键的曲子。高音连打，要快。"
   },
-  "/chapters/3/episodes/3/intro/2/text": {
+  "/chapters/3/episodes/2/intro/2/text": {
     "src": "흰 건반 없이 곡이 된다고?",
     "text": "没有白键也能成曲子？"
   },
-  "/chapters/3/episodes/3/intro/3/text": {
+  "/chapters/3/episodes/2/intro/3/text": {
     "src": "(작게) 된다는 걸 쇼팽이 증명했죠. 노트가 연달아 쏟아지니까 손목 힘을 빼요!",
     "text": "（小声）肖邦证明了可以哦。音符会接连倾泻下来，手腕要放松！"
   },
-  "/chapters/3/episodes/3/clear/0/text": {
+  "/chapters/3/episodes/2/clear/0/text": {
     "src": "검은 건반만으로도 곡이 되네.",
     "text": "光靠黑键也能成曲子啊。"
   },
-  "/chapters/3/episodes/3/clear/1/text": {
+  "/chapters/3/episodes/2/clear/1/text": {
     "src": "제약이 있어야 자유로워지기도 해요.",
     "text": "有了限制，有时反而更自由。"
   },
-  "/chapters/3/episodes/3/clear/2/text": {
+  "/chapters/3/episodes/2/clear/2/text": {
     "src": "그거 너 얘기야?",
     "text": "这是在说你自己？"
   },
-  "/chapters/3/episodes/3/clear/3/text": {
+  "/chapters/3/episodes/2/clear/3/text": {
     "src": "…계단이나 올라요.",
     "text": "……爬你的楼梯吧。"
   },
-  "/chapters/3/episodes/4/title": {
+  "/chapters/3/episodes/1/title": {
     "src": "한숨",
     "text": "叹息"
+  },
+  "/chapters/3/episodes/1/composer": {
+    "src": "쇼팽",
+    "text": "肖邦"
+  },
+  "/chapters/3/episodes/1/songTitle": {
+    "src": "연습곡 Op.25-1 〈에올리언 하프〉",
+    "text": "练习曲 Op.25-1《伊奥利亚竖琴》"
+  },
+  "/chapters/3/episodes/1/intro/0/text": {
+    "src": "(종탑 전체에 울리는 목소리) 아리아. 마지막 기회다. 저 잡음을 침묵시켜라.",
+    "text": "（声音响彻整座钟楼）艾莉娅。这是最后的机会。让那噪音沉默。"
+  },
+  "/chapters/3/episodes/1/intro/1/text": {
+    "src": "아리아가 건반 앞에서 멈춘다. 긴 한숨.",
+    "text": "艾莉娅在琴键前停住。一声长叹。"
+  },
+  "/chapters/3/episodes/1/intro/2/text": {
+    "src": "…쇼팽의 〈에올리언 하프〉. 바람이 하프를 타는 것 같은 아르페지오예요.",
+    "text": "……肖邦的《伊奥利亚竖琴》。像风拨动竖琴一样的琶音。"
+  },
+  "/chapters/3/episodes/1/intro/3/text": {
+    "src": "저 대신 쳐 줘요. 지금은… 못 치겠어요.",
+    "text": "替我弹吧。现在……我弹不了。"
+  },
+  "/chapters/3/episodes/1/intro/4/text": {
+    "src": "알았어. 옆에서 듣기만 해.",
+    "text": "知道了。你在旁边听着就好。"
+  },
+  "/chapters/3/episodes/1/intro/5/text": {
+    "src": "(작게) 파도처럼 오르내리는 노트예요. 한 음 한 음이 아니라 물결을 타요.",
+    "text": "（小声）是像波浪一样起伏的音符。别一个音一个音地弹，要乘着波浪走。"
+  },
+  "/chapters/3/episodes/1/clear/0/text": {
+    "src": "고마워요. …결정했어요.",
+    "text": "谢谢。……我决定了。"
+  },
+  "/chapters/3/episodes/1/clear/1/text": {
+    "src": "뭘?",
+    "text": "决定什么？"
+  },
+  "/chapters/3/episodes/1/clear/2/text": {
+    "src": "꼭대기에 가면 말할게요.",
+    "text": "到了顶上再告诉你。"
+  },
+  "/chapters/3/episodes/6/title": {
+    "src": "회전하는 톱니",
+    "text": "旋转的齿轮"
+  },
+  "/chapters/3/episodes/6/composer": {
+    "src": "멘델스존",
+    "text": "门德尔松"
+  },
+  "/chapters/3/episodes/6/songTitle": {
+    "src": "스케르초 e단조 Op.16-2",
+    "text": "e小调谐谑曲 Op.16-2"
+  },
+  "/chapters/3/episodes/6/intro/0/text": {
+    "src": "종탑 꼭대기 바로 아래. 거대한 톱니바퀴들이 삐걱이며 돌기 시작한다.",
+    "text": "钟楼顶层正下方。巨大的齿轮嘎吱作响，开始转动。"
+  },
+  "/chapters/3/episodes/6/intro/1/text": {
+    "src": "(작게) 종을 움직이는 톱니예요! 박자를 놓치면 톱니에 끼여요!",
+    "text": "（小声）是驱动大钟的齿轮！拍子一乱就会被齿轮卡住！"
+  },
+  "/chapters/3/episodes/6/intro/2/text": {
+    "src": "멘델스존의 스케르초. 멈추지 않고 달리는 곡이에요. 한 번 타면 끝까지.",
+    "text": "门德尔松的谐谑曲。一刻不停地奔跑的曲子。一旦跑起来，就得跑到终点。"
+  },
+  "/chapters/3/episodes/6/intro/3/text": {
+    "src": "멈추지 않는 거면 자신 있지. 비트는 원래 안 멈추거든.",
+    "text": "不停下来的话我有把握。节拍本来就不会停。"
+  },
+  "/chapters/3/episodes/6/clear/0/text": {
+    "src": "마지막 톱니가 맞물리고, 종탑 꼭대기로 향하는 문이 열린다.",
+    "text": "最后一个齿轮咬合，通往钟楼顶层的门打开了。"
+  },
+  "/chapters/3/episodes/6/clear/1/text": {
+    "src": "톱니랑 같이 돌았더니 어지러워.",
+    "text": "跟着齿轮一起转，转得我头都晕了。"
+  },
+  "/chapters/3/episodes/6/clear/2/text": {
+    "src": "그래도 한 번도 안 끼었어요. …잘했어요.",
+    "text": "但你一次都没被卡住。……做得好。"
+  },
+  "/chapters/3/episodes/6/clear/3/text": {
+    "src": "(작게) 방금 칭찬했어요!",
+    "text": "（小声）她刚才夸你了！"
+  },
+  "/chapters/3/episodes/6/clear/4/text": {
+    "src": "안 했어요.",
+    "text": "我没有。"
+  },
+  "/chapters/3/episodes/4/title": {
+    "src": "혁명",
+    "text": "革命"
   },
   "/chapters/3/episodes/4/composer": {
     "src": "쇼팽",
     "text": "肖邦"
   },
   "/chapters/3/episodes/4/songTitle": {
-    "src": "연습곡 Op.25-1 〈에올리언 하프〉",
-    "text": "练习曲 Op.25-1《伊奥利亚竖琴》"
-  },
-  "/chapters/3/episodes/4/intro/0/text": {
-    "src": "(종탑 전체에 울리는 목소리) 아리아. 마지막 기회다. 저 잡음을 침묵시켜라.",
-    "text": "（声音响彻整座钟楼）艾莉娅。这是最后的机会。让那噪音沉默。"
-  },
-  "/chapters/3/episodes/4/intro/1/text": {
-    "src": "아리아가 건반 앞에서 멈춘다. 긴 한숨.",
-    "text": "艾莉娅在琴键前停住。一声长叹。"
-  },
-  "/chapters/3/episodes/4/intro/2/text": {
-    "src": "…쇼팽의 〈에올리언 하프〉. 바람이 하프를 타는 것 같은 아르페지오예요.",
-    "text": "……肖邦的《伊奥利亚竖琴》。像风拨动竖琴一样的琶音。"
-  },
-  "/chapters/3/episodes/4/intro/3/text": {
-    "src": "저 대신 쳐 줘요. 지금은… 못 치겠어요.",
-    "text": "替我弹吧。现在……我弹不了。"
-  },
-  "/chapters/3/episodes/4/intro/4/text": {
-    "src": "알았어. 옆에서 듣기만 해.",
-    "text": "知道了。你在旁边听着就好。"
-  },
-  "/chapters/3/episodes/4/intro/5/text": {
-    "src": "(작게) 파도처럼 오르내리는 노트예요. 한 음 한 음이 아니라 물결을 타요.",
-    "text": "（小声）是像波浪一样起伏的音符。别一个音一个音地弹，要乘着波浪走。"
-  },
-  "/chapters/3/episodes/4/clear/0/text": {
-    "src": "고마워요. …결정했어요.",
-    "text": "谢谢。……我决定了。"
-  },
-  "/chapters/3/episodes/4/clear/1/text": {
-    "src": "뭘?",
-    "text": "决定什么？"
-  },
-  "/chapters/3/episodes/4/clear/2/text": {
-    "src": "꼭대기에 가면 말할게요.",
-    "text": "到了顶上再告诉你。"
-  },
-  "/chapters/3/episodes/5/title": {
-    "src": "회전하는 톱니",
-    "text": "旋转的齿轮"
-  },
-  "/chapters/3/episodes/5/composer": {
-    "src": "멘델스존",
-    "text": "门德尔松"
-  },
-  "/chapters/3/episodes/5/songTitle": {
-    "src": "스케르초 e단조 Op.16-2",
-    "text": "e小调谐谑曲 Op.16-2"
-  },
-  "/chapters/3/episodes/5/intro/0/text": {
-    "src": "종탑 꼭대기 바로 아래. 거대한 톱니바퀴들이 삐걱이며 돌기 시작한다.",
-    "text": "钟楼顶层正下方。巨大的齿轮嘎吱作响，开始转动。"
-  },
-  "/chapters/3/episodes/5/intro/1/text": {
-    "src": "(작게) 종을 움직이는 톱니예요! 박자를 놓치면 톱니에 끼여요!",
-    "text": "（小声）是驱动大钟的齿轮！拍子一乱就会被齿轮卡住！"
-  },
-  "/chapters/3/episodes/5/intro/2/text": {
-    "src": "멘델스존의 스케르초. 멈추지 않고 달리는 곡이에요. 한 번 타면 끝까지.",
-    "text": "门德尔松的谐谑曲。一刻不停地奔跑的曲子。一旦跑起来，就得跑到终点。"
-  },
-  "/chapters/3/episodes/5/intro/3/text": {
-    "src": "멈추지 않는 거면 자신 있지. 비트는 원래 안 멈추거든.",
-    "text": "不停下来的话我有把握。节拍本来就不会停。"
-  },
-  "/chapters/3/episodes/5/clear/0/text": {
-    "src": "마지막 톱니가 맞물리고, 종탑 꼭대기로 향하는 문이 열린다.",
-    "text": "最后一个齿轮咬合，通往钟楼顶层的门打开了。"
-  },
-  "/chapters/3/episodes/5/clear/1/text": {
-    "src": "톱니랑 같이 돌았더니 어지러워.",
-    "text": "跟着齿轮一起转，转得我头都晕了。"
-  },
-  "/chapters/3/episodes/5/clear/2/text": {
-    "src": "그래도 한 번도 안 끼었어요. …잘했어요.",
-    "text": "但你一次都没被卡住。……做得好。"
-  },
-  "/chapters/3/episodes/5/clear/3/text": {
-    "src": "(작게) 방금 칭찬했어요!",
-    "text": "（小声）她刚才夸你了！"
-  },
-  "/chapters/3/episodes/5/clear/4/text": {
-    "src": "안 했어요.",
-    "text": "我没有。"
-  },
-  "/chapters/3/episodes/6/title": {
-    "src": "혁명",
-    "text": "革命"
-  },
-  "/chapters/3/episodes/6/composer": {
-    "src": "쇼팽",
-    "text": "肖邦"
-  },
-  "/chapters/3/episodes/6/songTitle": {
     "src": "연습곡 Op.10-12 〈혁명〉",
     "text": "练习曲 Op.10-12《革命》"
   },
-  "/chapters/3/episodes/6/intro/0/text": {
+  "/chapters/3/episodes/4/intro/0/text": {
     "src": "종탑 꼭대기. 거대한 종 앞에 실렌티오가 서 있다. 가면 너머 표정은 보이지 않는다.",
     "text": "钟楼顶层。希伦提奥站在巨钟前。面具之后的表情无从得见。"
   },
-  "/chapters/3/episodes/6/intro/1/text": {
+  "/chapters/3/episodes/4/intro/1/text": {
     "src": "네가 가장 잘 치는 곡으로 끝내라, 아리아. 저 잡음을.",
     "text": "用你最拿手的曲子了结他，艾莉娅。了结那噪音。"
   },
-  "/chapters/3/episodes/6/intro/2/text": {
+  "/chapters/3/episodes/4/intro/2/text": {
     "src": "긴 침묵. 아리아가 건반 앞에 선다.",
     "text": "漫长的沉默。艾莉娅站到琴键前。"
   },
-  "/chapters/3/episodes/6/intro/3/text": {
+  "/chapters/3/episodes/4/intro/3/text": {
     "src": "스승님. 저는 열 살 때 종소리가 예뻐서 피아노를 시작했어요. 완벽하려고 시작한 게 아니에요.",
     "text": "老师。我十岁开始弹钢琴，是因为钟声很美。不是为了追求完美。"
   },
-  "/chapters/3/episodes/6/intro/4/text": {
+  "/chapters/3/episodes/4/intro/4/text": {
     "src": "저는 이 사람과 칩니다.",
     "text": "我要和这个人一起弹。"
   },
-  "/chapters/3/episodes/6/intro/5/text": {
+  "/chapters/3/episodes/4/intro/5/text": {
     "src": "…쇼팽의 〈혁명〉. 왼손 폭풍이야. 같이 가자.",
     "text": "……肖邦的《革命》。左手的风暴啊。一起上吧。"
   },
-  "/chapters/3/episodes/6/clear/0/text": {
+  "/chapters/3/episodes/4/clear/0/text": {
     "src": "…배신인가.",
     "text": "……这是背叛吗。"
   },
-  "/chapters/3/episodes/6/clear/1/text": {
+  "/chapters/3/episodes/4/clear/1/text": {
     "src": "아뇨. 처음으로 제 연주를 하는 거예요.",
     "text": "不。这是我第一次弹属于自己的演奏。"
   },
-  "/chapters/3/episodes/6/clear/2/text": {
+  "/chapters/3/episodes/4/clear/2/text": {
     "src": "그렇다면 그 종을 울려 보아라. 울린다면.",
     "text": "那么，就去敲响那口钟吧。如果敲得响的话。"
   },
@@ -1887,231 +1887,231 @@
     "src": "문이 열렸어요. …벌 떼 소리예요.",
     "text": "门开了。……是蜂群的声音。"
   },
-  "/chapters/4/episodes/1/title": {
+  "/chapters/4/episodes/2/title": {
     "src": "여섯 개의 변주",
     "text": "六段变奏"
   },
-  "/chapters/4/episodes/1/composer": {
+  "/chapters/4/episodes/2/composer": {
     "src": "베토벤",
     "text": "贝多芬"
   },
-  "/chapters/4/episodes/1/songTitle": {
+  "/chapters/4/episodes/2/songTitle": {
     "src": "6개의 변주곡 Op.76",
     "text": "六段变奏曲 Op.76"
   },
-  "/chapters/4/episodes/1/intro/0/text": {
+  "/chapters/4/episodes/2/intro/0/text": {
     "src": "(오르간 위에서) 여기까지 왔나. 그렇다면 시험을 치러라.",
     "text": "（在管风琴之上）你们竟走到了这里。那么，接受考验吧。"
   },
-  "/chapters/4/episodes/1/intro/1/text": {
+  "/chapters/4/episodes/2/intro/1/text": {
     "src": "베토벤의 여섯 개의 변주. 하나의 주제가 여섯 번 모습을 바꾼다. 하나라도 완벽하지 않으면 벌 떼가 삼킨다.",
     "text": "贝多芬的六段变奏。一个主题，六次变换面貌。哪怕一处不完美，蜂群便会将你们吞噬。"
   },
-  "/chapters/4/episodes/1/intro/2/text": {
+  "/chapters/4/episodes/2/intro/2/text": {
     "src": "실수도 연주의 일부야. 당신이 제일 무서워한 거.",
     "text": "失误也是演奏的一部分。那正是你最害怕的东西。"
   },
-  "/chapters/4/episodes/1/intro/3/text": {
+  "/chapters/4/episodes/2/intro/3/text": {
     "src": "변주마다 성격이 달라요. 주제를 기억해 두면 어디서 바뀌는지 들려요.",
     "text": "每段变奏性格都不一样。记住主题，就能听出哪里变了。"
   },
-  "/chapters/4/episodes/1/clear/0/text": {
+  "/chapters/4/episodes/2/clear/0/text": {
     "src": "…왜 실수를 하고도 무너지지 않지.",
     "text": "……为何犯了错，却不崩溃。"
   },
-  "/chapters/4/episodes/1/clear/1/text": {
+  "/chapters/4/episodes/2/clear/1/text": {
     "src": "무너지지 않는 법을, 이 사람한테 배웠어요.",
     "text": "不崩溃的方法，我是跟这个人学的。"
   },
-  "/chapters/4/episodes/1/clear/2/text": {
+  "/chapters/4/episodes/2/clear/2/text": {
     "src": "배운 것이 아니라 물든 것이다.",
     "text": "那不是学到，是被他感染了。"
   },
-  "/chapters/4/episodes/1/clear/3/text": {
+  "/chapters/4/episodes/2/clear/3/text": {
     "src": "스승님. 물드는 게 음악이에요.",
     "text": "老师。彼此感染，正是音乐啊。"
   },
-  "/chapters/4/episodes/2/title": {
+  "/chapters/4/episodes/4/title": {
     "src": "산왕의 무도",
     "text": "山魔王之舞"
   },
-  "/chapters/4/episodes/2/composer": {
+  "/chapters/4/episodes/4/composer": {
     "src": "그리그",
     "text": "格里格"
   },
-  "/chapters/4/episodes/2/songTitle": {
+  "/chapters/4/episodes/4/songTitle": {
     "src": "페르 귄트 〈산왕의 궁전에서〉",
     "text": "《培尔·金特》之《在山魔王的宫殿里》"
   },
-  "/chapters/4/episodes/2/intro/0/text": {
+  "/chapters/4/episodes/4/intro/0/text": {
     "src": "자정. 성당 지하에서 트롤과 해골들이 올라와 실렌티오의 지휘에 맞춰 춤추기 시작한다.",
     "text": "午夜。山妖与骷髅从教堂地下涌上来，随着希伦提奥的指挥起舞。"
   },
-  "/chapters/4/episodes/2/intro/1/text": {
+  "/chapters/4/episodes/4/intro/1/text": {
     "src": "점점 빨라진다. 끝까지 따라올 수 있겠나.",
     "text": "越来越快。你们能跟到最后吗。"
   },
-  "/chapters/4/episodes/2/intro/2/text": {
+  "/chapters/4/episodes/4/intro/2/text": {
     "src": "그리그의 〈산왕의 궁전에서〉. 같은 선율이 계속 빨라지는 곡이에요. 행진은 광장에서 배웠잖아요, 레오.",
     "text": "格里格的《在山魔王的宫殿里》。同一段旋律不断加速的曲子。进行曲你在广场上学过了吧，里奥。"
   },
-  "/chapters/4/episodes/2/intro/3/text": {
+  "/chapters/4/episodes/4/intro/3/text": {
     "src": "광장 트롤이랑 친척이야?",
     "text": "跟广场那群山妖是亲戚？"
   },
-  "/chapters/4/episodes/2/intro/4/text": {
+  "/chapters/4/episodes/4/intro/4/text": {
     "src": "먼 친척이요. 후반에 템포가 확 올라가니까 조심!",
     "text": "远房亲戚啦。后半段速度会猛地提上去，小心！"
   },
-  "/chapters/4/episodes/2/clear/0/text": {
+  "/chapters/4/episodes/4/clear/0/text": {
     "src": "해골이랑 트롤이랑 행진이라니.",
     "text": "骷髅跟山妖一起游行，真够热闹的。"
   },
-  "/chapters/4/episodes/2/clear/1/text": {
+  "/chapters/4/episodes/4/clear/1/text": {
     "src": "새벽 닭이 울었어요. 무도는 끝이에요.",
     "text": "黎明的鸡叫了。舞会结束啦。"
   },
-  "/chapters/4/episodes/2/clear/2/text": {
+  "/chapters/4/episodes/4/clear/2/text": {
     "src": "트롤들이 지하로 돌아가며, 한 녀석이 레오에게 엄지를 들어 보인다.",
     "text": "山妖们回到地下，其中一只朝里奥竖起了大拇指。"
   },
-  "/chapters/4/episodes/3/title": {
+  "/chapters/4/episodes/5/title": {
     "src": "마왕",
     "text": "魔王"
   },
-  "/chapters/4/episodes/3/composer": {
+  "/chapters/4/episodes/5/composer": {
     "src": "슈베르트",
     "text": "舒伯特"
   },
-  "/chapters/4/episodes/3/songTitle": {
+  "/chapters/4/episodes/5/songTitle": {
     "src": "〈마왕〉 (리스트 편곡)",
     "text": "《魔王》（李斯特改编）"
   },
-  "/chapters/4/episodes/3/intro/0/text": {
+  "/chapters/4/episodes/5/intro/0/text": {
     "src": "…들려주지. 내가 청력을 잃던 밤을.",
     "text": "……让你们听听吧。我失去听力的那一夜。"
   },
-  "/chapters/4/episodes/3/intro/1/text": {
+  "/chapters/4/episodes/5/intro/1/text": {
     "src": "쉼 없는 셋잇단. 달리는 말. 아버지는 아이를 잃고, 사서는 음악을 잃었다.",
     "text": "连绵不绝的三连音。奔驰的骏马。父亲失去了孩子，馆员失去了音乐。"
   },
-  "/chapters/4/episodes/3/intro/2/text": {
+  "/chapters/4/episodes/5/intro/2/text": {
     "src": "내 안에서 곡들이 하나씩 죽어가는 소리를 들었다. 그래서 가둔 것이다. 더는 죽지 않도록.",
     "text": "我听见曲子在我体内一首接一首地死去。所以我将它们封存。让它们不再死去。"
   },
-  "/chapters/4/episodes/3/intro/3/text": {
+  "/chapters/4/episodes/5/intro/3/text": {
     "src": "슈베르트의 〈마왕〉… 스승님이 제일 좋아하던 가곡이에요. 말발굽 같은 반복 노트가 끝까지 이어져요. 버텨요!",
     "text": "舒伯特的《魔王》……是老师最喜欢的艺术歌曲。像马蹄声一样的重复音符会一直持续到最后。撑住！"
   },
-  "/chapters/4/episodes/3/clear/0/text": {
+  "/chapters/4/episodes/5/clear/0/text": {
     "src": "스승님… 가둔 곡은 죽지 않는 게 아니라, 살지도 못해요.",
     "text": "老师……被封存的曲子不是不会死，而是根本活不了。"
   },
-  "/chapters/4/episodes/3/clear/2/text": {
+  "/chapters/4/episodes/5/clear/2/text": {
     "src": "스승님이 대답을 못 하시는 건 처음 봐요.",
     "text": "老师答不上话，我还是第一次见。"
   },
-  "/chapters/4/episodes/4/title": {
+  "/chapters/4/episodes/1/title": {
     "src": "벌 떼의 전조",
     "text": "蜂群的前兆"
   },
-  "/chapters/4/episodes/4/composer": {
+  "/chapters/4/episodes/1/composer": {
     "src": "쇼팽",
     "text": "肖邦"
   },
-  "/chapters/4/episodes/4/songTitle": {
+  "/chapters/4/episodes/1/songTitle": {
     "src": "연습곡 Op.25-2 〈벌〉",
     "text": "练习曲 Op.25-2《蜜蜂》"
   },
-  "/chapters/4/episodes/4/intro/0/text": {
+  "/chapters/4/episodes/1/intro/0/text": {
     "src": "벌 떼의 전조. 성당 유리창이 웅웅거리며 떨린다.",
     "text": "蜂群的前兆。教堂的玻璃窗嗡嗡震颤。"
   },
-  "/chapters/4/episodes/4/intro/1/text": {
+  "/chapters/4/episodes/1/intro/1/text": {
     "src": "쇼팽의 연습곡 〈벌〉. 쉼 없는 셋잇단 오른손! 아리아 씨, 여긴 당신 전문이죠?",
     "text": "肖邦的练习曲《蜜蜂》。右手是连绵不断的三连音！艾莉娅小姐，这里是你的拿手好戏吧？"
   },
-  "/chapters/4/episodes/4/intro/2/text": {
+  "/chapters/4/episodes/1/intro/2/text": {
     "src": "…레오, 왼손은 맡길게. 나는 오른손.",
     "text": "……里奥，左手交给你。右手归我。"
   },
-  "/chapters/4/episodes/4/intro/3/text": {
+  "/chapters/4/episodes/1/intro/3/text": {
     "src": "지금 반말했지.",
     "text": "你刚才跟我说话，一点都不客气了啊。"
   },
-  "/chapters/4/episodes/4/intro/4/text": {
+  "/chapters/4/episodes/1/intro/4/text": {
     "src": "…집중해.",
     "text": "……专心。"
   },
-  "/chapters/4/episodes/4/clear/0/text": {
+  "/chapters/4/episodes/1/clear/0/text": {
     "src": "둘이 한 곡을 나눠 쳤어요. 이게 되네요?",
     "text": "你们俩把一首曲子分着弹了。居然还真行？"
   },
-  "/chapters/4/episodes/4/clear/1/text": {
+  "/chapters/4/episodes/1/clear/1/text": {
     "src": "아까 반말한 거 다시 한 번만.",
     "text": "刚才那种口气，再来一次嘛。"
   },
-  "/chapters/4/episodes/4/clear/2/text": {
+  "/chapters/4/episodes/1/clear/2/text": {
     "src": "싫어.",
     "text": "不要。"
   },
-  "/chapters/4/episodes/4/clear/3/text": {
+  "/chapters/4/episodes/1/clear/3/text": {
     "src": "했다.",
     "text": "又来了。"
   },
-  "/chapters/4/episodes/5/title": {
+  "/chapters/4/episodes/3/title": {
     "src": "네 손을 위한 환상곡",
     "text": "四手联弹幻想曲"
   },
-  "/chapters/4/episodes/5/composer": {
+  "/chapters/4/episodes/3/composer": {
     "src": "모차르트",
     "text": "莫扎特"
   },
-  "/chapters/4/episodes/5/songTitle": {
+  "/chapters/4/episodes/3/songTitle": {
     "src": "환상곡 f단조 K.594 (네 손을 위한)",
     "text": "f小调幻想曲 K.594（四手联弹）"
   },
-  "/chapters/4/episodes/5/intro/0/text": {
+  "/chapters/4/episodes/3/intro/0/text": {
     "src": "결전 전야. 성당 한쪽의 낡은 피아노. 두 사람이 한 의자에 나란히 앉는다.",
     "text": "决战前夜。教堂一角的旧钢琴。两人并肩坐在同一张琴凳上。"
   },
-  "/chapters/4/episodes/5/intro/1/text": {
+  "/chapters/4/episodes/3/intro/1/text": {
     "src": "광장에서 말했죠. 네 손을 위한 곡은 혼자서는 완성이 안 된다고.",
     "text": "在广场上我说过吧。四手联弹的曲子，一个人是完成不了的。"
   },
-  "/chapters/4/episodes/5/intro/2/text": {
+  "/chapters/4/episodes/3/intro/2/text": {
     "src": "그래서 나머지 두 손, 네가 해주는 거야?",
     "text": "所以剩下两只手，你来？"
   },
-  "/chapters/4/episodes/5/intro/3/text": {
+  "/chapters/4/episodes/3/intro/3/text": {
     "src": "…이번엔 농담 아니야.",
     "text": "……这次不是开玩笑。"
   },
-  "/chapters/4/episodes/5/intro/4/text": {
+  "/chapters/4/episodes/3/intro/4/text": {
     "src": "(자리를 뜨며) 저는 잠깐… 서가 정리 좀.",
     "text": "（起身离开）我先去……整理一下书架。"
   },
-  "/chapters/4/episodes/5/intro/5/text": {
+  "/chapters/4/episodes/3/intro/5/text": {
     "src": "모차르트의 환상곡 f단조. 원래는 자동 오르간을 위한 곡이었어요. 길지만 서두를 필요 없어요.",
     "text": "莫扎特的f小调幻想曲。原本是为自动管风琴写的。曲子很长，但不用着急。"
   },
-  "/chapters/4/episodes/5/clear/0/text": {
+  "/chapters/4/episodes/3/clear/0/text": {
     "src": "마지막 화음에서 두 사람의 손이 같은 건반에 놓였다. 아무도 먼저 손을 떼지 않았다.",
     "text": "最后的和弦上，两人的手落在了同一个琴键上。谁都没有先把手移开。"
   },
-  "/chapters/4/episodes/5/clear/1/text": {
+  "/chapters/4/episodes/3/clear/1/text": {
     "src": "…내일 이기면.",
     "text": "……明天要是赢了。"
   },
-  "/chapters/4/episodes/5/clear/2/text": {
+  "/chapters/4/episodes/3/clear/2/text": {
     "src": "이기면?",
     "text": "赢了的话？"
   },
-  "/chapters/4/episodes/5/clear/3/text": {
+  "/chapters/4/episodes/3/clear/3/text": {
     "src": "한 곡 더 치자. 둘이.",
     "text": "再弹一首吧。我们俩。"
   },
-  "/chapters/4/episodes/5/clear/4/text": {
+  "/chapters/4/episodes/3/clear/4/text": {
     "src": "…응.",
     "text": "……嗯。"
   },

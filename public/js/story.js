@@ -25,9 +25,12 @@ class StoryManager {
     $('#mapDiff').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { this.setDifficulty(Number(b.dataset.v)); this.renderMap(); } });
     $('#actList').addEventListener('click', (e) => { const c = e.target.closest('.act-card'); if (c && !c.disabled) { this.actIndex = Number(c.dataset.i); this.renderMap(); } });
     $('#epList').addEventListener('click', (e) => { const b = e.target.closest('.ep'); if (b && !b.disabled) this.playEpisode(b.dataset.id); });
-    // dialogue
-    $('#storyTextContainer').addEventListener('click', () => this.next());
-    $('#storySkip').addEventListener('click', () => this.finishDialogue());
+    // dialogue: tap anywhere on the screen (except Skip) to advance
+    $('#storyScreen').addEventListener('click', (e) => {
+      if (e.target.closest('#storySkip')) return;
+      this.next();
+    });
+    $('#storySkip').addEventListener('click', (e) => { e.stopPropagation(); this.finishDialogue(); });
     document.addEventListener('keydown', (e) => {
       if (!$('#storyScreen').classList.contains('active')) return;
       if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); this.next(); }

@@ -1,7 +1,7 @@
 // Maestro's Beats app controller: screens, free play (built-in + imported songs), modes, results, ranking, settings.
 import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, analyze, generateChart } from './analyzer.js';
 import { unlockAudio, suspendAudio, resumeAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic } from './audio.js';
-import { Game, JUDGE, laneColors, keyLabel } from './game.js';
+import { Game, JUDGE, laneColors, keyLabel, effectiveScrollBpm } from './game.js';
 import { bgm } from './bgm.js';
 import { t, lang, LANGS, localizeStory, localizeCatalog } from './i18n.js';
 import { loadSettings, saveSettings, defaultLevelSettings, loadBests, saveBest, putSong, getSong, deleteSong, listSongs } from './store.js';
@@ -399,7 +399,10 @@ async function renderLibrary() {
   const bests = loadBests();
   const played = new Map(all.filter(isBuiltin).map(s => [s.source.slice('builtin:'.length), s]));
   const cleared = S.settings.story?.cleared || {};
-  const entries = (await storySongs()).map(x => ({ ...x, c: catalog.find(c => c.file === x.file) })).filter(x => x.c);
+  const entries = (await storySongs())
+    .map(x => ({ ...x, c: catalog.find(c => c.file === x.file) }))
+    .filter(x => x.c)
+    .sort((a, b) => (a.c.bpm || 120) - (b.c.bpm || 120));
   const open = entries.filter(x => S.settings.devUnlock || (cleared[x.ep.id] && Object.keys(cleared[x.ep.id]).length));
   $('#builtinSection').hidden = !entries.length;
   $('#builtinCount').textContent = entries.length ? t('{open} / {all}곡 해금 · 스토리에서 클리어한 곡이 열립니다', { open: open.length, all: entries.length }) : '';
@@ -600,8 +603,10 @@ function renderSong() {
 function updateSpeedHint() {
   const cfg = levelCfg(S.level);
   const bpm = S.song.analysis.bpm;
-  const beatsVisible = 1 / (0.45 * cfg.speed); // must match Game.pxPerSec()
-  $('#speedHint').textContent = t('{bpm} BPM × {speed} — 노트가 약 {sec}초 ({beats}박) 동안 내려옵니다', { bpm, speed: cfg.speed.toFixed(1), sec: (beatsVisible * 60 / bpm).toFixed(2), beats: beatsVisible.toFixed(1) });
+  const eff = effectiveScrollBpm(bpm);
+  const sec = 60 / (eff * 0.55 * cfg.speed); // must match Game.pxPerSec()
+  const beatsVisible = sec * bpm / 60;
+  $('#speedHint').textContent = t('{bpm} BPM × {speed} — 노트가 약 {sec}초 ({beats}박) 동안 내려옵니다', { bpm, speed: cfg.speed.toFixed(1), sec: sec.toFixed(2), beats: beatsVisible.toFixed(1) });
 }
 
 function drawWave() {
@@ -1246,6 +1251,12 @@ if ($('#title').classList.contains('active')) bgm.play('title');
 checkServer();
 renderLibrary();
 loadCatalog();
+
+if (NATIVE && NATIVE.checkUpdate) {
+  $('#appUpdateField').hidden = false;
+  if (NATIVE.buildInfo) $('#appVersionInfo').textContent = NATIVE.buildInfo();
+  $('#checkUpdateBtn').addEventListener('click', () => NATIVE.checkUpdate());
+}
 
 // Android back button: returns true when handled, false lets the app move to background.
 window.__mbBack = () => {

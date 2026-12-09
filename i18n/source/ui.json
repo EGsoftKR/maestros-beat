@@ -320,6 +320,9 @@
   "아직 등록된 기록이 없습니다.": {
     "where": "app.js"
   },
+  "앱 업데이트": {
+    "where": "index.html"
+  },
   "약": {
     "where": "index.html"
   },
@@ -466,6 +469,9 @@
   },
   "최대 콤보 <b>{v}</b>": {
     "where": "app.js"
+  },
+  "최신 버전 확인 · 업데이트": {
+    "where": "index.html"
   },
   "출처": {
     "where": "app.js"

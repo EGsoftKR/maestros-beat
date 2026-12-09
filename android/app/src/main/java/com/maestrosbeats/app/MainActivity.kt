@@ -231,6 +231,7 @@ class MainActivity : AppCompatActivity() {
         web.onResume()
         web.evaluateJavascript("window.__mbResumeAudio && window.__mbResumeAudio()", null)
         hideSystemBars()
+        Updater.onResume(this)
     }
 
     override fun onDestroy() {

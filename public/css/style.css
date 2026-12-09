@@ -478,6 +478,7 @@ body.playing { overflow: hidden; overscroll-behavior: none; }
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+  cursor: pointer;
 }
 #storyScreen img { -webkit-user-drag: none; }
 

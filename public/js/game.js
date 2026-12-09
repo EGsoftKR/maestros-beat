@@ -22,6 +22,12 @@ export function gradeOf(acc, counts) {
   return 'D';
 }
 
+export function effectiveScrollBpm(bpm) {
+  const b = Math.max(40, Number.isFinite(bpm) && bpm > 0 ? bpm : 120);
+  // Lift slow pieces so notes never crawl, while preserving faster scroll for higher-BPM tracks
+  return 105 + Math.max(0, b - 55) * 0.65;
+}
+
 export function laneColors(K) {
   const cyan = '#8fd4ff', pink = '#ff7fa3', gold = '#ffcf6b'; // moonlight, rose, antique gold
   const c = (K - 1) / 2;
@@ -236,9 +242,9 @@ export class Game {
   gameTime(perfMs) { return this.songTime(perfMs) - this.offset; }
 
   pxPerSec() {
-    // scroll speed is proportional to BPM: one beat always spans the same distance
+    // scroll speed scales smoothly with effective BPM (slow tracks lifted so notes stay brisk)
     const hitY = this.hitY > 0 ? this.hitY : Math.max(360, (window.innerHeight || 700) * 0.76);
-    return (this.bpm / 60) * hitY * 0.45 * (this.cfg.speed || 1);
+    return (effectiveScrollBpm(this.bpm) / 60) * hitY * 0.55 * (this.cfg.speed || 1);
   }
   visibleTime() {
     const hitY = this.hitY > 0 ? this.hitY : Math.max(360, (window.innerHeight || 700) * 0.76);

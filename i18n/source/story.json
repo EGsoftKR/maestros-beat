@@ -80,85 +80,81 @@
     "ko": "느리고 단순한 박자의 곡으로 기본기를 다지며, 클래식에 대한 편견을 부순다."
   },
   "/chapters/0/episodes/0/title": {
-    "ko": "잠든 서가의 첫 소리"
-  },
-  "/chapters/0/episodes/0/composer": {
-    "ko": "J.S. 바흐"
-  },
-  "/chapters/0/episodes/0/songTitle": {
-    "ko": "평균율 1권 전주곡 C장조"
-  },
-  "/chapters/0/episodes/0/intro/0/text": {
-    "ko": "가장 가까운 서가 한 칸. 빛바랜 악보가 반쯤 펼쳐져 있다.",
-    "speaker": "narrator"
-  },
-  "/chapters/0/episodes/0/intro/1/text": {
-    "ko": "첫 곡은 바흐의 전주곡이에요. 같은 모양의 분산화음이 마디마다 되풀이돼요.",
-    "speaker": "clara"
-  },
-  "/chapters/0/episodes/0/intro/2/text": {
-    "ko": "되풀이? 그럼 패턴만 외우면 되겠네.",
-    "speaker": "leo"
-  },
-  "/chapters/0/episodes/0/intro/3/text": {
-    "ko": "외우지 말고 느껴요. 심장박동처럼, 일정하게.",
-    "speaker": "clara"
-  },
-  "/chapters/0/episodes/0/intro/4/text": {
-    "ko": "오케이. 한 번 들어나 보자고.",
-    "speaker": "leo"
-  },
-  "/chapters/0/episodes/0/clear/0/text": {
-    "ko": "…이게 바흐라고? 이거 그냥 루프잖아. 완전 비트야.",
-    "speaker": "leo"
-  },
-  "/chapters/0/episodes/0/clear/1/text": {
-    "ko": "그걸 300년 전에 만든 거예요.",
-    "speaker": "clara"
-  },
-  "/chapters/0/episodes/0/clear/2/text": {
-    "ko": "서가 한 칸에 불이 켜진다. 잠들어 있던 악보가 한 장 넘어간다.",
-    "speaker": "narrator"
-  },
-  "/chapters/0/episodes/0/clear/3/text": {
-    "ko": "봐요, 도서관이 당신 박자에 반응했어요!",
-    "speaker": "clara"
-  },
-  "/chapters/0/episodes/1/title": {
     "ko": "먼 나라에서 온 사람"
   },
-  "/chapters/0/episodes/1/composer": {
+  "/chapters/0/episodes/0/composer": {
     "ko": "차이콥스키"
   },
-  "/chapters/0/episodes/1/songTitle": {
+  "/chapters/0/episodes/0/songTitle": {
     "ko": "백조의 호수 〈나폴리 춤곡〉"
   },
-  "/chapters/0/episodes/1/intro/0/text": {
+  "/chapters/0/episodes/0/intro/0/text": {
     "ko": "그래서 이 도서관은 뭐야? 책이 아니라 곡이 꽂혀 있는 거야?",
     "speaker": "leo"
   },
-  "/chapters/0/episodes/1/intro/1/text": {
+  "/chapters/0/episodes/0/intro/1/text": {
     "ko": "네. 사람들이 사랑한 만큼 곡은 이곳에서 살아 숨쉬어요. 누가 한 번 연주할 때마다 서가가 따뜻해지죠.",
     "speaker": "clara"
   },
-  "/chapters/0/episodes/1/intro/2/text": {
+  "/chapters/0/episodes/0/intro/2/text": {
     "ko": "그럼 지금은 왜 이렇게 조용해?",
     "speaker": "leo"
   },
-  "/chapters/0/episodes/1/intro/3/text": {
+  "/chapters/0/episodes/0/intro/3/text": {
     "ko": "…누가 곡들을 멈춰 세웠어요. 그 얘기는 천천히 할게요.",
     "speaker": "clara"
   },
-  "/chapters/0/episodes/1/intro/4/text": {
+  "/chapters/0/episodes/0/intro/4/text": {
     "ko": "이번 곡은 차이콥스키의 〈나폴리 춤곡〉. 먼 바다 건너에서 온 춤이에요. 트럼펫처럼 또렷하게, 박자를 놓치지 말고 따라와요. 뒤로 갈수록 빨라져요!",
     "speaker": "clara"
   },
-  "/chapters/0/episodes/1/clear/0/text": {
+  "/chapters/0/episodes/0/clear/0/text": {
     "ko": "낯선 곳인데 낯설지가 않네.",
     "speaker": "leo"
   },
-  "/chapters/0/episodes/1/clear/1/text": {
+  "/chapters/0/episodes/0/clear/1/text": {
     "ko": "리듬은 어디서나 통하니까요. 당신이 이 도서관 말을 벌써 하나 배운 거예요.",
+    "speaker": "clara"
+  },
+  "/chapters/0/episodes/1/title": {
+    "ko": "안개 속 미로"
+  },
+  "/chapters/0/episodes/1/composer": {
+    "ko": "에릭 사티"
+  },
+  "/chapters/0/episodes/1/songTitle": {
+    "ko": "그노시엔느 1번"
+  },
+  "/chapters/0/episodes/1/intro/0/text": {
+    "ko": "정원의 마지막 길목이 짙은 안개에 잠겨 있다. 문은 그 너머에 있다.",
+    "speaker": "narrator"
+  },
+  "/chapters/0/episodes/1/intro/1/text": {
+    "ko": "안개 미로예요. 이 곡은 마디 줄이 없어요. 박자를 세지 말고, 숨을 세요.",
+    "speaker": "clara"
+  },
+  "/chapters/0/episodes/1/intro/2/text": {
+    "ko": "박자가 없는 곡을 리듬게임으로 친다고?",
+    "speaker": "leo"
+  },
+  "/chapters/0/episodes/1/intro/3/text": {
+    "ko": "박자가 없는 게 아니라 숨어 있는 거예요. 정원에서 제일 긴 곡이니까 끝까지 호흡을 유지해요.",
+    "speaker": "clara"
+  },
+  "/chapters/0/episodes/1/clear/0/text": {
+    "ko": "박자가 없는데 왜 이렇게 맞아떨어지지.",
+    "speaker": "leo"
+  },
+  "/chapters/0/episodes/1/clear/1/text": {
+    "ko": "리듬은 규칙이 아니라 호흡이니까요.",
+    "speaker": "clara"
+  },
+  "/chapters/0/episodes/1/clear/2/text": {
+    "ko": "안개가 걷히고, 넝쿨에 감긴 거대한 문이 모습을 드러낸다.",
+    "speaker": "narrator"
+  },
+  "/chapters/0/episodes/1/clear/3/text": {
+    "ko": "정원이 완전히 깨어났어요. 이제 문만 남았어요.",
     "speaker": "clara"
   },
   "/chapters/0/episodes/2/title": {
@@ -207,155 +203,159 @@
     "speaker": "clara"
   },
   "/chapters/0/episodes/3/title": {
-    "ko": "시계태엽 나비"
+    "ko": "잠든 서가의 첫 소리"
   },
   "/chapters/0/episodes/3/composer": {
-    "ko": "부르크뮐러"
+    "ko": "J.S. 바흐"
   },
   "/chapters/0/episodes/3/songTitle": {
-    "ko": "25 연습곡 2번 〈아라베스크〉"
+    "ko": "평균율 1권 전주곡 C장조"
   },
   "/chapters/0/episodes/3/intro/0/text": {
-    "ko": "덩굴 사이에서 태엽 달린 나비들이 하나둘 날개를 편다.",
+    "ko": "가장 가까운 서가 한 칸. 빛바랜 악보가 반쯤 펼쳐져 있다.",
     "speaker": "narrator"
   },
   "/chapters/0/episodes/3/intro/1/text": {
-    "ko": "정원의 기계 나비들이에요. 날갯짓이 빨라요. 16분음표가 팔랑거릴 거예요.",
+    "ko": "첫 곡은 바흐의 전주곡이에요. 같은 모양의 분산화음이 마디마다 되풀이돼요.",
     "speaker": "clara"
   },
   "/chapters/0/episodes/3/intro/2/text": {
-    "ko": "빠른 건 내 전문이지.",
+    "ko": "되풀이? 그럼 패턴만 외우면 되겠네.",
     "speaker": "leo"
   },
   "/chapters/0/episodes/3/intro/3/text": {
-    "ko": "빠르다고 세게 치면 안 돼요. 나비는 가볍게 잡아야 날아가지 않아요.",
+    "ko": "외우지 말고 느껴요. 심장박동처럼, 일정하게.",
     "speaker": "clara"
   },
+  "/chapters/0/episodes/3/intro/4/text": {
+    "ko": "오케이. 한 번 들어나 보자고.",
+    "speaker": "leo"
+  },
   "/chapters/0/episodes/3/clear/0/text": {
-    "ko": "…재밌네. 방금 나 재밌다고 했어?",
+    "ko": "…이게 바흐라고? 이거 그냥 루프잖아. 완전 비트야.",
     "speaker": "leo"
   },
   "/chapters/0/episodes/3/clear/1/text": {
-    "ko": "들었어요. 기록해 둘게요.",
+    "ko": "그걸 300년 전에 만든 거예요.",
     "speaker": "clara"
   },
   "/chapters/0/episodes/3/clear/2/text": {
-    "ko": "지워.",
-    "speaker": "leo"
+    "ko": "서가 한 칸에 불이 켜진다. 잠들어 있던 악보가 한 장 넘어간다.",
+    "speaker": "narrator"
   },
   "/chapters/0/episodes/3/clear/3/text": {
-    "ko": "영구 보존이에요.",
+    "ko": "봐요, 도서관이 당신 박자에 반응했어요!",
     "speaker": "clara"
   },
   "/chapters/0/episodes/4/title": {
-    "ko": "깨어난 시냇물"
+    "ko": "시계태엽 나비"
   },
   "/chapters/0/episodes/4/composer": {
     "ko": "부르크뮐러"
   },
   "/chapters/0/episodes/4/songTitle": {
-    "ko": "25 연습곡 7번 〈맑은 시냇물〉"
+    "ko": "25 연습곡 2번 〈아라베스크〉"
   },
   "/chapters/0/episodes/4/intro/0/text": {
-    "ko": "정원의 시냇물이 다시 흐르기 시작했어요! 잎사귀들이 물살에 맞춰 박자를 타요.",
-    "speaker": "clara"
+    "ko": "덩굴 사이에서 태엽 달린 나비들이 하나둘 날개를 편다.",
+    "speaker": "narrator"
   },
   "/chapters/0/episodes/4/intro/1/text": {
-    "ko": "물소리 위에 내 리듬 좀 얹어볼까.",
-    "speaker": "leo"
+    "ko": "정원의 기계 나비들이에요. 날갯짓이 빨라요. 16분음표가 팔랑거릴 거예요.",
+    "speaker": "clara"
   },
   "/chapters/0/episodes/4/intro/2/text": {
-    "ko": "좋아요. 짧고 맑은 곡이에요. 물결처럼 오르내리는 노트를 따라가요.",
+    "ko": "빠른 건 내 전문이지.",
+    "speaker": "leo"
+  },
+  "/chapters/0/episodes/4/intro/3/text": {
+    "ko": "빠르다고 세게 치면 안 돼요. 나비는 가볍게 잡아야 날아가지 않아요.",
     "speaker": "clara"
   },
   "/chapters/0/episodes/4/clear/0/text": {
-    "ko": "이 정도면 개울 말고 강도 되겠는데.",
+    "ko": "…재밌네. 방금 나 재밌다고 했어?",
     "speaker": "leo"
   },
   "/chapters/0/episodes/4/clear/1/text": {
-    "ko": "자신감은 합격. 다음은… 저쪽 벤치예요.",
+    "ko": "들었어요. 기록해 둘게요.",
     "speaker": "clara"
   },
   "/chapters/0/episodes/4/clear/2/text": {
-    "ko": "레오는 등 뒤에서 누군가의 시선을 느낀다.",
-    "speaker": "narrator"
+    "ko": "지워.",
+    "speaker": "leo"
+  },
+  "/chapters/0/episodes/4/clear/3/text": {
+    "ko": "영구 보존이에요.",
+    "speaker": "clara"
   },
   "/chapters/0/episodes/5/title": {
-    "ko": "누군가 지켜보는 벤치"
+    "ko": "깨어난 시냇물"
   },
   "/chapters/0/episodes/5/composer": {
     "ko": "부르크뮐러"
   },
   "/chapters/0/episodes/5/songTitle": {
-    "ko": "25 연습곡 15번 〈발라드〉"
+    "ko": "25 연습곡 7번 〈맑은 시냇물〉"
   },
   "/chapters/0/episodes/5/intro/0/text": {
-    "ko": "정원 그늘의 벤치. 검은 드레스의 실루엣이 레오를 지켜본다. 아무 말도 없이.",
-    "speaker": "narrator"
+    "ko": "정원의 시냇물이 다시 흐르기 시작했어요! 잎사귀들이 물살에 맞춰 박자를 타요.",
+    "speaker": "clara"
   },
   "/chapters/0/episodes/5/intro/1/text": {
-    "ko": "저기 누가 있는데.",
+    "ko": "물소리 위에 내 리듬 좀 얹어볼까.",
     "speaker": "leo"
   },
   "/chapters/0/episodes/5/intro/2/text": {
-    "ko": "(속삭이며) …신경 쓰지 말고 연주에 집중해요. 이번 곡은 어둡고 빠른 발라드예요.",
-    "speaker": "clara"
-  },
-  "/chapters/0/episodes/5/intro/3/text": {
-    "ko": "같은 음을 여러 번 두드리는 부분이 많아요. 서두르지 말고 박자에 맞춰 한 번씩.",
+    "ko": "좋아요. 짧고 맑은 곡이에요. 물결처럼 오르내리는 노트를 따라가요.",
     "speaker": "clara"
   },
   "/chapters/0/episodes/5/clear/0/text": {
-    "ko": "실루엣이 사라졌다. 벤치 위에 흰 장갑 한 짝이 남아 있다.",
-    "speaker": "narrator"
-  },
-  "/chapters/0/episodes/5/clear/1/text": {
-    "ko": "장갑? 누가 흘리고 갔나.",
+    "ko": "이 정도면 개울 말고 강도 되겠는데.",
     "speaker": "leo"
   },
-  "/chapters/0/episodes/5/clear/2/text": {
-    "ko": "…그 장갑, 가지고 있어요. 언젠가 돌려줄 일이 생길 거예요.",
+  "/chapters/0/episodes/5/clear/1/text": {
+    "ko": "자신감은 합격. 다음은… 저쪽 벤치예요.",
     "speaker": "clara"
   },
+  "/chapters/0/episodes/5/clear/2/text": {
+    "ko": "레오는 등 뒤에서 누군가의 시선을 느낀다.",
+    "speaker": "narrator"
+  },
   "/chapters/0/episodes/6/title": {
-    "ko": "안개 속 미로"
+    "ko": "누군가 지켜보는 벤치"
   },
   "/chapters/0/episodes/6/composer": {
-    "ko": "에릭 사티"
+    "ko": "부르크뮐러"
   },
   "/chapters/0/episodes/6/songTitle": {
-    "ko": "그노시엔느 1번"
+    "ko": "25 연습곡 15번 〈발라드〉"
   },
   "/chapters/0/episodes/6/intro/0/text": {
-    "ko": "정원의 마지막 길목이 짙은 안개에 잠겨 있다. 문은 그 너머에 있다.",
+    "ko": "정원 그늘의 벤치. 검은 드레스의 실루엣이 레오를 지켜본다. 아무 말도 없이.",
     "speaker": "narrator"
   },
   "/chapters/0/episodes/6/intro/1/text": {
-    "ko": "안개 미로예요. 이 곡은 마디 줄이 없어요. 박자를 세지 말고, 숨을 세요.",
-    "speaker": "clara"
-  },
-  "/chapters/0/episodes/6/intro/2/text": {
-    "ko": "박자가 없는 곡을 리듬게임으로 친다고?",
+    "ko": "저기 누가 있는데.",
     "speaker": "leo"
   },
+  "/chapters/0/episodes/6/intro/2/text": {
+    "ko": "(속삭이며) …신경 쓰지 말고 연주에 집중해요. 이번 곡은 어둡고 빠른 발라드예요.",
+    "speaker": "clara"
+  },
   "/chapters/0/episodes/6/intro/3/text": {
-    "ko": "박자가 없는 게 아니라 숨어 있는 거예요. 정원에서 제일 긴 곡이니까 끝까지 호흡을 유지해요.",
+    "ko": "같은 음을 여러 번 두드리는 부분이 많아요. 서두르지 말고 박자에 맞춰 한 번씩.",
     "speaker": "clara"
   },
   "/chapters/0/episodes/6/clear/0/text": {
-    "ko": "박자가 없는데 왜 이렇게 맞아떨어지지.",
-    "speaker": "leo"
-  },
-  "/chapters/0/episodes/6/clear/1/text": {
-    "ko": "리듬은 규칙이 아니라 호흡이니까요.",
-    "speaker": "clara"
-  },
-  "/chapters/0/episodes/6/clear/2/text": {
-    "ko": "안개가 걷히고, 넝쿨에 감긴 거대한 문이 모습을 드러낸다.",
+    "ko": "실루엣이 사라졌다. 벤치 위에 흰 장갑 한 짝이 남아 있다.",
     "speaker": "narrator"
   },
-  "/chapters/0/episodes/6/clear/3/text": {
-    "ko": "정원이 완전히 깨어났어요. 이제 문만 남았어요.",
+  "/chapters/0/episodes/6/clear/1/text": {
+    "ko": "장갑? 누가 흘리고 갔나.",
+    "speaker": "leo"
+  },
+  "/chapters/0/episodes/6/clear/2/text": {
+    "ko": "…그 장갑, 가지고 있어요. 언젠가 돌려줄 일이 생길 거예요.",
     "speaker": "clara"
   },
   "/chapters/0/episodes/7/title": {
@@ -449,322 +449,322 @@
     "ko": "행진곡과 춤곡으로 16분음표와 유연한 템포(루바토)를 익힌다. 라이벌 아리아가 등장한다."
   },
   "/chapters/1/episodes/0/title": {
-    "ko": "분수대의 왈츠"
-  },
-  "/chapters/1/episodes/0/composer": {
-    "ko": "쇼팽"
-  },
-  "/chapters/1/episodes/0/songTitle": {
-    "ko": "왈츠 Op.69-2"
-  },
-  "/chapters/1/episodes/0/intro/0/text": {
-    "ko": "멈춘 분수 옆. 검은 드레스에 흰 장갑 한 짝. 그녀가 기다리고 있었다.",
-    "speaker": "narrator"
-  },
-  "/chapters/1/episodes/0/intro/1/text": {
-    "ko": "레오 씨. 악보도 못 읽는 분이 도서관을 깨우고 다닌다고 들었어요.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/0/intro/2/text": {
-    "ko": "악보는 못 읽어도 귀는 있거든. …장갑, 여기.",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/0/intro/3/text": {
-    "ko": "(장갑을 받아 끼며) 아리아예요. 귀만으로 되는 건 놀이예요. 음악이 아니라.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/0/intro/4/text": {
-    "ko": "(속삭이며) 저 사람… 스승님의 제자예요. 조심해요.",
-    "speaker": "clara"
-  },
-  "/chapters/1/episodes/0/intro/5/text": {
-    "ko": "이 분수에선 유령 무도회가 열리곤 했죠. 쇼팽의 왈츠예요. 하나-둘-셋. 춤도 못 추는 분이 칠 수 있을까요?",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/0/clear/0/text": {
-    "ko": "분수가 다시 물을 뿜고, 물보라 속에서 유령 커플들이 한 바퀴 돈다.",
-    "speaker": "narrator"
-  },
-  "/chapters/1/episodes/0/clear/1/text": {
-    "ko": "춤은 못 춰도 박자는 타지.",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/0/clear/2/text": {
-    "ko": "…3박의 첫 박이 조금 무거웠어요. 그것만 빼면.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/0/clear/3/text": {
-    "ko": "그거 칭찬이에요, 레오. 저 사람 기준으로는.",
-    "speaker": "clara"
-  },
-  "/chapters/1/episodes/1/title": {
-    "ko": "아리아의 첫 시험"
-  },
-  "/chapters/1/episodes/1/composer": {
-    "ko": "쿨라우"
-  },
-  "/chapters/1/episodes/1/songTitle": {
-    "ko": "소나티네 Op.20-1 3악장 론도"
-  },
-  "/chapters/1/episodes/1/intro/0/text": {
-    "ko": "운이 좋았을 수도 있죠. 그러니까 시험을 보겠어요.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/1/intro/1/text": {
-    "ko": "시험이면 시험이라고 처음부터 말하든가.",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/1/intro/2/text": {
-    "ko": "쿨라우의 소나티네, 론도 악장. 피아노를 배우는 아이들이 반드시 거치는 곡이에요. 스케일이 빠르죠.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/1/intro/3/text": {
-    "ko": "같은 주제가 여러 번 돌아와요. 처음 나올 때 손에 익혀 두면 뒤가 편해요!",
-    "speaker": "clara"
-  },
-  "/chapters/1/episodes/1/clear/0/text": {
-    "ko": "(표정이 굳는다) …통과예요.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/1/clear/1/text": {
-    "ko": "기초 없다며?",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/1/clear/2/text": {
-    "ko": "기초가 없는데 통과하니까 문제인 거예요. 어떻게 된 거죠?",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/1/clear/3/text": {
-    "ko": "몰라. 그냥 재밌게 쳤는데.",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/2/title": {
-    "ko": "행진하는 병정 인형"
-  },
-  "/chapters/1/episodes/2/composer": {
-    "ko": "슈베르트"
-  },
-  "/chapters/1/episodes/2/songTitle": {
-    "ko": "군대 행진곡 D.733"
-  },
-  "/chapters/1/episodes/2/intro/0/text": {
-    "ko": "광장 가장자리의 청동 병정들이 삐걱거리며 발을 든다.",
-    "speaker": "narrator"
-  },
-  "/chapters/1/episodes/2/intro/1/text": {
-    "ko": "광장의 병정 인형들이 행진해요! 여러 노트를 동시에, 강하게 눌러야 해요!",
-    "speaker": "clara"
-  },
-  "/chapters/1/episodes/2/intro/2/text": {
-    "ko": "슈베르트는 이 곡을 네 손을 위해 썼어요. 두 사람이 한 피아노에서. 혼자서는 완성이 안 돼요.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/2/intro/3/text": {
-    "ko": "그럼 네가 나머지 두 손 해주든가.",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/2/intro/4/text": {
-    "ko": "…농담이라도 그런 말은 하지 마세요.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/2/clear/0/text": {
-    "ko": "병정들이 광장을 한 바퀴 돌고 제자리에서 경례한다.",
-    "speaker": "narrator"
-  },
-  "/chapters/1/episodes/2/clear/1/text": {
-    "ko": "행진곡이 이렇게 신날 줄은.",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/2/clear/2/text": {
-    "ko": "혼자서 네 손 곡을 치는 사람은 처음 봤어요. …반은 틀렸지만.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/2/clear/3/text": {
-    "ko": "반은 맞았다는 뜻이죠!",
-    "speaker": "clara"
-  },
-  "/chapters/1/episodes/3/title": {
-    "ko": "트롤의 가장행렬"
-  },
-  "/chapters/1/episodes/3/composer": {
-    "ko": "그리그"
-  },
-  "/chapters/1/episodes/3/songTitle": {
-    "ko": "서정 소품집 〈트롤의 행진〉"
-  },
-  "/chapters/1/episodes/3/intro/0/text": {
-    "ko": "광장에 이국의 트롤들이 가장행렬을 벌여요! 쿵쿵 발 구르는 리듬, 엇박에 조심!",
-    "speaker": "clara"
-  },
-  "/chapters/1/episodes/3/intro/1/text": {
-    "ko": "트롤이 행진을 해? 여기 진짜 아무거나 다 있네.",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/3/intro/2/text": {
-    "ko": "그리그는 노르웨이의 산에서 이런 걸 들었대요. 전 믿지 않지만.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/3/intro/3/text": {
-    "ko": "그렇게 말하면서도, 아리아는 무심코 발끝으로 박자를 맞추고 있다.",
-    "speaker": "narrator"
-  },
-  "/chapters/1/episodes/3/clear/0/text": {
-    "ko": "봤어요. 아리아 씨, 발 구르고 있었죠?",
-    "speaker": "clara"
-  },
-  "/chapters/1/episodes/3/clear/1/text": {
-    "ko": "안 그랬어요.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/3/clear/2/text": {
-    "ko": "그랬는데.",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/3/clear/3/text": {
-    "ko": "…트롤이 시끄러워서 바닥이 울린 거예요.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/4/title": {
-    "ko": "멈춘 시계탑"
-  },
-  "/chapters/1/episodes/4/composer": {
-    "ko": "고섹"
-  },
-  "/chapters/1/episodes/4/songTitle": {
-    "ko": "가보트"
-  },
-  "/chapters/1/episodes/4/intro/0/text": {
-    "ko": "광장 한가운데 시계탑. 바늘이 열두 시 일 분 전에 멈춰 있다.",
-    "speaker": "narrator"
-  },
-  "/chapters/1/episodes/4/intro/1/text": {
-    "ko": "이 시계탑이 멈춘 뒤로 광장의 시간도 멈췄어요. 깨울 수 있다면 깨워 보세요.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/4/intro/2/text": {
-    "ko": "고섹의 가보트예요. 톡톡 끊어 치는 스타카토 발걸음! 누르고 있지 말고 짧게!",
-    "speaker": "clara"
-  },
-  "/chapters/1/episodes/4/intro/3/text": {
-    "ko": "째깍째깍. 시계 소리랑 똑같네.",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/4/intro/4/text": {
-    "ko": "시계는 틀리지 않아요. 당신은 틀리고요.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/4/clear/0/text": {
-    "ko": "댕— 시계탑이 열두 시를 친다. 광장의 비둘기들이 일제히 날아오른다.",
-    "speaker": "narrator"
-  },
-  "/chapters/1/episodes/4/clear/1/text": {
-    "ko": "…리듬은 정확하네요. 우연이겠지만.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/4/clear/2/text": {
-    "ko": "이번이 다섯 번째 우연인데.",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/4/clear/3/text": {
-    "ko": "세고 있었어요?",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/4/clear/4/text": {
-    "ko": "너도 세고 있었잖아.",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/5/title": {
-    "ko": "노점의 헝가리 악사"
-  },
-  "/chapters/1/episodes/5/composer": {
-    "ko": "슈베르트"
-  },
-  "/chapters/1/episodes/5/songTitle": {
-    "ko": "헝가리 멜로디 D.817"
-  },
-  "/chapters/1/episodes/5/intro/0/text": {
-    "ko": "광장 구석의 노점. 모자를 눌러쓴 유령 악사가 레오를 손짓해 부른다.",
-    "speaker": "narrator"
-  },
-  "/chapters/1/episodes/5/intro/1/text": {
-    "ko": "집시 악사 유령이에요. 이 곡은 템포가 살아있는 생물처럼 늘고 줄어요.",
-    "speaker": "clara"
-  },
-  "/chapters/1/episodes/5/intro/2/text": {
-    "ko": "악보에 얽매이지 말고 호흡을 타요! 느려지면 같이 느려지고, 달리면 같이 달려요!",
-    "speaker": "clara"
-  },
-  "/chapters/1/episodes/5/intro/3/text": {
-    "ko": "루바토예요. 악보에 없는 시간을 연주자가 훔쳐 쓰는 거죠. 스승님은 싫어하셨지만.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/5/clear/0/text": {
-    "ko": "루바토를… 악보 없이 따라갔어요? 어떻게.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/5/clear/1/text": {
-    "ko": "그냥 들었는데. 저 아저씨 숨 쉬는 거.",
-    "speaker": "leo"
-  },
-  "/chapters/1/episodes/5/clear/2/text": {
-    "ko": "유령 악사가 모자를 벗어 인사하고, 동전 한 닢을 레오에게 던져 준다.",
-    "speaker": "narrator"
-  },
-  "/chapters/1/episodes/5/clear/3/text": {
-    "ko": "(작게) …나도 예전엔 저렇게 쳤는데.",
-    "speaker": "aria"
-  },
-  "/chapters/1/episodes/6/title": {
     "ko": "시계탑의 그림자"
   },
-  "/chapters/1/episodes/6/composer": {
+  "/chapters/1/episodes/0/composer": {
     "ko": "모차르트"
   },
-  "/chapters/1/episodes/6/songTitle": {
+  "/chapters/1/episodes/0/songTitle": {
     "ko": "환상곡 d단조 K.397"
   },
-  "/chapters/1/episodes/6/intro/0/text": {
+  "/chapters/1/episodes/0/intro/0/text": {
     "ko": "해가 기운다. 다시 움직이기 시작한 시계탑의 그림자가 광장을 가로질러 일렁인다. 목소리만 들린다.",
     "speaker": "narrator"
   },
-  "/chapters/1/episodes/6/intro/1/text": {
+  "/chapters/1/episodes/0/intro/1/text": {
     "ko": "아리아. 돌아와라. 잡음과 어울리지 마라.",
     "speaker": "silentio"
   },
-  "/chapters/1/episodes/6/intro/2/text": {
+  "/chapters/1/episodes/0/intro/2/text": {
     "ko": "(굳은 채) …스승님.",
     "speaker": "aria"
   },
-  "/chapters/1/episodes/6/intro/3/text": {
+  "/chapters/1/episodes/0/intro/3/text": {
     "ko": "누구야? 어디 있어?",
     "speaker": "leo"
   },
-  "/chapters/1/episodes/6/intro/4/text": {
+  "/chapters/1/episodes/0/intro/4/text": {
     "ko": "그림자예요… 저 목소리, 스승님이에요. 도서관을 잠재운 사람.",
     "speaker": "clara"
   },
-  "/chapters/1/episodes/6/intro/5/text": {
+  "/chapters/1/episodes/0/intro/5/text": {
     "ko": "이 곡은 어두운 서주로 시작해서 갑자기 밝아져요. 템포가 바뀌는 순간을 놓치지 말고, 그림자를 밀어내요!",
     "speaker": "clara"
   },
-  "/chapters/1/episodes/6/clear/0/text": {
+  "/chapters/1/episodes/0/clear/0/text": {
     "ko": "그림자가 흩어진다. 아리아는 한참 동안 시계탑을 올려다본다.",
     "speaker": "narrator"
   },
-  "/chapters/1/episodes/6/clear/1/text": {
+  "/chapters/1/episodes/0/clear/1/text": {
     "ko": "…내일, 광장 한가운데서 겨뤄요. 제가 이기면 도서관에서 나가 주세요.",
     "speaker": "aria"
   },
-  "/chapters/1/episodes/6/clear/2/text": {
+  "/chapters/1/episodes/0/clear/2/text": {
     "ko": "스승님이 시켜서?",
     "speaker": "leo"
   },
-  "/chapters/1/episodes/6/clear/3/text": {
+  "/chapters/1/episodes/0/clear/3/text": {
     "ko": "스승님이 원하시니까요. 그게 제 이유예요.",
     "speaker": "aria"
   },
-  "/chapters/1/episodes/6/clear/4/text": {
+  "/chapters/1/episodes/0/clear/4/text": {
     "ko": "(작게) 자기 이유는 아니라는 얘기네요.",
+    "speaker": "clara"
+  },
+  "/chapters/1/episodes/1/title": {
+    "ko": "노점의 헝가리 악사"
+  },
+  "/chapters/1/episodes/1/composer": {
+    "ko": "슈베르트"
+  },
+  "/chapters/1/episodes/1/songTitle": {
+    "ko": "헝가리 멜로디 D.817"
+  },
+  "/chapters/1/episodes/1/intro/0/text": {
+    "ko": "광장 구석의 노점. 모자를 눌러쓴 유령 악사가 레오를 손짓해 부른다.",
+    "speaker": "narrator"
+  },
+  "/chapters/1/episodes/1/intro/1/text": {
+    "ko": "집시 악사 유령이에요. 이 곡은 템포가 살아있는 생물처럼 늘고 줄어요.",
+    "speaker": "clara"
+  },
+  "/chapters/1/episodes/1/intro/2/text": {
+    "ko": "악보에 얽매이지 말고 호흡을 타요! 느려지면 같이 느려지고, 달리면 같이 달려요!",
+    "speaker": "clara"
+  },
+  "/chapters/1/episodes/1/intro/3/text": {
+    "ko": "루바토예요. 악보에 없는 시간을 연주자가 훔쳐 쓰는 거죠. 스승님은 싫어하셨지만.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/1/clear/0/text": {
+    "ko": "루바토를… 악보 없이 따라갔어요? 어떻게.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/1/clear/1/text": {
+    "ko": "그냥 들었는데. 저 아저씨 숨 쉬는 거.",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/1/clear/2/text": {
+    "ko": "유령 악사가 모자를 벗어 인사하고, 동전 한 닢을 레오에게 던져 준다.",
+    "speaker": "narrator"
+  },
+  "/chapters/1/episodes/1/clear/3/text": {
+    "ko": "(작게) …나도 예전엔 저렇게 쳤는데.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/2/title": {
+    "ko": "멈춘 시계탑"
+  },
+  "/chapters/1/episodes/2/composer": {
+    "ko": "고섹"
+  },
+  "/chapters/1/episodes/2/songTitle": {
+    "ko": "가보트"
+  },
+  "/chapters/1/episodes/2/intro/0/text": {
+    "ko": "광장 한가운데 시계탑. 바늘이 열두 시 일 분 전에 멈춰 있다.",
+    "speaker": "narrator"
+  },
+  "/chapters/1/episodes/2/intro/1/text": {
+    "ko": "이 시계탑이 멈춘 뒤로 광장의 시간도 멈췄어요. 깨울 수 있다면 깨워 보세요.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/2/intro/2/text": {
+    "ko": "고섹의 가보트예요. 톡톡 끊어 치는 스타카토 발걸음! 누르고 있지 말고 짧게!",
+    "speaker": "clara"
+  },
+  "/chapters/1/episodes/2/intro/3/text": {
+    "ko": "째깍째깍. 시계 소리랑 똑같네.",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/2/intro/4/text": {
+    "ko": "시계는 틀리지 않아요. 당신은 틀리고요.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/2/clear/0/text": {
+    "ko": "댕— 시계탑이 열두 시를 친다. 광장의 비둘기들이 일제히 날아오른다.",
+    "speaker": "narrator"
+  },
+  "/chapters/1/episodes/2/clear/1/text": {
+    "ko": "…리듬은 정확하네요. 우연이겠지만.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/2/clear/2/text": {
+    "ko": "이번이 다섯 번째 우연인데.",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/2/clear/3/text": {
+    "ko": "세고 있었어요?",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/2/clear/4/text": {
+    "ko": "너도 세고 있었잖아.",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/3/title": {
+    "ko": "행진하는 병정 인형"
+  },
+  "/chapters/1/episodes/3/composer": {
+    "ko": "슈베르트"
+  },
+  "/chapters/1/episodes/3/songTitle": {
+    "ko": "군대 행진곡 D.733"
+  },
+  "/chapters/1/episodes/3/intro/0/text": {
+    "ko": "광장 가장자리의 청동 병정들이 삐걱거리며 발을 든다.",
+    "speaker": "narrator"
+  },
+  "/chapters/1/episodes/3/intro/1/text": {
+    "ko": "광장의 병정 인형들이 행진해요! 여러 노트를 동시에, 강하게 눌러야 해요!",
+    "speaker": "clara"
+  },
+  "/chapters/1/episodes/3/intro/2/text": {
+    "ko": "슈베르트는 이 곡을 네 손을 위해 썼어요. 두 사람이 한 피아노에서. 혼자서는 완성이 안 돼요.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/3/intro/3/text": {
+    "ko": "그럼 네가 나머지 두 손 해주든가.",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/3/intro/4/text": {
+    "ko": "…농담이라도 그런 말은 하지 마세요.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/3/clear/0/text": {
+    "ko": "병정들이 광장을 한 바퀴 돌고 제자리에서 경례한다.",
+    "speaker": "narrator"
+  },
+  "/chapters/1/episodes/3/clear/1/text": {
+    "ko": "행진곡이 이렇게 신날 줄은.",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/3/clear/2/text": {
+    "ko": "혼자서 네 손 곡을 치는 사람은 처음 봤어요. …반은 틀렸지만.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/3/clear/3/text": {
+    "ko": "반은 맞았다는 뜻이죠!",
+    "speaker": "clara"
+  },
+  "/chapters/1/episodes/4/title": {
+    "ko": "아리아의 첫 시험"
+  },
+  "/chapters/1/episodes/4/composer": {
+    "ko": "쿨라우"
+  },
+  "/chapters/1/episodes/4/songTitle": {
+    "ko": "소나티네 Op.20-1 3악장 론도"
+  },
+  "/chapters/1/episodes/4/intro/0/text": {
+    "ko": "운이 좋았을 수도 있죠. 그러니까 시험을 보겠어요.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/4/intro/1/text": {
+    "ko": "시험이면 시험이라고 처음부터 말하든가.",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/4/intro/2/text": {
+    "ko": "쿨라우의 소나티네, 론도 악장. 피아노를 배우는 아이들이 반드시 거치는 곡이에요. 스케일이 빠르죠.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/4/intro/3/text": {
+    "ko": "같은 주제가 여러 번 돌아와요. 처음 나올 때 손에 익혀 두면 뒤가 편해요!",
+    "speaker": "clara"
+  },
+  "/chapters/1/episodes/4/clear/0/text": {
+    "ko": "(표정이 굳는다) …통과예요.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/4/clear/1/text": {
+    "ko": "기초 없다며?",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/4/clear/2/text": {
+    "ko": "기초가 없는데 통과하니까 문제인 거예요. 어떻게 된 거죠?",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/4/clear/3/text": {
+    "ko": "몰라. 그냥 재밌게 쳤는데.",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/5/title": {
+    "ko": "트롤의 가장행렬"
+  },
+  "/chapters/1/episodes/5/composer": {
+    "ko": "그리그"
+  },
+  "/chapters/1/episodes/5/songTitle": {
+    "ko": "서정 소품집 〈트롤의 행진〉"
+  },
+  "/chapters/1/episodes/5/intro/0/text": {
+    "ko": "광장에 이국의 트롤들이 가장행렬을 벌여요! 쿵쿵 발 구르는 리듬, 엇박에 조심!",
+    "speaker": "clara"
+  },
+  "/chapters/1/episodes/5/intro/1/text": {
+    "ko": "트롤이 행진을 해? 여기 진짜 아무거나 다 있네.",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/5/intro/2/text": {
+    "ko": "그리그는 노르웨이의 산에서 이런 걸 들었대요. 전 믿지 않지만.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/5/intro/3/text": {
+    "ko": "그렇게 말하면서도, 아리아는 무심코 발끝으로 박자를 맞추고 있다.",
+    "speaker": "narrator"
+  },
+  "/chapters/1/episodes/5/clear/0/text": {
+    "ko": "봤어요. 아리아 씨, 발 구르고 있었죠?",
+    "speaker": "clara"
+  },
+  "/chapters/1/episodes/5/clear/1/text": {
+    "ko": "안 그랬어요.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/5/clear/2/text": {
+    "ko": "그랬는데.",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/5/clear/3/text": {
+    "ko": "…트롤이 시끄러워서 바닥이 울린 거예요.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/6/title": {
+    "ko": "분수대의 왈츠"
+  },
+  "/chapters/1/episodes/6/composer": {
+    "ko": "쇼팽"
+  },
+  "/chapters/1/episodes/6/songTitle": {
+    "ko": "왈츠 Op.69-2"
+  },
+  "/chapters/1/episodes/6/intro/0/text": {
+    "ko": "멈춘 분수 옆. 검은 드레스에 흰 장갑 한 짝. 그녀가 기다리고 있었다.",
+    "speaker": "narrator"
+  },
+  "/chapters/1/episodes/6/intro/1/text": {
+    "ko": "레오 씨. 악보도 못 읽는 분이 도서관을 깨우고 다닌다고 들었어요.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/6/intro/2/text": {
+    "ko": "악보는 못 읽어도 귀는 있거든. …장갑, 여기.",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/6/intro/3/text": {
+    "ko": "(장갑을 받아 끼며) 아리아예요. 귀만으로 되는 건 놀이예요. 음악이 아니라.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/6/intro/4/text": {
+    "ko": "(속삭이며) 저 사람… 스승님의 제자예요. 조심해요.",
+    "speaker": "clara"
+  },
+  "/chapters/1/episodes/6/intro/5/text": {
+    "ko": "이 분수에선 유령 무도회가 열리곤 했죠. 쇼팽의 왈츠예요. 하나-둘-셋. 춤도 못 추는 분이 칠 수 있을까요?",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/6/clear/0/text": {
+    "ko": "분수가 다시 물을 뿜고, 물보라 속에서 유령 커플들이 한 바퀴 돈다.",
+    "speaker": "narrator"
+  },
+  "/chapters/1/episodes/6/clear/1/text": {
+    "ko": "춤은 못 춰도 박자는 타지.",
+    "speaker": "leo"
+  },
+  "/chapters/1/episodes/6/clear/2/text": {
+    "ko": "…3박의 첫 박이 조금 무거웠어요. 그것만 빼면.",
+    "speaker": "aria"
+  },
+  "/chapters/1/episodes/6/clear/3/text": {
+    "ko": "그거 칭찬이에요, 레오. 저 사람 기준으로는.",
     "speaker": "clara"
   },
   "/chapters/1/episodes/7/title": {
@@ -903,147 +903,163 @@
     "speaker": "narrator"
   },
   "/chapters/2/episodes/1/title": {
-    "ko": "깨진 샹들리에"
+    "ko": "클라라의 이름"
   },
   "/chapters/2/episodes/1/composer": {
-    "ko": "차이콥스키"
+    "ko": "슈베르트"
   },
   "/chapters/2/episodes/1/songTitle": {
-    "ko": "호두까기 인형 〈사탕요정의 춤〉"
+    "ko": "〈음악에게〉 D.547"
   },
   "/chapters/2/episodes/1/intro/0/text": {
-    "ko": "천둥에 홀의 샹들리에가 흔들리다 떨어진다. 수천 개의 유리 조각이 바닥에 흩어진다.",
+    "ko": "클라라의 빛이 눈에 띄게 약해졌다. 날개가 반쯤 투명하다.",
     "speaker": "narrator"
   },
   "/chapters/2/episodes/1/intro/1/text": {
-    "ko": "샹들리에 파편이 첼레스타처럼 울려요. 영롱하고 날카로운 노트들이 엇박자로 떨어져요!",
+    "ko": "말할게요. 저는… 스승님이 아직 음악을 사랑하던 시절, 그 마음이 형태를 얻은 정령이에요. 그분이 저를 만들었어요.",
     "speaker": "clara"
   },
   "/chapters/2/episodes/1/intro/2/text": {
-    "ko": "…차이콥스키의 사탕요정. 제가 처음 무대에 섰을 때 친 곡이에요. 그땐 즐거웠는데.",
-    "speaker": "aria"
-  },
-  "/chapters/2/episodes/1/intro/3/text": {
-    "ko": "지금은?",
+    "ko": "그 스승님이 도서관을 잠재운 사람이라며.",
     "speaker": "leo"
   },
+  "/chapters/2/episodes/1/intro/3/text": {
+    "ko": "네. 그래서 곡들이 멈출수록 저도 약해져요. 그리고… 그래서 그분을 미워하지 못해요.",
+    "speaker": "clara"
+  },
   "/chapters/2/episodes/1/intro/4/text": {
-    "ko": "묻지 마세요.",
+    "ko": "(작게) …스승님께 정령이 있었다는 건 몰랐어요.",
     "speaker": "aria"
   },
+  "/chapters/2/episodes/1/intro/5/text": {
+    "ko": "슈베르트의 〈음악에게〉. 음악에게 고맙다고 부르는 노래예요. 제가 태어난 마음 그 자체죠. 천천히, 노래하듯이 쳐 줘요.",
+    "speaker": "clara"
+  },
   "/chapters/2/episodes/1/clear/0/text": {
-    "ko": "파편들이 음표처럼 튀어 올라 제자리로 돌아간다. 샹들리에가 다시 빛난다.",
-    "speaker": "narrator"
+    "ko": "고마워요. 이 곡을 당신 손으로 들으니… 조금 힘이 나요.",
+    "speaker": "clara"
   },
   "/chapters/2/episodes/1/clear/1/text": {
-    "ko": "처음 무대가 이 곡이었다고? 몇 살 때?",
+    "ko": "그럼 계속 쳐 줄게. 몇 곡이든.",
     "speaker": "leo"
   },
   "/chapters/2/episodes/1/clear/2/text": {
-    "ko": "일곱 살. …그땐 틀려도 박수 받았어요.",
+    "ko": "저도요. …아, 아니, 정령이 쓰러지면 도서관이 곤란하니까요.",
     "speaker": "aria"
   },
   "/chapters/2/episodes/1/clear/3/text": {
-    "ko": "지금도 받을걸.",
-    "speaker": "leo"
-  },
-  "/chapters/2/episodes/1/clear/4/text": {
-    "ko": "스승님 앞에서는 아니에요.",
-    "speaker": "aria"
+    "ko": "둘 다 고마워요. 이유는 안 물을게요.",
+    "speaker": "clara"
   },
   "/chapters/2/episodes/2/title": {
-    "ko": "콩쿠르의 기억"
+    "ko": "불협화음의 그림자"
   },
   "/chapters/2/episodes/2/composer": {
-    "ko": "쇼팽"
+    "ko": "무소륵스키"
   },
   "/chapters/2/episodes/2/songTitle": {
-    "ko": "왈츠 Op.64-1 〈강아지 왈츠〉"
+    "ko": "민둥산의 하룻밤"
   },
   "/chapters/2/episodes/2/intro/0/text": {
-    "ko": "무대 위, 빈 피아노 한 대. 조명 하나가 건반을 비춘다.",
+    "ko": "홀의 모든 소리가 한순간에 사라진다. 흰 가면, 검은 연미복, 소리 없는 지휘봉.",
     "speaker": "narrator"
   },
   "/chapters/2/episodes/2/intro/1/text": {
-    "ko": "…열두 살 때 콩쿠르. 저기랑 똑같은 무대였어.",
-    "speaker": "leo"
+    "ko": "네가 깨운 곡들은 이제 다시 상처 입을 것이다. 나는 이 곡들을 지키려는 것뿐이다.",
+    "speaker": "silentio"
   },
   "/chapters/2/episodes/2/intro/2/text": {
-    "ko": "앉자마자 손이 멈췄어. 한 음도 못 치고 내려왔지. 그날부터 클래식이 싫었어. 아니, 무서웠던 거겠지.",
-    "speaker": "leo"
+    "ko": "스승님… 지키는 게 아니라 가두는 거예요.",
+    "speaker": "clara"
   },
   "/chapters/2/episodes/2/intro/3/text": {
-    "ko": "…그럼 오늘은 한 음만 쳐요. 그다음은 저절로 따라와요.",
-    "speaker": "clara"
+    "ko": "클라라. 너는 내가 버린 마음이다. 입 다물어라.",
+    "speaker": "silentio"
   },
   "/chapters/2/episodes/2/intro/4/text": {
-    "ko": "쇼팽의 왈츠 Op.64-1. 강아지가 제 꼬리를 쫓는 곡이에요. 빠르지만 3박자는 한 번도 안 바뀌어요. 첫 박만 세요.",
-    "speaker": "clara"
+    "ko": "지휘봉이 한 번 휘둘러진다. 서가를 침식하던 노이즈가 홀로 들이치고, 클라라가 쓰러진다.",
+    "speaker": "narrator"
   },
-  "/chapters/2/episodes/2/clear/0/text": {
-    "ko": "…쳤네. 끝까지.",
+  "/chapters/2/episodes/2/intro/5/text": {
+    "ko": "(건반 앞에 서며) …레오, 왼쪽을 맡을게요. 이건 스승님이 잘못한 거예요.",
+    "speaker": "aria"
+  },
+  "/chapters/2/episodes/2/intro/6/text": {
+    "ko": "민둥산의 하룻밤? 길고 시끄러운 곡이네. 좋아, 끝까지 가 보자.",
     "speaker": "leo"
   },
+  "/chapters/2/episodes/2/clear/0/text": {
+    "ko": "새벽 종소리와 함께 노이즈가 걷힌다.",
+    "speaker": "narrator"
+  },
   "/chapters/2/episodes/2/clear/1/text": {
-    "ko": "네. 끝까지요.",
-    "speaker": "clara"
+    "ko": "너 방금 내 편 들었어.",
+    "speaker": "leo"
   },
   "/chapters/2/episodes/2/clear/2/text": {
-    "ko": "(객석 뒤에서) 그 곡, 1분 안에 쳐야 한다고들 하죠. 그런데 방금 건… 시간이 아니라 숨을 세는 것 같았어요.",
+    "ko": "그림자 편을 든 게 아닐 뿐이에요.",
     "speaker": "aria"
   },
   "/chapters/2/episodes/2/clear/3/text": {
-    "ko": "언제부터 거기 있었어?",
-    "speaker": "leo"
+    "ko": "…아리아. 네 손이 떨리는구나.",
+    "speaker": "silentio"
   },
   "/chapters/2/episodes/2/clear/4/text": {
-    "ko": "처음부터요.",
+    "ko": "떨리는 게 아니라, 연주한 거예요. 스승님.",
     "speaker": "aria"
   },
+  "/chapters/2/episodes/2/clear/5/text": {
+    "ko": "그렇다면 보여 봐라. 운명 앞에서도 그 잡음이 버티는지.",
+    "speaker": "silentio"
+  },
   "/chapters/2/episodes/3/title": {
-    "ko": "폭풍의 문"
+    "ko": "깨진 샹들리에"
   },
   "/chapters/2/episodes/3/composer": {
-    "ko": "베토벤"
+    "ko": "차이콥스키"
   },
   "/chapters/2/episodes/3/songTitle": {
-    "ko": "소나타 17번 〈템페스트〉 1악장"
+    "ko": "호두까기 인형 〈사탕요정의 춤〉"
   },
   "/chapters/2/episodes/3/intro/0/text": {
-    "ko": "쾅— 홀의 정문이 폭풍에 열린다. 비바람이 객석으로 들이친다.",
+    "ko": "천둥에 홀의 샹들리에가 흔들리다 떨어진다. 수천 개의 유리 조각이 바닥에 흩어진다.",
     "speaker": "narrator"
   },
   "/chapters/2/episodes/3/intro/1/text": {
-    "ko": "베토벤의 〈템페스트〉! 쉼 없는 파도 같은 곡이에요. 긴 곡이니까 체력 배분 잘해요!",
+    "ko": "샹들리에 파편이 첼레스타처럼 울려요. 영롱하고 날카로운 노트들이 엇박자로 떨어져요!",
     "speaker": "clara"
   },
   "/chapters/2/episodes/3/intro/2/text": {
-    "ko": "예전 같으면 여기서 뛰쳐나갔겠지.",
-    "speaker": "leo"
+    "ko": "…차이콥스키의 사탕요정. 제가 처음 무대에 섰을 때 친 곡이에요. 그땐 즐거웠는데.",
+    "speaker": "aria"
   },
   "/chapters/2/episodes/3/intro/3/text": {
-    "ko": "지금은… 도망치지 않네요.",
-    "speaker": "clara"
-  },
-  "/chapters/2/episodes/3/intro/4/text": {
-    "ko": "…어.",
+    "ko": "지금은?",
     "speaker": "leo"
   },
+  "/chapters/2/episodes/3/intro/4/text": {
+    "ko": "묻지 마세요.",
+    "speaker": "aria"
+  },
   "/chapters/2/episodes/3/clear/0/text": {
-    "ko": "문이 닫히고 빗소리가 멀어진다.",
+    "ko": "파편들이 음표처럼 튀어 올라 제자리로 돌아간다. 샹들리에가 다시 빛난다.",
     "speaker": "narrator"
   },
   "/chapters/2/episodes/3/clear/1/text": {
-    "ko": "폭풍 속에서 웃는 사람은 처음 봐요.",
-    "speaker": "aria"
-  },
-  "/chapters/2/episodes/3/clear/2/text": {
-    "ko": "웃었어? 내가?",
+    "ko": "처음 무대가 이 곡이었다고? 몇 살 때?",
     "speaker": "leo"
   },
+  "/chapters/2/episodes/3/clear/2/text": {
+    "ko": "일곱 살. …그땐 틀려도 박수 받았어요.",
+    "speaker": "aria"
+  },
   "/chapters/2/episodes/3/clear/3/text": {
-    "ko": "계속 웃었어요. 기록해 뒀어요.",
-    "speaker": "clara"
+    "ko": "지금도 받을걸.",
+    "speaker": "leo"
+  },
+  "/chapters/2/episodes/3/clear/4/text": {
+    "ko": "스승님 앞에서는 아니에요.",
+    "speaker": "aria"
   },
   "/chapters/2/episodes/4/title": {
     "ko": "폭풍 뒤의 아침"
@@ -1087,114 +1103,98 @@
     "speaker": "clara"
   },
   "/chapters/2/episodes/5/title": {
-    "ko": "클라라의 이름"
+    "ko": "콩쿠르의 기억"
   },
   "/chapters/2/episodes/5/composer": {
-    "ko": "슈베르트"
+    "ko": "쇼팽"
   },
   "/chapters/2/episodes/5/songTitle": {
-    "ko": "〈음악에게〉 D.547"
+    "ko": "왈츠 Op.64-1 〈강아지 왈츠〉"
   },
   "/chapters/2/episodes/5/intro/0/text": {
-    "ko": "클라라의 빛이 눈에 띄게 약해졌다. 날개가 반쯤 투명하다.",
+    "ko": "무대 위, 빈 피아노 한 대. 조명 하나가 건반을 비춘다.",
     "speaker": "narrator"
   },
   "/chapters/2/episodes/5/intro/1/text": {
-    "ko": "말할게요. 저는… 스승님이 아직 음악을 사랑하던 시절, 그 마음이 형태를 얻은 정령이에요. 그분이 저를 만들었어요.",
-    "speaker": "clara"
+    "ko": "…열두 살 때 콩쿠르. 저기랑 똑같은 무대였어.",
+    "speaker": "leo"
   },
   "/chapters/2/episodes/5/intro/2/text": {
-    "ko": "그 스승님이 도서관을 잠재운 사람이라며.",
+    "ko": "앉자마자 손이 멈췄어. 한 음도 못 치고 내려왔지. 그날부터 클래식이 싫었어. 아니, 무서웠던 거겠지.",
     "speaker": "leo"
   },
   "/chapters/2/episodes/5/intro/3/text": {
-    "ko": "네. 그래서 곡들이 멈출수록 저도 약해져요. 그리고… 그래서 그분을 미워하지 못해요.",
+    "ko": "…그럼 오늘은 한 음만 쳐요. 그다음은 저절로 따라와요.",
     "speaker": "clara"
   },
   "/chapters/2/episodes/5/intro/4/text": {
-    "ko": "(작게) …스승님께 정령이 있었다는 건 몰랐어요.",
-    "speaker": "aria"
-  },
-  "/chapters/2/episodes/5/intro/5/text": {
-    "ko": "슈베르트의 〈음악에게〉. 음악에게 고맙다고 부르는 노래예요. 제가 태어난 마음 그 자체죠. 천천히, 노래하듯이 쳐 줘요.",
+    "ko": "쇼팽의 왈츠 Op.64-1. 강아지가 제 꼬리를 쫓는 곡이에요. 빠르지만 3박자는 한 번도 안 바뀌어요. 첫 박만 세요.",
     "speaker": "clara"
   },
   "/chapters/2/episodes/5/clear/0/text": {
-    "ko": "고마워요. 이 곡을 당신 손으로 들으니… 조금 힘이 나요.",
-    "speaker": "clara"
-  },
-  "/chapters/2/episodes/5/clear/1/text": {
-    "ko": "그럼 계속 쳐 줄게. 몇 곡이든.",
+    "ko": "…쳤네. 끝까지.",
     "speaker": "leo"
   },
+  "/chapters/2/episodes/5/clear/1/text": {
+    "ko": "네. 끝까지요.",
+    "speaker": "clara"
+  },
   "/chapters/2/episodes/5/clear/2/text": {
-    "ko": "저도요. …아, 아니, 정령이 쓰러지면 도서관이 곤란하니까요.",
+    "ko": "(객석 뒤에서) 그 곡, 1분 안에 쳐야 한다고들 하죠. 그런데 방금 건… 시간이 아니라 숨을 세는 것 같았어요.",
     "speaker": "aria"
   },
   "/chapters/2/episodes/5/clear/3/text": {
-    "ko": "둘 다 고마워요. 이유는 안 물을게요.",
-    "speaker": "clara"
+    "ko": "언제부터 거기 있었어?",
+    "speaker": "leo"
+  },
+  "/chapters/2/episodes/5/clear/4/text": {
+    "ko": "처음부터요.",
+    "speaker": "aria"
   },
   "/chapters/2/episodes/6/title": {
-    "ko": "불협화음의 그림자"
+    "ko": "폭풍의 문"
   },
   "/chapters/2/episodes/6/composer": {
-    "ko": "무소륵스키"
+    "ko": "베토벤"
   },
   "/chapters/2/episodes/6/songTitle": {
-    "ko": "민둥산의 하룻밤"
+    "ko": "소나타 17번 〈템페스트〉 1악장"
   },
   "/chapters/2/episodes/6/intro/0/text": {
-    "ko": "홀의 모든 소리가 한순간에 사라진다. 흰 가면, 검은 연미복, 소리 없는 지휘봉.",
+    "ko": "쾅— 홀의 정문이 폭풍에 열린다. 비바람이 객석으로 들이친다.",
     "speaker": "narrator"
   },
   "/chapters/2/episodes/6/intro/1/text": {
-    "ko": "네가 깨운 곡들은 이제 다시 상처 입을 것이다. 나는 이 곡들을 지키려는 것뿐이다.",
-    "speaker": "silentio"
-  },
-  "/chapters/2/episodes/6/intro/2/text": {
-    "ko": "스승님… 지키는 게 아니라 가두는 거예요.",
+    "ko": "베토벤의 〈템페스트〉! 쉼 없는 파도 같은 곡이에요. 긴 곡이니까 체력 배분 잘해요!",
     "speaker": "clara"
   },
+  "/chapters/2/episodes/6/intro/2/text": {
+    "ko": "예전 같으면 여기서 뛰쳐나갔겠지.",
+    "speaker": "leo"
+  },
   "/chapters/2/episodes/6/intro/3/text": {
-    "ko": "클라라. 너는 내가 버린 마음이다. 입 다물어라.",
-    "speaker": "silentio"
+    "ko": "지금은… 도망치지 않네요.",
+    "speaker": "clara"
   },
   "/chapters/2/episodes/6/intro/4/text": {
-    "ko": "지휘봉이 한 번 휘둘러진다. 서가를 침식하던 노이즈가 홀로 들이치고, 클라라가 쓰러진다.",
-    "speaker": "narrator"
-  },
-  "/chapters/2/episodes/6/intro/5/text": {
-    "ko": "(건반 앞에 서며) …레오, 왼쪽을 맡을게요. 이건 스승님이 잘못한 거예요.",
-    "speaker": "aria"
-  },
-  "/chapters/2/episodes/6/intro/6/text": {
-    "ko": "민둥산의 하룻밤? 길고 시끄러운 곡이네. 좋아, 끝까지 가 보자.",
+    "ko": "…어.",
     "speaker": "leo"
   },
   "/chapters/2/episodes/6/clear/0/text": {
-    "ko": "새벽 종소리와 함께 노이즈가 걷힌다.",
+    "ko": "문이 닫히고 빗소리가 멀어진다.",
     "speaker": "narrator"
   },
   "/chapters/2/episodes/6/clear/1/text": {
-    "ko": "너 방금 내 편 들었어.",
-    "speaker": "leo"
+    "ko": "폭풍 속에서 웃는 사람은 처음 봐요.",
+    "speaker": "aria"
   },
   "/chapters/2/episodes/6/clear/2/text": {
-    "ko": "그림자 편을 든 게 아닐 뿐이에요.",
-    "speaker": "aria"
+    "ko": "웃었어? 내가?",
+    "speaker": "leo"
   },
   "/chapters/2/episodes/6/clear/3/text": {
-    "ko": "…아리아. 네 손이 떨리는구나.",
-    "speaker": "silentio"
-  },
-  "/chapters/2/episodes/6/clear/4/text": {
-    "ko": "떨리는 게 아니라, 연주한 거예요. 스승님.",
-    "speaker": "aria"
-  },
-  "/chapters/2/episodes/6/clear/5/text": {
-    "ko": "그렇다면 보여 봐라. 운명 앞에서도 그 잡음이 버티는지.",
-    "speaker": "silentio"
+    "ko": "계속 웃었어요. 기록해 뒀어요.",
+    "speaker": "clara"
   },
   "/chapters/2/episodes/7/title": {
     "ko": "운명을 두드리다"
@@ -1299,323 +1299,323 @@
     "ko": "얼어붙은 종탑. 고난도 기교곡과 아리아의 배신."
   },
   "/chapters/3/episodes/0/title": {
-    "ko": "아리아의 발 구르기"
-  },
-  "/chapters/3/episodes/0/composer": {
-    "ko": "브람스"
-  },
-  "/chapters/3/episodes/0/songTitle": {
-    "ko": "왈츠 Op.39-15"
-  },
-  "/chapters/3/episodes/0/intro/0/text": {
-    "ko": "종탑 입구. 얼어붙은 오르골 하나가 느릿하게 태엽을 푼다.",
-    "speaker": "narrator"
-  },
-  "/chapters/3/episodes/0/intro/1/text": {
-    "ko": "(작게) 브람스의 왈츠예요! 광장의 헝가리 멜로디 기억나요? 브람스도 그런 곡을 좋아했대요. 이번엔 3박자!",
-    "speaker": "clara"
-  },
-  "/chapters/3/episodes/0/intro/2/text": {
-    "ko": "짧고 쉬운 곡이에요. 몸 풀기로 딱이죠.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/0/intro/3/text": {
-    "ko": "아리아가 또 발을 구르고 있다.",
-    "speaker": "narrator"
-  },
-  "/chapters/3/episodes/0/intro/4/text": {
-    "ko": "너 지금—",
-    "speaker": "leo"
-  },
-  "/chapters/3/episodes/0/intro/5/text": {
-    "ko": "안 그랬어.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/0/clear/0/text": {
-    "ko": "(작게) 그랬어요.",
-    "speaker": "clara"
-  },
-  "/chapters/3/episodes/0/clear/1/text": {
-    "ko": "…둘 다 조용히 해.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/0/clear/2/text": {
-    "ko": "방금 반말했다?",
-    "speaker": "leo"
-  },
-  "/chapters/3/episodes/0/clear/3/text": {
-    "ko": "(얼굴을 돌리며) 추워서 말이 짧아진 거예요.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/1/title": {
     "ko": "위로"
   },
-  "/chapters/3/episodes/1/composer": {
+  "/chapters/3/episodes/0/composer": {
     "ko": "슈베르트"
   },
-  "/chapters/3/episodes/1/songTitle": {
+  "/chapters/3/episodes/0/songTitle": {
     "ko": "즉흥곡 Op.90-3"
   },
-  "/chapters/3/episodes/1/intro/0/text": {
+  "/chapters/3/episodes/0/intro/0/text": {
     "ko": "첫 번째 계단참. 두 사람이 벽에 기대 숨을 고른다.",
     "speaker": "narrator"
   },
-  "/chapters/3/episodes/1/intro/1/text": {
+  "/chapters/3/episodes/0/intro/1/text": {
     "ko": "너는 언제 마지막으로 재밌었어? 피아노 치면서.",
     "speaker": "leo"
   },
-  "/chapters/3/episodes/1/intro/2/text": {
+  "/chapters/3/episodes/0/intro/2/text": {
     "ko": "…기억 안 나요. 아뇨. 열 살 때. 종소리가 예뻐서 시작했어요.",
     "speaker": "aria"
   },
-  "/chapters/3/episodes/1/intro/3/text": {
+  "/chapters/3/episodes/0/intro/3/text": {
     "ko": "종소리?",
     "speaker": "leo"
   },
-  "/chapters/3/episodes/1/intro/4/text": {
+  "/chapters/3/episodes/0/intro/4/text": {
     "ko": "이 종탑의 종이요. 스승님을 만나기 전에, 밖에서 들었어요.",
     "speaker": "aria"
   },
-  "/chapters/3/episodes/1/intro/5/text": {
+  "/chapters/3/episodes/0/intro/5/text": {
     "ko": "(작게) 슈베르트의 즉흥곡이에요. 물결 같은 왼손 위로 노래가 흘러요. 천천히, 노래만 따라가요.",
     "speaker": "clara"
   },
-  "/chapters/3/episodes/1/clear/0/text": {
+  "/chapters/3/episodes/0/clear/0/text": {
     "ko": "아리아가 처음으로 웃었다. 아주 잠깐.",
     "speaker": "narrator"
   },
-  "/chapters/3/episodes/1/clear/1/text": {
+  "/chapters/3/episodes/0/clear/1/text": {
     "ko": "방금—",
     "speaker": "leo"
   },
-  "/chapters/3/episodes/1/clear/2/text": {
+  "/chapters/3/episodes/0/clear/2/text": {
     "ko": "봤으면 잊어요.",
     "speaker": "aria"
   },
-  "/chapters/3/episodes/1/clear/3/text": {
+  "/chapters/3/episodes/0/clear/3/text": {
     "ko": "(작게) 저는 기록했어요.",
     "speaker": "clara"
   },
-  "/chapters/3/episodes/2/title": {
-    "ko": "얼어붙은 계단"
+  "/chapters/3/episodes/1/title": {
+    "ko": "한숨"
   },
-  "/chapters/3/episodes/2/composer": {
-    "ko": "비발디"
-  },
-  "/chapters/3/episodes/2/songTitle": {
-    "ko": "사계 〈겨울〉 1악장"
-  },
-  "/chapters/3/episodes/2/intro/0/text": {
-    "ko": "종탑의 중간. 계단 전체가 통째로 얼어 있다. 발을 디딜 때마다 얼음이 운다.",
-    "speaker": "narrator"
-  },
-  "/chapters/3/episodes/2/intro/1/text": {
-    "ko": "비발디 〈겨울〉. 얼어붙을 것 같은 추위 속에서 미친 듯이 떨리는 바이올린 트릴. 손가락이 굳으면 끝이에요.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/2/intro/2/text": {
-    "ko": "(작은 목소리) 제 대사 뺏지 마요…",
-    "speaker": "clara"
-  },
-  "/chapters/3/episodes/2/intro/3/text": {
-    "ko": "넌 주머니에서 쉬어. 이번엔 우리가 할게.",
-    "speaker": "leo"
-  },
-  "/chapters/3/episodes/2/clear/0/text": {
-    "ko": "얼음이 녹아내리며 계단이 드러난다.",
-    "speaker": "narrator"
-  },
-  "/chapters/3/episodes/2/clear/1/text": {
-    "ko": "따뜻하네요. 겨울 곡인데.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/2/clear/2/text": {
-    "ko": "네가 옆에 있어서겠지.",
-    "speaker": "leo"
-  },
-  "/chapters/3/episodes/2/clear/3/text": {
-    "ko": "…그런 말은 악보에 없어요.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/2/clear/4/text": {
-    "ko": "(작게) 악보에 없는 게 제일 좋은 부분이에요.",
-    "speaker": "clara"
-  },
-  "/chapters/3/episodes/3/title": {
-    "ko": "검은 건반"
-  },
-  "/chapters/3/episodes/3/composer": {
+  "/chapters/3/episodes/1/composer": {
     "ko": "쇼팽"
   },
-  "/chapters/3/episodes/3/songTitle": {
+  "/chapters/3/episodes/1/songTitle": {
+    "ko": "연습곡 Op.25-1 〈에올리언 하프〉"
+  },
+  "/chapters/3/episodes/1/intro/0/text": {
+    "ko": "(종탑 전체에 울리는 목소리) 아리아. 마지막 기회다. 저 잡음을 침묵시켜라.",
+    "speaker": "silentio"
+  },
+  "/chapters/3/episodes/1/intro/1/text": {
+    "ko": "아리아가 건반 앞에서 멈춘다. 긴 한숨.",
+    "speaker": "narrator"
+  },
+  "/chapters/3/episodes/1/intro/2/text": {
+    "ko": "…쇼팽의 〈에올리언 하프〉. 바람이 하프를 타는 것 같은 아르페지오예요.",
+    "speaker": "aria"
+  },
+  "/chapters/3/episodes/1/intro/3/text": {
+    "ko": "저 대신 쳐 줘요. 지금은… 못 치겠어요.",
+    "speaker": "aria"
+  },
+  "/chapters/3/episodes/1/intro/4/text": {
+    "ko": "알았어. 옆에서 듣기만 해.",
+    "speaker": "leo"
+  },
+  "/chapters/3/episodes/1/intro/5/text": {
+    "ko": "(작게) 파도처럼 오르내리는 노트예요. 한 음 한 음이 아니라 물결을 타요.",
+    "speaker": "clara"
+  },
+  "/chapters/3/episodes/1/clear/0/text": {
+    "ko": "고마워요. …결정했어요.",
+    "speaker": "aria"
+  },
+  "/chapters/3/episodes/1/clear/1/text": {
+    "ko": "뭘?",
+    "speaker": "leo"
+  },
+  "/chapters/3/episodes/1/clear/2/text": {
+    "ko": "꼭대기에 가면 말할게요.",
+    "speaker": "aria"
+  },
+  "/chapters/3/episodes/2/title": {
+    "ko": "검은 건반"
+  },
+  "/chapters/3/episodes/2/composer": {
+    "ko": "쇼팽"
+  },
+  "/chapters/3/episodes/2/songTitle": {
     "ko": "연습곡 Op.10-5 〈흑건〉"
   },
-  "/chapters/3/episodes/3/intro/0/text": {
+  "/chapters/3/episodes/2/intro/0/text": {
     "ko": "두 번째 계단참. 벽에 박힌 거대한 건반이 얼어붙어, 검은 건반만 남았다.",
     "speaker": "narrator"
   },
-  "/chapters/3/episodes/3/intro/1/text": {
+  "/chapters/3/episodes/2/intro/1/text": {
     "ko": "쇼팽의 〈흑건〉. 오른손이 검은 건반만 치는 곡이에요. 고음 스트림, 빠르게.",
     "speaker": "aria"
   },
-  "/chapters/3/episodes/3/intro/2/text": {
+  "/chapters/3/episodes/2/intro/2/text": {
     "ko": "흰 건반 없이 곡이 된다고?",
     "speaker": "leo"
   },
-  "/chapters/3/episodes/3/intro/3/text": {
+  "/chapters/3/episodes/2/intro/3/text": {
     "ko": "(작게) 된다는 걸 쇼팽이 증명했죠. 노트가 연달아 쏟아지니까 손목 힘을 빼요!",
     "speaker": "clara"
   },
-  "/chapters/3/episodes/3/clear/0/text": {
+  "/chapters/3/episodes/2/clear/0/text": {
     "ko": "검은 건반만으로도 곡이 되네.",
     "speaker": "leo"
   },
-  "/chapters/3/episodes/3/clear/1/text": {
+  "/chapters/3/episodes/2/clear/1/text": {
     "ko": "제약이 있어야 자유로워지기도 해요.",
     "speaker": "aria"
   },
-  "/chapters/3/episodes/3/clear/2/text": {
+  "/chapters/3/episodes/2/clear/2/text": {
     "ko": "그거 너 얘기야?",
     "speaker": "leo"
   },
-  "/chapters/3/episodes/3/clear/3/text": {
+  "/chapters/3/episodes/2/clear/3/text": {
     "ko": "…계단이나 올라요.",
     "speaker": "aria"
   },
+  "/chapters/3/episodes/3/title": {
+    "ko": "아리아의 발 구르기"
+  },
+  "/chapters/3/episodes/3/composer": {
+    "ko": "브람스"
+  },
+  "/chapters/3/episodes/3/songTitle": {
+    "ko": "왈츠 Op.39-15"
+  },
+  "/chapters/3/episodes/3/intro/0/text": {
+    "ko": "종탑 입구. 얼어붙은 오르골 하나가 느릿하게 태엽을 푼다.",
+    "speaker": "narrator"
+  },
+  "/chapters/3/episodes/3/intro/1/text": {
+    "ko": "(작게) 브람스의 왈츠예요! 광장의 헝가리 멜로디 기억나요? 브람스도 그런 곡을 좋아했대요. 이번엔 3박자!",
+    "speaker": "clara"
+  },
+  "/chapters/3/episodes/3/intro/2/text": {
+    "ko": "짧고 쉬운 곡이에요. 몸 풀기로 딱이죠.",
+    "speaker": "aria"
+  },
+  "/chapters/3/episodes/3/intro/3/text": {
+    "ko": "아리아가 또 발을 구르고 있다.",
+    "speaker": "narrator"
+  },
+  "/chapters/3/episodes/3/intro/4/text": {
+    "ko": "너 지금—",
+    "speaker": "leo"
+  },
+  "/chapters/3/episodes/3/intro/5/text": {
+    "ko": "안 그랬어.",
+    "speaker": "aria"
+  },
+  "/chapters/3/episodes/3/clear/0/text": {
+    "ko": "(작게) 그랬어요.",
+    "speaker": "clara"
+  },
+  "/chapters/3/episodes/3/clear/1/text": {
+    "ko": "…둘 다 조용히 해.",
+    "speaker": "aria"
+  },
+  "/chapters/3/episodes/3/clear/2/text": {
+    "ko": "방금 반말했다?",
+    "speaker": "leo"
+  },
+  "/chapters/3/episodes/3/clear/3/text": {
+    "ko": "(얼굴을 돌리며) 추워서 말이 짧아진 거예요.",
+    "speaker": "aria"
+  },
   "/chapters/3/episodes/4/title": {
-    "ko": "한숨"
+    "ko": "혁명"
   },
   "/chapters/3/episodes/4/composer": {
     "ko": "쇼팽"
   },
   "/chapters/3/episodes/4/songTitle": {
-    "ko": "연습곡 Op.25-1 〈에올리언 하프〉"
-  },
-  "/chapters/3/episodes/4/intro/0/text": {
-    "ko": "(종탑 전체에 울리는 목소리) 아리아. 마지막 기회다. 저 잡음을 침묵시켜라.",
-    "speaker": "silentio"
-  },
-  "/chapters/3/episodes/4/intro/1/text": {
-    "ko": "아리아가 건반 앞에서 멈춘다. 긴 한숨.",
-    "speaker": "narrator"
-  },
-  "/chapters/3/episodes/4/intro/2/text": {
-    "ko": "…쇼팽의 〈에올리언 하프〉. 바람이 하프를 타는 것 같은 아르페지오예요.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/4/intro/3/text": {
-    "ko": "저 대신 쳐 줘요. 지금은… 못 치겠어요.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/4/intro/4/text": {
-    "ko": "알았어. 옆에서 듣기만 해.",
-    "speaker": "leo"
-  },
-  "/chapters/3/episodes/4/intro/5/text": {
-    "ko": "(작게) 파도처럼 오르내리는 노트예요. 한 음 한 음이 아니라 물결을 타요.",
-    "speaker": "clara"
-  },
-  "/chapters/3/episodes/4/clear/0/text": {
-    "ko": "고마워요. …결정했어요.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/4/clear/1/text": {
-    "ko": "뭘?",
-    "speaker": "leo"
-  },
-  "/chapters/3/episodes/4/clear/2/text": {
-    "ko": "꼭대기에 가면 말할게요.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/5/title": {
-    "ko": "회전하는 톱니"
-  },
-  "/chapters/3/episodes/5/composer": {
-    "ko": "멘델스존"
-  },
-  "/chapters/3/episodes/5/songTitle": {
-    "ko": "스케르초 e단조 Op.16-2"
-  },
-  "/chapters/3/episodes/5/intro/0/text": {
-    "ko": "종탑 꼭대기 바로 아래. 거대한 톱니바퀴들이 삐걱이며 돌기 시작한다.",
-    "speaker": "narrator"
-  },
-  "/chapters/3/episodes/5/intro/1/text": {
-    "ko": "(작게) 종을 움직이는 톱니예요! 박자를 놓치면 톱니에 끼여요!",
-    "speaker": "clara"
-  },
-  "/chapters/3/episodes/5/intro/2/text": {
-    "ko": "멘델스존의 스케르초. 멈추지 않고 달리는 곡이에요. 한 번 타면 끝까지.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/5/intro/3/text": {
-    "ko": "멈추지 않는 거면 자신 있지. 비트는 원래 안 멈추거든.",
-    "speaker": "leo"
-  },
-  "/chapters/3/episodes/5/clear/0/text": {
-    "ko": "마지막 톱니가 맞물리고, 종탑 꼭대기로 향하는 문이 열린다.",
-    "speaker": "narrator"
-  },
-  "/chapters/3/episodes/5/clear/1/text": {
-    "ko": "톱니랑 같이 돌았더니 어지러워.",
-    "speaker": "leo"
-  },
-  "/chapters/3/episodes/5/clear/2/text": {
-    "ko": "그래도 한 번도 안 끼었어요. …잘했어요.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/5/clear/3/text": {
-    "ko": "(작게) 방금 칭찬했어요!",
-    "speaker": "clara"
-  },
-  "/chapters/3/episodes/5/clear/4/text": {
-    "ko": "안 했어요.",
-    "speaker": "aria"
-  },
-  "/chapters/3/episodes/6/title": {
-    "ko": "혁명"
-  },
-  "/chapters/3/episodes/6/composer": {
-    "ko": "쇼팽"
-  },
-  "/chapters/3/episodes/6/songTitle": {
     "ko": "연습곡 Op.10-12 〈혁명〉"
   },
-  "/chapters/3/episodes/6/intro/0/text": {
+  "/chapters/3/episodes/4/intro/0/text": {
     "ko": "종탑 꼭대기. 거대한 종 앞에 실렌티오가 서 있다. 가면 너머 표정은 보이지 않는다.",
     "speaker": "narrator"
   },
-  "/chapters/3/episodes/6/intro/1/text": {
+  "/chapters/3/episodes/4/intro/1/text": {
     "ko": "네가 가장 잘 치는 곡으로 끝내라, 아리아. 저 잡음을.",
     "speaker": "silentio"
   },
-  "/chapters/3/episodes/6/intro/2/text": {
+  "/chapters/3/episodes/4/intro/2/text": {
     "ko": "긴 침묵. 아리아가 건반 앞에 선다.",
     "speaker": "narrator"
   },
-  "/chapters/3/episodes/6/intro/3/text": {
+  "/chapters/3/episodes/4/intro/3/text": {
     "ko": "스승님. 저는 열 살 때 종소리가 예뻐서 피아노를 시작했어요. 완벽하려고 시작한 게 아니에요.",
     "speaker": "aria"
   },
-  "/chapters/3/episodes/6/intro/4/text": {
+  "/chapters/3/episodes/4/intro/4/text": {
     "ko": "저는 이 사람과 칩니다.",
     "speaker": "aria"
   },
-  "/chapters/3/episodes/6/intro/5/text": {
+  "/chapters/3/episodes/4/intro/5/text": {
     "ko": "…쇼팽의 〈혁명〉. 왼손 폭풍이야. 같이 가자.",
     "speaker": "leo"
   },
-  "/chapters/3/episodes/6/clear/0/text": {
+  "/chapters/3/episodes/4/clear/0/text": {
     "ko": "…배신인가.",
     "speaker": "silentio"
   },
-  "/chapters/3/episodes/6/clear/1/text": {
+  "/chapters/3/episodes/4/clear/1/text": {
     "ko": "아뇨. 처음으로 제 연주를 하는 거예요.",
     "speaker": "aria"
   },
-  "/chapters/3/episodes/6/clear/2/text": {
+  "/chapters/3/episodes/4/clear/2/text": {
     "ko": "그렇다면 그 종을 울려 보아라. 울린다면.",
     "speaker": "silentio"
+  },
+  "/chapters/3/episodes/5/title": {
+    "ko": "얼어붙은 계단"
+  },
+  "/chapters/3/episodes/5/composer": {
+    "ko": "비발디"
+  },
+  "/chapters/3/episodes/5/songTitle": {
+    "ko": "사계 〈겨울〉 1악장"
+  },
+  "/chapters/3/episodes/5/intro/0/text": {
+    "ko": "종탑의 중간. 계단 전체가 통째로 얼어 있다. 발을 디딜 때마다 얼음이 운다.",
+    "speaker": "narrator"
+  },
+  "/chapters/3/episodes/5/intro/1/text": {
+    "ko": "비발디 〈겨울〉. 얼어붙을 것 같은 추위 속에서 미친 듯이 떨리는 바이올린 트릴. 손가락이 굳으면 끝이에요.",
+    "speaker": "aria"
+  },
+  "/chapters/3/episodes/5/intro/2/text": {
+    "ko": "(작은 목소리) 제 대사 뺏지 마요…",
+    "speaker": "clara"
+  },
+  "/chapters/3/episodes/5/intro/3/text": {
+    "ko": "넌 주머니에서 쉬어. 이번엔 우리가 할게.",
+    "speaker": "leo"
+  },
+  "/chapters/3/episodes/5/clear/0/text": {
+    "ko": "얼음이 녹아내리며 계단이 드러난다.",
+    "speaker": "narrator"
+  },
+  "/chapters/3/episodes/5/clear/1/text": {
+    "ko": "따뜻하네요. 겨울 곡인데.",
+    "speaker": "aria"
+  },
+  "/chapters/3/episodes/5/clear/2/text": {
+    "ko": "네가 옆에 있어서겠지.",
+    "speaker": "leo"
+  },
+  "/chapters/3/episodes/5/clear/3/text": {
+    "ko": "…그런 말은 악보에 없어요.",
+    "speaker": "aria"
+  },
+  "/chapters/3/episodes/5/clear/4/text": {
+    "ko": "(작게) 악보에 없는 게 제일 좋은 부분이에요.",
+    "speaker": "clara"
+  },
+  "/chapters/3/episodes/6/title": {
+    "ko": "회전하는 톱니"
+  },
+  "/chapters/3/episodes/6/composer": {
+    "ko": "멘델스존"
+  },
+  "/chapters/3/episodes/6/songTitle": {
+    "ko": "스케르초 e단조 Op.16-2"
+  },
+  "/chapters/3/episodes/6/intro/0/text": {
+    "ko": "종탑 꼭대기 바로 아래. 거대한 톱니바퀴들이 삐걱이며 돌기 시작한다.",
+    "speaker": "narrator"
+  },
+  "/chapters/3/episodes/6/intro/1/text": {
+    "ko": "(작게) 종을 움직이는 톱니예요! 박자를 놓치면 톱니에 끼여요!",
+    "speaker": "clara"
+  },
+  "/chapters/3/episodes/6/intro/2/text": {
+    "ko": "멘델스존의 스케르초. 멈추지 않고 달리는 곡이에요. 한 번 타면 끝까지.",
+    "speaker": "aria"
+  },
+  "/chapters/3/episodes/6/intro/3/text": {
+    "ko": "멈추지 않는 거면 자신 있지. 비트는 원래 안 멈추거든.",
+    "speaker": "leo"
+  },
+  "/chapters/3/episodes/6/clear/0/text": {
+    "ko": "마지막 톱니가 맞물리고, 종탑 꼭대기로 향하는 문이 열린다.",
+    "speaker": "narrator"
+  },
+  "/chapters/3/episodes/6/clear/1/text": {
+    "ko": "톱니랑 같이 돌았더니 어지러워.",
+    "speaker": "leo"
+  },
+  "/chapters/3/episodes/6/clear/2/text": {
+    "ko": "그래도 한 번도 안 끼었어요. …잘했어요.",
+    "speaker": "aria"
+  },
+  "/chapters/3/episodes/6/clear/3/text": {
+    "ko": "(작게) 방금 칭찬했어요!",
+    "speaker": "clara"
+  },
+  "/chapters/3/episodes/6/clear/4/text": {
+    "ko": "안 했어요.",
+    "speaker": "aria"
   },
   "/chapters/3/episodes/7/title": {
     "ko": "종을 울려라"
@@ -1761,216 +1761,216 @@
     "speaker": "clara"
   },
   "/chapters/4/episodes/1/title": {
-    "ko": "여섯 개의 변주"
-  },
-  "/chapters/4/episodes/1/composer": {
-    "ko": "베토벤"
-  },
-  "/chapters/4/episodes/1/songTitle": {
-    "ko": "6개의 변주곡 Op.76"
-  },
-  "/chapters/4/episodes/1/intro/0/text": {
-    "ko": "(오르간 위에서) 여기까지 왔나. 그렇다면 시험을 치러라.",
-    "speaker": "silentio"
-  },
-  "/chapters/4/episodes/1/intro/1/text": {
-    "ko": "베토벤의 여섯 개의 변주. 하나의 주제가 여섯 번 모습을 바꾼다. 하나라도 완벽하지 않으면 벌 떼가 삼킨다.",
-    "speaker": "silentio"
-  },
-  "/chapters/4/episodes/1/intro/2/text": {
-    "ko": "실수도 연주의 일부야. 당신이 제일 무서워한 거.",
-    "speaker": "leo"
-  },
-  "/chapters/4/episodes/1/intro/3/text": {
-    "ko": "변주마다 성격이 달라요. 주제를 기억해 두면 어디서 바뀌는지 들려요.",
-    "speaker": "aria"
-  },
-  "/chapters/4/episodes/1/clear/0/text": {
-    "ko": "…왜 실수를 하고도 무너지지 않지.",
-    "speaker": "silentio"
-  },
-  "/chapters/4/episodes/1/clear/1/text": {
-    "ko": "무너지지 않는 법을, 이 사람한테 배웠어요.",
-    "speaker": "aria"
-  },
-  "/chapters/4/episodes/1/clear/2/text": {
-    "ko": "배운 것이 아니라 물든 것이다.",
-    "speaker": "silentio"
-  },
-  "/chapters/4/episodes/1/clear/3/text": {
-    "ko": "스승님. 물드는 게 음악이에요.",
-    "speaker": "clara"
-  },
-  "/chapters/4/episodes/2/title": {
-    "ko": "산왕의 무도"
-  },
-  "/chapters/4/episodes/2/composer": {
-    "ko": "그리그"
-  },
-  "/chapters/4/episodes/2/songTitle": {
-    "ko": "페르 귄트 〈산왕의 궁전에서〉"
-  },
-  "/chapters/4/episodes/2/intro/0/text": {
-    "ko": "자정. 성당 지하에서 트롤과 해골들이 올라와 실렌티오의 지휘에 맞춰 춤추기 시작한다.",
-    "speaker": "narrator"
-  },
-  "/chapters/4/episodes/2/intro/1/text": {
-    "ko": "점점 빨라진다. 끝까지 따라올 수 있겠나.",
-    "speaker": "silentio"
-  },
-  "/chapters/4/episodes/2/intro/2/text": {
-    "ko": "그리그의 〈산왕의 궁전에서〉. 같은 선율이 계속 빨라지는 곡이에요. 행진은 광장에서 배웠잖아요, 레오.",
-    "speaker": "aria"
-  },
-  "/chapters/4/episodes/2/intro/3/text": {
-    "ko": "광장 트롤이랑 친척이야?",
-    "speaker": "leo"
-  },
-  "/chapters/4/episodes/2/intro/4/text": {
-    "ko": "먼 친척이요. 후반에 템포가 확 올라가니까 조심!",
-    "speaker": "clara"
-  },
-  "/chapters/4/episodes/2/clear/0/text": {
-    "ko": "해골이랑 트롤이랑 행진이라니.",
-    "speaker": "leo"
-  },
-  "/chapters/4/episodes/2/clear/1/text": {
-    "ko": "새벽 닭이 울었어요. 무도는 끝이에요.",
-    "speaker": "clara"
-  },
-  "/chapters/4/episodes/2/clear/2/text": {
-    "ko": "트롤들이 지하로 돌아가며, 한 녀석이 레오에게 엄지를 들어 보인다.",
-    "speaker": "narrator"
-  },
-  "/chapters/4/episodes/3/title": {
-    "ko": "마왕"
-  },
-  "/chapters/4/episodes/3/composer": {
-    "ko": "슈베르트"
-  },
-  "/chapters/4/episodes/3/songTitle": {
-    "ko": "〈마왕〉 (리스트 편곡)"
-  },
-  "/chapters/4/episodes/3/intro/0/text": {
-    "ko": "…들려주지. 내가 청력을 잃던 밤을.",
-    "speaker": "silentio"
-  },
-  "/chapters/4/episodes/3/intro/1/text": {
-    "ko": "쉼 없는 셋잇단. 달리는 말. 아버지는 아이를 잃고, 사서는 음악을 잃었다.",
-    "speaker": "narrator"
-  },
-  "/chapters/4/episodes/3/intro/2/text": {
-    "ko": "내 안에서 곡들이 하나씩 죽어가는 소리를 들었다. 그래서 가둔 것이다. 더는 죽지 않도록.",
-    "speaker": "silentio"
-  },
-  "/chapters/4/episodes/3/intro/3/text": {
-    "ko": "슈베르트의 〈마왕〉… 스승님이 제일 좋아하던 가곡이에요. 말발굽 같은 반복 노트가 끝까지 이어져요. 버텨요!",
-    "speaker": "clara"
-  },
-  "/chapters/4/episodes/3/clear/0/text": {
-    "ko": "스승님… 가둔 곡은 죽지 않는 게 아니라, 살지도 못해요.",
-    "speaker": "clara"
-  },
-  "/chapters/4/episodes/3/clear/2/text": {
-    "ko": "스승님이 대답을 못 하시는 건 처음 봐요.",
-    "speaker": "aria"
-  },
-  "/chapters/4/episodes/4/title": {
     "ko": "벌 떼의 전조"
   },
-  "/chapters/4/episodes/4/composer": {
+  "/chapters/4/episodes/1/composer": {
     "ko": "쇼팽"
   },
-  "/chapters/4/episodes/4/songTitle": {
+  "/chapters/4/episodes/1/songTitle": {
     "ko": "연습곡 Op.25-2 〈벌〉"
   },
-  "/chapters/4/episodes/4/intro/0/text": {
+  "/chapters/4/episodes/1/intro/0/text": {
     "ko": "벌 떼의 전조. 성당 유리창이 웅웅거리며 떨린다.",
     "speaker": "narrator"
   },
-  "/chapters/4/episodes/4/intro/1/text": {
+  "/chapters/4/episodes/1/intro/1/text": {
     "ko": "쇼팽의 연습곡 〈벌〉. 쉼 없는 셋잇단 오른손! 아리아 씨, 여긴 당신 전문이죠?",
     "speaker": "clara"
   },
-  "/chapters/4/episodes/4/intro/2/text": {
+  "/chapters/4/episodes/1/intro/2/text": {
     "ko": "…레오, 왼손은 맡길게. 나는 오른손.",
     "speaker": "aria"
   },
-  "/chapters/4/episodes/4/intro/3/text": {
+  "/chapters/4/episodes/1/intro/3/text": {
     "ko": "지금 반말했지.",
     "speaker": "leo"
   },
-  "/chapters/4/episodes/4/intro/4/text": {
+  "/chapters/4/episodes/1/intro/4/text": {
     "ko": "…집중해.",
     "speaker": "aria"
   },
-  "/chapters/4/episodes/4/clear/0/text": {
+  "/chapters/4/episodes/1/clear/0/text": {
     "ko": "둘이 한 곡을 나눠 쳤어요. 이게 되네요?",
     "speaker": "clara"
   },
-  "/chapters/4/episodes/4/clear/1/text": {
+  "/chapters/4/episodes/1/clear/1/text": {
     "ko": "아까 반말한 거 다시 한 번만.",
     "speaker": "leo"
   },
-  "/chapters/4/episodes/4/clear/2/text": {
+  "/chapters/4/episodes/1/clear/2/text": {
     "ko": "싫어.",
     "speaker": "aria"
   },
-  "/chapters/4/episodes/4/clear/3/text": {
+  "/chapters/4/episodes/1/clear/3/text": {
     "ko": "했다.",
     "speaker": "leo"
   },
-  "/chapters/4/episodes/5/title": {
+  "/chapters/4/episodes/2/title": {
+    "ko": "여섯 개의 변주"
+  },
+  "/chapters/4/episodes/2/composer": {
+    "ko": "베토벤"
+  },
+  "/chapters/4/episodes/2/songTitle": {
+    "ko": "6개의 변주곡 Op.76"
+  },
+  "/chapters/4/episodes/2/intro/0/text": {
+    "ko": "(오르간 위에서) 여기까지 왔나. 그렇다면 시험을 치러라.",
+    "speaker": "silentio"
+  },
+  "/chapters/4/episodes/2/intro/1/text": {
+    "ko": "베토벤의 여섯 개의 변주. 하나의 주제가 여섯 번 모습을 바꾼다. 하나라도 완벽하지 않으면 벌 떼가 삼킨다.",
+    "speaker": "silentio"
+  },
+  "/chapters/4/episodes/2/intro/2/text": {
+    "ko": "실수도 연주의 일부야. 당신이 제일 무서워한 거.",
+    "speaker": "leo"
+  },
+  "/chapters/4/episodes/2/intro/3/text": {
+    "ko": "변주마다 성격이 달라요. 주제를 기억해 두면 어디서 바뀌는지 들려요.",
+    "speaker": "aria"
+  },
+  "/chapters/4/episodes/2/clear/0/text": {
+    "ko": "…왜 실수를 하고도 무너지지 않지.",
+    "speaker": "silentio"
+  },
+  "/chapters/4/episodes/2/clear/1/text": {
+    "ko": "무너지지 않는 법을, 이 사람한테 배웠어요.",
+    "speaker": "aria"
+  },
+  "/chapters/4/episodes/2/clear/2/text": {
+    "ko": "배운 것이 아니라 물든 것이다.",
+    "speaker": "silentio"
+  },
+  "/chapters/4/episodes/2/clear/3/text": {
+    "ko": "스승님. 물드는 게 음악이에요.",
+    "speaker": "clara"
+  },
+  "/chapters/4/episodes/3/title": {
     "ko": "네 손을 위한 환상곡"
   },
-  "/chapters/4/episodes/5/composer": {
+  "/chapters/4/episodes/3/composer": {
     "ko": "모차르트"
   },
-  "/chapters/4/episodes/5/songTitle": {
+  "/chapters/4/episodes/3/songTitle": {
     "ko": "환상곡 f단조 K.594 (네 손을 위한)"
   },
-  "/chapters/4/episodes/5/intro/0/text": {
+  "/chapters/4/episodes/3/intro/0/text": {
     "ko": "결전 전야. 성당 한쪽의 낡은 피아노. 두 사람이 한 의자에 나란히 앉는다.",
     "speaker": "narrator"
   },
-  "/chapters/4/episodes/5/intro/1/text": {
+  "/chapters/4/episodes/3/intro/1/text": {
     "ko": "광장에서 말했죠. 네 손을 위한 곡은 혼자서는 완성이 안 된다고.",
     "speaker": "aria"
   },
-  "/chapters/4/episodes/5/intro/2/text": {
+  "/chapters/4/episodes/3/intro/2/text": {
     "ko": "그래서 나머지 두 손, 네가 해주는 거야?",
     "speaker": "leo"
   },
-  "/chapters/4/episodes/5/intro/3/text": {
+  "/chapters/4/episodes/3/intro/3/text": {
     "ko": "…이번엔 농담 아니야.",
     "speaker": "aria"
   },
-  "/chapters/4/episodes/5/intro/4/text": {
+  "/chapters/4/episodes/3/intro/4/text": {
     "ko": "(자리를 뜨며) 저는 잠깐… 서가 정리 좀.",
     "speaker": "clara"
   },
-  "/chapters/4/episodes/5/intro/5/text": {
+  "/chapters/4/episodes/3/intro/5/text": {
     "ko": "모차르트의 환상곡 f단조. 원래는 자동 오르간을 위한 곡이었어요. 길지만 서두를 필요 없어요.",
     "speaker": "aria"
   },
-  "/chapters/4/episodes/5/clear/0/text": {
+  "/chapters/4/episodes/3/clear/0/text": {
     "ko": "마지막 화음에서 두 사람의 손이 같은 건반에 놓였다. 아무도 먼저 손을 떼지 않았다.",
     "speaker": "narrator"
   },
-  "/chapters/4/episodes/5/clear/1/text": {
+  "/chapters/4/episodes/3/clear/1/text": {
     "ko": "…내일 이기면.",
     "speaker": "leo"
   },
-  "/chapters/4/episodes/5/clear/2/text": {
+  "/chapters/4/episodes/3/clear/2/text": {
     "ko": "이기면?",
     "speaker": "aria"
   },
-  "/chapters/4/episodes/5/clear/3/text": {
+  "/chapters/4/episodes/3/clear/3/text": {
     "ko": "한 곡 더 치자. 둘이.",
     "speaker": "leo"
   },
-  "/chapters/4/episodes/5/clear/4/text": {
+  "/chapters/4/episodes/3/clear/4/text": {
     "ko": "…응.",
+    "speaker": "aria"
+  },
+  "/chapters/4/episodes/4/title": {
+    "ko": "산왕의 무도"
+  },
+  "/chapters/4/episodes/4/composer": {
+    "ko": "그리그"
+  },
+  "/chapters/4/episodes/4/songTitle": {
+    "ko": "페르 귄트 〈산왕의 궁전에서〉"
+  },
+  "/chapters/4/episodes/4/intro/0/text": {
+    "ko": "자정. 성당 지하에서 트롤과 해골들이 올라와 실렌티오의 지휘에 맞춰 춤추기 시작한다.",
+    "speaker": "narrator"
+  },
+  "/chapters/4/episodes/4/intro/1/text": {
+    "ko": "점점 빨라진다. 끝까지 따라올 수 있겠나.",
+    "speaker": "silentio"
+  },
+  "/chapters/4/episodes/4/intro/2/text": {
+    "ko": "그리그의 〈산왕의 궁전에서〉. 같은 선율이 계속 빨라지는 곡이에요. 행진은 광장에서 배웠잖아요, 레오.",
+    "speaker": "aria"
+  },
+  "/chapters/4/episodes/4/intro/3/text": {
+    "ko": "광장 트롤이랑 친척이야?",
+    "speaker": "leo"
+  },
+  "/chapters/4/episodes/4/intro/4/text": {
+    "ko": "먼 친척이요. 후반에 템포가 확 올라가니까 조심!",
+    "speaker": "clara"
+  },
+  "/chapters/4/episodes/4/clear/0/text": {
+    "ko": "해골이랑 트롤이랑 행진이라니.",
+    "speaker": "leo"
+  },
+  "/chapters/4/episodes/4/clear/1/text": {
+    "ko": "새벽 닭이 울었어요. 무도는 끝이에요.",
+    "speaker": "clara"
+  },
+  "/chapters/4/episodes/4/clear/2/text": {
+    "ko": "트롤들이 지하로 돌아가며, 한 녀석이 레오에게 엄지를 들어 보인다.",
+    "speaker": "narrator"
+  },
+  "/chapters/4/episodes/5/title": {
+    "ko": "마왕"
+  },
+  "/chapters/4/episodes/5/composer": {
+    "ko": "슈베르트"
+  },
+  "/chapters/4/episodes/5/songTitle": {
+    "ko": "〈마왕〉 (리스트 편곡)"
+  },
+  "/chapters/4/episodes/5/intro/0/text": {
+    "ko": "…들려주지. 내가 청력을 잃던 밤을.",
+    "speaker": "silentio"
+  },
+  "/chapters/4/episodes/5/intro/1/text": {
+    "ko": "쉼 없는 셋잇단. 달리는 말. 아버지는 아이를 잃고, 사서는 음악을 잃었다.",
+    "speaker": "narrator"
+  },
+  "/chapters/4/episodes/5/intro/2/text": {
+    "ko": "내 안에서 곡들이 하나씩 죽어가는 소리를 들었다. 그래서 가둔 것이다. 더는 죽지 않도록.",
+    "speaker": "silentio"
+  },
+  "/chapters/4/episodes/5/intro/3/text": {
+    "ko": "슈베르트의 〈마왕〉… 스승님이 제일 좋아하던 가곡이에요. 말발굽 같은 반복 노트가 끝까지 이어져요. 버텨요!",
+    "speaker": "clara"
+  },
+  "/chapters/4/episodes/5/clear/0/text": {
+    "ko": "스승님… 가둔 곡은 죽지 않는 게 아니라, 살지도 못해요.",
+    "speaker": "clara"
+  },
+  "/chapters/4/episodes/5/clear/2/text": {
+    "ko": "스승님이 대답을 못 하시는 건 처음 봐요.",
     "speaker": "aria"
   },
   "/chapters/4/episodes/6/title": {
