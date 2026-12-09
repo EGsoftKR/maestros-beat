@@ -312,7 +312,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
 .hud-score { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3.4vw, 36px); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 .hud-acc { font-family: var(--display); color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 .hud-progress { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(255,255,255,.06); }
-.hud-progress i { display: block; height: 100%; width: 0; background: var(--grad); box-shadow: 0 0 10px rgba(255,207,107,.9); }
+.hud-progress i { display: block; height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); background: var(--grad); will-change: transform; }
 .pause-btn { position: absolute; right: calc(clamp(12px, 3vw, 28px) + var(--sa-right)); bottom: calc(20px + var(--sa-bottom)); width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); z-index: 3; }
 .pause-overlay { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(5,4,10,.72); backdrop-filter: blur(6px); }
 .pause-card { display: flex; flex-direction: column; gap: 10px; width: min(300px, 86vw); text-align: center; }

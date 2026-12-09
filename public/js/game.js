@@ -261,6 +261,12 @@ export class Game {
     return this.anchorPos + (ctxT - this.anchorCtx) * this.rate;
   }
   gameTime(perfMs) { return this.songTime(perfMs) - this.offset; }
+  frameTime(now) {
+    if (this.state === 'paused') return this.pausedAt - this.offset;
+    if (this.state === 'failed') return this.failAt - this.offset;
+    const ctxT = this.clock.now(now);
+    return this.anchorPos + (ctxT - this.anchorCtx) * this.rate - this.offset;
+  }
 
   pxPerSec() {
     // scroll speed scales with effective BPM and increases strictly with difficulty level (Lv.1 < Lv.2 < Lv.3)
@@ -461,13 +467,25 @@ export class Game {
       }
       this.ptr[l] = i;
     }
-    if (t > this.lastT + 1.2 && t > Math.min(this.buffer.duration, this.lastT + 4) && this.state === 'playing') this.finish();
+    // Finish promptly once all notes are done and the ending audio fades out
+    if (this.state === 'playing' && t > this.lastT + 0.85) {
+      const faintTail = this.energyAt(t) < 0.14;
+      if (faintTail || t > Math.min(this.buffer.duration, this.lastT + 1.5)) this.finish();
+    }
   }
 
   finish() {
     this.state = 'finished';
+    if (this.gain) {
+      const c = getCtx(), now = c.currentTime;
+      try {
+        this.gain.gain.cancelScheduledValues(now);
+        this.gain.gain.setValueAtTime(this.gain.gain.value, now);
+        this.gain.gain.linearRampToValueAtTime(0, now + 0.45);
+      } catch { /* noop */ }
+    }
     const res = this.results();
-    setTimeout(() => { this.destroy(); this.o.onFinish(res); }, 900);
+    setTimeout(() => { this.destroy(); this.o.onFinish(res); }, 550);
   }
 
   results() {
@@ -562,10 +580,14 @@ export class Game {
     }
     this.lastFrameNow = now;
     this.stepDt = stepDt;
-    const t = this.gameTime();
-    let td = t + Math.min(0.034, this.frameDt || 1 / 60) * this.rate;
-    // never let displayed time run backwards (clock filter jitter)
-    if (this.state === 'playing') { if (this.lastDrawT !== undefined && td < this.lastDrawT && this.lastDrawT - td < 0.03) td = this.lastDrawT; this.lastDrawT = td; }
+    // Use the exact display VSync timestamp `now` for smooth, skip-free 60/120 Hz note motion
+    const t = this.frameTime(now);
+    let td = t + Math.min(0.024, this.frameDt || 1 / 60) * this.rate;
+    // Guarantee strictly monotonic forward motion during play (no micro-backstep jitter)
+    if (this.state === 'playing') {
+      if (this.lastDrawT !== undefined && td < this.lastDrawT && this.lastDrawT - td < 0.08) td = this.lastDrawT;
+      this.lastDrawT = td;
+    }
     if (this.state === 'playing') this.update(t);
     this.draw(td, now);
     this.o.onFrame && this.o.onFrame(this, t);
@@ -610,9 +632,8 @@ export class Game {
       }
     }
 
-    // ---- highway background
-    gl.quad(hwX, 0, hwW, H * 0.35, 0.047, 0.047, 0.094, 0.78, 3);
-    gl.quad(hwX, H * 0.35, hwW, H * 0.65, 0.051, 0.051, 0.102, 0.90, 0);
+    // ---- highway background (single continuous quad — no horizontal seam across the highway)
+    gl.quad(hwX, 0, hwW, H, 0.049, 0.047, 0.096, 0.86, 0);
 
     // ---- lane press beams (mode 3)
     const beamH = H * 0.55;
@@ -639,10 +660,24 @@ export class Game {
       const y = hitY - (b[k] - t) * pps;
       if (y > hitY) continue;
       const down = ((k - this.downbeat) % 4 + 4) % 4 === 0;
-      gl.quad(hwX, Math.round(y), hwW, down ? 2 : 1, 1, 1, 1, down ? 0.16 : 0.05, 0);
+      gl.quad(hwX, Math.round(y), hwW, down ? 2 : 1, 1, 1, 1, down ? 0.12 : 0.04, 0);
     }
 
-    // ---- notes
+    // ---- glowing judgement line & key caps drawn BEHIND notes so falling notes are never occluded
+    const lineGlow = 0.65 + 0.35 * pulse;
+    const lineH = hi ? 18 + 8 * pulse : 8;
+    gl.quad(hwX, hitY - lineH * 0.5, hwW, lineH, 1.0, 0.80, 0.48, lineGlow, 4);
+
+    const capY = hitY + (this.touch ? 8 : 14), capH = this.touch ? H - hitY - 16 : Math.min(46, H - hitY - 24);
+    for (let l = 0; l < K; l++) {
+      const x = hwX + l * laneW + 4, w = laneW - 8;
+      const p = this.pressed[l];
+      const c = this.colorsRGB[l];
+      if (p) gl.quad(x, capY, w, capH, c[0], c[1], c[2], 0.88, 1);
+      else gl.quad(x, capY, w, capH, c[0], c[1], c[2], 0.35, 6);
+    }
+
+    // ---- notes (always rendered on top of highway, beat lines, judgement line, and key caps)
     const nh = Math.max(9, Math.min(15, laneW * 0.16));
     const pad = Math.max(4, laneW * 0.1);
     const nw = laneW - pad * 2;
@@ -700,24 +735,9 @@ export class Game {
       }
     }
 
-    // ---- sudden lane cover (mode 7)
+    // ---- sudden lane cover (mode 7, only if user explicitly enabled laneCover in Settings)
     const cover = (this.global.laneCover || 0) * hitY;
     if (cover > 0) gl.quad(hwX, 0, hwW, cover, 0.039, 0.027, 0.063, 1.0, 7);
-
-    // ---- glowing judgement line (mode 4 — zero shadowBlur!)
-    const lineGlow = 0.65 + 0.35 * pulse;
-    const lineH = hi ? 18 + 8 * pulse : 8;
-    gl.quad(hwX, hitY - lineH * 0.5, hwW, lineH, 1.0, 0.80, 0.48, lineGlow, 4);
-
-    // ---- key caps (mode 6)
-    const capY = hitY + (this.touch ? 8 : 14), capH = this.touch ? H - hitY - 16 : Math.min(46, H - hitY - 24);
-    for (let l = 0; l < K; l++) {
-      const x = hwX + l * laneW + 4, w = laneW - 8;
-      const p = this.pressed[l];
-      const c = this.colorsRGB[l];
-      if (p) gl.quad(x, capY, w, capH, c[0], c[1], c[2], 0.88, 1);
-      else gl.quad(x, capY, w, capH, c[0], c[1], c[2], 0.35, 6);
-    }
 
     // ---- life gauge (rank mode)
     if (this.mode === 'rank') {

@@ -2,6 +2,7 @@
 import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, analyze, generateChart } from './analyzer.js';
 import { unlockAudio, suspendAudio, resumeAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic } from './audio.js';
 import { Game, JUDGE, laneColors, keyLabel, LEVEL_SPEED, baseTempoRate, scrollSpeedBpm, effectiveScrollBpm } from './game.js';
+import { arrangeSong, spliceBuffer } from './arrange.js';
 import { bgm } from './bgm.js';
 import { t, lang, LANGS, localizeStory, localizeCatalog } from './i18n.js';
 import { loadSettings, saveSettings, defaultLevelSettings, loadBests, saveBest, putSong, getSong, deleteSong, listSongs } from './store.js';
@@ -200,9 +201,9 @@ async function processBytes(bytes, meta, my) {
   setLoad('decode', 0.08, t('오디오 디코딩 중…'));
   const id = await sha(bytes);
   const existing = await getSong(id);
-  const buffer = await decodeAudio(bytes);
+  let buffer = await decodeAudio(bytes);
   if (my.cancelled) return;
-  // score-based songs ship their analysis (built from the MIDI notes) and skip onset detection
+  // score-based & precomputed songs ship their analysis and skip onset detection
   let analysis = meta.analysis?.version === ANALYZER_VERSION ? meta.analysis
     : existing?.analysis?.version === ANALYZER_VERSION ? existing.analysis : null;
   if (!analysis) {
@@ -213,10 +214,22 @@ async function processBytes(bytes, meta, my) {
     analysis = await runAnalysis(new Float32Array(samples), my);
     if (my.cancelled) return;
   }
-  setLoad('chart', 0.97, t('레벨별 채보 생성 중…'));
-  const peaks = existing?.peaks || Array.from(waveformPeaks(buffer, 480), v => Math.round(v * 1000) / 1000);
   const src = existing?.source || meta.source;
   const builtin = String(src || '').startsWith('builtin:');
+  // Mobile 3/4 arrangement: trim the quietest/most dragging ~25% middle bars cleanly on downbeats
+  if (builtin) {
+    if (analysis.arranged && analysis.cut) {
+      buffer = spliceBuffer(buffer, analysis.cut.start, analysis.cut.end).buffer;
+    } else {
+      const arranged = arrangeSong(buffer, analysis);
+      buffer = arranged.buffer;
+      analysis = arranged.analysis;
+    }
+  }
+  setLoad('chart', 0.97, t('레벨별 채보 생성 중…'));
+  const peaks = (existing?.peaks && existing?.analysis?.arranged === analysis.arranged)
+    ? existing.peaks
+    : Array.from(waveformPeaks(buffer, 480), v => Math.round(v * 1000) / 1000);
   const song = {
     id, title: existing?.title || meta.title, source: src,
     // Built-in songs already live in app assets: avoid duplicating 5-10 MB audio blobs into IndexedDB
@@ -694,7 +707,9 @@ async function startGame(run) {
     if (isBuiltin(S.song)) {
       const r = await fetch('songs/' + S.song.source.slice('builtin:'.length));
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      S.song.buffer = await decodeAudio(await r.arrayBuffer());
+      let buf = await decodeAudio(await r.arrayBuffer());
+      if (S.song.analysis?.cut) buf = spliceBuffer(buf, S.song.analysis.cut.start, S.song.analysis.cut.end).buffer;
+      S.song.buffer = buf;
     } else {
       const full = await getSong(S.song.id);
       S.song.buffer = await decodeAudio(full.bytes);
@@ -723,7 +738,7 @@ async function startGame(run) {
     + (!rank ? `<span class="badge">${t({ lenient: '관대', normal: '보통', strict: '엄격' }[r.judge])}</span>` : '');
   $('#hudScore').textContent = '0';
   $('#hudAcc').textContent = '100.00%';
-  $('#hudProgress').style.width = '0';
+  $('#hudProgress').style.transform = 'scaleX(0)';
   $('#pauseOverlay').hidden = true;
   show('play');
 
@@ -738,7 +753,7 @@ async function startGame(run) {
       if (acc !== lastAcc) { lastAcc = acc; $('#hudAcc').textContent = (acc / 100).toFixed(2) + '%'; }
       const p = Math.max(0, Math.min(1, (t - game.startAt) / Math.max(1, game.lastT - game.startAt)));
       const pr = Math.round(p * 400);
-      if (pr !== lastProg) { lastProg = pr; $('#hudProgress').style.width = (p * 100).toFixed(2) + '%'; }
+      if (pr !== lastProg) { lastProg = pr; $('#hudProgress').style.transform = `scaleX(${p.toFixed(4)})`; }
     },
     onPause: () => { $('#pauseOverlay').hidden = false; },
     onEscapeWhilePaused: () => resumeGame(),

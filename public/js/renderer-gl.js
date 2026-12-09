@@ -140,7 +140,8 @@ function compile(gl, type, src) {
 
 export class GLRenderer {
   constructor(canvas) {
-    const opts = { alpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'default' };
+    // alpha: false enables Android WebView's opaque GPU scanout fast-path (no full-screen DOM alpha blend)
+    const opts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'default' };
     const gl = canvas.getContext('webgl2', opts) || canvas.getContext('webgl', opts);
     if (!gl) throw new Error('WebGL unavailable');
     this.canvas = canvas;
@@ -193,7 +194,7 @@ export class GLRenderer {
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0, 0, 0, 0);
+    gl.clearColor(0.039, 0.027, 0.063, 1.0); // #0a0710 concert-hall background
 
     this.quads = 0;
     this.W = 1;

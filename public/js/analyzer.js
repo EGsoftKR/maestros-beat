@@ -648,9 +648,26 @@ export function generateChart(an, level, custom = {}) {
   const rng = mulberry32(Math.round(an.duration * 1000) + level * 7919);
 
   const useLoose = an.snapRatio < 0.45;
-  const rawPool = (useLoose ? an.loose : an.cands) || [];
+  // Trim faint fade-out / reverb tails at the very end so phantom notes never drop in near-silence
+  let tailCut = an.duration;
+  if (E && E.length > rate * 2) {
+    const active = E.filter(v => v > 0.03).sort((a, b) => a - b);
+    const med = active.length ? active[Math.floor(active.length * 0.5)] : 0.2;
+    const tailThr = Math.max(0.08, Math.min(0.16, med * 0.28));
+    let lastAudible = E.length - 1;
+    while (lastAudible > 0) {
+      let mx = 0;
+      for (let j = Math.max(0, lastAudible - 6); j <= lastAudible; j++) if (E[j] > mx) mx = E[j];
+      if (mx >= tailThr) break;
+      lastAudible--;
+    }
+    const cut = (lastAudible + 4) / rate;
+    if (cut > an.duration * 0.5) tailCut = cut;
+  }
+  const rawPool = ((useLoose ? an.loose : an.cands) || []).filter(c => c.t <= tailCut);
   let pool = rawPool.filter(c => c.l <= maxSub);
-  if (!pool.length) pool = rawPool.length ? rawPool.slice() : (an.loose || an.cands || []).slice();
+  if (!pool.length) pool = rawPool.length ? rawPool.slice() : ((an.loose || an.cands || []).filter(c => c.t <= tailCut));
+  if (!pool.length) pool = (an.loose || an.cands || []).slice();
   if (!pool.length) return { notes: [], lanes: K, level, nps: 0, rating: 0 };
   const p90 = percentile(pool.map(c => c.s), 0.9) || 1;
   pool = pool.filter(c => c.s >= 0.1 * p90);
@@ -791,7 +808,7 @@ export function generateChart(an, level, custom = {}) {
       const peak = Math.max(eAt(c.t), eAt(c.t + 0.05), eAt(c.t + 0.1));
       if (peak < 0.08) continue;
       let end = c.t + 0.15;
-      const hardLimit = P.holdOverlap ? c.t + 4 * beatLen : nextT - Math.max(0.5 * beatLen, 0.18);
+      const hardLimit = Math.min(tailCut + 0.25, P.holdOverlap ? c.t + 4 * beatLen : nextT - Math.max(0.5 * beatLen, 0.18));
       while (end < hardLimit && eAt(end) >= 0.55 * peak) end += 0.05;
       end = Math.min(end, hardLimit);
       const endG = snapToGrid(beats, end, 2);

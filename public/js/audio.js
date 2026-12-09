@@ -96,8 +96,8 @@ export function waveformPeaks(buffer, n = 480) {
 // getOutputTimestamp (accounts for output latency) with a low-pass filtered offset
 // so the mapping is both precise and jitter-free.
 export class AudioClock {
-  constructor() { this.off = null; }
-  reset() { this.off = null; }
+  constructor() { this.off = null; this.samples = 0; }
+  reset() { this.off = null; this.samples = 0; }
   sample() {
     const c = getCtx();
     let raw;
@@ -108,15 +108,31 @@ export class AudioClock {
       const lat = (c.outputLatency || 0) + (c.baseLatency || 0);
       raw = c.currentTime - lat - performance.now() / 1000;
     }
-    if (this.off === null || Math.abs(raw - this.off) > 0.04) this.off = raw;
-    else this.off += 0.08 * (raw - this.off);
+    if (this.off === null) {
+      this.off = raw;
+      this.samples = 1;
+      return;
+    }
+    const err = raw - this.off;
+    // Settle quickly in the first ~10 frames, then use a smooth PLL with a strict per-frame slew cap
+    // so Android audio HAL buffer jitter never causes visible note teleports or frame skips.
+    if (this.samples < 10) {
+      this.samples++;
+      this.off += 0.25 * err;
+    } else if (Math.abs(err) > 0.25) {
+      // Only hard-resync on true suspend/resume discontinuities (> 250 ms)
+      this.off = raw;
+    } else {
+      const step = Math.max(-0.0012, Math.min(0.0012, err * 0.02));
+      this.off += step;
+    }
   }
-  // audio-context time corresponding to a performance.now() timestamp
+  // audio-context time corresponding to a performance.now() / rAF timestamp
   at(perfMs) {
     if (this.off === null) this.sample();
     return perfMs / 1000 + this.off;
   }
-  now() { this.sample(); return this.at(performance.now()); }
+  now(perfMs) { this.sample(); return this.at(perfMs === undefined ? performance.now() : perfMs); }
 }
 
 // ---------------------------------------------------------------- sounds

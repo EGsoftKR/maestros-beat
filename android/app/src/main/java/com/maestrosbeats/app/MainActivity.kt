@@ -3,6 +3,7 @@ package com.maestrosbeats.app
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -61,6 +62,7 @@ class MainActivity : AppCompatActivity() {
         web = buildWeb()
         setContentView(web)
         hideSystemBars()
+        preferHighRefreshRate()
 
         onBackPressedDispatcher.addCallback(this) {
             web.evaluateJavascript("window.__mbBack ? String(window.__mbBack()) : 'false'") { r ->
@@ -201,9 +203,32 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun preferHighRefreshRate() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+        runCatching {
+            val d = display ?: return
+            val cur = d.mode
+            val best = d.supportedModes
+                .filter { it.physicalWidth == cur.physicalWidth && it.physicalHeight == cur.physicalHeight }
+                .maxByOrNull { it.refreshRate } ?: return
+            if (window.attributes.preferredDisplayModeId != best.modeId) {
+                window.attributes = window.attributes.apply { preferredDisplayModeId = best.modeId }
+                Diag.log("display mode → ${best.physicalWidth}x${best.physicalHeight}@${best.refreshRate}Hz")
+            }
+        }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        preferHighRefreshRate()
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) hideSystemBars()
+        if (hasFocus) {
+            hideSystemBars()
+            preferHighRefreshRate()
+        }
     }
 
     override fun onStart() { super.onStart(); Diag.log("onStart") }
@@ -231,6 +256,7 @@ class MainActivity : AppCompatActivity() {
         web.onResume()
         web.evaluateJavascript("window.__mbResumeAudio && window.__mbResumeAudio()", null)
         hideSystemBars()
+        preferHighRefreshRate()
         Updater.onResume(this)
     }
 
