@@ -100,13 +100,16 @@ export class AudioClock {
   reset() { this.off = null; this.samples = 0; }
   sample() {
     const c = getCtx();
-    let raw;
+    if (c.state !== 'running') return; // never corrupt clock offset while AudioContext is suspended
+    const lat = (c.outputLatency || 0) + (c.baseLatency || 0);
+    const fallbackRaw = c.currentTime - lat - performance.now() / 1000;
+    let raw = fallbackRaw;
     const ts = c.getOutputTimestamp ? c.getOutputTimestamp() : null;
     if (ts && ts.performanceTime > 0 && ts.contextTime > 0) {
-      raw = ts.contextTime - ts.performanceTime / 1000;
-    } else {
-      const lat = (c.outputLatency || 0) + (c.baseLatency || 0);
-      raw = c.currentTime - lat - performance.now() / 1000;
+      const tsRaw = ts.contextTime - ts.performanceTime / 1000;
+      // Sanity-check Android getOutputTimestamp() against currentTime so a bogus/drifted HAL epoch
+      // can NEVER snap the song timeline backwards to 0 mid-song!
+      if (Math.abs(tsRaw - fallbackRaw) < 0.25) raw = tsRaw;
     }
     if (this.off === null) {
       this.off = raw;
@@ -115,13 +118,10 @@ export class AudioClock {
     }
     const err = raw - this.off;
     // Settle quickly in the first ~10 frames, then use a smooth PLL with a strict per-frame slew cap
-    // so Android audio HAL buffer jitter never causes visible note teleports or frame skips.
+    // so Android audio HAL buffer jitter never causes visible note teleports or resets.
     if (this.samples < 10) {
       this.samples++;
       this.off += 0.25 * err;
-    } else if (Math.abs(err) > 0.25) {
-      // Only hard-resync on true suspend/resume discontinuities (> 250 ms)
-      this.off = raw;
     } else {
       const step = Math.max(-0.0012, Math.min(0.0012, err * 0.02));
       this.off += step;
@@ -130,6 +130,7 @@ export class AudioClock {
   // audio-context time corresponding to a performance.now() / rAF timestamp
   at(perfMs) {
     if (this.off === null) this.sample();
+    if (this.off === null) return getCtx().currentTime;
     return perfMs / 1000 + this.off;
   }
   now(perfMs) { this.sample(); return this.at(perfMs === undefined ? performance.now() : perfMs); }

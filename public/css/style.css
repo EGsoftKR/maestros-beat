@@ -459,7 +459,9 @@ body.playing { overflow: hidden; overscroll-behavior: none; }
 @media (pointer: coarse) {
   .btn, .nav-btn, .seg button, .tg { min-height: 44px; }
   .song-card .del { opacity: 1; }
-  .pause-btn { width: 48px; height: 48px; }
+  /* Keep pause button in the top-left on ALL touch devices (including Fold inner screen) so thumbs never hit it mid-song */
+  .pause-btn { bottom: auto; right: auto; top: calc(14px + var(--sa-top)); left: calc(12px + var(--sa-left)); width: 44px; height: 44px; }
+  .hud-left { left: calc(66px + var(--sa-left)); }
 }
 @media (max-width: 400px) {
   .lv-stats { flex-wrap: wrap; gap: 4px 10px; }

@@ -1,5 +1,5 @@
 // Maestro's Beats game engine: WebGL mobile-first renderer (+ lightweight 2D fallback), input judgement, scoring.
-import { getCtx, musicOut, AudioClock, playHit, haptic } from './audio.js';
+import { getCtx, unlockAudio, musicOut, AudioClock, playHit, haptic } from './audio.js';
 import { t } from './i18n.js';
 import { GLRenderer, parseHex } from './renderer-gl.js';
 
@@ -238,10 +238,17 @@ export class Game {
     this.o.onPause && this.o.onPause();
   }
 
-  resume() {
+  async resume() {
     if (this.state !== 'paused') return;
+    await unlockAudio();
+    if (this.state !== 'paused') return; // destroyed or changed while unlocking audio
+    this.onResize();
+    this.pointerLane.clear();
+    this.pressed.fill(false);
     // replay the last 2 s so the player can find the groove again
-    this.playFrom(Math.max(this.pausedAt - 2 * this.rate, this.startAt - 3));
+    const targetPos = Math.max(this.pausedAt - 2 * this.rate, this.startAt - 3);
+    this.drawFrom = 0;
+    this.playFrom(targetPos);
     for (let l = 0; l < this.K; l++) {
       const h = this.holdLane[l];
       if (h) { h.holding = false; this.holdLane[l] = null; this.judgeTail(h, 'miss'); }

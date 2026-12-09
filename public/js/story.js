@@ -173,9 +173,12 @@ class StoryManager {
 
   // ---------------------------------------------------------------- play loop
   async playEpisode(id) {
+    if (this.busy) return;
     const ch = this.data.chapters[this.actIndex];
     const ep = ch.episodes.find(e => e.id === id);
     if (!ep || !this.hasSong(ep)) return;
+    this.busy = true;
+    try {
     const level = this.st.difficulty || 1;
     const scene = { fx: ch.fx, bgm: ch.bgm };
     // the act's opening scene plays once, before its first episode
@@ -206,6 +209,9 @@ class StoryManager {
     }
     if (ep.isBoss && !last && this.actUnlocked(this.actIndex + 1)) this.actIndex++;
     this.openMap();
+    } finally {
+      this.busy = false;
+    }
   }
 
   // ---------------------------------------------------------------- dialogue engine
@@ -232,8 +238,8 @@ class StoryManager {
     const img = $(side === 'left' ? '#storySpriteLeft' : '#storySpriteRight');
     const sil = $(side === 'left' ? '#storySilLeft' : '#storySilRight');
     if (side === 'right') this.dlg.right = id;
-    if (ch?.avatar) { img.src = ch.avatar; img.alt = ch.name; img.style.opacity = 1; sil.hidden = true; }
-    else { img.style.opacity = 0; sil.hidden = false; sil.textContent = (ch?.name || '?').trim().charAt(0); sil.style.setProperty('--c', ch?.color || '#888'); }
+    if (ch?.avatar) { img.src = ch.avatar; img.alt = ch.name; img.style.opacity = 1; sil.hidden = true; sil.textContent = ''; }
+    else { img.style.opacity = 0; sil.hidden = false; sil.textContent = ''; sil.style.setProperty('--c', ch?.color || '#888'); }
   }
   dim(side, on) { $(side === 'left' ? '#storySpriteLeft' : '#storySpriteRight').classList.toggle('dim', on); $(side === 'left' ? '#storySilLeft' : '#storySilRight').classList.toggle('dim', on); }
   showLine() {

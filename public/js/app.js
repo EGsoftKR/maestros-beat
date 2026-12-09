@@ -698,8 +698,12 @@ window.addEventListener('resize', () => { if ($('#song').classList.contains('act
 
 // ================================================================ play
 
+let startingGame = false;
 async function startGame(run) {
-  if (!S.song) return;
+  if (!S.song || startingGame) return;
+  startingGame = true;
+  document.activeElement?.blur?.();
+  try {
   enterPlayMode(run?.level ?? S.level);
   await unlockAudio();
   applyVolumes();
@@ -755,7 +759,7 @@ async function startGame(run) {
       const pr = Math.round(p * 400);
       if (pr !== lastProg) { lastProg = pr; $('#hudProgress').style.transform = `scaleX(${p.toFixed(4)})`; }
     },
-    onPause: () => { $('#pauseOverlay').hidden = false; },
+    onPause: () => { pauseOpenedAt = performance.now(); $('#pauseOverlay').hidden = false; },
     onEscapeWhilePaused: () => resumeGame(),
     onFail: () => { $('#pauseBtn').hidden = true; },
     onFinish: (res) => { S.game = null; $('#pauseBtn').hidden = false; showResult(res); },
@@ -766,6 +770,9 @@ async function startGame(run) {
   await waitForLandscape(level);
   if (S.game !== g) return; // quit while waiting
   g.start();
+  } finally {
+    startingGame = false;
+  }
 }
 
 // On touch devices in portrait, hold the game until the phone is rotated (or the player insists).
@@ -798,11 +805,19 @@ window.addEventListener('resize', () => {
   else if (!isPortrait() && g.state === 'paused') $('#rotateHint').hidden = true;
 });
 
-function resumeGame() { $('#pauseOverlay').hidden = true; S.game?.resume(); }
+let pauseOpenedAt = 0;
+const pauseReady = () => performance.now() - pauseOpenedAt > 450;
+async function resumeGame() {
+  if (!pauseReady()) return;
+  $('#pauseOverlay').hidden = true;
+  await unlockAudio();
+  applyVolumes();
+  await S.game?.resume();
+}
 $('#pauseBtn').addEventListener('click', () => S.game?.pause());
 $('#resumeBtn').addEventListener('click', resumeGame);
-$('#restartBtn').addEventListener('click', () => { S.game?.destroy(); S.game = null; startGame(S.lastRun); });
-$('#quitBtn').addEventListener('click', () => { S.game?.destroy(); S.game = null; exitPlayMode(); leaveToSong(); });
+$('#restartBtn').addEventListener('click', () => { if (!pauseReady()) return; S.game?.destroy(); S.game = null; startGame(S.lastRun); });
+$('#quitBtn').addEventListener('click', () => { if (!pauseReady()) return; S.game?.destroy(); S.game = null; exitPlayMode(); leaveToSong(); });
 function pauseAllAudio() {
   if (S.game?.state === 'playing') S.game.pause();
   if (!$('#calibModal').hidden) calibReset();
