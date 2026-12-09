@@ -1,6 +1,6 @@
 {
   "name": "maestros-beats-desktop",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "private": true,
   "description": "Maestro's Beats: Conquer Classic — story-mode classical rhythm game",
   "main": "main.cjs",
