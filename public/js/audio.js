@@ -22,6 +22,27 @@ export async function unlockAudio() {
   return c;
 }
 
+export function suspendAudio() {
+  if (ctx && ctx.state === 'running') {
+    try { ctx.suspend().catch(() => {}); } catch { /* noop */ }
+  }
+}
+
+export function resumeAudio() {
+  if (ctx && ctx.state === 'suspended' && !document.hidden) {
+    try { ctx.resume().catch(() => {}); } catch { /* resumes on next gesture */ }
+  }
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) suspendAudio();
+  });
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', suspendAudio);
+}
+
 export function setVolumes(music, fx) {
   getCtx();
   musicGain.gain.value = music;
@@ -112,11 +133,20 @@ function synth(len, fn) {
 
 function ensureSounds() {
   if (hitBuf) return;
-  let seed = 7;
+  // Soft, warm concert-hall wooden/marimba tap: gentle pitch glide, mellow overtone, zero harsh hiss
+  let seed = 7, lp = 0;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
-  hitBuf = synth(0.06, t => (Math.sin(2 * Math.PI * 1850 * t) * 0.5 + rnd() * 0.35) * Math.exp(-t * 90));
-  clickHi = synth(0.05, t => Math.sin(2 * Math.PI * 1760 * t) * Math.exp(-t * 110));
-  clickLo = synth(0.05, t => Math.sin(2 * Math.PI * 1175 * t) * Math.exp(-t * 110));
+  hitBuf = synth(0.08, t => {
+    const atk = Math.min(1, t / 0.0018); // 1.8 ms soft attack prevents clicks/pops
+    const phase = 2 * Math.PI * (390 * t + 230 * (1 - Math.exp(-t * 58)) / 58);
+    const body = Math.sin(phase) * 0.44 * Math.exp(-t * 46);
+    const over = Math.sin(phase * 2.01) * 0.13 * Math.exp(-t * 88);
+    lp = lp * 0.78 + rnd() * 0.22; // warm low-passed wooden knock
+    const knock = lp * 0.08 * Math.exp(-t * 210);
+    return (body + over + knock) * atk;
+  });
+  clickHi = synth(0.055, t => Math.min(1, t / 0.0015) * Math.sin(2 * Math.PI * 1046 * t) * 0.55 * Math.exp(-t * 95));
+  clickLo = synth(0.055, t => Math.min(1, t / 0.0015) * Math.sin(2 * Math.PI * 784 * t) * 0.5 * Math.exp(-t * 95));
 }
 
 // ---------------------------------------------------------------- haptics

@@ -14,7 +14,8 @@
         "type": "cc",
         "holder": "Kimiko Ishizaka (Open Well-Tempered Clavier 프로젝트, 녹음을 CC0로 공개)",
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{cc-zero}} 확인, 원문 보관: docs/licenses/bach_prelude.commons.wikitext"
-      }
+      },
+      "analysis": "act1_sub1_bach_prelude.analysis.json"
     },
     {
       "file": "act1_sub2_satie_gnossienne.m4a",
@@ -30,7 +31,8 @@
         "type": "cc",
         "holder": "Jaan Patterson (Free Music Archive, 녹음을 CC0로 공개)",
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{cc0}} + 라이선스 리뷰 확인, 원문 보관: docs/licenses/satie_gnossienne.commons.wikitext"
-      }
+      },
+      "analysis": "act1_sub2_satie_gnossienne.analysis.json"
     },
     {
       "file": "act1_sub2_satie_gnossienne_hl.m4a",
@@ -48,7 +50,8 @@
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{cc0}} + 라이선스 리뷰 확인, 원문 보관: docs/licenses/satie_gnossienne.commons.wikitext"
       },
       "variantOf": "act1_sub2_satie_gnossienne.m4a",
-      "edit": "구간 0-106.6,209.2-end (tools/cut-audio.mjs)"
+      "edit": "구간 0-106.6,209.2-end (tools/cut-audio.mjs)",
+      "analysis": "act1_sub2_satie_gnossienne_hl.analysis.json"
     },
     {
       "file": "act1_boss_fur_elise.m4a",
@@ -64,7 +67,8 @@
         "type": "cc",
         "holder": "V. Gao (Wikimedia 사용자 Gaodifan, 자작 녹음을 PD-self + CC0로 공개)",
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{PD-self}}{{cc-zero}} 확인, 원문 보관: docs/licenses/fur_elise.commons.wikitext"
-      }
+      },
+      "analysis": "act1_boss_fur_elise.analysis.json"
     },
     {
       "file": "act1_boss_fur_elise_score.m4a",
@@ -95,7 +99,8 @@
         "type": "public-domain",
         "holder": "없음 — 1921년 미국 발매 음반. 미국은 1923년 이전 녹음물이 2022-01-01부로 퍼블릭 도메인(Music Modernization Act), 한국은 저작인접권 보호기간(70년) 만료",
         "evidence": "2026-09-22 Internet Archive Great 78 Project 메타데이터(발매 1921, Okeh) 확인, 원문 보관: docs/licenses/gossec_gavotte.archive.json"
-      }
+      },
+      "analysis": "act2_sub1_gossec_gavotte.analysis.json"
     },
     {
       "file": "act2_sub2_schubert_marche.m4a",
@@ -110,7 +115,8 @@
         "type": "public-domain",
         "holder": "없음 — 1913년 3월 녹음(Odeon 76932). 연주자 사망 1932년, 녹음 후 100년 이상 경과로 미국·EU·한국 모두 보호기간 만료",
         "evidence": "2026-09-22 Internet Archive 항목 licenseurl=publicdomain/mark/1.0 및 트랙 정보(III.1913) 확인, 원문 보관: docs/licenses/schubert_marche.archive.json"
-      }
+      },
+      "analysis": "act2_sub2_schubert_marche.analysis.json"
     },
     {
       "file": "act2_sub2_schubert_marche_hl.m4a",
@@ -127,7 +133,8 @@
         "evidence": "2026-09-22 Internet Archive 항목 licenseurl=publicdomain/mark/1.0 및 트랙 정보(III.1913) 확인, 원문 보관: docs/licenses/schubert_marche.archive.json"
       },
       "variantOf": "act2_sub2_schubert_marche.m4a",
-      "edit": "구간 0-65.0,110.8-end (tools/cut-audio.mjs)"
+      "edit": "구간 0-65.0,110.8-end (tools/cut-audio.mjs)",
+      "analysis": "act2_sub2_schubert_marche_hl.analysis.json"
     },
     {
       "file": "act2_boss_turkish_march.m4a",
@@ -143,7 +150,8 @@
         "type": "cc",
         "holder": "Mugur G. Anghelache (PandaCD 넷레이블 발매, CC BY 4.0)",
         "evidence": "2026-09-22 Internet Archive 항목 licenseurl=licenses/by/4.0 확인, 원문 보관: docs/licenses/turkish_march.archive.json"
-      }
+      },
+      "analysis": "act2_boss_turkish_march.analysis.json"
     },
     {
       "file": "act2_boss_turkish_march_hl.m4a",
@@ -161,7 +169,8 @@
         "evidence": "2026-09-22 Internet Archive 항목 licenseurl=licenses/by/4.0 확인, 원문 보관: docs/licenses/turkish_march.archive.json"
       },
       "variantOf": "act2_boss_turkish_march.m4a",
-      "edit": "구간 0-119.8,151.8-end (tools/cut-audio.mjs)"
+      "edit": "구간 0-119.8,151.8-end (tools/cut-audio.mjs)",
+      "analysis": "act2_boss_turkish_march_hl.analysis.json"
     },
     {
       "file": "act3_sub1_grieg_morning.m4a",
@@ -177,7 +186,8 @@
         "type": "public-domain",
         "holder": "Musopen (킥스타터 프로젝트로 녹음 후 저작권 포기, 퍼블릭 도메인 기증)",
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{PD-author|Musopen}} 확인, 원문 보관: docs/licenses/grieg_morning.commons.wikitext"
-      }
+      },
+      "analysis": "act3_sub1_grieg_morning.analysis.json"
     },
     {
       "file": "act3_sub1_grieg_morning_hl.m4a",
@@ -195,7 +205,8 @@
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{PD-author|Musopen}} 확인, 원문 보관: docs/licenses/grieg_morning.commons.wikitext"
       },
       "variantOf": "act3_sub1_grieg_morning.m4a",
-      "edit": "구간 0-112.0,191.7-end (tools/cut-audio.mjs)"
+      "edit": "구간 0-112.0,191.7-end (tools/cut-audio.mjs)",
+      "analysis": "act3_sub1_grieg_morning_hl.analysis.json"
     },
     {
       "file": "act3_sub2_tchaikovsky_sugar_plum.m4a",
@@ -211,7 +222,8 @@
         "type": "cc",
         "holder": "Kevin MacLeod (incompetech / Free Music Archive)",
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{cc-by-3.0}} + 라이선스 리뷰 확인, 원문 보관: docs/licenses/sugar_plum.commons.wikitext"
-      }
+      },
+      "analysis": "act3_sub2_tchaikovsky_sugar_plum.analysis.json"
     },
     {
       "file": "act3_boss_beethoven_5th.m4a",
@@ -227,7 +239,8 @@
         "type": "public-domain",
         "holder": "Skidmore College Orchestra (Musopen을 통해 퍼블릭 도메인으로 공개)",
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{PD-old-100}} + {{PD-author|Skidmore College orchestra}} 확인, 원문 보관: docs/licenses/beethoven_5.commons.wikitext"
-      }
+      },
+      "analysis": "act3_boss_beethoven_5th.analysis.json"
     },
     {
       "file": "act3_boss_beethoven_5th_hl.m4a",
@@ -245,7 +258,8 @@
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{PD-old-100}} + {{PD-author|Skidmore College orchestra}} 확인, 원문 보관: docs/licenses/beethoven_5.commons.wikitext"
       },
       "variantOf": "act3_boss_beethoven_5th.m4a",
-      "edit": "구간 0-102.0,394.6-end (tools/cut-audio.mjs)"
+      "edit": "구간 0-102.0,394.6-end (tools/cut-audio.mjs)",
+      "analysis": "act3_boss_beethoven_5th_hl.analysis.json"
     },
     {
       "file": "act4_sub1_vivaldi_winter.m4a",
@@ -261,7 +275,8 @@
         "type": "public-domain",
         "holder": "미국 공군 군악대 (미 연방정부 저작물, 공군 'Public Domain Music' 페이지에서 배포)",
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{PD-USGov-Military-Air Force}} 확인, 원문 보관: docs/licenses/vivaldi_winter.commons.wikitext"
-      }
+      },
+      "analysis": "act4_sub1_vivaldi_winter.analysis.json"
     },
     {
       "file": "act4_sub1_vivaldi_winter_hl.m4a",
@@ -279,7 +294,8 @@
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{PD-USGov-Military-Air Force}} 확인, 원문 보관: docs/licenses/vivaldi_winter.commons.wikitext"
       },
       "variantOf": "act4_sub1_vivaldi_winter.m4a",
-      "edit": "구간 0-106.5,154.3-end (tools/cut-audio.mjs)"
+      "edit": "구간 0-106.5,154.3-end (tools/cut-audio.mjs)",
+      "analysis": "act4_sub1_vivaldi_winter_hl.analysis.json"
     },
     {
       "file": "act4_sub2_liszt_campanella.m4a",
@@ -295,7 +311,8 @@
         "type": "public-domain",
         "holder": "Romuald Greiss (연주자 본인이 퍼블릭 도메인으로 공개, Wikimedia VRT 허가 티켓 2007072210009728)",
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{PD-author|Romuald Greiss}} + {{PermissionTicket}} 확인, 원문 보관: docs/licenses/liszt_campanella.commons.wikitext"
-      }
+      },
+      "analysis": "act4_sub2_liszt_campanella.analysis.json"
     },
     {
       "file": "act4_sub2_liszt_campanella_hl.m4a",
@@ -313,7 +330,8 @@
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{PD-author|Romuald Greiss}} + {{PermissionTicket}} 확인, 원문 보관: docs/licenses/liszt_campanella.commons.wikitext"
       },
       "variantOf": "act4_sub2_liszt_campanella.m4a",
-      "edit": "구간 0-37.2,56.5-94.2,243.5-end (tools/cut-audio.mjs)"
+      "edit": "구간 0-37.2,56.5-94.2,243.5-end (tools/cut-audio.mjs)",
+      "analysis": "act4_sub2_liszt_campanella_hl.analysis.json"
     },
     {
       "file": "act4_boss_bumblebee.m4a",
@@ -329,7 +347,8 @@
         "type": "public-domain",
         "holder": "미국 육군 군악대 (미 연방정부 저작물)",
         "evidence": "2026-09-22 Wikimedia Commons 파일 페이지 {{PD-USGov-Military-Army}} 확인, 원문 보관: docs/licenses/bumblebee.commons.wikitext"
-      }
+      },
+      "analysis": "act4_boss_bumblebee.analysis.json"
     },
     {
       "file": "a1e2_schumann_op15_1.m4a",

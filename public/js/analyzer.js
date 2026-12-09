@@ -648,10 +648,30 @@ export function generateChart(an, level, custom = {}) {
   const rng = mulberry32(Math.round(an.duration * 1000) + level * 7919);
 
   const useLoose = an.snapRatio < 0.45;
-  let pool = (useLoose ? an.loose : an.cands).filter(c => c.l <= maxSub);
+  const rawPool = (useLoose ? an.loose : an.cands) || [];
+  let pool = rawPool.filter(c => c.l <= maxSub);
+  if (!pool.length) pool = rawPool.length ? rawPool.slice() : (an.loose || an.cands || []).slice();
   if (!pool.length) return { notes: [], lanes: K, level, nps: 0, rating: 0 };
   const p90 = percentile(pool.map(c => c.s), 0.9) || 1;
   pool = pool.filter(c => c.s >= 0.1 * p90);
+  if (!pool.length) pool = rawPool.slice();
+
+  // Rescue long passages where all musical notes sit on finer subdivisions (e.g. triplets on NORMAL)
+  if (rawPool.length > pool.length) {
+    const rescued = [];
+    const checkGap = (tA, tB) => {
+      if (tB - tA <= 2.5) return;
+      for (const c of rawPool) {
+        if (c.t > tA + 0.35 && c.t < tB - 0.35 && c.s >= 0.08 * p90) rescued.push(c);
+      }
+    };
+    checkGap(rawPool[0].t - 0.5, pool[0].t);
+    for (let i = 1; i < pool.length; i++) checkGap(pool[i - 1].t, pool[i].t);
+    checkGap(pool[pool.length - 1].t, rawPool[rawPool.length - 1].t + 0.5);
+    if (rescued.length) {
+      pool = pool.concat(rescued).sort((a, b) => a.t - b.t);
+    }
+  }
 
   // INSANE: fill loud sections with continuous 16th (or 32nd at slow tempi) streams
   if (P.fill && opt.sixteenths && !useLoose) {
@@ -709,6 +729,40 @@ export function generateChart(an, level, custom = {}) {
     if (pos < chosenT.length && chosenT[pos] - c.t < minGap * 0.92) continue;
     chosenT.splice(pos, 0, c.t);
     chosen.splice(pos, 0, c);
+  }
+
+  // Gap-rescue pass: prevent quieter sections from being completely starved by global target cap
+  const maxAllowedGap = Math.max(2.6, Math.min(4.0, beatLen * 5));
+  for (let pass = 0; pass < 8; pass++) {
+    let added = false;
+    const gaps = [];
+    if (chosenT.length) {
+      if (chosenT[0] - scored[0].t > maxAllowedGap) gaps.push([scored[0].t - 0.01, chosenT[0]]);
+      for (let i = 1; i < chosenT.length; i++) {
+        if (chosenT[i] - chosenT[i - 1] > maxAllowedGap) gaps.push([chosenT[i - 1], chosenT[i]]);
+      }
+      if (scored[scored.length - 1].t - chosenT[chosenT.length - 1] > maxAllowedGap) {
+        gaps.push([chosenT[chosenT.length - 1], scored[scored.length - 1].t + 0.01]);
+      }
+    }
+    if (!gaps.length) break;
+    for (const [gA, gB] of gaps) {
+      let best = null;
+      for (const c of scored) {
+        if (c.t <= gA + Math.max(minGap, 0.45) || c.t >= gB - Math.max(minGap, 0.45)) continue;
+        if (!best || c.sc > best.sc) best = c;
+      }
+      if (best) {
+        const pos = insertAt(best.t);
+        if ((pos === 0 || best.t - chosenT[pos - 1] >= minGap * 0.92) &&
+            (pos === chosenT.length || chosenT[pos] - best.t >= minGap * 0.92)) {
+          chosenT.splice(pos, 0, best.t);
+          chosen.splice(pos, 0, best);
+          added = true;
+        }
+      }
+    }
+    if (!added) break;
   }
 
   // chord sizes

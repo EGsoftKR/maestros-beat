@@ -207,20 +207,29 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onStart() { super.onStart(); Diag.log("onStart") }
-    override fun onStop() { super.onStop(); Diag.log("onStop finishing=$isFinishing") }
+    override fun onStop() {
+        Diag.log("onStop finishing=$isFinishing")
+        web.evaluateJavascript("window.__mbPauseAudio && window.__mbPauseAudio()", null)
+        web.pauseTimers()
+        super.onStop()
+    }
     override fun onRestart() { super.onRestart(); Diag.log("onRestart") }
     override fun onTrimMemory(level: Int) { super.onTrimMemory(level); Diag.log("onTrimMemory level=$level") }
 
     override fun onPause() {
         Diag.log("onPause")
+        web.evaluateJavascript("window.__mbPauseAudio && window.__mbPauseAudio()", null)
         web.onPause()
+        web.pauseTimers()
         super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
         Diag.log("onResume")
+        web.resumeTimers()
         web.onResume()
+        web.evaluateJavascript("window.__mbResumeAudio && window.__mbResumeAudio()", null)
         hideSystemBars()
     }
 

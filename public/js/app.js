@@ -1,6 +1,6 @@
 // Maestro's Beats app controller: screens, free play (built-in + imported songs), modes, results, ranking, settings.
-import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, generateChart } from './analyzer.js';
-import { unlockAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic } from './audio.js';
+import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, analyze, generateChart } from './analyzer.js';
+import { unlockAudio, suspendAudio, resumeAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic } from './audio.js';
 import { Game, JUDGE, laneColors, keyLabel } from './game.js';
 import { bgm } from './bgm.js';
 import { t, lang, LANGS, localizeStory, localizeCatalog } from './i18n.js';
@@ -169,18 +169,28 @@ async function importFromFile(file) {
 
 function runAnalysis(samples, my) {
   return new Promise((resolve, reject) => {
-    const w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+    const fallback = () => {
+      if (my.cancelled) return;
+      try {
+        resolve(analyze(samples, { onProgress: (p, stage) => setLoad(stage === 'spectrum' ? 'spectrum' : 'beats', 0.15 + p * 0.8) }));
+      } catch (err) { reject(err); }
+    };
+    let w;
+    try { w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }); }
+    catch { fallback(); return; }
     my.worker = w;
+    let settled = false;
     w.onmessage = (e) => {
       const m = e.data;
       if (m.type === 'progress') {
         const step = m.stage === 'spectrum' ? 'spectrum' : 'beats';
         setLoad(step, 0.15 + m.p * 0.8, m.stage === 'spectrum' ? t('주파수 대역별 에너지 변화 계산 중…') : m.stage === 'tempo' ? t('BPM 추정 중…') : m.stage === 'beats' ? t('박자 격자 정밀 보정 중…') : t('온셋 검출 · 격자 스냅 중…'));
-      } else if (m.type === 'done') { w.terminate(); resolve(m.result); }
-      else { w.terminate(); reject(new Error(m.message)); }
+      } else if (m.type === 'done') { settled = true; w.terminate(); resolve(m.result); }
+      else { settled = true; w.terminate(); reject(new Error(m.message)); }
     };
-    w.onerror = (e) => { w.terminate(); reject(new Error(e.message || 'worker error')); };
-    w.postMessage({ samples }, [samples.buffer]);
+    w.onerror = () => { if (!settled) { settled = true; w.terminate(); fallback(); } };
+    try { w.postMessage({ samples }, [samples.buffer]); }
+    catch { settled = true; w.terminate(); fallback(); }
   });
 }
 
@@ -204,10 +214,14 @@ async function processBytes(bytes, meta, my) {
     if (my.cancelled) return;
   }
   setLoad('chart', 0.97, t('레벨별 채보 생성 중…'));
-  const peaks = Array.from(waveformPeaks(buffer, 480), v => Math.round(v * 1000) / 1000);
+  const peaks = existing?.peaks || Array.from(waveformPeaks(buffer, 480), v => Math.round(v * 1000) / 1000);
+  const src = existing?.source || meta.source;
+  const builtin = String(src || '').startsWith('builtin:');
   const song = {
-    id, title: existing?.title || meta.title, source: existing?.source || meta.source,
-    bytes, analysis, peaks, addedAt: existing?.addedAt || Date.now(), lastPlayed: Date.now(),
+    id, title: existing?.title || meta.title, source: src,
+    // Built-in songs already live in app assets: avoid duplicating 5-10 MB audio blobs into IndexedDB
+    bytes: builtin ? null : bytes,
+    analysis, peaks, addedAt: existing?.addedAt || Date.now(), lastPlayed: Date.now(),
   };
   await putSong(song);
   loadingEnd();
@@ -460,7 +474,8 @@ $('#libGrid').addEventListener('click', async (e) => {
   if (!card) return;
   const my = job = { cancelled: false };
   const song = await getSong(card.dataset.id);
-  if (!song) return;
+  if (!song) { job = null; return; }
+  if (isBuiltin(song)) { job = null; playBuiltin(song.source.slice('builtin:'.length)); return; }
   loadingStart(song.title);
   try { await processBytes(song.bytes, { title: song.title, source: song.source }, my); }
   catch (err) { loadingEnd(); toast(t('불러오기 실패: {msg}', { msg: t(err.message) }), true); }
@@ -670,8 +685,14 @@ async function startGame(run) {
   await unlockAudio();
   applyVolumes();
   if (!S.song.buffer) {
-    const full = await getSong(S.song.id);
-    S.song.buffer = await decodeAudio(full.bytes);
+    if (isBuiltin(S.song)) {
+      const r = await fetch('songs/' + S.song.source.slice('builtin:'.length));
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      S.song.buffer = await decodeAudio(await r.arrayBuffer());
+    } else {
+      const full = await getSong(S.song.id);
+      S.song.buffer = await decodeAudio(full.bytes);
+    }
   }
   const mode = run?.mode ?? S.mode;
   const level = run?.level ?? S.level;
@@ -723,7 +744,6 @@ async function startGame(run) {
   await waitForLandscape(level);
   if (S.game !== g) return; // quit while waiting
   g.start();
-  putSong({ ...(await getSong(S.song.id)), lastPlayed: Date.now() });
 }
 
 // On touch devices in portrait, hold the game until the phone is rotated (or the player insists).
@@ -761,13 +781,27 @@ $('#pauseBtn').addEventListener('click', () => S.game?.pause());
 $('#resumeBtn').addEventListener('click', resumeGame);
 $('#restartBtn').addEventListener('click', () => { S.game?.destroy(); S.game = null; startGame(S.lastRun); });
 $('#quitBtn').addEventListener('click', () => { S.game?.destroy(); S.game = null; exitPlayMode(); leaveToSong(); });
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) return;
+function pauseAllAudio() {
   if (S.game?.state === 'playing') S.game.pause();
+  if (!$('#calibModal').hidden) calibReset();
+  bgm.suspend();
+  suspendAudio();
   // A big renderer is the first thing a phone kills in the background. Outside of a game the decoded
-  // buffer is not needed: drop it (the compressed bytes stay in IndexedDB, startGame() decodes again).
+  // buffer is not needed: drop it (built-in songs re-read from assets, custom songs from IndexedDB).
   if (!S.game && S.song) S.song.buffer = null;
+}
+function resumeAllAudio() {
+  resumeAudio();
+  bgm.resume();
+}
+window.__mbPauseAudio = pauseAllAudio;
+window.__mbResumeAudio = resumeAllAudio;
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseAllAudio();
+  else resumeAllAudio();
 });
+window.addEventListener('pagehide', pauseAllAudio);
 
 // ================================================================ results
 

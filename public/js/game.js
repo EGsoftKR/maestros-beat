@@ -1,6 +1,7 @@
-// Maestro's Beats game engine: canvas renderer, input judgement, scoring.
+// Maestro's Beats game engine: WebGL mobile-first renderer (+ lightweight 2D fallback), input judgement, scoring.
 import { getCtx, musicOut, AudioClock, playHit, haptic } from './audio.js';
 import { t } from './i18n.js';
+import { GLRenderer, parseHex } from './renderer-gl.js';
 
 export const JUDGE = {
   strict: { perfect: 0.045, great: 0.085, good: 0.125 },
@@ -49,7 +50,34 @@ function hexA(hex, a) {
 export class Game {
   constructor(canvas, o) {
     this.canvas = canvas;
-    this.g = canvas.getContext('2d');
+    this.gl = null;
+    this.g = null;
+    this.hudCanvas = null;
+    this.hud = null;
+    this.lastHudSig = '';
+    if (canvas._glRenderer) {
+      this.gl = canvas._glRenderer;
+    } else if (!canvas._use2d) {
+      try {
+        this.gl = new GLRenderer(canvas);
+        canvas._glRenderer = this.gl;
+      } catch {
+        canvas._use2d = true;
+      }
+    }
+    if (this.gl) {
+      let hc = canvas.parentElement?.querySelector('.game-hud-canvas');
+      if (!hc && canvas.parentElement) {
+        hc = document.createElement('canvas');
+        hc.className = 'game-hud-canvas';
+        hc.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;';
+        canvas.parentElement.appendChild(hc);
+      }
+      this.hudCanvas = hc;
+      this.hud = hc ? hc.getContext('2d') : null;
+    } else {
+      this.g = canvas.getContext('2d');
+    }
     this.o = o;
     this.buffer = o.buffer;
     this.K = o.chart.lanes;
@@ -62,12 +90,13 @@ export class Game {
     this.win = { perfect: w.perfect * this.rate, great: w.great * this.rate, good: w.good * this.rate };
     this.judgeName = o.judge;
     this.offset = (o.global.offset || 0) / 1000 * this.rate;
-    this.bpm = o.analysis.bpm;
-    this.beats = o.analysis.beats;
+    this.bpm = Math.max(40, Number.isFinite(o.analysis.bpm) && o.analysis.bpm > 0 ? o.analysis.bpm : 120);
+    this.beats = o.analysis.beats || [];
     this.downbeat = o.analysis.downbeat || 0;
-    this.energy = o.analysis.energy;
-    this.energyRate = o.analysis.energyRate;
+    this.energy = o.analysis.energy || [0.5];
+    this.energyRate = o.analysis.energyRate || 20;
     this.colors = laneColors(this.K);
+    this.colorsRGB = this.colors.map(parseHex);
     this.keys = this.cfg.keys;
     this.clock = new AudioClock();
     this.autoplay = !!o.autoplay;
@@ -125,8 +154,11 @@ export class Game {
     window.addEventListener('pointercancel', this.onPointerUp);
     window.addEventListener('resize', this.onResize);
     this.onResize();
+    if (this.gl) this.gl.warmup();
     const first = this.notes.length ? this.notes[0].t : this.startAt;
-    const lead = Math.max(2.0 * this.rate, this.visibleTime() + 0.6 * this.rate - (first - this.startAt));
+    const rawLead = this.visibleTime() + 0.6 * this.rate - (first - this.startAt);
+    const lead = Math.max(1.8 * this.rate, Math.min(5.5 * this.rate, Number.isFinite(rawLead) ? rawLead : 2.0 * this.rate));
+    this.draw(this.startAt - lead, performance.now());
     this.playFrom(this.startAt - lead);
     this.state = 'playing';
     this.raf = requestAnimationFrame(this.frame);
@@ -164,11 +196,14 @@ export class Game {
     window.removeEventListener('resize', this.onResize);
     if (this.source) { try { this.source.stop(); } catch { /* noop */ } this.source = null; }
     if (this.gain) { try { this.gain.disconnect(); } catch { /* noop */ } }
+    if (this.hud && this.hudCanvas) this.hud.clearRect(0, 0, this.hudCanvas.width, this.hudCanvas.height);
+    if (this.gl) this.gl.begin();
     this.state = 'dead';
   }
 
   pause() {
     if (this.state !== 'playing') return;
+    if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
     this.pausedAt = this.songTime();
     if (this.source) { try { this.source.stop(); } catch { /* noop */ } this.source = null; }
     this.state = 'paused';
@@ -184,7 +219,10 @@ export class Game {
       const h = this.holdLane[l];
       if (h) { h.holding = false; this.holdLane[l] = null; this.judgeTail(h, 'miss'); }
     }
+    this.lastFrameNow = undefined;
+    this.lastDrawT = undefined;
     this.state = 'playing';
+    if (!this.raf) this.raf = requestAnimationFrame(this.frame);
   }
 
   // ------------------------------------------------------------ time
@@ -199,9 +237,13 @@ export class Game {
 
   pxPerSec() {
     // scroll speed is proportional to BPM: one beat always spans the same distance
-    return (this.bpm / 60) * this.hitY * 0.45 * (this.cfg.speed || 1);
+    const hitY = this.hitY > 0 ? this.hitY : Math.max(360, (window.innerHeight || 700) * 0.76);
+    return (this.bpm / 60) * hitY * 0.45 * (this.cfg.speed || 1);
   }
-  visibleTime() { return (this.hitY || 600) / this.pxPerSec(); }
+  visibleTime() {
+    const hitY = this.hitY > 0 ? this.hitY : Math.max(360, (window.innerHeight || 700) * 0.76);
+    return hitY / Math.max(60, this.pxPerSec());
+  }
 
   // ------------------------------------------------------------ input
 
@@ -418,13 +460,25 @@ export class Game {
   // ------------------------------------------------------------ rendering
 
   onResize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const r = this.canvas.getBoundingClientRect();
-    this.W = r.width; this.H = r.height;
-    this.canvas.width = Math.round(r.width * dpr);
-    this.canvas.height = Math.round(r.height * dpr);
-    this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.touch = window.matchMedia('(pointer: coarse)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, this.touch ? 1.5 : 2);
+    const r = this.canvas.getBoundingClientRect();
+    const W = r.width > 10 ? r.width : (window.innerWidth || 800);
+    const H = r.height > 10 ? r.height : (window.innerHeight || 600);
+    this.W = W; this.H = H;
+    if (this.gl) {
+      this.gl.resize(W, H, dpr);
+      if (this.hudCanvas && this.hud) {
+        this.hudCanvas.width = Math.round(W * dpr);
+        this.hudCanvas.height = Math.round(H * dpr);
+        this.hud.setTransform(dpr, 0, 0, dpr, 0, 0);
+        this.lastHudSig = '';
+      }
+    } else if (this.g) {
+      this.canvas.width = Math.round(W * dpr);
+      this.canvas.height = Math.round(H * dpr);
+      this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
     // landscape phones: use most of the width so fingers have room; desktop: compact highway
     const css = getComputedStyle(document.documentElement);
     const inset = Math.max(parseFloat(css.getPropertyValue('--n-left')) || 0, parseFloat(css.getPropertyValue('--n-right')) || 0);
@@ -440,13 +494,14 @@ export class Game {
     const now = performance.now();
     const x = this.hwX + (lane + 0.5) * this.laneW;
     const col = j === 'perfect' ? this.colors[lane] : JUDGE_COLOR[j];
-    this.fx.push({ x, y: this.hitY, t0: now, col, soft });
-    if (this.global.effects === 'high' && !soft) {
-      const n = j === 'perfect' ? 14 : 8;
+    this.fx.push({ x, y: this.hitY, t0: now, col, rgb: parseHex(col), soft });
+    if (this.global.effects === 'high' && !soft && this.particles.length < 72) {
+      const n = this.touch ? (j === 'perfect' ? 8 : 5) : (j === 'perfect' ? 14 : 8);
+      const rgb = parseHex(col);
       for (let i = 0; i < n; i++) {
         const a = -Math.PI * (0.1 + 0.8 * Math.random());
         const v = 220 + Math.random() * 420;
-        this.particles.push({ x, y: this.hitY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t0: now, life: 380 + Math.random() * 260, col });
+        this.particles.push({ x, y: this.hitY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t0: now, life: 360 + Math.random() * 220, col, rgb });
       }
     }
   }
@@ -465,15 +520,20 @@ export class Game {
   }
 
   frame(now) {
-    if (this.state === 'dead') return;
+    if (this.state === 'dead' || this.state === 'paused') { this.raf = 0; return; }
     this.raf = requestAnimationFrame(this.frame);
     // refresh interval (smoothed): what is drawn in this callback reaches the screen about one
     // frame later, so the picture is rendered for that moment while judgement uses the real clock
+    let stepDt = 1 / 60;
     if (this.lastFrameNow !== undefined) {
       const dt = (now - this.lastFrameNow) / 1000;
-      if (dt > 0.004 && dt < 0.05) this.frameDt = this.frameDt === undefined ? dt : this.frameDt * 0.9 + dt * 0.1;
+      if (dt > 0.002 && dt < 0.06) {
+        stepDt = dt;
+        this.frameDt = this.frameDt === undefined ? dt : this.frameDt * 0.9 + dt * 0.1;
+      }
     }
     this.lastFrameNow = now;
+    this.stepDt = stepDt;
     const t = this.gameTime();
     let td = t + Math.min(0.034, this.frameDt || 1 / 60) * this.rate;
     // never let displayed time run backwards (clock filter jitter)
@@ -484,6 +544,297 @@ export class Game {
   }
 
   draw(t, now) {
+    if (this.gl) {
+      this.drawGL(t, now);
+      this.drawHudOverlay(t, now);
+      return;
+    }
+    this.draw2D(t, now);
+  }
+
+  drawGL(t, now) {
+    const gl = this.gl, W = this.W, H = this.H, K = this.K;
+    const { hwX, hwW, laneW, hitY } = this;
+    const pps = this.pxPerSec();
+    const hi = this.global.effects === 'high';
+    const dt = this.stepDt || 1 / 60;
+    gl.begin();
+
+    // ---- beat pulse radial glow (mode 5)
+    const bp = this.beatPhase(t);
+    const e = this.energyAt(t);
+    const pulse = bp.k >= 0 ? Math.exp(-bp.since * 7) * (0.35 + 0.65 * e) : 0;
+    const isDown = bp.k >= 0 && ((bp.k - this.downbeat) % 4 + 4) % 4 === 0;
+    const bgA = (1 - this.global.bgDim) * (0.1 + 0.25 * pulse * (isDown ? 1.3 : 1));
+    const rad = Math.max(W, H) * 0.78;
+    gl.quad(W / 2 - rad, hitY - rad, rad * 2, rad * 2, 1.0, 0.74, 0.44, bgA * 0.85, 5);
+
+    // ---- side spectrum bars (desktop or wide screens)
+    if (hi && hwX > 36) {
+      const bars = this.touch ? 12 : 18;
+      for (let i = 0; i < bars; i++) {
+        const v = this.energyAt(t - i * 0.03);
+        const h = (0.15 + 0.85 * v) * (H * 0.035 + pulse * H * 0.03);
+        const y = hitY - i * (H * 0.045);
+        const a = 0.05 + 0.18 * v * (1 - i / bars);
+        gl.quad(hwX - 16 - h * 3, y, h * 3, 3, 0.56, 0.83, 1.0, a, 0);
+        gl.quad(hwX + hwW + 16, y, h * 3, 3, 1.0, 0.50, 0.64, a, 0);
+      }
+    }
+
+    // ---- highway background
+    gl.quad(hwX, 0, hwW, H * 0.35, 0.047, 0.047, 0.094, 0.78, 3);
+    gl.quad(hwX, H * 0.35, hwW, H * 0.65, 0.051, 0.051, 0.102, 0.90, 0);
+
+    // ---- lane press beams (mode 3)
+    const beamH = H * 0.55;
+    for (let l = 0; l < K; l++) {
+      const age = (now - this.pressFx[l]) / 1000;
+      const a = this.pressed[l] ? 0.34 : Math.max(0, 0.34 - age * 1.8);
+      if (a > 0.004) {
+        const c = this.colorsRGB[l];
+        gl.quad(hwX + l * laneW + 1, hitY - beamH, laneW - 2, beamH, c[0], c[1], c[2], a, 3);
+      }
+    }
+
+    // ---- lane separators
+    for (let l = 0; l <= K; l++) {
+      const edge = l === 0 || l === K;
+      gl.quad(hwX + l * laneW - (edge ? 1 : 0.5), 0, edge ? 2 : 1, H, 1, 1, 1, edge ? 0.12 : 0.06, 0);
+    }
+
+    // ---- measure / beat lines
+    const b = this.beats;
+    const tTop = t + hitY / pps;
+    let k0 = Math.max(0, bp.k);
+    for (let k = k0; k < b.length && b[k] <= tTop; k++) {
+      const y = hitY - (b[k] - t) * pps;
+      if (y > hitY) continue;
+      const down = ((k - this.downbeat) % 4 + 4) % 4 === 0;
+      gl.quad(hwX, Math.round(y), hwW, down ? 2 : 1, 1, 1, 1, down ? 0.16 : 0.05, 0);
+    }
+
+    // ---- notes
+    const nh = Math.max(9, Math.min(15, laneW * 0.16));
+    const pad = Math.max(4, laneW * 0.1);
+    const nw = laneW - pad * 2;
+    const bw = laneW * 0.52;
+    const bOff = (laneW - bw) / 2;
+    const notes = this.notes;
+    while (this.drawFrom < notes.length && notes[this.drawFrom].t + notes[this.drawFrom].d < t - 1) this.drawFrom++;
+    for (let i = this.drawFrom; i < notes.length; i++) {
+      const n = notes[i];
+      if (n.t > tTop + 0.1) break;
+      if (n.done && !(n.d > 0 && n.holding)) continue;
+      let x = hwX + n.lane * laneW;
+      const c = this.colorsRGB[n.lane];
+      let yHead = hitY - (n.t - t) * pps;
+      if (this.failT0) {
+        const age = (now - this.failT0) / 1000;
+        yHead += 1100 * age * age * (0.5 + Math.abs(n.seed));
+        x += Math.sin(n.seed * 40) * 90 * age;
+      }
+      if (n.d > 0) {
+        const yEnd = hitY - (n.t + n.d - t) * pps + (yHead - (hitY - (n.t - t) * pps));
+        if (n.holding) yHead = hitY;
+        const missed = n.head === 'miss' || n.tail === 'miss';
+        const top = Math.max(yEnd, -20), bot = Math.min(yHead, H + 20);
+        if (bot > top) {
+          const a = missed ? 0.12 : n.holding ? 0.52 : 0.34;
+          const bx = x + bOff;
+          // hold body + crisp side borders
+          gl.quad(bx, top, bw, bot - top, c[0], c[1], c[2], a, 3);
+          const ba = missed ? 0.15 : 0.48;
+          gl.quad(bx, top, 1.5, bot - top, c[0], c[1], c[2], ba, 0);
+          gl.quad(bx + bw - 1.5, top, 1.5, bot - top, c[0], c[1], c[2], ba, 0);
+          if (n.holding && hi) {
+            gl.quad(bx, top, bw, 2.5, 1, 1, 1, 0.25 + 0.15 * Math.sin(now / 60), 0);
+          }
+          if (n.slideTo !== undefined) {
+            const x2 = hwX + n.slideTo * laneW + (x - (hwX + n.lane * laneW));
+            const cx1 = x + laneW / 2, cx2 = x2 + laneW / 2;
+            const left = Math.min(cx1, cx2) - bw / 2, right = Math.max(cx1, cx2) + bw / 2;
+            const c2 = this.colorsRGB[n.slideTo];
+            gl.quad(left, yEnd - nh * 0.42, right - left, nh * 0.84, (c[0] + c2[0]) * 0.5, (c[1] + c2[1]) * 0.5, (c[2] + c2[2]) * 0.5, missed ? 0.18 : 0.82, 1);
+            // bright center bar marker showing slide hand-over
+            gl.quad((cx1 + cx2) * 0.5 - 10, yEnd - 1.5, 20, 3, 1, 1, 1, missed ? 0.2 : 0.85, 0);
+          } else {
+            gl.quad(x + pad, yEnd - nh * 0.275, nw, nh * 0.55, c[0], c[1], c[2], missed ? 0.3 : 0.85, 1);
+          }
+        }
+        if (n.slideFrom === undefined) {
+          if (!n.holding && !n.head) gl.quad(x + pad, yHead - nh * 0.5, nw, nh, c[0], c[1], c[2], 1, 1);
+          else if (n.head === 'miss') gl.quad(x + pad, yHead - nh * 0.5, nw, nh, c[0], c[1], c[2], 0.25, 1);
+        }
+      } else {
+        if (yHead < -nh || yHead > H + nh) continue;
+        gl.quad(x + pad, yHead - nh * 0.5, nw, nh, c[0], c[1], c[2], 1, 1);
+      }
+    }
+
+    // ---- sudden lane cover (mode 7)
+    const cover = (this.global.laneCover || 0) * hitY;
+    if (cover > 0) gl.quad(hwX, 0, hwW, cover, 0.039, 0.027, 0.063, 1.0, 7);
+
+    // ---- glowing judgement line (mode 4 — zero shadowBlur!)
+    const lineGlow = 0.65 + 0.35 * pulse;
+    const lineH = hi ? 18 + 8 * pulse : 8;
+    gl.quad(hwX, hitY - lineH * 0.5, hwW, lineH, 1.0, 0.80, 0.48, lineGlow, 4);
+
+    // ---- key caps (mode 6)
+    const capY = hitY + (this.touch ? 8 : 14), capH = this.touch ? H - hitY - 16 : Math.min(46, H - hitY - 24);
+    for (let l = 0; l < K; l++) {
+      const x = hwX + l * laneW + 4, w = laneW - 8;
+      const p = this.pressed[l];
+      const c = this.colorsRGB[l];
+      if (p) gl.quad(x, capY, w, capH, c[0], c[1], c[2], 0.88, 1);
+      else gl.quad(x, capY, w, capH, c[0], c[1], c[2], 0.35, 6);
+    }
+
+    // ---- life gauge (rank mode)
+    if (this.mode === 'rank') {
+      const life = this.life;
+      const gx = hwX + hwW + 18 < W ? hwX + hwW + 10 : hwX + hwW - 12, gh = hitY * 0.62, gy = hitY - gh;
+      gl.quad(gx, gy, 8, gh, 1, 1, 1, 0.08, 0);
+      const fh = gh * life;
+      if (fh > 1) {
+        const lr = life > 0.5 ? 0.365 : life > 0.25 ? 1.0 : 1.0;
+        const lg = life > 0.5 ? 1.0 : life > 0.25 ? 0.82 : 0.31;
+        const lb = life > 0.5 ? 0.659 : life > 0.25 ? 0.40 : 0.427;
+        gl.quad(gx, gy + gh - fh, 8, fh, lr, lg, lb, 0.95, 0);
+      }
+    }
+
+    // ---- hit effects (in-place compaction: zero GC!)
+    let fxW = 0;
+    for (let i = 0; i < this.fx.length; i++) {
+      const f = this.fx[i];
+      const p = (now - f.t0) / 420;
+      if (p >= 1) continue;
+      this.fx[fxW++] = f;
+      const c = f.rgb;
+      const rx = laneW * (0.35 + p * 0.55);
+      const ry = laneW * (0.18 + p * 0.30);
+      gl.quad(f.x - rx, f.y - ry, rx * 2, ry * 2, c[0], c[1], c[2], (1 - p) * (f.soft ? 0.5 : 0.95), 2);
+      if (!f.soft && p < 0.3) {
+        const fh = 46 * (1 - p);
+        gl.quad(f.x - laneW / 2 + 3, f.y - fh, laneW - 6, fh, 1, 1, 1, 0.28 * (1 - p / 0.3), 3);
+      }
+    }
+    this.fx.length = fxW;
+
+    if (hi && this.particles.length) {
+      let pw = 0;
+      for (let i = 0; i < this.particles.length; i++) {
+        const p = this.particles[i];
+        const age = now - p.t0;
+        if (age >= p.life) continue;
+        this.particles[pw++] = p;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; p.vx *= Math.pow(0.97, dt * 60);
+        const a = 1 - age / p.life;
+        const c = p.rgb;
+        gl.quad(p.x - 2.5, p.y - 2.5, 5, 5, c[0], c[1], c[2], a, 8);
+      }
+      this.particles.length = pw;
+    }
+
+    gl.flush();
+  }
+
+  drawHudOverlay(t, now) {
+    const g = this.hud;
+    if (!g) return;
+    const W = this.W, H = this.H, K = this.K, { hwX, hwW, laneW, hitY } = this;
+    const cx = hwX + hwW / 2;
+
+    const showCombo = this.combo >= 3;
+    const comboAge = showCombo ? (now - this.comboFx) / 1000 : 9;
+    const jAge = this.judgeFx ? (now - this.judgeFx.t0) / 1000 : 9;
+    const showJudge = this.judgeFx && jAge < 0.55;
+    const showReady = this.notes.length && t < this.notes[0].t - 0.3 && this.state === 'playing' && (this.notes[0].t - t) < 4;
+    const showFail = this.state === 'failed';
+    const showKeys = !this.touch;
+    const showLife = this.mode === 'rank';
+
+    // Dirty signature: skip redrawing 2D text overlay completely when nothing text-related changed!
+    const sig = showFail ? `fail:${Math.round(now / 16)}`
+      : `${showCombo ? this.combo : 0}|${comboAge < 0.2 ? Math.round(comboAge * 40) : 9}|${showJudge ? `${this.judgeFx.j}:${this.judgeFx.fs}:${Math.round(jAge * 30)}` : 0}|${showReady ? ((this.notes[0].t - t) > 1.2 ? 'R' : 'G') : ''}|${showKeys ? this.pressed.join('') : ''}|${showLife ? 1 : 0}`;
+    if (sig === this.lastHudSig) return;
+    this.lastHudSig = sig;
+
+    g.clearRect(0, 0, W, H);
+
+    if (showKeys) {
+      const capY = hitY + 14, capH = Math.min(46, H - hitY - 24);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      for (let l = 0; l < K; l++) {
+        const x = hwX + l * laneW + 4, w = laneW - 8;
+        const label = keyLabel(this.keys[l]);
+        g.fillStyle = this.pressed[l] ? '#0b0a14' : 'rgba(255,255,255,0.75)';
+        g.font = `600 ${label.length > 3 ? 10 : 14}px "Chakra Petch", system-ui, sans-serif`;
+        g.fillText(label, x + w / 2, capY + capH / 2 + 1);
+      }
+    }
+
+    if (showLife) {
+      const gx = hwX + hwW + 18 < W ? hwX + hwW + 10 : hwX + hwW - 12, gh = hitY * 0.62, gy = hitY - gh;
+      g.font = '600 10px "Chakra Petch", system-ui, sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      g.fillStyle = 'rgba(255,255,255,0.5)';
+      g.fillText('LIFE', gx + 4, gy - 10);
+    }
+
+    if (showCombo) {
+      const s = 1 + Math.max(0, 0.18 - comboAge * 1.2);
+      g.save();
+      g.translate(cx, H * 0.36);
+      g.scale(s, s);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = `700 ${Math.round(Math.min(64, hwW * 0.2))}px "Chakra Petch", system-ui, sans-serif`;
+      g.fillStyle = 'rgba(255,255,255,0.92)';
+      g.fillText(String(this.combo), 0, 0);
+      g.font = '600 12px "Chakra Petch", system-ui, sans-serif';
+      g.fillStyle = 'rgba(255,255,255,0.45)';
+      g.fillText('COMBO', 0, Math.min(64, hwW * 0.2) * 0.62);
+      g.restore();
+    }
+
+    if (showJudge) {
+      const j = this.judgeFx.j;
+      const s = 1 + Math.max(0, 0.25 - jAge * 2.2);
+      g.save();
+      g.translate(cx, H * 0.5);
+      g.scale(s, s);
+      g.globalAlpha = Math.min(1, (0.55 - jAge) / 0.2);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = `700 ${Math.round(Math.min(34, hwW * 0.11))}px "Chakra Petch", system-ui, sans-serif`;
+      g.fillStyle = JUDGE_COLOR[j];
+      g.fillText(JUDGE_TEXT[j], 0, 0);
+      if (this.global.fastSlow && this.judgeFx.fs) {
+        g.font = '600 12px "Chakra Petch", system-ui, sans-serif';
+        g.fillStyle = this.judgeFx.fs === 'FAST' ? '#6ecbff' : '#ff9d6e';
+        g.fillText(this.judgeFx.fs, 0, 26);
+      }
+      g.restore();
+    }
+
+    if (showReady) {
+      const left = this.notes[0].t - t;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '700 22px "Chakra Petch", system-ui, sans-serif';
+      g.fillStyle = 'rgba(255,255,255,0.72)';
+      g.fillText(left > 1.2 ? 'READY' : 'GO!', cx, H * 0.5);
+    }
+
+    if (showFail) {
+      const prevG = this.g;
+      this.g = g;
+      this.drawGameOver(now);
+      this.g = prevG;
+    }
+  }
+
+  draw2D(t, now) {
     const g = this.g, W = this.W, H = this.H, K = this.K;
     const { hwX, hwW, laneW, hitY } = this;
     const pps = this.pxPerSec();
@@ -645,10 +996,8 @@ export class Game {
     lg.addColorStop(0, `rgba(255,207,107,${lineGlow})`);
     lg.addColorStop(0.5, `rgba(255,255,255,${0.7 + 0.3 * pulse})`);
     lg.addColorStop(1, `rgba(255,127,163,${lineGlow})`);
-    if (hi) { g.shadowColor = 'rgba(255,200,120,0.9)'; g.shadowBlur = 14 + 16 * pulse; }
     g.fillStyle = lg;
     g.fillRect(hwX, hitY - 2, hwW, 4);
-    g.shadowBlur = 0;
 
     // key caps
     const capY = hitY + (this.touch ? 8 : 14), capH = this.touch ? H - hitY - 16 : Math.min(46, H - hitY - 24);
@@ -674,10 +1023,8 @@ export class Game {
       roundRect(g, gx, gy, 8, gh, 4); g.fill();
       const col = life > 0.5 ? '#5dffa8' : life > 0.25 ? '#ffd166' : '#ff4f6d';
       const fh = gh * life;
-      if (hi) { g.shadowColor = col; g.shadowBlur = life < 0.25 ? 10 + 8 * Math.sin(now / 90) : 8; }
       g.fillStyle = col;
       if (fh > 1) { roundRect(g, gx, gy + gh - fh, 8, fh, 4); g.fill(); }
-      g.shadowBlur = 0;
       g.save();
       g.translate(gx + 4, gy - 10);
       g.font = '600 10px "Chakra Petch", system-ui, sans-serif';
@@ -740,10 +1087,8 @@ export class Game {
         g.globalAlpha = Math.min(1, (0.55 - age) / 0.2);
         g.textAlign = 'center'; g.textBaseline = 'middle';
         g.font = `700 ${Math.round(Math.min(34, hwW * 0.11))}px "Chakra Petch", system-ui, sans-serif`;
-        if (hi) { g.shadowColor = JUDGE_COLOR[j]; g.shadowBlur = 18; }
         g.fillStyle = JUDGE_COLOR[j];
         g.fillText(JUDGE_TEXT[j], 0, 0);
-        g.shadowBlur = 0;
         if (this.global.fastSlow && this.judgeFx.fs) {
           g.font = '600 12px "Chakra Petch", system-ui, sans-serif';
           g.fillStyle = this.judgeFx.fs === 'FAST' ? '#6ecbff' : '#ff9d6e';
@@ -827,14 +1172,9 @@ export class Game {
     const w = laneW - pad * 2;
     const r = Math.min(4, h / 2);
     g.globalAlpha = alpha;
-    if (glow) { g.shadowColor = hexA(col, 0.85); g.shadowBlur = 6; }
-    const ng = g.createLinearGradient(0, y - h / 2, 0, y + h / 2);
-    ng.addColorStop(0, col);
-    ng.addColorStop(1, hexA(col, 0.82));
-    g.fillStyle = ng;
+    g.fillStyle = col;
     roundRect(g, x + pad, y - h / 2, w, h, r);
     g.fill();
-    g.shadowBlur = 0;
     // one crisp highlight edge instead of an inner white bar
     g.strokeStyle = 'rgba(255,255,255,0.75)';
     g.lineWidth = 1;
