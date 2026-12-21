@@ -233,6 +233,7 @@
     <div class="hud-right">
       <div class="hud-score" id="hudScore">0</div>
       <div class="hud-acc" id="hudAcc">100.00%</div>
+      <div class="hud-fps" id="hudFps" hidden></div>
     </div>
     <div class="hud-progress"><i id="hudProgress"></i></div>
   </div>
@@ -341,7 +342,7 @@
       <div class="field"><label for="sHit">타격음 볼륨 <output id="sHitOut"></output></label><input type="range" id="sHit" min="0" max="1" step="0.05"></div>
       <div class="field">
         <label>타격음 종류 <small class="muted">누르면 들어볼 수 있습니다</small></label>
-        <div class="seg" id="sHitKind"><button data-v="rim">림</button><button data-v="stick">스틱</button><button data-v="wood">우드블록</button><button data-v="clave">클라베스</button></div>
+        <div class="seg" id="sHitKind"><button data-v="harp">하프</button><button data-v="celesta">첼레스타</button><button data-v="castanets">캐스터네츠</button><button data-v="triangle">트라이앵글</button></div>
       </div>
       <div class="field"><label for="sDim">배경 어둡게 <output id="sDimOut"></output></label><input type="range" id="sDim" min="0" max="1" step="0.05"></div>
       <div class="field"><label for="sCover">레인 커버 (위쪽 가림) <output id="sCoverOut"></output></label><input type="range" id="sCover" min="0" max="0.6" step="0.02"></div>
@@ -356,6 +357,7 @@
         <label class="tg"><input type="checkbox" id="sHitOn"><i></i>타격음 (소리 피드백)</label>
         <label class="tg"><input type="checkbox" id="sFx"><i></i>고품질 이펙트</label>
         <label class="tg"><input type="checkbox" id="sFS"><i></i>FAST / SLOW 표시</label>
+        <label class="tg"><input type="checkbox" id="sFps"><i></i>FPS 표시</label>
       </div>
       <div class="field" id="appUpdateField" hidden>
         <label>앱 업데이트 <small class="muted" id="appVersionInfo"></small></label>

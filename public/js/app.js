@@ -1,6 +1,6 @@
 // Maestro's Beats app controller: screens, free play (built-in + imported songs), modes, results, ranking, settings.
 import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, analyze, generateChart } from './analyzer.js';
-import { unlockAudio, suspendAudio, resumeAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic, setHitKind, loadHitSounds, playHit } from './audio.js';
+import { unlockAudio, suspendAudio, resumeAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic, setHitKind, loadHitSounds, playHit, HIT_KINDS } from './audio.js';
 import { Game, JUDGE, laneColors, keyLabel, LEVEL_SPEED, baseTempoRate, scrollSpeedBpm, effectiveScrollBpm } from './game.js';
 import { arrangeSong, spliceBuffer } from './arrange.js';
 import { bgm } from './bgm.js';
@@ -758,10 +758,28 @@ async function startGame(run) {
 
   S.game?.destroy();
   let lastScore = -1, lastAcc = -1, lastProg = -1;
+  // optional frame-rate readout: frames per second over the last half second, and how many frames since
+  // the song began arrived more than half a frame late (a visible hitch)
+  const fpsEl = $('#hudFps');
+  fpsEl.hidden = !S.settings.showFps;
+  fpsEl.textContent = '';
+  let fpsT0 = 0, fpsPrev = 0, fpsN = 0, fpsBest = 1000, fpsLate = 0;
   const g = new Game($('#gameCanvas'), {
     buffer: S.song.buffer, chart, analysis: S.song.analysis,
     levelCfg: cfg, global: S.settings, ...r,
     onFrame: (game, t) => {
+      if (S.settings.showFps) {
+        const now = performance.now();
+        if (fpsPrev) {
+          const dt = now - fpsPrev;
+          if (dt < fpsBest) fpsBest = Math.max(4, dt * 0.25 + fpsBest * 0.75);
+          else if (dt > fpsBest * 1.5 && dt < 500 && game.state === 'playing') fpsLate++;
+          fpsBest += 0.002; // creep up so one short frame cannot pin the reference forever
+        }
+        fpsPrev = now; fpsN++;
+        if (!fpsT0) fpsT0 = now;
+        else if (now - fpsT0 >= 500) { fpsEl.textContent = `${Math.round(fpsN * 1000 / (now - fpsT0))} FPS · ${fpsLate}`; fpsT0 = now; fpsN = 0; }
+      }
       if (game.score !== lastScore) { lastScore = game.score; $('#hudScore').textContent = fmtScore(lastScore); }
       const acc = Math.round(game.acc * 100);
       if (acc !== lastAcc) { lastAcc = acc; $('#hudAcc').textContent = (acc / 100).toFixed(2) + '%'; }
@@ -1088,7 +1106,7 @@ function renderSettings() {
     setRange('#sDim', s.bgDim, v => `${Math.round(v * 100)}%`);
     setRange('#sCover', s.laneCover, v => `${Math.round(v * 100)}%`);
     $('#sHitOn').checked = s.hitSound;
-    segSet('#sHitKind', s.hitKind);
+    segSet('#sHitKind', HIT_KINDS.includes(s.hitKind) ? s.hitKind : HIT_KINDS[0]);
     const canBuzz = hasHaptics();
     $('#hapticField').hidden = !(isTouch() || NATIVE);
     $('#hapticNote').textContent = canBuzz ? '' : t('이 기기는 진동을 지원하지 않습니다');
@@ -1097,6 +1115,7 @@ function renderSettings() {
     segSet('#sHapticStrength', s.hapticStrength);
     $('#sFx').checked = s.effects === 'high';
     $('#sFS').checked = s.fastSlow;
+    $('#sFps').checked = !!s.showFps;
   } else {
     const l = Number(setTab), cfg = levelCfg(l);
     const colors = laneColors(LEVELS[l].lanes);
@@ -1144,6 +1163,7 @@ $('#sHapticStrength').addEventListener('click', (e) => {
 });
 $('#sFx').addEventListener('change', (e) => { S.settings.effects = e.target.checked ? 'high' : 'low'; persist(); });
 $('#sFS').addEventListener('change', (e) => { S.settings.fastSlow = e.target.checked; persist(); });
+$('#sFps').addEventListener('change', (e) => { S.settings.showFps = e.target.checked; persist(); });
 
 const levelChanged = () => { persist(); if (S.song) renderSong(); };
 $('#keybind').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; listening = Number(b.dataset.lane); renderSettings(); });

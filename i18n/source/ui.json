@@ -17,6 +17,9 @@
   "FAST / SLOW 표시": {
     "where": "index.html"
   },
+  "FPS 표시": {
+    "where": "index.html"
+  },
   "Lv.{level} 설정을 기본값으로 되돌렸습니다": {
     "where": "app.js"
   },
@@ -212,9 +215,6 @@
   "롱노트": {
     "where": "index.html"
   },
-  "림": {
-    "where": "index.html"
-  },
   "먼저 난이도를 골라 주세요.": {
     "where": "story.js"
   },
@@ -296,9 +296,6 @@
   "스토리 전체에 적용됩니다. 언제든 바꿀 수 있어요.": {
     "where": "index.html"
   },
-  "스틱": {
-    "where": "index.html"
-  },
   "스펙트럼 분석": {
     "where": "index.html"
   },
@@ -370,9 +367,6 @@
   },
   "온셋 검출 · 격자 스냅 중…": {
     "where": "app.js"
-  },
-  "우드블록": {
-    "where": "index.html"
   },
   "음악 볼륨": {
     "where": "index.html"
@@ -479,6 +473,9 @@
   "채보·판정·속도 자유 설정 · 기록 없음": {
     "where": "index.html"
   },
+  "첼레스타": {
+    "where": "index.html"
+  },
   "총점": {
     "where": "index.html"
   },
@@ -503,13 +500,13 @@
   "칸을 누른 뒤 원하는 키를 누르세요": {
     "where": "index.html"
   },
+  "캐스터네츠": {
+    "where": "index.html"
+  },
   "콤보": {
     "where": "index.html"
   },
   "클라라 (Clara)": {
-    "where": "index.html"
-  },
-  "클라베스": {
     "where": "index.html"
   },
   "클리어 {n}": {
@@ -549,6 +546,9 @@
     "where": "app.js"
   },
   "템포 · 박자 추적": {
+    "where": "index.html"
+  },
+  "트라이앵글": {
     "where": "index.html"
   },
   "파형": {
@@ -595,6 +595,9 @@
   },
   "하이라이트": {
     "where": "app.js"
+  },
+  "하프": {
+    "where": "index.html"
   },
   "한 번 더 누르면 라이브러리에서 삭제됩니다": {
     "where": "app.js"

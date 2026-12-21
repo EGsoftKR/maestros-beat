@@ -103,6 +103,16 @@ export class Game {
       }
       this.hudCanvas = hc;
       this.hud = hc ? hc.getContext('2d') : null;
+      // "LIFE" caption as a DOM label: it never changes, so it must not force the text canvas to cover the gauge
+      let ll = canvas.parentElement?.querySelector('.game-life-label');
+      if (!ll && canvas.parentElement) {
+        ll = document.createElement('div');
+        ll.className = 'game-life-label';
+        ll.textContent = 'LIFE';
+        ll.style.cssText = 'position:absolute;pointer-events:none;z-index:2;transform:translate(-50%,-100%);font:600 10px "Chakra Petch",system-ui,sans-serif;color:rgba(255,255,255,.5);';
+        canvas.parentElement.appendChild(ll);
+      }
+      this.lifeLabel = ll || null;
     } else {
       this.g = canvas.getContext('2d');
     }
@@ -226,7 +236,8 @@ export class Game {
     window.removeEventListener('resize', this.onResize);
     if (this.source) { try { this.source.stop(); } catch { /* noop */ } this.source = null; }
     if (this.gain) { try { this.gain.disconnect(); } catch { /* noop */ } }
-    if (this.hud && this.hudCanvas) this.hud.clearRect(0, 0, this.hudCanvas.width, this.hudCanvas.height);
+    if (this.hud && this.hudCanvas) { this.hud.setTransform(1, 0, 0, 1, 0, 0); this.hud.clearRect(0, 0, this.hudCanvas.width, this.hudCanvas.height); }
+    if (this.lifeLabel) this.lifeLabel.hidden = true;
     if (this.gl) this.gl.begin();
     this.state = 'dead';
   }
@@ -319,8 +330,7 @@ export class Game {
 
   onPointerDown(e) {
     if (this.state !== 'playing' || this.autoplay) return;
-    const rect = this.canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
+    const x = e.clientX - this.rectLeft;
     const lane = Math.floor((x - this.hwX) / this.laneW);
     if (lane < 0 || lane >= this.K) return;
     e.preventDefault();
@@ -333,8 +343,7 @@ export class Game {
   onPointerMove(e) {
     const cur = this.pointerLane.get(e.pointerId);
     if (cur === undefined || this.state !== 'playing' || this.autoplay) return;
-    const rect = this.canvas.getBoundingClientRect();
-    const pos = (e.clientX - rect.left - this.hwX) / this.laneW; // in lanes
+    const pos = (e.clientX - this.rectLeft - this.hwX) / this.laneW; // in lanes
     const lane = Math.floor(pos);
     if (lane === cur || lane < 0 || lane >= this.K) return;
     const border = lane > cur ? cur + 1 : cur;
@@ -442,6 +451,7 @@ export class Game {
     this.state = 'failed';
     this.failT0 = performance.now();
     this.pressed.fill(false);
+    this.onResize(); // the game-over screen needs the whole text canvas
     const c = getCtx();
     // tape-stop: pitch and volume slide down together
     if (this.source) {
@@ -533,12 +543,6 @@ export class Game {
     this.W = W; this.H = H;
     if (this.gl) {
       this.gl.resize(W, H, dpr);
-      if (this.hudCanvas && this.hud) {
-        this.hudCanvas.width = Math.round(W * dpr);
-        this.hudCanvas.height = Math.round(H * dpr);
-        this.hud.setTransform(dpr, 0, 0, dpr, 0, 0);
-        this.lastHudSig = '';
-      }
     } else if (this.g) {
       this.canvas.width = Math.round(W * dpr);
       this.canvas.height = Math.round(H * dpr);
@@ -553,6 +557,28 @@ export class Game {
     this.hwW = this.laneW * this.K;
     this.hwX = Math.round((this.W - this.hwW) / 2);
     this.hitY = Math.round(this.H * (this.touch ? 0.76 : 0.83));
+    this.rectLeft = r.left; // the canvas fills the play screen and only moves on resize
+    if (this.gl && this.hudCanvas && this.hud) {
+      // The text overlay is a second full-screen layer the browser has to re-raster and blend every
+      // time a number changes. On touch screens (no key labels) it only needs the band where the
+      // combo, judgement and READY text appear; the game-over screen takes the whole canvas back.
+      const full = !this.touch || this.state === 'failed';
+      const cs = Math.min(64, this.hwW * 0.2);
+      const hx = full ? 0 : Math.max(0, this.hwX - 8), hw = full ? W : Math.min(W - hx, this.hwW + 16);
+      const hy = full ? 0 : Math.max(0, Math.floor(H * 0.36 - cs * 0.8 - 8)), hh = full ? H : Math.min(H - hy, Math.ceil(this.judgeY() + 52) - hy);
+      const st = this.hudCanvas.style;
+      st.inset = 'auto'; st.left = hx + 'px'; st.top = hy + 'px'; st.width = hw + 'px'; st.height = hh + 'px';
+      this.hudCanvas.width = Math.round(hw * dpr);
+      this.hudCanvas.height = Math.round(hh * dpr);
+      this.hud.setTransform(dpr, 0, 0, dpr, -hx * dpr, -hy * dpr);
+      this.lastHudSig = '';
+    }
+    if (this.lifeLabel) {
+      const gx = this.hwX + this.hwW + 18 < W ? this.hwX + this.hwW + 10 : this.hwX + this.hwW - 12;
+      this.lifeLabel.style.left = (gx + 4) + 'px';
+      this.lifeLabel.style.top = (this.hitY - this.hitY * 0.62 - 8) + 'px';
+      this.lifeLabel.hidden = this.mode !== 'rank';
+    }
   }
 
   burst(lane, j, soft) {
@@ -834,11 +860,10 @@ export class Game {
     const showReady = this.notes.length && t < this.notes[0].t - 0.3 && this.state === 'playing' && (this.notes[0].t - t) < 4;
     const showFail = this.state === 'failed';
     const showKeys = !this.touch;
-    const showLife = this.mode === 'rank';
 
     // Dirty signature: skip redrawing 2D text overlay completely when nothing text-related changed!
     const sig = showFail ? `fail:${Math.round(now / 16)}`
-      : `${showCombo ? this.combo : 0}|${comboAge < 0.2 ? Math.round(comboAge * 40) : 9}|${showJudge ? `${this.judgeFx.j}:${this.judgeFx.fs}:${this.judgeFx.label || ''}:${Math.round(jAge * 30)}` : 0}|${showReady ? ((this.notes[0].t - t) > 1.2 ? 'R' : 'G') : ''}|${showKeys ? this.pressed.join('') : ''}|${showLife ? 1 : 0}`;
+      : `${showCombo ? this.combo : 0}|${comboAge < 0.2 ? Math.round(comboAge * 40) : 9}|${showJudge ? `${this.judgeFx.j}:${this.judgeFx.fs}:${this.judgeFx.label || ''}:${Math.round(jAge * 30)}` : 0}|${showReady ? ((this.notes[0].t - t) > 1.2 ? 'R' : 'G') : ''}|${showKeys ? this.pressed.join('') : ''}`;
     if (sig === this.lastHudSig) return;
     this.lastHudSig = sig;
 
@@ -854,14 +879,6 @@ export class Game {
         g.font = `600 ${label.length > 3 ? 10 : 14}px "Chakra Petch", system-ui, sans-serif`;
         g.fillText(label, x + w / 2, capY + capH / 2 + 1);
       }
-    }
-
-    if (showLife) {
-      const gx = hwX + hwW + 18 < W ? hwX + hwW + 10 : hwX + hwW - 12, gh = hitY * 0.62, gy = hitY - gh;
-      g.font = '600 10px "Chakra Petch", system-ui, sans-serif';
-      g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-      g.fillStyle = 'rgba(255,255,255,0.5)';
-      g.fillText('LIFE', gx + 4, gy - 10);
     }
 
     if (showCombo) {

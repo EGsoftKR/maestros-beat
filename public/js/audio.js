@@ -138,7 +138,7 @@ export class AudioClock {
 
 // ---------------------------------------------------------------- sounds
 
-let hitBuf = null, clickHi = null, clickLo = null;
+let clickHi = null, clickLo = null;
 
 function synth(len, fn) {
   const c = getCtx();
@@ -148,29 +148,9 @@ function synth(len, fn) {
   return b;
 }
 
+// metronome clicks for the sync calibration test
 function ensureSounds() {
-  if (hitBuf) return;
-  // Hit sound: a dry concert woodblock / rim tick. Three layers, as on a real struck bar:
-  //   - stick contact: ~4 ms of band-limited noise (the "tk" that makes it read as a strike, not a beep)
-  //   - bar modes: inharmonic partials (1 : 2.76 : 5.40, the free-bar series) that die away fast, high ones first
-  //   - a touch of low body so it is not thin on phone speakers
-  // No sustained pure tone and no pitch sweep: those are what make a synthesized tap sound like a toy.
-  let seed = 7, hp = 0, lp = 0, prev = 0;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
-  const F0 = 1040, LEN = 0.075, TAU = 2 * Math.PI;
-  hitBuf = synth(LEN, t => {
-    const atk = Math.min(1, t / 0.0006);                    // 0.6 ms: instant, but no digital click
-    const rel = Math.min(1, (LEN - t) / 0.008);              // 8 ms tail fade so the buffer ends at zero
-    const x = rnd();
-    hp = 0.86 * (hp + x - prev); prev = x;                   // high-pass ≈ 1 kHz
-    lp += 0.55 * (hp - lp);                                  // low-pass ≈ 6 kHz
-    const stick = lp * 0.5 * Math.exp(-t / 0.0028);
-    const bar = Math.sin(TAU * F0 * t) * 0.42 * Math.exp(-t / 0.013)
-      + Math.sin(TAU * F0 * 2.76 * t + 0.6) * 0.20 * Math.exp(-t / 0.006)
-      + Math.sin(TAU * F0 * 5.40 * t + 1.1) * 0.08 * Math.exp(-t / 0.003);
-    const body = Math.sin(TAU * 310 * t) * 0.16 * Math.exp(-t / 0.009);
-    return (stick + bar + body) * atk * rel;
-  });
+  if (clickHi) return;
   clickHi = synth(0.055, t => Math.min(1, t / 0.0015) * Math.sin(2 * Math.PI * 1046 * t) * 0.55 * Math.exp(-t * 95));
   clickLo = synth(0.055, t => Math.min(1, t / 0.0015) * Math.sin(2 * Math.PI * 784 * t) * 0.5 * Math.exp(-t * 95));
 }
@@ -186,13 +166,12 @@ export function haptic(strength = 2) {
   try { navigator.vibrate?.([strength >= 3 ? 16 : strength === 2 ? 10 : 6]); } catch { /* blocked */ }
 }
 
-// Hit sounds are short recordings of real orchestral percussion (public/assets/sfx/, rendered by
-// tools/make-hit-sounds.mjs); the synthesized tick above only plays until they are decoded, or if a
-// file is missing.
-export const HIT_KINDS = ['rim', 'stick', 'wood', 'clave'];
+// Hit sounds are short notes of orchestral instruments (public/assets/sfx/, rendered by
+// tools/make-hit-sounds.mjs). They are decoded at start-up; a tap before that is simply silent.
+export const HIT_KINDS = ['harp', 'celesta', 'castanets', 'triangle'];
 const hitSamples = {};
-let hitKind = 'rim';
-export function setHitKind(kind) { hitKind = HIT_KINDS.includes(kind) ? kind : 'rim'; }
+let hitKind = HIT_KINDS[0];
+export function setHitKind(kind) { hitKind = HIT_KINDS.includes(kind) ? kind : HIT_KINDS[0]; }
 export async function loadHitSounds() {
   await Promise.all(HIT_KINDS.map(async (k) => {
     if (hitSamples[k]) return;
@@ -204,13 +183,11 @@ export async function loadHitSounds() {
 }
 
 export function playHit() {
+  const buf = hitSamples[hitKind];
+  if (!buf) return;
   const c = getCtx();
-  ensureSounds();
   const s = c.createBufferSource();
-  s.buffer = hitSamples[hitKind] || hitBuf;
-  // no two strikes of a real instrument are identical: a few cents of variation keeps fast runs
-  // from sounding like a machine-gunned sample
-  s.playbackRate.value = 0.975 + Math.random() * 0.05;
+  s.buffer = buf;
   s.connect(fxGain);
   s.start();
 }

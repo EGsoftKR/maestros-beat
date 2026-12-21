@@ -141,7 +141,7 @@ function compile(gl, type, src) {
 export class GLRenderer {
   constructor(canvas) {
     // alpha: false enables Android WebView's opaque GPU scanout fast-path (no full-screen DOM alpha blend)
-    const opts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'default' };
+    const opts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' };
     const gl = canvas.getContext('webgl2', opts) || canvas.getContext('webgl', opts);
     if (!gl) throw new Error('WebGL unavailable');
     this.canvas = canvas;

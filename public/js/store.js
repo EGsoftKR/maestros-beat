@@ -31,12 +31,13 @@ export function defaultSettings() {
     bgmVolume: 0.5, // title / story map / dialogue music
     hitSound: true,
     hitVolume: 0.35,
-    hitKind: 'rim', // which percussion sample the taps play (audio.js HIT_KINDS)
+    hitKind: 'harp', // which instrument the taps play (audio.js HIT_KINDS)
     haptics: true,
     hapticStrength: 2,
     effects: 'high',
     bgDim: 0.35,
     fastSlow: true,
+    showFps: false, // frame-rate readout under the score while playing
     laneCover: 0,
     practice: { rate: 1, autoplay: false },
     levels: { 1: defaultLevelSettings(1), 2: defaultLevelSettings(2), 3: defaultLevelSettings(3) },

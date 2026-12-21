@@ -64,6 +64,8 @@ class NativeBridge(private val activity: MainActivity) {
 
     // ------------------------------------------------------------------ haptics
 
+    private val hapticThread = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "haptics").apply { isDaemon = true } }
+
     private val vibrator: Vibrator? by lazy {
         val v = if (Build.VERSION.SDK_INT >= 31)
             (ctx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)?.defaultVibrator
@@ -78,7 +80,9 @@ class NativeBridge(private val activity: MainActivity) {
     @JavascriptInterface
     fun haptic(strength: Int) {
         val v = vibrator ?: return
-        runCatching {
+        // The page's main thread waits for this call to return, and a vibrate() is a round trip to
+        // the system server: do it on our own thread so a tap never costs the game a frame.
+        hapticThread.execute { runCatching {
             if (Build.VERSION.SDK_INT >= 29 && v.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_CLICK)) {
                 val scale = when (strength) { 1 -> 0.35f; 3 -> 1.0f; else -> 0.65f }
                 v.vibrate(
@@ -91,7 +95,7 @@ class NativeBridge(private val activity: MainActivity) {
                 val amp = when (strength) { 1 -> 90; 3 -> 255; else -> 170 }
                 v.vibrate(VibrationEffect.createOneShot(ms, amp))
             }
-        }
+        } }
     }
 
     // ------------------------------------------------------------------ routing
