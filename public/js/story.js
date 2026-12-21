@@ -125,12 +125,17 @@ class StoryManager {
   async startStory() {
     if (!this.data) await this.load();
     if (!this.st.difficulty) { this.api.toast(t('먼저 난이도를 골라 주세요.')); return; }
-    if (!this.st.seenPrologue) {
-      await this.dialogue(this.data.prologue.dialogues, this.data.prologue.bg, { bgm: 'title' });
-      this.st.seenPrologue = true; this.save();
-    }
     // first time through: Clara's tuning lesson (players who already cleared something are past it)
-    if (!this.st.seenTutorial && !this.totals().done) await this.tutorial();
+    const lesson = !this.st.seenTutorial && !this.totals().done;
+    if (!this.st.seenPrologue) {
+      // the prologue's last line (the warning about who silenced the library) closes the scene, so
+      // with the lesson it comes after it: bright practice first, then the turn into Act 1
+      const P = this.data.prologue, cut = lesson && P.dialogues.length > 1 ? P.dialogues.length - 1 : P.dialogues.length;
+      await this.dialogue(P.dialogues.slice(0, cut), P.bg, { bgm: 'title' });
+      if (lesson) await this.tutorial();
+      if (cut < P.dialogues.length) await this.dialogue(P.dialogues.slice(cut), P.bg, { bgm: 'title' });
+      this.st.seenPrologue = true; this.save();
+    } else if (lesson) await this.tutorial();
     this.actIndex = this.currentAct();
     this.openMap();
   }

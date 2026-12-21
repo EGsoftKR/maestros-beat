@@ -31,12 +31,17 @@ export function analysisFor(file) {
   return an;
 }
 
+// Songs under 110 BPM are played back up to 18 % faster (game.js baseTempoRate), so what the player
+// actually meets is that much busier than the chart's own notes per second.
+export const tempoRate = (bpm) => (bpm >= 110 ? 1 : Math.round(Math.min(1.18, 1 + (110 - Math.max(40, bpm)) / 280) * 100) / 100);
+
 export function chartStats(an, level, density = 100) {
   const ch = generateChart(an, level, density === 100 ? {} : { density });
-  const ts = ch.notes.map(n => n.t);
+  const rate = tempoRate(an.bpm);
+  const ts = ch.notes.map(n => n.t / rate);
   let peak = 0;
   for (let i = 0, j = 0; i < ts.length; i++) { while (ts[i] - ts[j] > 10) j++; peak = Math.max(peak, i - j + 1); }
-  return { n: ch.notes.length, nps: ch.nps, peak10: peak / 10, holds: ch.notes.filter(n => n.d > 0).length, rating: ch.rating };
+  return { n: ch.notes.length, nps: Math.round(ch.nps * rate * 100) / 100, peak10: peak / 10, holds: ch.notes.filter(n => n.d > 0).length, rating: ch.rating };
 }
 
 // difficulty score used in the docs: VIRTUOSO notes/s + 0.4 × its busiest 10 s
