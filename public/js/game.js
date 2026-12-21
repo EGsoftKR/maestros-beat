@@ -25,6 +25,7 @@ export function gradeOf(acc, counts) {
   return 'D';
 }
 
+const RESUME_MS = 1500; // 3-2-1 before a paused song continues
 export const BASE_BPM = 110;
 export const LEVEL_SPEED = { 1: 1.0, 4: 1.09, 2: 1.18, 3: 1.36 };
 
@@ -154,7 +155,12 @@ export class Game {
     this.units = this.notes.reduce((s, n) => s + (n.d > 0 ? 2 : 1), 0);
     this.lastT = this.notes.reduce((m, n) => Math.max(m, n.t + n.d), 0);
 
-    this.failLimit = 0.35 * this.units; // rank mode: whole-chart accuracy < 65% → game over
+    // Rank mode life: the gauge holds 35 % of the chart's judgements worth of misses. On 3 and 4 keys only
+    // misses cost life; from 5 keys GREAT / GOOD cost a little too, but they can never empty the gauge:
+    // the game is only ever over on a miss.
+    this.failLimit = Math.max(1, 0.35 * this.units);
+    this.dmg = 0;
+    this.softDmg = this.K >= 5;
     this.failT0 = 0;
     this.counts = { perfect: 0, great: 0, good: 0, miss: 0 };
     this.fast = 0; this.slow = 0;
@@ -255,6 +261,14 @@ export class Game {
   }
 
   pause() {
+    if (this.state === 'resuming') { // paused again during the countdown: nothing has moved yet
+      if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+      this.cancelHits();
+      if (this.source) { try { this.source.stop(); } catch { /* noop */ } this.source = null; }
+      this.state = 'paused';
+      this.o.onPause && this.o.onPause();
+      return;
+    }
     if (this.state !== 'playing') return;
     if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
     this.pausedAt = this.songTime();
@@ -272,31 +286,28 @@ export class Game {
     this.onResize();
     this.pointerLane.clear();
     this.pressed.fill(false);
-    // replay the last 2 s so the player can find the groove again
-    const targetPos = Math.max(this.pausedAt - 2 * this.rate, this.startAt - 3);
-    this.drawFrom = 0;
-    this.playFrom(targetPos);
-    for (let l = 0; l < this.K; l++) {
-      const h = this.holdLane[l];
-      if (h) { h.holding = false; this.holdLane[l] = null; this.judgeTail(h, 'miss'); }
-    }
+    // The picture stays exactly where it was paused while 3-2-1 counts down, then the song and the
+    // notes carry on from that very position (frame() makes the hand-over). A long note that was
+    // being held when the game was paused is not broken: it completes on its own.
     this.lastFrameNow = undefined;
     this.lastDrawT = undefined;
-    this.state = 'playing';
+    this.resumeT0 = performance.now();
+    this.resumeStarted = false;
+    this.state = 'resuming';
     if (!this.raf) this.raf = requestAnimationFrame(this.frame);
   }
 
   // ------------------------------------------------------------ time
 
   songTime(perfMs) {
-    if (this.state === 'paused') return this.pausedAt;
+    if (this.state === 'paused' || this.state === 'resuming') return this.pausedAt;
     if (this.state === 'failed') return this.failAt;
     const ctxT = perfMs === undefined ? this.clock.now() : this.clock.at(perfMs);
     return this.anchorPos + (ctxT - this.anchorCtx) * this.rate;
   }
   gameTime(perfMs) { return this.songTime(perfMs) - this.offset; }
   frameTime(now) {
-    if (this.state === 'paused') return this.pausedAt - this.offset;
+    if (this.state === 'paused' || this.state === 'resuming') return this.pausedAt - this.offset;
     if (this.state === 'failed') return this.failAt - this.offset;
     const ctxT = this.clock.now(now);
     return this.anchorPos + (ctxT - this.anchorCtx) * this.rate - this.offset;
@@ -480,12 +491,16 @@ export class Game {
     if (j === 'miss') this.combo = 0;
     else { this.combo++; this.comboFx = performance.now(); if (this.combo > this.maxCombo) this.maxCombo = this.combo; }
     void lane;
-    if (this.mode === 'rank' && this.lost > this.failLimit && this.state === 'playing') this.fail();
+    if (j === 'miss') {
+      this.dmg += 1;
+      if (this.mode === 'rank' && this.dmg >= this.failLimit && this.state === 'playing') this.fail();
+    } else if (this.softDmg && j !== 'perfect') {
+      this.dmg = Math.max(this.dmg, Math.min(this.dmg + (1 - WEIGHT[j]), this.failLimit - 1)); // always leaves room for one miss
+    }
   }
 
   get lost() { return this.judged - this.weightSum; }
-  // 1 → untouched, 0 → the whole-chart accuracy can no longer reach 65 %
-  get life() { return this.failLimit > 0 ? Math.max(0, 1 - this.lost / this.failLimit) : 1; }
+  get life() { return Math.max(0, 1 - this.dmg / this.failLimit); }
 
   fail() {
     this.failAt = this.songTime();
@@ -677,6 +692,12 @@ export class Game {
     }
     this.lastFrameNow = now;
     this.stepDt = stepDt;
+    if (this.state === 'resuming') {
+      if (!this.resumeStarted && now - this.resumeT0 >= RESUME_MS) { this.playFrom(this.pausedAt); this.resumeStarted = true; }
+      // the audio starts a moment after it is asked to: hold the frozen picture until the clock has
+      // actually reached the paused position, so nothing steps back
+      if (this.resumeStarted && this.anchorPos + (this.clock.now(now) - this.anchorCtx) * this.rate >= this.pausedAt) { this.state = 'playing'; this.lastDrawT = undefined; }
+    }
     // Use the exact display VSync timestamp `now` for smooth, skip-free 60/120 Hz note motion
     const t = this.frameTime(now);
     if (this.state === 'playing') this.scheduleHits();
@@ -912,6 +933,10 @@ export class Game {
             gl.text(jf.fs, cx, jy + 26 * s, 12 * s, fc[0], fc[1], fc[2], a);
           }
         }
+      }
+      if (this.state === 'resuming') {
+        const left = Math.max(1, Math.ceil((RESUME_MS - (now - this.resumeT0)) / (RESUME_MS / 3)));
+        gl.number(Math.min(3, left), cx, H * 0.5, 72, 1, 1, 1, 0.9);
       }
       if (this.notes.length && this.state === 'playing') {
         const left = this.notes[0].t - t;
@@ -1340,7 +1365,7 @@ export class Game {
         g.textAlign = 'center'; g.textBaseline = 'middle';
         g.font = '600 15px "Chakra Petch", Pretendard, system-ui, sans-serif';
         g.fillStyle = 'rgba(255,200,210,0.9)';
-        g.fillText(t('곡 전체 정확도 65% 달성 불가 — 탈락'), W / 2, cy + size * 0.75);
+        g.fillText(t('라이프 소진 — 탈락'), W / 2, cy + size * 0.75);
         g.globalAlpha = 1;
       }
     }

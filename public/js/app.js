@@ -1,6 +1,7 @@
 // Maestro's Beats app controller: screens, free play (built-in + imported songs), modes, results, ranking, settings.
 import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, LEVEL_ORDER, levelNo, analyze, generateChart } from './analyzer.js';
 import { unlockAudio, suspendAudio, resumeAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic, setHitKind, loadHitSounds, playHit, HIT_KINDS } from './audio.js';
+import { tutorialSong, tutorialChart } from './tutorial.js';
 import { Game, JUDGE, laneColors, keyLabel, LEVEL_SPEED, baseTempoRate, scrollSpeedBpm, effectiveScrollBpm } from './game.js';
 import { arrangeSong, spliceBuffer } from './arrange.js';
 import { bgm } from './bgm.js';
@@ -345,8 +346,24 @@ async function playStoryEpisode({ file, title, level, onClear, density }) {
   });
 }
 
+// One step of the tutorial: the practice track with that step's notes, no result screen. Resolves
+// with the results, or null when the player quits from the pause menu.
+async function playTutorialStep({ step, level, hint, title }) {
+  let song;
+  try { song = await tutorialSong(); } catch (e) { toast(t('불러오기 실패: {msg}', { msg: e.message }), true); return null; }
+  S.song = { ...song, title };
+  S.mode = 'practice';
+  S.level = level;
+  return new Promise((resolve) => {
+    const done = (res) => { S.storyRun = null; resolve(res); };
+    S.storyRun = { density: 0, resolve: done };
+    startGame({ mode: 'practice', level, startAt: 0, fixed: true, hint, customChart: tutorialChart(step, LEVELS[level].lanes), onDone: done });
+  });
+}
+
 // leaving a game or result screen: back to the song screen, or hand control back to the story
 function leaveToSong() {
+  $('#tutorHint').hidden = true;
   if (S.storyRun) { S.storyRun.resolve(null); return; }
   show('song'); renderSong();
 }
@@ -739,15 +756,16 @@ async function startGame(run) {
   const level = run?.level ?? S.level;
   const cfg = levelCfg(level);
   const rank = mode === 'rank';
-  const chart = chartFor(level, mode);
+  const chart = run?.customChart ?? chartFor(level, mode); // the tutorial brings its own notes
   if (!chart.notes.length) { toast(t('이 곡에서 노트를 만들 수 있는 박자를 찾지 못했습니다.'), true); return; }
   const baseRate = baseTempoRate(S.song.analysis.bpm);
   const r = {
     mode, level,
-    rate: (rank ? 1 : S.settings.practice.rate) * baseRate,
+    rate: run?.fixed ? 1 : (rank ? 1 : S.settings.practice.rate) * baseRate,
     startAt: rank ? 0 : (run?.startAt ?? S.startFrac * S.song.analysis.duration),
-    judge: rank ? LEVEL_DEFAULTS[level].judge : cfg.judge,
-    autoplay: rank ? false : S.settings.practice.autoplay,
+    judge: run?.fixed ? 'lenient' : rank ? LEVEL_DEFAULTS[level].judge : cfg.judge,
+    autoplay: rank || run?.fixed ? false : S.settings.practice.autoplay,
+    customChart: run?.customChart, fixed: run?.fixed, onDone: run?.onDone, hint: run?.hint,
   };
   S.lastRun = r;
 
@@ -760,6 +778,9 @@ async function startGame(run) {
   $('#hudAcc').textContent = '100.00%';
   $('#hudProgress').style.transform = 'scaleX(0)';
   $('#pauseOverlay').hidden = true;
+  $('#tutorHint').hidden = !r.hint;
+  $('#tutorHint').textContent = r.hint || '';
+  $('#restartBtn').hidden = !!r.fixed;
   $('#quitBtn').textContent = $('#rotateQuit').textContent = S.storyRun ? t('스토리 맵으로') : t('곡 선택으로');
   show('play');
 
@@ -798,7 +819,11 @@ async function startGame(run) {
     onPause: () => { pauseOpenedAt = performance.now(); $('#pauseOverlay').hidden = false; },
     onEscapeWhilePaused: () => { if ($$('.modal').every(m => m.hidden)) resumeGame(); }, // Esc closes an open settings dialog first
     onFail: () => { $('#pauseBtn').hidden = true; },
-    onFinish: (res) => { S.game = null; $('#pauseBtn').hidden = false; showResult(res); },
+    onFinish: (res) => {
+      S.game = null; $('#pauseBtn').hidden = false;
+      if (r.onDone) { exitPlayMode(); $('#tutorHint').hidden = true; r.onDone(res); return; } // tutorial step: no result screen
+      showResult(res);
+    },
   });
   S.game = g;
   $('#pauseBtn').hidden = false;
@@ -1340,7 +1365,7 @@ window.addEventListener('keydown', (e) => {
   if ($('#song').classList.contains('active')) {
     if (e.code === 'Enter') { e.preventDefault(); startGame(); }
     else if (e.code === 'Escape') { show('home'); renderLibrary(); }
-    else if (['Digit1', 'Digit2', 'Digit3'].includes(e.code)) { S.level = Number(e.code.slice(5)); renderSong(); }
+    else if (['Digit1', 'Digit2', 'Digit3', 'Digit4'].includes(e.code)) { S.level = LEVEL_ORDER[Number(e.code.slice(5)) - 1]; renderSong(); }
     else if (e.code === 'KeyR' || e.code === 'KeyP') { S.mode = e.code === 'KeyR' ? 'rank' : 'practice'; renderSong(); }
   } else if ($('#result').classList.contains('active')) {
     if (e.code === 'Enter') { e.preventDefault(); startGame(S.lastRun); }
@@ -1393,6 +1418,7 @@ window.MAESTRO_API = {
 
 window.MAESTRO_API.playBuiltin = playBuiltin;
 window.MAESTRO_API.playStoryEpisode = playStoryEpisode;
+window.MAESTRO_API.playTutorialStep = playTutorialStep;
 window.MAESTRO_API.settings = () => S.settings;
 window.MAESTRO_API.persist = persist;
 window.MAESTRO_API.toast = toast;

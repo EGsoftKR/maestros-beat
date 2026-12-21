@@ -159,16 +159,16 @@ try {
   // ---------------------------------------------------------- game over, rank Lv.3 without input
   console.log('\n▶ rank Lv.3 with no input → game over');
   await key('Escape'); await sleep(400);
-  await key('Digit3'); await sleep(300);
+  await key('Digit4'); await sleep(300); // LV.4 = VIRTUOSO (7 keys)
   await shot('07-song-lv3');
   await key('Enter');
   await waitFor(`__maestro.game && __maestro.game.state === 'playing'`, 10000);
   await sleep(4000);
   await shot('08-play-lv3');
   await waitFor(`__maestro.game && __maestro.game.state === 'failed'`, 60000, 'fail');
-  const fg = await ev(`({ lost: __maestro.game.lost, units: __maestro.game.units, overall: __maestro.game.weightSum / __maestro.game.units })`);
+  const fg = await ev(`({ lost: __maestro.game.dmg, units: __maestro.game.units, overall: __maestro.game.weightSum / __maestro.game.units })`);
   // a missed hold loses 2 units at once, so the crossing step can be 1 or 2
-  check('fails exactly when 65% becomes unreachable', fg.lost > 0.35 * fg.units && fg.lost - 2 <= 0.35 * fg.units + 1e-9, `lost ${fg.lost} of ${fg.units}`);
+  check('fails exactly when misses empty the life gauge', fg.lost >= 0.35 * fg.units && fg.lost - 2 <= 0.35 * fg.units + 1e-9, `lost ${fg.lost} of ${fg.units}`);
   await sleep(450); await shot('09-gameover-a');
   await sleep(900); await shot('10-gameover-b');
   await waitFor(`document.querySelector('#result').classList.contains('active')`, 10000);

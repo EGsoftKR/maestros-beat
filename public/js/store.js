@@ -46,7 +46,7 @@ export function defaultSettings() {
     practice: { rate: 1, autoplay: false },
     levels: Object.fromEntries(LEVEL_ORDER.map(l => [l, defaultLevelSettings(l)])),
     // story mode: chosen difficulty (0 = not chosen yet) and cleared episodes { [episodeId]: { [level]: { grade, acc, score } } }
-    story: { difficulty: 0, cleared: {}, seenPrologue: false, seenEpilogue: false, seenActs: [] },
+    story: { difficulty: 0, cleared: {}, seenPrologue: false, seenTutorial: false, seenEpilogue: false, seenActs: [] },
   };
 }
 

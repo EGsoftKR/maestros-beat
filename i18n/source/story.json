@@ -73,6 +73,109 @@
     "ko": "…아, 그리고 조심해요. 이 도서관을 잠재운 사람은 아직 여기 있어요. 소리 없이.",
     "speaker": "clara"
   },
+  "/tutorial/title": {
+    "ko": "조율 — 첫 박자"
+  },
+  "/tutorial/intro/0/text": {
+    "ko": "잠깐만요! 서가로 들어가기 전에 조율부터 해요. 오래 잠든 악보는 서툰 박자에 깜짝 놀라거든요.",
+    "speaker": "clara"
+  },
+  "/tutorial/intro/1/text": {
+    "ko": "조율? 나 박자 감각 하나는 타고났는데.",
+    "speaker": "leo"
+  },
+  "/tutorial/intro/2/text": {
+    "ko": "그럼 금방 끝나겠네요! 저기 낡은 오르골 보이죠? 이 도서관에서 유일하게 멈추지 않은 물건이에요. 저 소리에 맞춰 볼게요.",
+    "speaker": "clara"
+  },
+  "/tutorial/steps/0/hint": {
+    "ko": "음표가 선에 닿는 순간, 그 칸을 누르세요"
+  },
+  "/tutorial/steps/0/before/0/text": {
+    "ko": "빛나는 음표가 아래쪽 선에 닿는 순간 그 칸을 누르면 돼요. 딱 맞으면 PERFECT, 조금 어긋나면 GREAT나 GOOD이에요.",
+    "speaker": "clara"
+  },
+  "/tutorial/steps/0/retry/0/text": {
+    "ko": "괜찮아요. 눈으로만 쫓지 말고 오르골 소리를 들어 보세요. 한 번 더!",
+    "speaker": "clara"
+  },
+  "/tutorial/steps/0/after/0/text": {
+    "ko": "뭐야, 생각보다 손맛 있는데?",
+    "speaker": "leo"
+  },
+  "/tutorial/steps/0/after/1/text": {
+    "ko": "그렇죠? 다음은 긴 음표예요.",
+    "speaker": "clara"
+  },
+  "/tutorial/steps/1/hint": {
+    "ko": "긴 음표는 꼬리가 끝날 때까지 누르고 있으세요"
+  },
+  "/tutorial/steps/1/before/0/text": {
+    "ko": "꼬리가 달린 음표는 누른 채로 꼬리가 다 지나갈 때까지 기다려요. 일찍 떼면 BREAK. 음이 뚝 끊겨 버려요.",
+    "speaker": "clara"
+  },
+  "/tutorial/steps/1/retry/0/text": {
+    "ko": "조금 일찍 뗐어요. 꼬리 끝이 선을 지날 때까지 꾹 누르고 있어요. 다시!",
+    "speaker": "clara"
+  },
+  "/tutorial/steps/1/after/0/text": {
+    "ko": "오르간 건반을 누르고 버티는 느낌이네.",
+    "speaker": "leo"
+  },
+  "/tutorial/steps/1/after/1/text": {
+    "ko": "바로 그거예요! 소리는 끝까지 책임져야 하거든요.",
+    "speaker": "clara"
+  },
+  "/tutorial/steps/2/hint": {
+    "ko": "나란히 오는 음표는 동시에 누르세요"
+  },
+  "/tutorial/steps/2/before/0/text": {
+    "ko": "이번엔 음표 두 개가 나란히 내려와요. 화음은 동시에 눌러야 울려요. 사이사이 빠른 음표도 섞여 있으니 박자를 놓치지 마세요.",
+    "speaker": "clara"
+  },
+  "/tutorial/steps/2/retry/0/text": {
+    "ko": "손가락을 미리 두 칸에 올려 두면 쉬워요. 한 번만 더 해 봐요!",
+    "speaker": "clara"
+  },
+  "/tutorial/steps/2/after/0/text": {
+    "ko": "두 개쯤이야. 드럼 패드 두 장 치는 거랑 똑같잖아.",
+    "speaker": "leo"
+  },
+  "/tutorial/steps/3/hint": {
+    "ko": "꺾이는 긴 음표는 누른 채로 옆 칸으로 따라가세요"
+  },
+  "/tutorial/steps/3/before/0/text": {
+    "ko": "마지막이에요. 긴 음표가 옆 칸으로 꺾이면, 누른 채로 따라 미끄러지세요. 건반이라면 꺾이는 순간에 옆 건반을 누르면 돼요.",
+    "speaker": "clara"
+  },
+  "/tutorial/steps/3/retry/0/text": {
+    "ko": "꺾이는 바로 그 순간에 옆 칸에 손가락이 있어야 해요. 다시 가 볼게요!",
+    "speaker": "clara"
+  },
+  "/tutorial/steps/3/after/0/text": {
+    "ko": "완벽해요! 선율은 한 칸에만 머물지 않거든요.",
+    "speaker": "clara"
+  },
+  "/tutorial/moveOn/0/text": {
+    "ko": "처음엔 다 그래요. 곡을 깨우면서 천천히 익히면 돼요. 다음으로 가요!",
+    "speaker": "clara"
+  },
+  "/tutorial/outro/0/text": {
+    "ko": "화면 옆의 LIFE 기둥 보이죠? 음표를 놓치면 줄어들고, 다 닳으면 악보가 다시 잠들어요.",
+    "speaker": "clara"
+  },
+  "/tutorial/outro/1/text": {
+    "ko": "소리와 음표가 어긋나게 느껴지면 일시정지 버튼을 누르고 게임 설정에서 싱크와 속도를 맞출 수 있어요.",
+    "speaker": "clara"
+  },
+  "/tutorial/outro/2/text": {
+    "ko": "좋아, 손은 다 풀렸어. 첫 곡은 어디야?",
+    "speaker": "leo"
+  },
+  "/tutorial/outro/3/text": {
+    "ko": "안단테의 정원으로 가요. 바흐가 기다리고 있어요!",
+    "speaker": "clara"
+  },
   "/chapters/0/title": {
     "ko": "Act 1: 안단테의 정원"
   },

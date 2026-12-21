@@ -19,6 +19,12 @@ class StoryManager {
 
     // title
     $('#btnStory').addEventListener('click', () => this.startStory());
+    $('#btnTutorial').addEventListener('click', async () => {
+      if (!this.data) await this.load();
+      if (!this.st.difficulty) { this.api.toast(t('먼저 난이도를 골라 주세요.')); return; }
+      await this.tutorial();
+      this.api.show('title'); this.renderTitle();
+    });
     $('#diffCards').addEventListener('click', (e) => { const c = e.target.closest('.lv'); if (c) this.setDifficulty(Number(c.dataset.level)); });
     // map
     $('#mapBack').addEventListener('click', () => this.api.show('title') || this.renderTitle());
@@ -123,8 +129,39 @@ class StoryManager {
       await this.dialogue(this.data.prologue.dialogues, this.data.prologue.bg, { bgm: 'title' });
       this.st.seenPrologue = true; this.save();
     }
+    // first time through: Clara's tuning lesson (players who already cleared something are past it)
+    if (!this.st.seenTutorial && !this.totals().done) await this.tutorial();
     this.actIndex = this.currentAct();
     this.openMap();
+  }
+
+  // The tutorial: story.json `tutorial` holds the scene (intro, one entry per step with the lines
+  // before it, the on-screen hint, the retry and success lines, and the outro). Each step is a few
+  // bars on the practice track; under 60 % hit, Clara asks for one more go (twice at most).
+  async tutorial() {
+    const T = this.data.tutorial;
+    if (!T || this.busy) return;
+    this.busy = true;
+    try {
+      const level = this.st.difficulty || 1, scene = { bgm: 'title' };
+      await this.dialogue(T.intro, T.bg, scene);
+      for (const step of T.steps) {
+        if (step.minKeys && LEVELS[level].lanes < step.minKeys) continue;
+        await this.dialogue(step.before, T.bg, scene);
+        for (let tries = 0; ; tries++) {
+          const res = await this.api.playTutorialStep({ step: step.id, level, hint: step.hint, title: T.title });
+          if (!res) return; // quit from the pause menu: counts as seen, it can be replayed from the title
+          const c = res.counts, total = c.perfect + c.great + c.good + c.miss;
+          const ok = total > 0 && (total - c.miss) / total >= 0.6;
+          if (ok || tries >= 2) { await this.dialogue(ok ? step.after : T.moveOn, T.bg, scene); break; }
+          await this.dialogue(step.retry, T.bg, scene);
+        }
+      }
+      await this.dialogue(T.outro, T.bg, scene);
+    } finally {
+      this.busy = false;
+      this.st.seenTutorial = true; this.save();
+    }
   }
 
   // ---------------------------------------------------------------- map
