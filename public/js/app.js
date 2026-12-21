@@ -231,7 +231,8 @@ async function processBytes(bytes, meta, my) {
     ? existing.peaks
     : Array.from(waveformPeaks(buffer, 480), v => Math.round(v * 1000) / 1000);
   const song = {
-    id, title: existing?.title || meta.title, source: src,
+    // built-in songs always carry their catalog title (story runs show the episode title on their own)
+    id, title: builtin ? meta.title : (existing?.title || meta.title), source: src,
     // Built-in songs already live in app assets: avoid duplicating 5-10 MB audio blobs into IndexedDB
     bytes: builtin ? null : bytes,
     analysis, peaks, addedAt: existing?.addedAt || Date.now(), lastPlayed: Date.now(),
@@ -320,7 +321,8 @@ async function playStoryEpisode({ file, title, level, onClear, density }) {
       if (ra.ok) analysis = await ra.json();
       if (my.cancelled) return null;
     }
-    song = await processBytes(bytes, { title: title || c.title, source: 'builtin:' + c.file, analysis, quiet: true }, my);
+    song = await processBytes(bytes, { title: c.title, source: 'builtin:' + c.file, analysis, quiet: true }, my);
+    if (song && title) song.title = title; // HUD / result heading for this run only
   } catch (e) {
     if (!my.cancelled) { loadingEnd(); toast(t('불러오기 실패: {msg}', { msg: t(e.message) }), true); }
     return null;
@@ -340,7 +342,13 @@ function leaveToSong() {
   if (S.storyRun) { S.storyRun.resolve(null); return; }
   show('song'); renderSong();
 }
-$('#storyNextBtn').addEventListener('click', () => { if (S.storyRun) S.storyRun.resolve(S.lastResult); });
+// leaving a result screen: a story run always hands its result back (the clear is already recorded, and
+// the clear scene / next act must not be skipped just because the player used Back or Esc)
+function leaveResult() {
+  if (S.storyRun) { S.storyRun.resolve(S.lastResult); return; }
+  leaveToSong();
+}
+$('#storyNextBtn').addEventListener('click', leaveResult);
 $('#btnFree').addEventListener('click', () => { show('home'); renderLibrary(); });
 $('#homeBack').addEventListener('click', () => show('title'));
 // language: saved, then the page reloads so every screen (and the story text) comes back in it
@@ -446,7 +454,7 @@ async function renderLibrary() {
       ${art}
       <h4 title="${esc(title)}">${esc(title)}</h4>
       <div class="by">${esc(c.artist)}</div>
-      <div class="meta"><span>${s?.analysis?.bpm ?? c.bpm ?? '?'} BPM</span>${full ? '' : `<span>${fmtTime(s?.analysis?.duration || c.duration || 0)}</span>`}<span>${esc(where)}</span></div>
+      <div class="meta"><span>${Math.round(s?.analysis?.bpm ?? c.bpm) || '?'} BPM</span>${full ? '' : `<span>${fmtTime(s?.analysis?.duration || c.duration || 0)}</span>`}<span>${esc(where)}</span></div>
       ${variants}
       <div class="bests">${bestMinis(s && bests[s.id])}</div>
     </button>`;
@@ -464,7 +472,7 @@ async function renderLibrary() {
     return `<button class="song-card" data-id="${s.id}">
       <canvas width="520" height="88" data-peaks="${s.id}"></canvas>
       <h4 title="${esc(s.title)}">${esc(s.title)}</h4>
-      <div class="meta"><span>${s.analysis?.bpm ?? '?'} BPM</span><span>${fmtTime(s.analysis?.duration || 0)}</span></div>
+      <div class="meta"><span>${Math.round(s.analysis?.bpm) || '?'} BPM</span><span>${fmtTime(s.analysis?.duration || 0)}</span></div>
       <div class="bests">${minis}</div>
       <span class="del" role="button" tabindex="0" data-del="${s.id}" aria-label="${t('삭제')}"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></span>
     </button>`;
@@ -744,6 +752,7 @@ async function startGame(run) {
   $('#hudAcc').textContent = '100.00%';
   $('#hudProgress').style.transform = 'scaleX(0)';
   $('#pauseOverlay').hidden = true;
+  $('#quitBtn').textContent = $('#rotateQuit').textContent = S.storyRun ? t('스토리 맵으로') : t('곡 선택으로');
   show('play');
 
   S.game?.destroy();
@@ -992,16 +1001,16 @@ function offsetSuggestion(res) {
   const delta = Math.round(m);
   if (Math.abs(delta) < 4) { el.innerHTML = t('타이밍이 잘 맞고 있습니다.'); return; }
   const next = Math.max(-250, Math.min(250, (S.settings.offset || 0) + delta));
-  el.innerHTML = (delta > 0 ? t('평균적으로 <b>{ms}ms 늦게</b> 쳤습니다.', { ms: Math.abs(delta) }) : t('평균적으로 <b>{ms}ms 빠르게</b> 쳤습니다.', { ms: Math.abs(delta) })) +
+  el.innerHTML = `<span>${delta > 0 ? t('평균적으로 <b>{ms}ms 늦게</b> 쳤습니다.', { ms: Math.abs(delta) }) : t('평균적으로 <b>{ms}ms 빠르게</b> 쳤습니다.', { ms: Math.abs(delta) })}</span>` +
     `\n    <button class="btn small" id="applyOffset">${t('오프셋 {from}ms → {to}ms 적용', { from: S.settings.offset, to: next })}</button>`;
   $('#applyOffset').addEventListener('click', () => {
     S.settings.offset = next; persist();
-    el.innerHTML = t('오프셋을 <b>{ms}ms</b>로 적용했습니다. 다음 플레이부터 반영됩니다.', { ms: next });
+    el.innerHTML = `<span>${t('오프셋을 <b>{ms}ms</b>로 적용했습니다. 다음 플레이부터 반영됩니다.', { ms: next })}</span>`;
   });
 }
 
 $('#retryBtn').addEventListener('click', () => startGame(S.lastRun));
-$('#backSongBtn').addEventListener('click', () => { leaveToSong(); });
+$('#backSongBtn').addEventListener('click', leaveResult);
 
 // ================================================================ ranking modal
 
@@ -1272,7 +1281,7 @@ window.addEventListener('keydown', (e) => {
     else if (e.code === 'KeyR' || e.code === 'KeyP') { S.mode = e.code === 'KeyR' ? 'rank' : 'practice'; renderSong(); }
   } else if ($('#result').classList.contains('active')) {
     if (e.code === 'Enter') { e.preventDefault(); startGame(S.lastRun); }
-    else if (e.code === 'Escape') { leaveToSong(); }
+    else if (e.code === 'Escape') { leaveResult(); }
   }
 });
 
@@ -1300,7 +1309,7 @@ window.__mbBack = () => {
     if (g && g.state === 'paused') { $('#quitBtn').click(); return true; }
     return true;
   }
-  if ($('#result').classList.contains('active')) { leaveToSong(); return true; }
+  if ($('#result').classList.contains('active')) { leaveResult(); return true; }
   if ($('#storyScreen').classList.contains('active')) { window.storyManager?.finishDialogue(); return true; }
   if ($('#storyMap').classList.contains('active')) { $('#mapBack').click(); return true; }
   if ($('#song').classList.contains('active')) { show('home'); renderLibrary(); return true; }

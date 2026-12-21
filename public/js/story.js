@@ -238,8 +238,10 @@ class StoryManager {
     const img = $(side === 'left' ? '#storySpriteLeft' : '#storySpriteRight');
     const sil = $(side === 'left' ? '#storySilLeft' : '#storySilRight');
     if (side === 'right') this.dlg.right = id;
-    if (ch?.avatar) { img.src = ch.avatar; img.alt = ch.name; img.style.opacity = 1; sil.hidden = true; sil.textContent = ''; }
-    else { img.style.opacity = 0; sil.hidden = false; sil.textContent = ''; sil.style.setProperty('--c', ch?.color || '#888'); }
+    // characters without art yet (Aria, Silentio) leave their side empty; the coloured nameplate names them
+    sil.hidden = true; sil.textContent = '';
+    if (ch?.avatar) { img.src = ch.avatar; img.alt = ch.name; img.style.opacity = 1; }
+    else { img.alt = ''; img.style.opacity = 0; }
   }
   dim(side, on) { $(side === 'left' ? '#storySpriteLeft' : '#storySpriteRight').classList.toggle('dim', on); $(side === 'left' ? '#storySilLeft' : '#storySilRight').classList.toggle('dim', on); }
   showLine() {

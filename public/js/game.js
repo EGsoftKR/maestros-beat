@@ -559,6 +559,13 @@ export class Game {
     }
   }
 
+  // Centre of the judgement text: mid-screen, but never closer than its own height to the COMBO label
+  // (on a landscape phone the screen is so short that 36 % and 50 % of the height nearly touch).
+  judgeY() {
+    const combo = Math.min(64, this.hwW * 0.2), judge = Math.min(34, this.hwW * 0.11);
+    return Math.max(this.H * 0.5, this.H * 0.36 + combo * 0.62 + 10 + judge * 0.9);
+  }
+
   energyAt(t) {
     const i = Math.round(t * this.energyRate);
     return this.energy[Math.max(0, Math.min(this.energy.length - 1, i))] || 0;
@@ -858,7 +865,7 @@ export class Game {
       const j = this.judgeFx.j;
       const s = 1 + Math.max(0, 0.25 - jAge * 2.2);
       g.save();
-      g.translate(cx, H * 0.5);
+      g.translate(cx, this.judgeY());
       g.scale(s, s);
       g.globalAlpha = Math.min(1, (0.55 - jAge) / 0.2);
       g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -1137,7 +1144,7 @@ export class Game {
         const j = this.judgeFx.j;
         const s = 1 + Math.max(0, 0.25 - age * 2.2);
         g.save();
-        g.translate(cx, H * 0.5);
+        g.translate(cx, this.judgeY());
         g.scale(s, s);
         g.globalAlpha = Math.min(1, (0.55 - age) / 0.2);
         g.textAlign = 'center'; g.textBaseline = 'middle';

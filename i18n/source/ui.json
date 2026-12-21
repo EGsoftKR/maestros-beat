@@ -87,7 +87,7 @@
     "where": "index.html"
   },
   "곡 선택으로": {
-    "where": "index.html"
+    "where": "app.js"
   },
   "곡 전체 정확도 65% 달성 불가 — 탈락": {
     "where": "game.js"
@@ -276,6 +276,9 @@
     "where": "index.html"
   },
   "스토리 ACT {act} 「{title}」 클리어 시 열립니다": {
+    "where": "app.js"
+  },
+  "스토리 맵으로": {
     "where": "app.js"
   },
   "스토리 시작": {

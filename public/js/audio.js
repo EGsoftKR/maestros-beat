@@ -150,17 +150,26 @@ function synth(len, fn) {
 
 function ensureSounds() {
   if (hitBuf) return;
-  // Soft, warm concert-hall wooden/marimba tap: gentle pitch glide, mellow overtone, zero harsh hiss
-  let seed = 7, lp = 0;
+  // Hit sound: a dry concert woodblock / rim tick. Three layers, as on a real struck bar:
+  //   - stick contact: ~4 ms of band-limited noise (the "tk" that makes it read as a strike, not a beep)
+  //   - bar modes: inharmonic partials (1 : 2.76 : 5.40, the free-bar series) that die away fast, high ones first
+  //   - a touch of low body so it is not thin on phone speakers
+  // No sustained pure tone and no pitch sweep: those are what make a synthesized tap sound like a toy.
+  let seed = 7, hp = 0, lp = 0, prev = 0;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
-  hitBuf = synth(0.08, t => {
-    const atk = Math.min(1, t / 0.0018); // 1.8 ms soft attack prevents clicks/pops
-    const phase = 2 * Math.PI * (390 * t + 230 * (1 - Math.exp(-t * 58)) / 58);
-    const body = Math.sin(phase) * 0.44 * Math.exp(-t * 46);
-    const over = Math.sin(phase * 2.01) * 0.13 * Math.exp(-t * 88);
-    lp = lp * 0.78 + rnd() * 0.22; // warm low-passed wooden knock
-    const knock = lp * 0.08 * Math.exp(-t * 210);
-    return (body + over + knock) * atk;
+  const F0 = 1040, LEN = 0.075, TAU = 2 * Math.PI;
+  hitBuf = synth(LEN, t => {
+    const atk = Math.min(1, t / 0.0006);                    // 0.6 ms: instant, but no digital click
+    const rel = Math.min(1, (LEN - t) / 0.008);              // 8 ms tail fade so the buffer ends at zero
+    const x = rnd();
+    hp = 0.86 * (hp + x - prev); prev = x;                   // high-pass ≈ 1 kHz
+    lp += 0.55 * (hp - lp);                                  // low-pass ≈ 6 kHz
+    const stick = lp * 0.5 * Math.exp(-t / 0.0028);
+    const bar = Math.sin(TAU * F0 * t) * 0.42 * Math.exp(-t / 0.013)
+      + Math.sin(TAU * F0 * 2.76 * t + 0.6) * 0.20 * Math.exp(-t / 0.006)
+      + Math.sin(TAU * F0 * 5.40 * t + 1.1) * 0.08 * Math.exp(-t / 0.003);
+    const body = Math.sin(TAU * 310 * t) * 0.16 * Math.exp(-t / 0.009);
+    return (stick + bar + body) * atk * rel;
   });
   clickHi = synth(0.055, t => Math.min(1, t / 0.0015) * Math.sin(2 * Math.PI * 1046 * t) * 0.55 * Math.exp(-t * 95));
   clickLo = synth(0.055, t => Math.min(1, t / 0.0015) * Math.sin(2 * Math.PI * 784 * t) * 0.5 * Math.exp(-t * 95));
@@ -182,6 +191,9 @@ export function playHit() {
   ensureSounds();
   const s = c.createBufferSource();
   s.buffer = hitBuf;
+  // no two strikes of a real instrument are identical: a few cents of variation keeps fast runs
+  // from sounding like a machine-gunned sample
+  s.playbackRate.value = 0.975 + Math.random() * 0.05;
   s.connect(fxGain);
   s.start();
 }

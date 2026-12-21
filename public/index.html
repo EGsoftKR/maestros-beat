@@ -211,7 +211,7 @@
 
       <div class="panel play-panel">
         <div class="field">
-          <label for="speedRange">스크롤 속도 <output id="speedOut"></output></label>
+          <label for="speedRange">스크롤 속도 <output id="speedRangeOut"></output></label>
           <input type="range" id="speedRange" min="0.5" max="3" step="0.1">
           <p class="hint" id="speedHint"></p>
         </div>
@@ -348,6 +348,11 @@
           <div class="seg" id="sHapticStrength"><button data-v="1">약</button><button data-v="2">중</button><button data-v="3">강</button></div>
         </div>
       </div>
+      <div class="toggles">
+        <label class="tg"><input type="checkbox" id="sHitOn"><i></i>타격음 (소리 피드백)</label>
+        <label class="tg"><input type="checkbox" id="sFx"><i></i>고품질 이펙트</label>
+        <label class="tg"><input type="checkbox" id="sFS"><i></i>FAST / SLOW 표시</label>
+      </div>
       <div class="field" id="appUpdateField" hidden>
         <label>앱 업데이트 <small class="muted" id="appVersionInfo"></small></label>
         <button class="btn small" id="checkUpdateBtn">최신 버전 확인 · 업데이트</button>
@@ -355,11 +360,6 @@
       <div class="field" id="creditsField" hidden>
         <label>수록곡 정보 · 라이선스</label>
         <ul class="credits" id="credits"></ul>
-      </div>
-      <div class="toggles">
-        <label class="tg"><input type="checkbox" id="sHitOn"><i></i>타격음 (소리 피드백)</label>
-        <label class="tg"><input type="checkbox" id="sFx"><i></i>고품질 이펙트</label>
-        <label class="tg"><input type="checkbox" id="sFS"><i></i>FAST / SLOW 표시</label>
       </div>
     </div>
     <div class="tab-body" id="tabLevel" hidden>
