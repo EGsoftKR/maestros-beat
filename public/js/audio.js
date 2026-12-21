@@ -168,7 +168,7 @@ export function haptic(strength = 2) {
 
 // Hit sounds are short notes of orchestral instruments (public/assets/sfx/, rendered by
 // tools/make-hit-sounds.mjs). They are decoded at start-up; a tap before that is simply silent.
-export const HIT_KINDS = ['harp', 'celesta', 'castanets', 'triangle'];
+export const HIT_KINDS = ['piano', 'harp', 'pizzicato', 'harpsichord', 'celesta', 'timpani'];
 const hitSamples = {};
 let hitKind = HIT_KINDS[0];
 export function setHitKind(kind) { hitKind = HIT_KINDS.includes(kind) ? kind : HIT_KINDS[0]; }
@@ -190,6 +190,19 @@ export function playHit() {
   s.buffer = buf;
   s.connect(fxGain);
   s.start();
+}
+
+// The hit sound at an exact time on the audio clock (same timeline the song is started on), so it
+// comes out of the speaker together with the note it belongs to. Returns the source so it can be
+// cancelled (pause), or null when the sample is not loaded.
+export function scheduleHit(when) {
+  const buf = hitSamples[hitKind];
+  if (!buf) return null;
+  const s = getCtx().createBufferSource();
+  s.buffer = buf;
+  s.connect(fxGain);
+  s.start(when);
+  return s;
 }
 
 export function scheduleClick(when, accent) {

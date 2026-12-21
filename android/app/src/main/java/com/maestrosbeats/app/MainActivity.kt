@@ -7,6 +7,7 @@ import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.webkit.RenderProcessGoneDetail
@@ -217,19 +218,31 @@ class MainActivity : AppCompatActivity() {
             val best = d.supportedModes
                 .filter { it.physicalWidth == cur.physicalWidth && it.physicalHeight == cur.physicalHeight }
                 .maxByOrNull { it.refreshRate } ?: return
+            // Only the note highway needs every refresh the panel has. Menus and story dialogue leave the
+            // choice to the system (it still goes fast while a finger is scrolling), because holding a
+            // phone at 120 Hz for a whole session is what makes it warm.
+            val modeId = if (highRate) best.modeId else 0
+            val rate = if (highRate) best.refreshRate else 0f
             val a = window.attributes
-            if (a.preferredDisplayModeId != best.modeId || a.preferredRefreshRate != best.refreshRate) {
+            if (a.preferredDisplayModeId != modeId || a.preferredRefreshRate != rate) {
                 window.attributes = a.apply {
-                    preferredDisplayModeId = best.modeId
-                    preferredRefreshRate = best.refreshRate
+                    preferredDisplayModeId = modeId
+                    preferredRefreshRate = rate
                 }
-                Diag.log("display mode → ${best.physicalWidth}x${best.physicalHeight}@${best.refreshRate}Hz (was ${cur.refreshRate}Hz)")
+                Diag.log(if (highRate) "display mode → ${best.physicalWidth}x${best.physicalHeight}@${best.refreshRate}Hz (was ${cur.refreshRate}Hz)" else "display mode → system default")
             }
             if (Build.VERSION.SDK_INT >= 35) {
-                window.isFrameRatePowerSavingsBalanced = false
-                if (::web.isInitialized) web.requestedFrameRate = best.refreshRate
+                window.isFrameRatePowerSavingsBalanced = !highRate
+                if (::web.isInitialized) web.requestedFrameRate = if (highRate) best.refreshRate else View.REQUESTED_FRAME_RATE_CATEGORY_DEFAULT
             }
         }.onFailure { Diag.log("refresh rate request failed: $it") }
+    }
+
+    private var highRate = false
+
+    /** Called by the page when a song starts (true) and when it ends or is left (false). */
+    fun setHighRate(on: Boolean) = runOnUiThread {
+        if (highRate != on) { highRate = on; preferHighRefreshRate() }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

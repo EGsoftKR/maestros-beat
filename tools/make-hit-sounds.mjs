@@ -17,10 +17,12 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-sfx-'));
 const SR = 48000;
 // name → [MIDI channel (9 = percussion), GM program, key, velocity, length ms, damping time-constant ms]
 const KINDS = {
-  harp: [0, 46, 79, 105, 260, 90],        // orchestral harp, G5
-  celesta: [0, 8, 84, 100, 260, 80],      // celesta, C6
-  castanets: [9, 0, 85, 105, 90, 0],
-  triangle: [9, 0, 80, 105, 240, 0],      // muted triangle
+  piano: [0, 0, 72, 100, 260, 90],          // concert grand, C5
+  harp: [0, 46, 79, 105, 260, 90],          // orchestral harp, G5
+  pizzicato: [0, 45, 67, 110, 240, 80],     // pizzicato strings, G4
+  harpsichord: [0, 6, 79, 105, 220, 70],    // harpsichord, G5
+  celesta: [0, 8, 84, 100, 260, 80],        // celesta, C6
+  timpani: [0, 47, 50, 115, 300, 110],      // timpani, D3
 };
 
 const vlq = (n) => { const b = [n & 0x7f]; while (n >>= 7) b.unshift((n & 0x7f) | 0x80); return b; };
@@ -33,15 +35,17 @@ for (const [name, [ch, prog, key, vel, ms, tau]] of Object.entries(KINDS)) {
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-ac', '1', '-ar', String(SR), '-f', 'f32le', raw]);
   const d = new Float32Array(new Uint8Array(fs.readFileSync(raw)).buffer);
   let peak = 0; for (const v of d) peak = Math.max(peak, Math.abs(v));
-  const onset = Math.max(0, d.findIndex(v => Math.abs(v) > peak * 0.02) - 8); // 8 samples (0.17 ms) of run-in
-  const n = Math.round(SR * ms / 1000), fade = Math.round(n * 0.3), lead = 12, k = tau ? 1 / (SR * tau / 1000) : 0;
+  // The attack is where the sound first reaches a fifth of its peak: bowed-string and timpani samples
+  // carry tens of milliseconds of quiet finger / mallet noise before the note actually speaks.
+  const onset = Math.max(0, d.findIndex(v => Math.abs(v) > peak * 0.2) - 48); // 1 ms of run-in
+  const n = Math.round(SR * ms / 1000), fade = Math.round(n * 0.3), lead = 40, k = tau ? 1 / (SR * tau / 1000) : 0;
   const pcm = Buffer.alloc(44 + n * 2);
   pcm.write('RIFF', 0); pcm.writeUInt32LE(36 + n * 2, 4); pcm.write('WAVEfmt ', 8); pcm.writeUInt32LE(16, 16);
   pcm.writeUInt16LE(1, 20); pcm.writeUInt16LE(1, 22); pcm.writeUInt32LE(SR, 24); pcm.writeUInt32LE(SR * 2, 28);
   pcm.writeUInt16LE(2, 32); pcm.writeUInt16LE(16, 34); pcm.write('data', 36); pcm.writeUInt32LE(n * 2, 40);
   for (let i = 0; i < n; i++) {
     const env = Math.min(1, i / lead) * Math.exp(-i * k) * (i > n - fade ? Math.cos(((i - (n - fade)) / fade) * Math.PI / 2) ** 2 : 1);
-    const v = (d[onset + i] || 0) / peak * 0.85 * env;
+    const v = (d[onset + i] || 0) / peak * 0.66 * env; // headroom for the 150 % volume setting
     pcm.writeInt16LE(Math.round(Math.max(-1, Math.min(1, v)) * 32767), 44 + i * 2);
   }
   fs.writeFileSync(path.join(out, name + '.wav'), pcm);

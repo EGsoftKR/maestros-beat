@@ -1,5 +1,5 @@
 // Maestro's Beats app controller: screens, free play (built-in + imported songs), modes, results, ranking, settings.
-import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, analyze, generateChart } from './analyzer.js';
+import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, LEVEL_ORDER, levelNo, analyze, generateChart } from './analyzer.js';
 import { unlockAudio, suspendAudio, resumeAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic, setHitKind, loadHitSounds, playHit, HIT_KINDS } from './audio.js';
 import { Game, JUDGE, laneColors, keyLabel, LEVEL_SPEED, baseTempoRate, scrollSpeedBpm, effectiveScrollBpm } from './game.js';
 import { arrangeSong, spliceBuffer } from './arrange.js';
@@ -56,7 +56,12 @@ const isPortrait = () => window.innerHeight > window.innerWidth;
 const lanesNeedWidth = (level) => LEVELS[level].lanes * 64 + 96;
 const needsLandscape = (level) => isTouch() && Math.min(window.innerWidth, window.innerHeight) < lanesNeedWidth(level);
 
+// Menus and dialogue run at the system's default frame rate; only the note highway asks for the
+// panel's full refresh rate (120 Hz costs battery and heat that a menu has no use for).
+function setFrameRate(mode) { try { NATIVE?.setFrameRate?.(mode); } catch { /* older shell */ } }
+
 function enterPlayMode(level) {
+  setFrameRate('high');
   if (!isTouch()) return;
   if (NATIVE) { try { NATIVE.setOrientation(needsLandscape(level) ? 'landscape' : 'auto'); } catch { /* noop */ } return; }
   try {
@@ -67,6 +72,7 @@ function enterPlayMode(level) {
   } catch { /* not supported */ }
 }
 function exitPlayMode() {
+  setFrameRate('normal');
   if (NATIVE) { try { NATIVE.setOrientation('auto'); } catch { /* noop */ } return; }
   try { screen.orientation?.unlock?.(); } catch { /* noop */ }
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
@@ -80,7 +86,7 @@ function fillRange(r) {
   r.style.setProperty('--p', p + '%');
 }
 
-function persist() { saveSettings(S.settings); }
+function persist() { saveSettings(S.settings); S.game?.applySettings(); }
 
 function applyVolumes() {
   try { setVolumes(S.settings.musicVolume, S.settings.hitSound ? S.settings.hitVolume : 0); } catch { /* audio not ready */ }
@@ -264,6 +270,7 @@ async function loadCatalog() {
 
 function renderCredits() {
   $('#creditsField').hidden = !catalog.length;
+  $('#creditsCount').textContent = t('{n}곡', { n: catalog.filter(c => !c.variantOf).length });
   $('#credits').innerHTML = catalog.filter(c => !c.variantOf).map(c => `<li><b>${esc(c.title)}</b> — ${esc(c.artist)}<br>
     ${c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license)}
     ${c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${t('출처')}</a>` : ''}${c.attribution ? `<br>${esc(c.attribution)}` : ''}</li>`).join('');
@@ -400,7 +407,7 @@ if (window.maestroDesktop) {
 // ================================================================ library
 
 const isBuiltin = (s) => String(s.source || '').startsWith('builtin:');
-const bestMinis = (b = {}) => [1, 2, 3].map(l => `<span class="mini-grade ${b[l] ? 'has' : ''}">Lv.${l} ${b[l] ? b[l].grade : '—'}</span>`).join('');
+const bestMinis = (b = {}) => LEVEL_ORDER.map(l => `<span class="mini-grade ${b[l] ? 'has' : ''}">${LEVELS[l].lanes}K ${b[l] ? b[l].grade : '—'}</span>`).join('');
 
 // Free play lists the story's songs in story order; each one unlocks once its episode is cleared
 // at any difficulty. Songs outside the story (BGM sources) are not offered here.
@@ -573,13 +580,13 @@ function renderSong() {
   if (!S.song) return;
   const bests = loadBests()[S.song.id] || {};
   $$('.mode-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === S.mode)));
-  const ratings = [1, 2, 3].map(l => chartFor(l).rating);
+  const ratings = LEVEL_ORDER.map(l => chartFor(l).rating);
   const maxR = 30;
-  $('#levelCards').innerHTML = [1, 2, 3].map((l, i) => {
+  $('#levelCards').innerHTML = LEVEL_ORDER.map((l, i) => {
     const ch = chartFor(l);
     const b = bests[l];
     return `<button class="lv ${S.level === l ? 'on' : ''}" data-level="${l}">
-      <div class="lv-top"><span class="lv-name">LV.${l} ${LEVELS[l].name}</span><span class="lv-keys">${LEVELS[l].lanes}K</span></div>
+      <div class="lv-top"><span class="lv-name">LV.${levelNo(l)} ${LEVELS[l].name}</span><span class="lv-keys">${LEVELS[l].lanes}K</span></div>
       <div class="lv-num">${ratings[i]}<small>/ ${maxR}</small></div>
       <div class="lv-bar"><i style="width:${Math.min(100, ratings[i] / maxR * 100)}%"></i></div>
       <div class="lv-stats"><span>${ch.notes.length} notes</span><span>${ch.nps} NPS</span><span>${ch.notes.filter(n => n.d > 0 && n.slideFrom === undefined).length} LN</span></div>
@@ -596,7 +603,7 @@ function renderSong() {
   $('#rankPanel').hidden = !isRank;
   $('#waveStart').hidden = isRank;
   const cfg = levelCfg(S.level);
-  const tag = `Lv.${S.level} ${LEVELS[S.level].name}`;
+  const tag = `Lv.${levelNo(S.level)} ${LEVELS[S.level].name}`;
   $('#practiceLevelLabel').textContent = tag;
   $('#rankLevelLabel').textContent = tag;
 
@@ -745,7 +752,7 @@ async function startGame(run) {
   S.lastRun = r;
 
   $('#hudTitle').textContent = S.song.title;
-  $('#hudBadges').innerHTML = `<span class="badge ${mode}">${rank ? 'RANK' : 'PRACTICE'}</span><span class="badge">LV.${level} ${LEVELS[level].name}</span>`
+  $('#hudBadges').innerHTML = `<span class="badge ${mode}">${rank ? 'RANK' : 'PRACTICE'}</span><span class="badge">LV.${levelNo(level)} ${LEVELS[level].name}</span>`
     + (r.rate !== 1 ? `<span class="badge">${r.rate.toFixed(2)}×</span>` : '')
     + (r.autoplay ? '<span class="badge">AUTO</span>' : '')
     + (!rank ? `<span class="badge">${t({ lenient: '관대', normal: '보통', strict: '엄격' }[r.judge])}</span>` : '');
@@ -767,9 +774,10 @@ async function startGame(run) {
   const g = new Game($('#gameCanvas'), {
     buffer: S.song.buffer, chart, analysis: S.song.analysis,
     levelCfg: cfg, global: S.settings, ...r,
-    onFrame: (game, t) => {
+    onFrame: (game, t, now) => {
       if (S.settings.showFps) {
-        const now = performance.now();
+        // `now` is the frame's vsync time, not the moment this callback happened to run, so the gaps
+        // are whole refresh periods: a gap of two or more periods is a frame that was really skipped
         if (fpsPrev) {
           const dt = now - fpsPrev;
           if (dt < fpsBest) fpsBest = Math.max(4, dt * 0.25 + fpsBest * 0.75);
@@ -788,7 +796,7 @@ async function startGame(run) {
       if (pr !== lastProg) { lastProg = pr; $('#hudProgress').style.transform = `scaleX(${p.toFixed(4)})`; }
     },
     onPause: () => { pauseOpenedAt = performance.now(); $('#pauseOverlay').hidden = false; },
-    onEscapeWhilePaused: () => resumeGame(),
+    onEscapeWhilePaused: () => { if ($$('.modal').every(m => m.hidden)) resumeGame(); }, // Esc closes an open settings dialog first
     onFail: () => { $('#pauseBtn').hidden = true; },
     onFinish: (res) => { S.game = null; $('#pauseBtn').hidden = false; showResult(res); },
   });
@@ -884,7 +892,7 @@ function showResult(res) {
   gradeEl.className = 'grade' + (failed ? ' fail' : '');
   gradeEl.style.animation = 'none'; void gradeEl.offsetWidth; gradeEl.style.animation = '';
   $('#resTitle').textContent = S.song.title;
-  $('#resTags').innerHTML = `<span class="badge ${run.mode}">${rank ? 'RANK' : 'PRACTICE'}</span><span class="badge">LV.${run.level} ${LEVELS[run.level].name}</span>`
+  $('#resTags').innerHTML = `<span class="badge ${run.mode}">${rank ? 'RANK' : 'PRACTICE'}</span><span class="badge">LV.${levelNo(run.level)} ${LEVELS[run.level].name}</span>`
     + (!failed && res.counts.miss === 0 ? `<span class="badge" style="color:var(--gold);border-color:rgba(255,201,77,.5)">${res.grade === 'SSS' ? 'ALL PERFECT' : 'FULL COMBO'}</span>` : '')
     + (run.autoplay ? '<span class="badge">AUTO</span>' : '');
   countUp($('#resScore'), res.score);
@@ -1083,10 +1091,16 @@ $('#rkLevelSeg').addEventListener('click', (e) => { const b = e.target.closest('
 let setTab = 'general';
 let listening = -1;
 
-function openSettings() {
+// The same dialog serves the menus and the pause screen. From a paused game it shows just the "game"
+// tab (plus the scroll speed of the level being played); whatever is changed there applies when the
+// song continues, see Game.applySettings().
+function openSettings(ingame = false) {
+  $('#settingsModal').classList.toggle('ingame', ingame);
+  if (ingame) setTab = 'game';
   openModal('settingsModal');
   renderSettings();
 }
+const settingsInGame = () => $('#settingsModal').classList.contains('ingame');
 
 function renderSettings() {
   const sl = $('#sLang');
@@ -1095,18 +1109,24 @@ function renderSettings() {
   sl.value = LANGS[S.settings.lang] ? S.settings.lang : 'auto';
   $$('#settingsModal .tab').forEach(b => b.classList.toggle('active', b.dataset.tab === String(setTab)));
   $('#tabGeneral').hidden = setTab !== 'general';
-  $('#tabLevel').hidden = setTab === 'general';
+  $('#tabGame').hidden = setTab !== 'game';
+  $('#tabLevel').hidden = setTab === 'general' || setTab === 'game';
   const s = S.settings;
   if (setTab === 'general') {
     $('#sName').value = s.player;
+    setRange('#sBgm', s.bgmVolume, v => `${Math.round(v * 100)}%`);
+  } else if (setTab === 'game') {
+    const ingame = settingsInGame();
+    $('#gSpeedField').hidden = !ingame;
+    if (ingame) setRange('#gSpeed', levelCfg(S.lastRun?.level ?? S.level).speed, v => `${Number(v).toFixed(1)}×`);
     setRange('#sOffset', s.offset, v => `${v > 0 ? '+' : ''}${v}ms`);
     setRange('#sMusic', s.musicVolume, v => `${Math.round(v * 100)}%`);
-    setRange('#sBgm', s.bgmVolume, v => `${Math.round(v * 100)}%`);
     setRange('#sHit', s.hitVolume, v => `${Math.round(v * 100)}%`);
     setRange('#sDim', s.bgDim, v => `${Math.round(v * 100)}%`);
     setRange('#sCover', s.laneCover, v => `${Math.round(v * 100)}%`);
     $('#sHitOn').checked = s.hitSound;
     segSet('#sHitKind', HIT_KINDS.includes(s.hitKind) ? s.hitKind : HIT_KINDS[0]);
+    segSet('#sHitTiming', s.hitTiming === 'tap' ? 'tap' : 'note');
     const canBuzz = hasHaptics();
     $('#hapticField').hidden = !(isTouch() || NATIVE);
     $('#hapticNote').textContent = canBuzz ? '' : t('이 기기는 진동을 지원하지 않습니다');
@@ -1130,7 +1150,7 @@ function renderSettings() {
   }
 }
 
-$$('#settingsModal .tab').forEach(b => b.addEventListener('click', () => { setTab = b.dataset.tab === 'general' ? 'general' : Number(b.dataset.tab); listening = -1; renderSettings(); }));
+$$('#settingsModal .tab').forEach(b => b.addEventListener('click', () => { setTab = Number(b.dataset.tab) || b.dataset.tab; listening = -1; renderSettings(); }));
 const bindRange = (sel, key, fmt, cast = Number) => $(sel).addEventListener('input', (e) => {
   S.settings[key] = cast(e.target.value); persist(); setRange(sel, e.target.value, fmt); applyVolumes();
 });
@@ -1139,6 +1159,13 @@ bindRange('#sOffset', 'offset', v => `${v > 0 ? '+' : ''}${v}ms`);
 bindRange('#sMusic', 'musicVolume', v => `${Math.round(v * 100)}%`);
 bindRange('#sBgm', 'bgmVolume', v => `${Math.round(v * 100)}%`);
 bindRange('#sHit', 'hitVolume', v => `${Math.round(v * 100)}%`);
+$('#sHit').addEventListener('change', async () => { await unlockAudio(); applyVolumes(); playHit(); }); // let go of the slider → hear it
+// in-game only: scroll speed of the level being played
+$('#gSpeed').addEventListener('input', (e) => {
+  levelCfg(S.lastRun?.level ?? S.level).speed = Math.round(Number(e.target.value) * 10) / 10;
+  setRange('#gSpeed', e.target.value, v => `${Number(v).toFixed(1)}×`);
+  persist();
+});
 bindRange('#sDim', 'bgDim', v => `${Math.round(v * 100)}%`);
 bindRange('#sCover', 'laneCover', v => `${Math.round(v * 100)}%`);
 $('#sHitOn').addEventListener('change', (e) => { S.settings.hitSound = e.target.checked; persist(); applyVolumes(); });
@@ -1152,6 +1179,7 @@ $('#sHitKind').addEventListener('click', async (e) => {
   applyVolumes();
   playHit(); // preview
 });
+$('#sHitTiming').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.settings.hitTiming = b.dataset.v; persist(); segSet('#sHitTiming', b.dataset.v); });
 $('#sHaptic').addEventListener('change', (e) => { S.settings.haptics = e.target.checked; persist(); if (e.target.checked) haptic(S.settings.hapticStrength); });
 $('#sHapticStrength').addEventListener('click', (e) => {
   const b = e.target.closest('button');
@@ -1163,7 +1191,7 @@ $('#sHapticStrength').addEventListener('click', (e) => {
 });
 $('#sFx').addEventListener('change', (e) => { S.settings.effects = e.target.checked ? 'high' : 'low'; persist(); });
 $('#sFS').addEventListener('change', (e) => { S.settings.fastSlow = e.target.checked; persist(); });
-$('#sFps').addEventListener('change', (e) => { S.settings.showFps = e.target.checked; persist(); });
+$('#sFps').addEventListener('change', (e) => { S.settings.showFps = e.target.checked; persist(); $('#hudFps').hidden = !e.target.checked; });
 
 const levelChanged = () => { persist(); if (S.song) renderSong(); };
 $('#keybind').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; listening = Number(b.dataset.lane); renderSettings(); });
@@ -1186,7 +1214,7 @@ $('#lJudge').addEventListener('click', (e) => { const b = e.target.closest('butt
 for (const [id, key] of [['#lChords', 'chords'], ['#lHolds', 'holds'], ['#lSlides', 'slides'], ['#lSixteenths', 'sixteenths']]) {
   $(id).addEventListener('change', (e) => { levelCfg(Number(setTab))[key] = e.target.checked; levelChanged(); });
 }
-$('#lReset').addEventListener('click', () => { S.settings.levels[setTab] = defaultLevelSettings(Number(setTab)); levelChanged(); renderSettings(); toast(t('Lv.{level} 설정을 기본값으로 되돌렸습니다', { level: setTab })); });
+$('#lReset').addEventListener('click', () => { S.settings.levels[setTab] = defaultLevelSettings(Number(setTab)); levelChanged(); renderSettings(); toast(t('Lv.{level} 설정을 기본값으로 되돌렸습니다', { level: levelNo(setTab) })); });
 
 // ================================================================ calibration
 
@@ -1278,7 +1306,9 @@ $('#calibRing').addEventListener('pointerdown', (e) => calibTap(e.timeStamp));
 
 // ================================================================ global wiring
 
-$$('[data-open]').forEach(b => b.addEventListener('click', () => (b.dataset.open === 'ranking' ? openRanking() : openSettings())));
+$$('[data-open]').forEach(b => b.addEventListener('click', () => ({ ranking: openRanking, credits: () => openModal('creditsModal') }[b.dataset.open] || (() => openSettings()))()));
+$('#creditsBtn').addEventListener('click', () => { closeModal('settingsModal'); openModal('creditsModal'); });
+$('#pauseSettingsBtn').addEventListener('click', () => { if (pauseReady()) openSettings(true); });
 $$('.modal [data-close]').forEach(b => b.addEventListener('click', () => {
   const m = b.closest('.modal');
   if (m.id === 'calibModal') calibReset();

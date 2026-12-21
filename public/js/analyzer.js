@@ -621,16 +621,26 @@ export function analyze(samples, opts = {}) {
 //   NORMAL  1.6 → 2.3 nps, tighter gaps, short 8th-note runs walk across neighbouring lanes, and a
 //           few two-key chords on strong beats.
 //   HARD    4.2 → 3.4 nps, wider gaps, fewer chords and slides.
+// 2026-12 playtest: "3 keys is too easy, 5 keys too hard" again, this time about the jump between the
+//   two, so a 4-key level sits in between and takes the NORMAL name (3 keys becomes EASY). Its id is 4
+//   because ids are what saves, leaderboards and story clears are keyed by: 1/2/3 keep meaning 3/5/7
+//   keys. Everything that lists levels goes through LEVEL_ORDER; players see LV.1-4 (levelNo).
 export const LEVELS = {
-  1: { name: 'NORMAL', lanes: 3, nps: 2.3, minGap: 0.21, chordPct: 0.05, maxChord: 2, jackGap: 0.42, streamGap: 0.2, holdPct: 0.14, holdOverlap: false, fill: false, maxHolds: 1, slidePct: 0 },
+  1: { name: 'EASY', lanes: 3, nps: 2.3, minGap: 0.21, chordPct: 0.05, maxChord: 2, jackGap: 0.42, streamGap: 0.2, holdPct: 0.14, holdOverlap: false, fill: false, maxHolds: 1, slidePct: 0 },
   2: { name: 'HARD', lanes: 5, nps: 3.4, minGap: 0.15, chordPct: 0.08, maxChord: 2, jackGap: 0.28, streamGap: 0.17, holdPct: 0.1, holdOverlap: true, fill: false, maxHolds: 1, slidePct: 0.3 },
   3: { name: 'VIRTUOSO', lanes: 7, nps: 8.0, minGap: 0.07, chordPct: 0.22, maxChord: 3, jackGap: 0.14, streamGap: 0.135, holdPct: 0.1, holdOverlap: true, fill: true, maxHolds: 2, slidePct: 0.65 },
+  4: { name: 'NORMAL', lanes: 4, nps: 2.9, minGap: 0.18, chordPct: 0.07, maxChord: 2, jackGap: 0.34, streamGap: 0.185, holdPct: 0.06, holdOverlap: true, holdSpread: true, fill: false, maxHolds: 1, slidePct: 0.15 },
 };
+export const LEVEL_ORDER = [1, 4, 2, 3]; // easiest first
+export const levelNo = (level) => LEVEL_ORDER.indexOf(Number(level)) + 1; // the "LV.n" players see
+// overall-ranking weight of a best score (server.py and the Android shell use the same table)
+export const LEVEL_WEIGHT = { 1: 1, 4: 1.125, 2: 1.25, 3: 1.5 };
 
 export const LEVEL_DEFAULTS = {
   1: { density: 100, chords: true, holds: true, slides: false, sixteenths: false, judge: 'normal' },
   2: { density: 100, chords: true, holds: true, slides: true, sixteenths: true, judge: 'normal' },
   3: { density: 100, chords: true, holds: true, slides: true, sixteenths: true, judge: 'normal' },
+  4: { density: 100, chords: true, holds: true, slides: true, sixteenths: true, judge: 'normal' },
 };
 
 const METRIC = [1.0, 0.72, 0.5, 0.55]; // beat, 8th, 16th, triplet
@@ -800,10 +810,13 @@ export function generateChart(an, level, custom = {}) {
     const cand = chosen.map((c, i) => i).filter(i => chosen[i].l <= 1 && size[i] === 1 && !chosen[i].fill);
     cand.sort((a, b) => chosen[a].t - chosen[b].t);
     let n = 0, lastEnd = -9;
+    // holdSpread: keep long notes coming through the whole piece instead of spending the budget on the
+    // first eligible ones (the older levels keep their order: their charts have leaderboards)
+    const holdGap = P.holdSpread && maxHolds > 0 ? Math.max(beatLen, tailCut / maxHolds * 0.6) : beatLen;
     for (const i of cand) {
       if (n >= maxHolds) break;
       const c = chosen[i];
-      if (c.t < lastEnd + beatLen) continue;
+      if (c.t < lastEnd + holdGap) continue;
       const nextT = i + 1 < chosen.length ? chosen[i + 1].t : an.duration;
       const peak = Math.max(eAt(c.t), eAt(c.t + 0.05), eAt(c.t + 0.1));
       if (peak < 0.08) continue;

@@ -9,7 +9,7 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { analyze, generateChart, SR } from '../public/js/analyzer.js';
+import { analyze, generateChart, SR, LEVELS, LEVEL_ORDER } from '../public/js/analyzer.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const songsDir = path.join(root, 'public', 'songs');
@@ -45,17 +45,18 @@ export const score = (st3) => Math.round((st3.nps + 0.4 * st3.peak10) * 10) / 10
 if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
   const fmt = (s) => `${s.nps.toFixed(2)} / ${s.peak10.toFixed(1)}`;
   const mmss = (d) => { const s = Math.round(d); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-  if (!md) console.log('act  #  id       title                    song                                     bpm  len   dens  | L1 nps/pk10 | L2 nps/pk10 | L3 nps/pk10 | D(story) D(100%)');
+  if (!md) console.log('act  #  id       title                    song                                     bpm  len   dens  ' + LEVEL_ORDER.map(l => `| ${LEVELS[l].lanes}K nps/pk10 `).join('') + '| D(story) D(100%)');
   for (const ch of story.chapters) {
-    if (md) console.log(`\n## ${ch.title}\n\n| # | 에피소드 | 곡 | 길이 | 밀도 | NORMAL | HARD | VIRTUOSO | 난이도 |\n|---|---|---|---|---|---|---|---|---|`);
+    if (md) console.log(`\n## ${ch.title}\n\n| # | 에피소드 | 곡 | 길이 | 밀도 | ${LEVEL_ORDER.map(l => LEVELS[l].name).join(' | ')} | 난이도 |\n|---|---|---|---|---|${LEVEL_ORDER.map(() => '---|').join('')}---|`);
     ch.episodes.forEach((ep, i) => {
       const an = analysisFor(ep.song);
       const dens = ep.density || 100;
-      const st = [1, 2, 3].map(l => chartStats(an, l, dens));
+      const st = LEVEL_ORDER.map(l => chartStats(an, l, dens));
+      const top = st[st.length - 1]; // VIRTUOSO
       const base = chartStats(an, 3, 100);
       const hl = ep.song.includes('_hl.') ? ' ·H' : '';
-      if (md) console.log(`| ${ep.isBoss ? '**보스**' : i + 1} | **${ep.title}** \`${ep.id}\` | ${ep.composer}, ${ep.songTitle} | ${mmss(an.duration)}${hl} | ${dens}% | ${fmt(st[0])} | ${fmt(st[1])} | ${fmt(st[2])} | ${score(st[2])} |`);
-      else console.log(`${ch.id} ${String(i + 1).padStart(2)} ${ep.id.padEnd(8)} ${ep.title.padEnd(24)} ${ep.song.padEnd(40)} ${String(Math.round(an.bpm)).padStart(3)} ${mmss(an.duration).padStart(5)}${hl.padEnd(3)} ${String(dens).padStart(3)}% | ${fmt(st[0]).padStart(11)} | ${fmt(st[1]).padStart(11)} | ${fmt(st[2]).padStart(11)} | ${String(score(st[2])).padStart(6)}   ${score(base)}`);
+      if (md) console.log(`| ${ep.isBoss ? '**보스**' : i + 1} | **${ep.title}** \`${ep.id}\` | ${ep.composer}, ${ep.songTitle} | ${mmss(an.duration)}${hl} | ${dens}% | ${st.map(fmt).join(' | ')} | ${score(top)} |`);
+      else console.log(`${ch.id} ${String(i + 1).padStart(2)} ${ep.id.padEnd(8)} ${ep.title.padEnd(24)} ${ep.song.padEnd(40)} ${String(Math.round(an.bpm)).padStart(3)} ${mmss(an.duration).padStart(5)}${hl.padEnd(3)} ${String(dens).padStart(3)}% | ${st.map(s => fmt(s).padStart(11)).join(' | ')} | ${String(score(top)).padStart(6)}   ${score(base)}`);
     });
   }
 }

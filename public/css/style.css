@@ -320,6 +320,14 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
 .pause-btn { position: absolute; right: calc(clamp(12px, 3vw, 28px) + var(--sa-right)); bottom: calc(20px + var(--sa-bottom)); width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); z-index: 3; }
 .pause-overlay { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(5,4,10,.72); backdrop-filter: blur(6px); }
 .pause-card { display: flex; flex-direction: column; gap: 10px; width: min(300px, 86vw); text-align: center; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .pause-card { width: min(520px, 86vw); display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .pause-card h2 { grid-column: 1 / -1; margin: 0 0 4px; font-size: 24px; }
+}
+#settingsModal.ingame .tabs { display: none; }
+.seg { flex-wrap: wrap; }
+#mapDiff { flex-wrap: nowrap; }
+#sHitKind { display: grid; grid-template-columns: repeat(3, 1fr); }
 .pause-card h2 { font-family: var(--display); letter-spacing: .2em; margin: 0 0 10px; font-size: 32px; }
 
 /* ---------------------------------------------------------------- result */
@@ -649,7 +657,8 @@ body.playing { overflow: hidden; overscroll-behavior: none; }
   /* back button + logo + 3-way difficulty switch must fit one row on a phone */
   #storyMap .topbar { gap: 8px; }
   #storyMap .logo { font-size: 16px; }
-  #mapDiff button { padding: 6px 8px; font-size: 12px; }
+  #mapDiff button { padding: 6px 9px; font-size: 12px; }
+  #mapDiff button span { display: none; } /* four levels: key counts only on a phone-width header */
 }
 @media (max-width: 820px) {
   .map-main { grid-template-columns: 1fr; }

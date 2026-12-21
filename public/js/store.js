@@ -1,11 +1,12 @@
 // Settings (localStorage) and song library (IndexedDB). Every access is guarded:
 // private windows / blocked storage must never break the game.
-import { LEVEL_DEFAULTS } from './analyzer.js';
+import { LEVEL_DEFAULTS, LEVEL_ORDER } from './analyzer.js';
 
 export const DEFAULT_KEYS = {
   1: ['KeyF', 'Space', 'KeyJ'],
   2: ['KeyD', 'KeyF', 'Space', 'KeyJ', 'KeyK'],
   3: ['KeyS', 'KeyD', 'KeyF', 'Space', 'KeyJ', 'KeyK', 'KeyL'],
+  4: ['KeyD', 'KeyF', 'KeyJ', 'KeyK'],
 };
 
 export function defaultLevelSettings(level) {
@@ -31,7 +32,10 @@ export function defaultSettings() {
     bgmVolume: 0.5, // title / story map / dialogue music
     hitSound: true,
     hitVolume: 0.35,
-    hitKind: 'harp', // which instrument the taps play (audio.js HIT_KINDS)
+    hitKind: 'piano', // which instrument the taps play (audio.js HIT_KINDS)
+    // 'note': each note's sound is queued at the note's exact time (always in sync with the music);
+    // 'tap': it sounds when the finger lands (one output latency late, noticeable on phones)
+    hitTiming: globalThis.MaestroNative || globalThis.matchMedia?.('(pointer: coarse)').matches ? 'note' : 'tap',
     haptics: true,
     hapticStrength: 2,
     effects: 'high',
@@ -40,7 +44,7 @@ export function defaultSettings() {
     showFps: false, // frame-rate readout under the score while playing
     laneCover: 0,
     practice: { rate: 1, autoplay: false },
-    levels: { 1: defaultLevelSettings(1), 2: defaultLevelSettings(2), 3: defaultLevelSettings(3) },
+    levels: Object.fromEntries(LEVEL_ORDER.map(l => [l, defaultLevelSettings(l)])),
     // story mode: chosen difficulty (0 = not chosen yet) and cleared episodes { [episodeId]: { [level]: { grade, acc, score } } }
     story: { difficulty: 0, cleared: {}, seenPrologue: false, seenEpilogue: false, seenActs: [] },
   };
@@ -100,7 +104,7 @@ export function loadSettings() {
     if (!raw) return def;
     const s = { ...def, ...raw, practice: { ...def.practice, ...(raw.practice || {}) }, levels: { ...def.levels },
       story: { ...def.story, ...(raw.story || {}), cleared: { ...(raw.story?.cleared || {}) } } };
-    for (const l of [1, 2, 3]) {
+    for (const l of LEVEL_ORDER) {
       s.levels[l] = { ...def.levels[l], ...(raw.levels?.[l] || {}) };
       if (!Array.isArray(s.levels[l].keys) || s.levels[l].keys.length !== DEFAULT_KEYS[l].length) s.levels[l].keys = [...DEFAULT_KEYS[l]];
     }

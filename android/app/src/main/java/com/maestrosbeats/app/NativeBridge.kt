@@ -62,6 +62,10 @@ class NativeBridge(private val activity: MainActivity) {
     @JavascriptInterface
     fun shareText(text: String) = activity.shareText(text)
 
+    /** "high" while a song is being played, "normal" everywhere else. */
+    @JavascriptInterface
+    fun setFrameRate(mode: String) = activity.setHighRate(mode == "high")
+
     // ------------------------------------------------------------------ haptics
 
     private val hapticThread = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "haptics").apply { isDaemon = true } }
@@ -155,7 +159,7 @@ class NativeBridge(private val activity: MainActivity) {
         val score = p.optInt("score", -1)
         require(score in 0..1_000_000) { "잘못된 점수" }
         val level = p.optInt("level")
-        require(level in 1..3) { "잘못된 레벨" }
+        require(level in LEVEL_WEIGHT) { "잘못된 레벨" }
         val song = p.optString("song").filter { it in '0'..'9' || it in 'a'..'f' }.take(64)
         require(song.isNotEmpty()) { "잘못된 곡 ID" }
         val counts = p.optJSONObject("counts") ?: JSONObject()
@@ -199,6 +203,9 @@ class NativeBridge(private val activity: MainActivity) {
         return JSONArray(rows.take(limit))
     }
 
+    // level ids: 1 = 3 keys, 4 = 4 keys (added later, hence the id), 2 = 5 keys, 3 = 7 keys
+    private val LEVEL_WEIGHT = mapOf(1 to 1.0, 4 to 1.125, 2 to 1.25, 3 to 1.5)
+
     private fun overallRanking(all: JSONArray, limit: Int = 100): JSONArray {
         val best = HashMap<Triple<String, String, Int>, JSONObject>()
         val plays = HashMap<String, Int>()
@@ -213,7 +220,7 @@ class NativeBridge(private val activity: MainActivity) {
         val players = HashMap<String, P>()
         for ((k, e) in best) {
             val p = players.getOrPut(k.first) { P() }
-            p.total += (e.getInt("score") * (1 + 0.25 * (k.third - 1))).toLong()
+            p.total += (e.getInt("score") * (LEVEL_WEIGHT[k.third] ?: 1.0)).toLong()
             p.charts++
             p.acc += e.getDouble("acc")
             if (e.optBoolean("fc")) p.fc++

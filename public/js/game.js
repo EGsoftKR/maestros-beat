@@ -1,5 +1,5 @@
 // Maestro's Beats game engine: WebGL mobile-first renderer (+ lightweight 2D fallback), input judgement, scoring.
-import { getCtx, unlockAudio, musicOut, AudioClock, playHit, haptic } from './audio.js';
+import { getCtx, unlockAudio, musicOut, AudioClock, playHit, scheduleHit, haptic } from './audio.js';
 import { t } from './i18n.js';
 import { GLRenderer, parseHex } from './renderer-gl.js';
 
@@ -12,6 +12,7 @@ const WEIGHT = { perfect: 1, great: 0.7, good: 0.35, miss: 0 };
 const JUDGE_COLOR = { perfect: '#7df9ff', great: '#8dff9a', good: '#ffd166', miss: '#ff5c7a' };
 const LOST_RGB = [0.62, 0.34, 0.40]; // missed / dropped hold notes: washed-out red
 const LOST_HEX = '#9e5766';
+const FAST_RGB = [0.43, 0.80, 1.0], SLOW_RGB = [1.0, 0.62, 0.43];
 const JUDGE_TEXT = { perfect: 'PERFECT', great: 'GREAT', good: 'GOOD', miss: 'MISS' };
 
 export function gradeOf(acc, counts) {
@@ -25,7 +26,7 @@ export function gradeOf(acc, counts) {
 }
 
 export const BASE_BPM = 110;
-export const LEVEL_SPEED = { 1: 1.0, 2: 1.18, 3: 1.36 };
+export const LEVEL_SPEED = { 1: 1.0, 4: 1.09, 2: 1.18, 3: 1.36 };
 
 // Songs slower than the original first song (Bach Prelude, ~110 BPM) receive a gentle playback
 // tempo boost (up to +18%) so the music itself feels livelier without noticeable pitch distortion.
@@ -83,6 +84,8 @@ export class Game {
     this.hudCanvas = null;
     this.hud = null;
     this.lastHudSig = '';
+    this.glText = false;
+    this.hsPending = []; this.hsIdx = 0; this.hsLastT = -9;
     if (canvas._glRenderer) {
       this.gl = canvas._glRenderer;
     } else if (!canvas._use2d) {
@@ -218,6 +221,8 @@ export class Game {
     // song position = anchorPos + (ctxTime - anchorCtx) * rate
     this.anchorCtx = when;
     this.anchorPos = pos;
+    this.cancelHits();
+    this.hsIdx = 0; this.hsLastT = -9; // scheduleHits skips what was already judged or sounded
     if (pos < this.buffer.duration) src.start(when + Math.max(0, -pos) / this.rate, Math.max(0, pos));
     this.source = src;
     this.clock.reset();
@@ -234,6 +239,7 @@ export class Game {
     window.removeEventListener('pointerup', this.onPointerUp);
     window.removeEventListener('pointercancel', this.onPointerUp);
     window.removeEventListener('resize', this.onResize);
+    this.cancelHits();
     if (this.source) { try { this.source.stop(); } catch { /* noop */ } this.source = null; }
     if (this.gain) { try { this.gain.disconnect(); } catch { /* noop */ } }
     if (this.hud && this.hudCanvas) { this.hud.setTransform(1, 0, 0, 1, 0, 0); this.hud.clearRect(0, 0, this.hudCanvas.width, this.hudCanvas.height); }
@@ -242,10 +248,17 @@ export class Game {
     this.state = 'dead';
   }
 
+  // settings changed from the pause menu: the sync offset is the one value copied at start
+  // (speed, dim, lane cover, effects and feedback toggles are read from the live objects every frame)
+  applySettings() {
+    this.offset = (this.global.offset || 0) / 1000 * this.rate;
+  }
+
   pause() {
     if (this.state !== 'playing') return;
     if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
     this.pausedAt = this.songTime();
+    this.cancelHits();
     if (this.source) { try { this.source.stop(); } catch { /* noop */ } this.source = null; }
     this.state = 'paused';
     this.pressed.fill(false);
@@ -362,27 +375,55 @@ export class Game {
     if (this.state === 'playing') this.release(lane, e.timeStamp);
   }
 
-  feedback() {
-    if (this.global.hitSound) playHit();
+  // `n`: the note this press hit, if any. In note-timed mode that note's sound is already on its way
+  // (scheduleHits), so the tap itself stays silent; taps that hit nothing always sound right away.
+  feedback(n) {
+    if (this.global.hitSound && !(n && n.hs && this.global.hitTiming === 'note')) playHit();
+    if (n) n.hs = true;
     if (this.global.haptics) haptic(this.global.hapticStrength || 2);
+  }
+
+  // Note-timed hit sounds. A sound started at the moment of a tap leaves the speaker one output
+  // latency later (tens of milliseconds on phones, more over Bluetooth), i.e. audibly behind the note
+  // of the music it was played to. Here each note's sound is instead queued on the audio clock for
+  // the exact position of that note in the song, a little ahead of time, so music and hit sound are
+  // mixed sample-accurately whatever the device's latency is.
+  scheduleHits() {
+    if (this.global.hitTiming !== 'note' || !this.global.hitSound) return;
+    const c = getCtx(), cur = c.currentTime, notes = this.notes;
+    const look = 0.12 + (c.baseLatency || 0); // currentTime advances a whole device buffer at a time
+    while (this.hsIdx < notes.length) {
+      const n = notes[this.hsIdx];
+      const when = this.anchorCtx + (n.t - this.anchorPos) / this.rate;
+      if (when - cur > look) break;
+      this.hsIdx++;
+      if (n.hs || n.head || when < cur - 0.03) continue; // already sounded, already judged, or too late to matter
+      n.hs = true;
+      if (Math.abs(n.t - this.hsLastT) < 0.004) continue; // chord: one sound
+      this.hsLastT = n.t;
+      const s = scheduleHit(Math.max(when, cur));
+      if (s) { this.hsPending.push(s); s.onended = () => { const i = this.hsPending.indexOf(s); if (i >= 0) this.hsPending.splice(i, 1); }; }
+    }
+  }
+  cancelHits() {
+    for (const s of this.hsPending) { try { s.onended = null; s.stop(); } catch { /* noop */ } }
+    this.hsPending.length = 0;
   }
 
   press(lane, stamp, sliding = false) {
     this.pressed[lane] = true;
     this.pressFx[lane] = performance.now();
-    if (!sliding) this.feedback();
     const t = this.gameTime(stamp);
     const q = this.lanes[lane];
     let i = this.ptr[lane];
     while (i < q.length && q[i].head) i++;
     const n = q[i];
-    if (!n) return;
-    const d = t - n.t;
-    if (d < -this.win.good) return; // too early: ignored, no penalty
-    if (d > this.win.good) return; // already handled as a miss by update()
+    const d = n ? t - n.t : 9;
+    const hit = Math.abs(d) <= this.win.good; // outside: too early (ignored, no penalty) or already a miss
+    if (!sliding || hit) this.feedback(hit ? n : null);
+    if (!hit) return;
     const ad = Math.abs(d);
     const j = ad <= this.win.perfect ? 'perfect' : ad <= this.win.great ? 'great' : 'good';
-    if (sliding) this.feedback();
     this.judgeHead(n, j, d);
     if (n.d > 0) { n.holding = true; this.holdLane[lane] = n; }
   }
@@ -536,10 +577,14 @@ export class Game {
 
   onResize() {
     this.touch = window.matchMedia('(pointer: coarse)').matches;
-    const dpr = Math.min(window.devicePixelRatio || 1, this.touch ? 1.5 : 2);
     const r = this.canvas.getBoundingClientRect();
     const W = r.width > 10 ? r.width : (window.innerWidth || 800);
     const H = r.height > 10 ? r.height : (window.innerHeight || 600);
+    // Render scale: sharp enough for flat note shapes, but with a pixel budget on touch devices. Every
+    // pixel is shaded 120 times a second, and a tablet-sized screen (a Fold's inner display) at 1.5x
+    // is 1.8 megapixels of mostly dark gradient: that is where the heat comes from.
+    const budget = this.touch ? 1.15e6 : 4.2e6;
+    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, this.touch ? 1.5 : 2, Math.sqrt(budget / (W * H))));
     this.W = W; this.H = H;
     if (this.gl) {
       this.gl.resize(W, H, dpr);
@@ -634,6 +679,7 @@ export class Game {
     this.stepDt = stepDt;
     // Use the exact display VSync timestamp `now` for smooth, skip-free 60/120 Hz note motion
     const t = this.frameTime(now);
+    if (this.state === 'playing') this.scheduleHits();
     let td = t + Math.min(0.024, this.frameDt || 1 / 60) * this.rate;
     // Guarantee strictly monotonic forward motion during play (no micro-backstep jitter)
     if (this.state === 'playing') {
@@ -642,11 +688,12 @@ export class Game {
     }
     if (this.state === 'playing') this.update(t);
     this.draw(td, now);
-    this.o.onFrame && this.o.onFrame(this, t);
+    this.o.onFrame && this.o.onFrame(this, t, now);
   }
 
   draw(t, now) {
     if (this.gl) {
+      if (!this.glText && this.gl.ensureAtlas()) { this.glText = true; this.lastHudSig = ''; }
       this.drawGL(t, now);
       this.drawHudOverlay(t, now);
       return;
@@ -844,6 +891,34 @@ export class Game {
       this.particles.length = pw;
     }
 
+    // ---- combo / judgement / READY text, from the glyph atlas (same draw call as everything else)
+    if (this.glText) {
+      const cx = hwX + hwW / 2;
+      if (this.combo >= 3) {
+        const age = (now - this.comboFx) / 1000;
+        const cs = Math.min(64, hwW * 0.2) * (1 + Math.max(0, 0.18 - age * 1.2));
+        gl.number(this.combo, cx, H * 0.36, cs, 1, 1, 1, 0.92);
+        gl.text('COMBO', cx, H * 0.36 + Math.min(64, hwW * 0.2) * 0.62, 12, 1, 1, 1, 0.45);
+      }
+      const jf = this.judgeFx;
+      if (jf) {
+        const age = (now - jf.t0) / 1000;
+        if (age < 0.55) {
+          const s = 1 + Math.max(0, 0.25 - age * 2.2), a = Math.min(1, (0.55 - age) / 0.2);
+          const jc = parseHex(JUDGE_COLOR[jf.j]), jy = this.judgeY();
+          gl.text(jf.label || JUDGE_TEXT[jf.j], cx, jy, Math.min(34, hwW * 0.11) * s, jc[0], jc[1], jc[2], a);
+          if (this.global.fastSlow && jf.fs) {
+            const fc = jf.fs === 'FAST' ? FAST_RGB : SLOW_RGB;
+            gl.text(jf.fs, cx, jy + 26 * s, 12 * s, fc[0], fc[1], fc[2], a);
+          }
+        }
+      }
+      if (this.notes.length && this.state === 'playing') {
+        const left = this.notes[0].t - t;
+        if (left > 0.3 && left < 4) gl.text(left > 1.2 ? 'READY' : 'GO!', cx, H * 0.5, 22, 1, 1, 1, 0.72);
+      }
+    }
+
     gl.flush();
   }
 
@@ -853,11 +928,14 @@ export class Game {
     const W = this.W, H = this.H, K = this.K, { hwX, hwW, laneW, hitY } = this;
     const cx = hwX + hwW / 2;
 
-    const showCombo = this.combo >= 3;
+    // with the glyph atlas ready, combo / judgement / READY are drawn by drawGL and this canvas only
+    // carries keyboard labels (desktop) and the game-over screen
+    const own = !this.glText;
+    const showCombo = own && this.combo >= 3;
     const comboAge = showCombo ? (now - this.comboFx) / 1000 : 9;
     const jAge = this.judgeFx ? (now - this.judgeFx.t0) / 1000 : 9;
-    const showJudge = this.judgeFx && jAge < 0.55;
-    const showReady = this.notes.length && t < this.notes[0].t - 0.3 && this.state === 'playing' && (this.notes[0].t - t) < 4;
+    const showJudge = own && this.judgeFx && jAge < 0.55;
+    const showReady = own && this.notes.length && t < this.notes[0].t - 0.3 && this.state === 'playing' && (this.notes[0].t - t) < 4;
     const showFail = this.state === 'failed';
     const showKeys = !this.touch;
 

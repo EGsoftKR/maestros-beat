@@ -1,7 +1,7 @@
 // Story mode: title lobby (difficulty), act/episode map, visual-novel dialogue, and the play loop.
 // Progress lives in settings.story (store.js). Song loading and the game itself are app.js's job,
 // reached through window.MAESTRO_API.
-import { LEVELS } from './analyzer.js';
+import { LEVELS, LEVEL_ORDER, levelNo } from './analyzer.js';
 import { bgm } from './bgm.js';
 import './app.js';
 import { t, localizeStory } from './i18n.js'; // app.js waits for the save file to load; this makes story mode start after it (and its API)
@@ -94,12 +94,12 @@ class StoryManager {
     if (!this.data) return;
     $('#titleSynopsis').textContent = this.data.synopsis;
     const d = this.st.difficulty;
-    $('#diffCards').innerHTML = [1, 2, 3].map(l => {
+    $('#diffCards').innerHTML = LEVEL_ORDER.map(l => {
       const def = this.data.difficulties[l];
       const done = this.data.chapters.flatMap(ch => ch.episodes).filter(e => this.st.cleared[e.id]?.[l]).length;
       return `<button class="lv ${d === l ? 'on' : ''}" data-level="${l}">
         <div class="lv-top"><span class="lv-name">${def.name}</span><span class="lv-keys">${LEVELS[l].lanes}K</span></div>
-        <div class="lv-num">Lv.${l}</div>
+        <div class="lv-num">Lv.${levelNo(l)}</div>
         <div class="lv-desc">${esc(def.desc)}</div>
         ${done ? `<div class="lv-done">${t('클리어 {n}', { n: done })}</div>` : ''}
       </button>`;

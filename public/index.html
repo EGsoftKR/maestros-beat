@@ -84,7 +84,7 @@
     <button class="icon-btn" id="mapBack" aria-label="타이틀로"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
     <div class="logo"><span>STORY <b>MAP</b></span></div>
     <nav class="nav">
-      <div class="seg" id="mapDiff"><button data-v="1">NORMAL</button><button data-v="2">HARD</button><button data-v="3">VIRTUOSO</button></div>
+      <div class="seg" id="mapDiff"><button data-v="1"><span>EASY </span>3K</button><button data-v="4"><span>NORMAL </span>4K</button><button data-v="2"><span>HARD </span>5K</button><button data-v="3"><span>VIRTUOSO </span>7K</button></div>
     </nav>
   </header>
   <main class="map-main">
@@ -131,6 +131,7 @@
       <div class="section-head">
         <h2>수록곡</h2>
         <span class="muted" id="builtinCount"></span>
+        <button class="btn ghost small" data-open="credits">수록곡 정보 · 라이선스</button>
       </div>
       <div class="lib-grid" id="builtinGrid"></div>
     </section>
@@ -252,6 +253,7 @@
       <h2>PAUSED</h2>
       <button class="btn primary" id="resumeBtn">계속하기 <kbd>Esc</kbd></button>
       <button class="btn" id="restartBtn">다시 시작</button>
+      <button class="btn" id="pauseSettingsBtn">게임 설정</button>
       <button class="btn ghost" id="quitBtn">곡 선택으로</button>
     </div>
   </div>
@@ -324,13 +326,29 @@
     </header>
     <div class="tabs" role="tablist">
       <button class="tab active" data-tab="general">일반</button>
+      <button class="tab" data-tab="game">게임</button>
       <button class="tab" data-tab="1">Lv.1 <small>3K</small></button>
-      <button class="tab" data-tab="2">Lv.2 <small>5K</small></button>
-      <button class="tab" data-tab="3">Lv.3 <small>7K</small></button>
+      <button class="tab" data-tab="4">Lv.2 <small>4K</small></button>
+      <button class="tab" data-tab="2">Lv.3 <small>5K</small></button>
+      <button class="tab" data-tab="3">Lv.4 <small>7K</small></button>
     </div>
     <div class="tab-body" id="tabGeneral">
       <div class="field"><label for="sLang">언어 · Language</label><select id="sLang"></select></div>
       <div class="field"><label for="sName">플레이어 이름</label><input id="sName" maxlength="16" placeholder="랭킹에 표시될 이름"></div>
+      <div class="field"><label for="sBgm">배경음악(BGM) 볼륨 <output id="sBgmOut"></output></label><input type="range" id="sBgm" min="0" max="1" step="0.05">
+        <p class="hint">타이틀·스토리 화면의 음악입니다. 연주곡과 타격음은 <b>게임</b> 탭에서 조절합니다.</p></div>
+      <div class="field" id="creditsField" hidden>
+        <label>수록곡 정보 · 라이선스 <small class="muted" id="creditsCount"></small></label>
+        <button class="btn small" id="creditsBtn">수록곡 정보 보기</button>
+      </div>
+      <div class="field" id="appUpdateField" hidden>
+        <label>앱 업데이트 <small class="muted" id="appVersionInfo"></small></label>
+        <button class="btn small" id="checkUpdateBtn">최신 버전 확인 · 업데이트</button>
+      </div>
+    </div>
+    <div class="tab-body" id="tabGame" hidden>
+      <div class="field" id="gSpeedField" hidden><label for="gSpeed">스크롤 속도 배율 <output id="gSpeedOut"></output></label><input type="range" id="gSpeed" min="0.5" max="3" step="0.1">
+        <p class="hint">지금 연주 중인 난이도에 적용됩니다. 계속하기를 누르면 바로 반영됩니다.</p></div>
       <div class="field">
         <label for="sOffset">싱크 오프셋 <output id="sOffsetOut"></output></label>
         <input type="range" id="sOffset" min="-250" max="250" step="1">
@@ -338,11 +356,15 @@
         <button class="btn small" id="calibBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>싱크 보정 테스트</button>
       </div>
       <div class="field"><label for="sMusic">음악 볼륨 <output id="sMusicOut"></output></label><input type="range" id="sMusic" min="0" max="1" step="0.05"></div>
-      <div class="field"><label for="sBgm">배경음악(BGM) 볼륨 <output id="sBgmOut"></output></label><input type="range" id="sBgm" min="0" max="1" step="0.05"></div>
-      <div class="field"><label for="sHit">타격음 볼륨 <output id="sHitOut"></output></label><input type="range" id="sHit" min="0" max="1" step="0.05"></div>
+      <div class="field"><label for="sHit">타격음 볼륨 <output id="sHitOut"></output></label><input type="range" id="sHit" min="0" max="1.5" step="0.05"></div>
       <div class="field">
         <label>타격음 종류 <small class="muted">누르면 들어볼 수 있습니다</small></label>
-        <div class="seg" id="sHitKind"><button data-v="harp">하프</button><button data-v="celesta">첼레스타</button><button data-v="castanets">캐스터네츠</button><button data-v="triangle">트라이앵글</button></div>
+        <div class="seg" id="sHitKind"><button data-v="piano">피아노</button><button data-v="harp">하프</button><button data-v="pizzicato">피치카토</button><button data-v="harpsichord">쳄발로</button><button data-v="celesta">첼레스타</button><button data-v="timpani">팀파니</button></div>
+      </div>
+      <div class="field">
+        <label>타격음 타이밍</label>
+        <div class="seg" id="sHitTiming"><button data-v="note">노트에 맞춰</button><button data-v="tap">탭하는 순간</button></div>
+        <p class="hint"><b>노트에 맞춰</b>: 노트의 정확한 박자에 음악과 함께 울립니다. <b>탭하는 순간</b>: 누를 때 울리지만 기기의 소리 지연만큼 음악보다 늦게 들립니다.</p>
       </div>
       <div class="field"><label for="sDim">배경 어둡게 <output id="sDimOut"></output></label><input type="range" id="sDim" min="0" max="1" step="0.05"></div>
       <div class="field"><label for="sCover">레인 커버 (위쪽 가림) <output id="sCoverOut"></output></label><input type="range" id="sCover" min="0" max="0.6" step="0.02"></div>
@@ -358,14 +380,6 @@
         <label class="tg"><input type="checkbox" id="sFx"><i></i>고품질 이펙트</label>
         <label class="tg"><input type="checkbox" id="sFS"><i></i>FAST / SLOW 표시</label>
         <label class="tg"><input type="checkbox" id="sFps"><i></i>FPS 표시</label>
-      </div>
-      <div class="field" id="appUpdateField" hidden>
-        <label>앱 업데이트 <small class="muted" id="appVersionInfo"></small></label>
-        <button class="btn small" id="checkUpdateBtn">최신 버전 확인 · 업데이트</button>
-      </div>
-      <div class="field" id="creditsField" hidden>
-        <label>수록곡 정보 · 라이선스</label>
-        <ul class="credits" id="credits"></ul>
       </div>
     </div>
     <div class="tab-body" id="tabLevel" hidden>
@@ -391,6 +405,17 @@
   </div>
 </div>
 
+<div class="modal" id="creditsModal" hidden>
+  <div class="modal-card wide">
+    <header class="modal-head">
+      <h3>수록곡 정보</h3>
+      <button class="icon-btn" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </header>
+    <p class="hint">수록곡의 연주자 · 출처 · 라이선스입니다.</p>
+    <ul class="credits" id="credits"></ul>
+  </div>
+</div>
+
 <div class="modal" id="rankingModal" hidden>
   <div class="modal-card wide">
     <header class="modal-head">
@@ -402,13 +427,13 @@
       <button class="tab" data-rtab="song">곡별</button>
     </div>
     <div id="rkOverall">
-      <p class="hint">레벨 가중치(Lv.1 ×1.0 · Lv.2 ×1.25 · Lv.3 ×1.5)를 곱한 곡·레벨별 최고 점수의 합계</p>
+      <p class="hint">레벨 가중치(3K ×1.0 · 4K ×1.125 · 5K ×1.25 · 7K ×1.5)를 곱한 곡·레벨별 최고 점수의 합계</p>
       <table class="rank-table"><thead><tr><th>#</th><th>플레이어</th><th>총점</th><th>차트</th><th>평균 정확도</th><th>FC</th></tr></thead><tbody id="rkOverallBody"></tbody></table>
     </div>
     <div id="rkSong" hidden>
       <div class="rk-filters">
         <select id="rkSongSel"></select>
-        <div class="seg" id="rkLevelSeg"><button data-v="1">Lv.1</button><button data-v="2">Lv.2</button><button data-v="3">Lv.3</button></div>
+        <div class="seg" id="rkLevelSeg"><button data-v="1">3K</button><button data-v="4">4K</button><button data-v="2">5K</button><button data-v="3">7K</button></div>
       </div>
       <table class="rank-table"><thead><tr><th>#</th><th>플레이어</th><th>점수</th><th>정확도</th><th>콤보</th><th>등급</th></tr></thead><tbody id="rkSongBody"></tbody></table>
     </div>

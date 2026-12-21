@@ -30,6 +30,7 @@ precision mediump float;
 varying vec2 v_uv;
 varying vec4 v_col;
 varying float v_mode;
+uniform sampler2D u_tex;
 
 void main() {
   int m = int(v_mode + 0.5);
@@ -83,7 +84,8 @@ void main() {
     // radial beat pulse background glow
     vec2 p = (v_uv - 0.5) * 2.0;
     float r = clamp(length(p), 0.0, 1.0);
-    float falloff = pow(1.0 - r, 2.2);
+    float f = 1.0 - r;
+    float falloff = f * f * (0.55 + 0.45 * f); // ~pow(f, 2.2) without a per-pixel pow()
     gl_FragColor = vec4(c.rgb, c.a * falloff);
     return;
   }
@@ -105,6 +107,12 @@ void main() {
     // top solid -> bottom transparent (sudden lane cover)
     float fade = 1.0 - smoothstep(0.88, 1.0, v_uv.y);
     gl_FragColor = vec4(c.rgb, c.a * fade);
+    return;
+  }
+
+  if (m == 9) {
+    // text from the glyph atlas (coverage in alpha), tinted by the vertex colour
+    gl_FragColor = vec4(c.rgb, c.a * texture2D(u_tex, v_uv).a);
     return;
   }
 
@@ -141,7 +149,7 @@ function compile(gl, type, src) {
 export class GLRenderer {
   constructor(canvas) {
     // alpha: false enables Android WebView's opaque GPU scanout fast-path (no full-screen DOM alpha blend)
-    const opts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' };
+    const opts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'default' };
     const gl = canvas.getContext('webgl2', opts) || canvas.getContext('webgl', opts);
     if (!gl) throw new Error('WebGL unavailable');
     this.canvas = canvas;
@@ -161,6 +169,9 @@ export class GLRenderer {
     this.prog = prog;
 
     this.uRes = gl.getUniformLocation(prog, 'u_res');
+    this.uTex = gl.getUniformLocation(prog, 'u_tex');
+    this.glyphs = null; // text atlas (ensureAtlas)
+    this.atlasTex = null;
     const aPos = gl.getAttribLocation(prog, 'a_pos');
     const aUv = gl.getAttribLocation(prog, 'a_uv');
     const aCol = gl.getAttribLocation(prog, 'a_col');
@@ -247,6 +258,95 @@ export class GLRenderer {
     this.quads = 0;
   }
 
+  // Textured quad from the text atlas: (u0,v0)-(u1,v1) in atlas space.
+  tquad(x, y, w, h, u0, v0, u1, v1, r, g, b, a) {
+    if (a <= 0.002) return;
+    if (this.quads >= MAX_QUADS) this.flush();
+    const buf = this.vbuf;
+    const o = this.quads * 36;
+    const x2 = x + w, y2 = y + h;
+    buf[o] = x;  buf[o + 1] = y;  buf[o + 2] = u0; buf[o + 3] = v0; buf[o + 4] = r; buf[o + 5] = g; buf[o + 6] = b; buf[o + 7] = a; buf[o + 8] = 9;
+    buf[o + 9] = x2; buf[o + 10] = y;  buf[o + 11] = u1; buf[o + 12] = v0; buf[o + 13] = r; buf[o + 14] = g; buf[o + 15] = b; buf[o + 16] = a; buf[o + 17] = 9;
+    buf[o + 18] = x2; buf[o + 19] = y2; buf[o + 20] = u1; buf[o + 21] = v1; buf[o + 22] = r; buf[o + 23] = g; buf[o + 24] = b; buf[o + 25] = a; buf[o + 26] = 9;
+    buf[o + 27] = x;  buf[o + 28] = y2; buf[o + 29] = u0; buf[o + 30] = v1; buf[o + 31] = r; buf[o + 32] = g; buf[o + 33] = b; buf[o + 34] = a; buf[o + 35] = 9;
+    this.quads++;
+  }
+
+  // All in-game text (combo digits, judgement words, READY) lives in one texture, so drawing it is
+  // part of the same single draw call as the notes. A separate 2D canvas for text has to be
+  // re-rasterised and re-blended over the whole game every time a number changes, which on a 120 Hz
+  // phone is exactly what makes frames arrive late. Returns false until the display font has loaded.
+  ensureAtlas() {
+    if (this.glyphs) return true;
+    const FONT = '"Chakra Petch"';
+    try {
+      if (!document.fonts.check(`700 96px ${FONT}`) || !document.fonts.check(`600 48px ${FONT}`)) {
+        if (!this.fontAsked) { this.fontAsked = true; document.fonts.load(`700 96px ${FONT}`); document.fonts.load(`600 48px ${FONT}`); }
+        return false;
+      }
+    } catch { /* FontFaceSet unsupported: draw with whatever is there */ }
+    const AW = 1024, AH = 512, PAD = 6;
+    const c = document.createElement('canvas');
+    c.width = AW; c.height = AH;
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle';
+    const items = [
+      ...'0123456789'.split('').map(ch => [ch, 700, 96]),
+      ...['PERFECT', 'GREAT', 'GOOD', 'MISS', 'BREAK', 'READY', 'GO!'].map(w => [w, 700, 72]),
+      ...['COMBO', 'FAST', 'SLOW'].map(w => [w, 600, 48]),
+    ];
+    const glyphs = {};
+    let x = 0, y = 0, rowH = 0;
+    for (const [text, weight, px] of items) {
+      g.font = `${weight} ${px}px ${FONT}, system-ui, sans-serif`;
+      const adv = g.measureText(text).width;
+      const w = Math.ceil(adv) + PAD * 2, h = Math.ceil(px * 1.3);
+      if (x + w > AW) { x = 0; y += rowH; rowH = 0; }
+      g.fillText(text, x + PAD, y + h / 2);
+      glyphs[text] = { u0: x / AW, v0: y / AH, u1: (x + w) / AW, v1: (y + h) / AH, w, h, adv, px };
+      x += w; rowH = Math.max(rowH, h);
+    }
+    const gl = this.gl;
+    const tex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D); // 1024x512: power of two, so small labels minify cleanly
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.useProgram(this.prog);
+    gl.uniform1i(this.uTex, 0);
+    this.atlasTex = tex;
+    this.glyphs = glyphs;
+    return true;
+  }
+
+  // One atlas entry centred on (cx, cy), `px` CSS pixels tall (font size).
+  text(key, cx, cy, px, r, g, b, a) {
+    const q = this.glyphs && this.glyphs[key];
+    if (!q) return;
+    const s = px / q.px, w = q.w * s, h = q.h * s;
+    this.tquad(cx - w / 2, cy - h / 2, w, h, q.u0, q.v0, q.u1, q.v1, r, g, b, a);
+  }
+
+  // A non-negative integer centred on (cx, cy), digit by digit.
+  number(n, cx, cy, px, r, g, b, a) {
+    if (!this.glyphs) return;
+    const str = String(n);
+    let total = 0;
+    for (let i = 0; i < str.length; i++) total += this.glyphs[str[i]].adv;
+    const s = px / 96;
+    let x = cx - total * s / 2;
+    for (let i = 0; i < str.length; i++) {
+      const q = this.glyphs[str[i]];
+      const w = q.w * s, h = q.h * s, adv = q.adv * s;
+      this.tquad(x + adv / 2 - w / 2, cy - h / 2, w, h, q.u0, q.v0, q.u1, q.v1, r, g, b, a);
+      x += adv;
+    }
+  }
+
   warmup() {
     this.begin();
     this.quad(0, 0, 2, 2, 0, 0, 0, 0.01, 1);
@@ -260,6 +360,7 @@ export class GLRenderer {
     try {
       gl.deleteBuffer(this.vbo);
       gl.deleteBuffer(this.ibo);
+      if (this.atlasTex) gl.deleteTexture(this.atlasTex);
       gl.deleteProgram(this.prog);
     } catch { /* noop */ }
   }

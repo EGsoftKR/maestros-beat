@@ -60,7 +60,7 @@ def clean_entry(p):
     if not 0 <= score <= 1_000_000:
         raise ValueError("잘못된 점수")
     level = int(p.get("level", 0))
-    if level not in (1, 2, 3):
+    if level not in LEVEL_WEIGHT:
         raise ValueError("잘못된 레벨")
     song = re.sub(r"[^a-f0-9]", "", str(p.get("song", "")))[:64]
     if not song:
@@ -81,6 +81,10 @@ def clean_entry(p):
         "custom": bool(p.get("custom", False)),
         "time": int(time.time()),
     }
+
+
+# level ids: 1 = 3 keys, 4 = 4 keys (added later, hence the id), 2 = 5 keys, 3 = 7 keys
+LEVEL_WEIGHT = {1: 1.0, 4: 1.125, 2: 1.25, 3: 1.5}
 
 
 def song_board(db, song, level, limit=50):
@@ -109,7 +113,7 @@ def overall_ranking(db, limit=100):
     for (name, _song, level), e in best.items():
         p = players.setdefault(name, {"name": name, "total": 0, "charts": 0, "fc": 0, "accSum": 0.0, "sss": 0})
         # rating: level-weighted sum of best scores
-        p["total"] += int(e["score"] * (1 + 0.25 * (level - 1)))
+        p["total"] += int(e["score"] * LEVEL_WEIGHT.get(level, 1))
         p["charts"] += 1
         p["accSum"] += e["acc"]
         p["fc"] += 1 if e["fc"] else 0

@@ -6,10 +6,10 @@
   <em>클래식 명곡을 당신의 비트로 깨우는 스토리 리듬게임 · Android / Windows / macOS</em>
 </p>
 
-## 다운로드 (v1.0.14)
+## 다운로드 (v1.0.15)
 
-- **Android APK (직접 다운로드)**: [`MaestrosBeats-1.0.14-android.apk`](https://github.com/EGsoftKR/maestros-beat/releases/download/v1.0.14/MaestrosBeats-1.0.14-android.apk) (Android 9.0 이상)
-- **전체 릴리스 페이지**: [GitHub Releases (`v1.0.14`)](https://github.com/EGsoftKR/maestros-beat/releases/tag/v1.0.14)
+- **Android APK (직접 다운로드)**: [`MaestrosBeats-1.0.15-android.apk`](https://github.com/EGsoftKR/maestros-beat/releases/download/v1.0.15/MaestrosBeats-1.0.15-android.apk) (Android 9.0 이상)
+- **전체 릴리스 페이지**: [GitHub Releases (`v1.0.15`)](https://github.com/EGsoftKR/maestros-beat/releases/tag/v1.0.15)
 
 > Android 기기에서 APK를 내려받은 뒤 실행하고, "알 수 없는 앱 설치" 허용 안내가 나오면 허용해 설치하세요.
 
@@ -24,7 +24,8 @@
 
   | 난이도 | 레인 | 기본 키 | 특징 |
   |:---:|:---:|:---:|:---|
-  | NORMAL | 3 | `F` `Space` `J` | 기본 박자 위주, 단타·롱노트, 가끔 2동시치기 |
+  | EASY | 3 | `F` `Space` `J` | 기본 박자 위주, 단타·롱노트, 가끔 2동시치기 |
+  | NORMAL | 4 | `D` `F` `J` `K` | 8분음표 흐름, 2동시치기, 다른 레인을 치며 잡는 롱노트, 가끔 슬라이드 |
   | HARD | 5 | `D` `F` `Space` `J` `K` | 16분·셋잇단, 2동시치기, 슬라이드 롱노트 |
   | VIRTUOSO | 7 | `S` `D` `F` `Space` `J` `K` `L` | 고속 스트림, 3동시치기, 복합 슬라이드 |
 
@@ -165,7 +166,7 @@ node tools/make-highlights.mjs [곡 이름…]           # highlights.json대로
 ### 채보 난이도 점검
 
 ```bash
-node tools/story-difficulty.mjs [--md]   # 에피소드별 NORMAL/HARD/VIRTUOSO 초당 노트 (스토리 밀도 반영)
+node tools/story-difficulty.mjs [--md]   # 에피소드별 EASY/NORMAL/HARD/VIRTUOSO 초당 노트 (스토리 밀도 반영)
 node tools/align-analysis.mjs [--dry]    # 악보 연주판 분석을 실제 들리는 온셋에 맞춤 (render-midi가 자동 실행)
 ```
 

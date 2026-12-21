@@ -48,7 +48,9 @@ export function alignAnalysis(an, lagMs) {
 export function alignFile(m4a, jsonPath, { dry = false } = {}) {
   const an = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
   const m = measureLag(m4a, an);
-  const apply = m.matched >= MIN_MATCHES && Math.abs(m.lagMs) >= 2;
+  // audioLagManual: set by hand where this detector is fooled (organ: the slow pipe attack reads as an
+  // onset before the note), checked against an independent detector; leave those alone
+  const apply = !an.audioLagManual && m.matched >= MIN_MATCHES && Math.abs(m.lagMs) >= 2;
   if (apply && !dry) fs.writeFileSync(jsonPath, JSON.stringify(alignAnalysis(an, m.lagMs)));
   return { ...m, applied: apply && !dry, totalLag: apply ? Math.round(((an.audioLag || 0) + (dry ? m.lagMs : 0)) * 10) / 10 : an.audioLag || 0 };
 }

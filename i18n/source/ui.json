@@ -8,6 +8,9 @@
   "<b style=\"color:var(--gold)\">{rank}위</b> / {total}명 — 등록 완료!": {
     "where": "app.js"
   },
+  "<b>노트에 맞춰</b>: 노트의 정확한 박자에 음악과 함께 울립니다. <b>탭하는 순간</b>: 누를 때 울리지만 기기의 소리 지연만큼 음악보다 늦게 들립니다.": {
+    "where": "index.html"
+  },
   "<b>오디오 파일</b>을 끌어다 놓거나 <u>선택</u>하세요 <em>mp3 · m4a · wav · ogg · flac — 박자를 분석해 채보를 자동으로 만듭니다</em>": {
     "where": "index.html"
   },
@@ -74,6 +77,12 @@
   "건너뛰기": {
     "where": "index.html"
   },
+  "게임": {
+    "where": "index.html"
+  },
+  "게임 설정": {
+    "where": "index.html"
+  },
   "게임 종료": {
     "where": "index.html"
   },
@@ -137,6 +146,9 @@
   "노트가 소리보다 먼저 오면 <b>+</b>, 늦게 오면 <b>−</b>. 블루투스 이어폰은 보통 +150~250ms.": {
     "where": "index.html"
   },
+  "노트에 맞춰": {
+    "where": "index.html"
+  },
   "누르면 들어볼 수 있습니다": {
     "where": "index.html"
   },
@@ -197,7 +209,7 @@
   "랭킹에 표시될 이름": {
     "where": "index.html"
   },
-  "레벨 가중치(Lv.1 ×1.0 · Lv.2 ×1.25 · Lv.3 ×1.5)를 곱한 곡·레벨별 최고 점수의 합계": {
+  "레벨 가중치(3K ×1.0 · 4K ×1.125 · 5K ×1.25 · 7K ×1.5)를 곱한 곡·레벨별 최고 점수의 합계": {
     "where": "index.html"
   },
   "레벨별 채보 생성 중…": {
@@ -266,7 +278,16 @@
   "수록곡 불러오는 중…": {
     "where": "app.js"
   },
+  "수록곡 정보": {
+    "where": "index.html"
+  },
   "수록곡 정보 · 라이선스": {
+    "where": "index.html"
+  },
+  "수록곡 정보 보기": {
+    "where": "index.html"
+  },
+  "수록곡의 연주자 · 출처 · 라이선스입니다.": {
     "where": "index.html"
   },
   "순위 등록": {
@@ -461,6 +482,9 @@
   "중": {
     "where": "index.html"
   },
+  "지금 연주 중인 난이도에 적용됩니다. 계속하기를 누르면 바로 반영됩니다.": {
+    "where": "index.html"
+  },
   "진동 피드백": {
     "where": "index.html"
   },
@@ -474,6 +498,9 @@
     "where": "index.html"
   },
   "첼레스타": {
+    "where": "index.html"
+  },
+  "쳄발로": {
     "where": "index.html"
   },
   "총점": {
@@ -500,9 +527,6 @@
   "칸을 누른 뒤 원하는 키를 누르세요": {
     "where": "index.html"
   },
-  "캐스터네츠": {
-    "where": "index.html"
-  },
   "콤보": {
     "where": "index.html"
   },
@@ -527,6 +551,9 @@
   "타격음 종류": {
     "where": "index.html"
   },
+  "타격음 타이밍": {
+    "where": "index.html"
+  },
   "타이밍 분포 <small>빠름 ← → 느림</small>": {
     "where": "index.html"
   },
@@ -535,6 +562,9 @@
   },
   "타이밍이 잘 맞고 있습니다. 싱크 보정이 필요 없습니다.": {
     "where": "app.js"
+  },
+  "타이틀·스토리 화면의 음악입니다. 연주곡과 타격음은 <b>게임</b> 탭에서 조절합니다.": {
+    "where": "index.html"
   },
   "타이틀로": {
     "where": "index.html"
@@ -545,10 +575,13 @@
   "탭이 부족합니다. 다시 시도해 주세요.": {
     "where": "app.js"
   },
+  "탭하는 순간": {
+    "where": "index.html"
+  },
   "템포 · 박자 추적": {
     "where": "index.html"
   },
-  "트라이앵글": {
+  "팀파니": {
     "where": "index.html"
   },
   "파형": {
@@ -591,6 +624,12 @@
     "where": "index.html"
   },
   "플레이어 이름": {
+    "where": "index.html"
+  },
+  "피아노": {
+    "where": "index.html"
+  },
+  "피치카토": {
     "where": "index.html"
   },
   "하이라이트": {
