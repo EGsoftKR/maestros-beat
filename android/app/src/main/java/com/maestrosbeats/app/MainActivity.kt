@@ -186,7 +186,7 @@ class MainActivity : AppCompatActivity() {
 
     fun shareText(text: String) = runOnUiThread {
         runCatching {
-            startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "진단 로그 보내기"))
+            startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), L10n.t(this, "진단 로그 보내기")))
         }
     }
 
@@ -203,6 +203,12 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Ask for the panel's highest refresh rate in every way the platform offers. Choosing the display
+     * mode alone is not enough: the system keeps a separate *render* rate (60 Hz by default on many
+     * devices and for apps it does not know), and the view toolkit on Android 15+ votes each view's
+     * rate by how it looks like it is moving — a WebView playing a canvas game looks idle to it.
+     */
     private fun preferHighRefreshRate() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
         runCatching {
@@ -211,11 +217,19 @@ class MainActivity : AppCompatActivity() {
             val best = d.supportedModes
                 .filter { it.physicalWidth == cur.physicalWidth && it.physicalHeight == cur.physicalHeight }
                 .maxByOrNull { it.refreshRate } ?: return
-            if (window.attributes.preferredDisplayModeId != best.modeId) {
-                window.attributes = window.attributes.apply { preferredDisplayModeId = best.modeId }
-                Diag.log("display mode → ${best.physicalWidth}x${best.physicalHeight}@${best.refreshRate}Hz")
+            val a = window.attributes
+            if (a.preferredDisplayModeId != best.modeId || a.preferredRefreshRate != best.refreshRate) {
+                window.attributes = a.apply {
+                    preferredDisplayModeId = best.modeId
+                    preferredRefreshRate = best.refreshRate
+                }
+                Diag.log("display mode → ${best.physicalWidth}x${best.physicalHeight}@${best.refreshRate}Hz (was ${cur.refreshRate}Hz)")
             }
-        }
+            if (Build.VERSION.SDK_INT >= 35) {
+                window.isFrameRatePowerSavingsBalanced = false
+                if (::web.isInitialized) web.requestedFrameRate = best.refreshRate
+            }
+        }.onFailure { Diag.log("refresh rate request failed: $it") }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

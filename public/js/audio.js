@@ -186,11 +186,28 @@ export function haptic(strength = 2) {
   try { navigator.vibrate?.([strength >= 3 ? 16 : strength === 2 ? 10 : 6]); } catch { /* blocked */ }
 }
 
+// Hit sounds are short recordings of real orchestral percussion (public/assets/sfx/, rendered by
+// tools/make-hit-sounds.mjs); the synthesized tick above only plays until they are decoded, or if a
+// file is missing.
+export const HIT_KINDS = ['rim', 'stick', 'wood', 'clave'];
+const hitSamples = {};
+let hitKind = 'rim';
+export function setHitKind(kind) { hitKind = HIT_KINDS.includes(kind) ? kind : 'rim'; }
+export async function loadHitSounds() {
+  await Promise.all(HIT_KINDS.map(async (k) => {
+    if (hitSamples[k]) return;
+    try {
+      const r = await fetch(`assets/sfx/${k}.wav`);
+      if (r.ok) hitSamples[k] = await decodeAudio(await r.arrayBuffer());
+    } catch { /* keeps the synthesized fallback */ }
+  }));
+}
+
 export function playHit() {
   const c = getCtx();
   ensureSounds();
   const s = c.createBufferSource();
-  s.buffer = hitBuf;
+  s.buffer = hitSamples[hitKind] || hitBuf;
   // no two strikes of a real instrument are identical: a few cents of variation keeps fast runs
   // from sounding like a machine-gunned sample
   s.playbackRate.value = 0.975 + Math.random() * 0.05;

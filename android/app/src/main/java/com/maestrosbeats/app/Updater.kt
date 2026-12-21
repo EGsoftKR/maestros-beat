@@ -53,7 +53,7 @@ object Updater {
         if (!manual && now - lastCheckMs < THROTTLE_MS) return
         if (!busy.compareAndSet(false, true)) {
             if (manual) activity.runOnUiThread {
-                Toast.makeText(activity, "업데이트를 확인 중입니다…", Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity, L10n.t(activity, "업데이트를 확인 중입니다…"), Toast.LENGTH_SHORT).show()
             }
             return
         }
@@ -61,7 +61,7 @@ object Updater {
         if (manual) {
             dismissedTag = null
             activity.runOnUiThread {
-                Toast.makeText(activity, "최신 버전 확인 중…", Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity, L10n.t(activity, "최신 버전 확인 중…"), Toast.LENGTH_SHORT).show()
             }
         }
         thread(name = "update-check") {
@@ -69,14 +69,14 @@ object Updater {
             if (rel == null) {
                 busy.set(false)
                 if (manual) activity.runOnUiThread {
-                    if (alive(activity)) Toast.makeText(activity, "업데이트 서버에 연결하지 못했습니다.", Toast.LENGTH_SHORT).show()
+                    if (alive(activity)) Toast.makeText(activity, L10n.t(activity, "업데이트 서버에 연결하지 못했습니다."), Toast.LENGTH_SHORT).show()
                 }
                 return@thread
             }
             if (!isNewer(rel.tag, BuildConfig.VERSION_NAME)) {
                 busy.set(false)
                 if (manual) activity.runOnUiThread {
-                    if (alive(activity)) Toast.makeText(activity, "최신 버전입니다 (v${BuildConfig.VERSION_NAME})", Toast.LENGTH_SHORT).show()
+                    if (alive(activity)) Toast.makeText(activity, L10n.t(activity, "최신 버전입니다 (v%s)", BuildConfig.VERSION_NAME), Toast.LENGTH_SHORT).show()
                 }
                 return@thread
             }
@@ -137,7 +137,7 @@ object Updater {
     private fun download(activity: AppCompatActivity, rel: Release) {
         val pad = (24 * activity.resources.displayMetrics.density).toInt()
         val label = TextView(activity).apply {
-            text = "새 버전 ${rel.tag} (현재 v${BuildConfig.VERSION_NAME}) 자동 다운로드 중…\n완료되면 바로 설치 화면이 열립니다."
+            text = L10n.t(activity, "새 버전 %s (현재 v%s) 자동 다운로드 중…\n완료되면 바로 설치 화면이 열립니다.", rel.tag, BuildConfig.VERSION_NAME)
             setPadding(pad, pad / 2, pad, pad / 2)
         }
         val bar = ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal).apply {
@@ -151,10 +151,10 @@ object Updater {
         }
         val cancelled = AtomicBoolean(false)
         val dialog = AlertDialog.Builder(activity)
-            .setTitle("Maestro's Beats 자동 업데이트")
+            .setTitle(L10n.t(activity, "Maestro's Beats 자동 업데이트"))
             .setView(box)
             .setCancelable(false)
-            .setNegativeButton("나중에") { _, _ ->
+            .setNegativeButton(L10n.t(activity, "나중에")) { _, _ ->
                 cancelled.set(true)
                 dismissedTag = rel.tag
             }
@@ -189,13 +189,13 @@ object Updater {
                                     val mbTot = total / (1024 * 1024)
                                     activity.runOnUiThread {
                                         bar.progress = pct
-                                        label.text = "새 버전 ${rel.tag} 다운로드 중… $pct% (${mbGot} / ${mbTot} MB)"
+                                        label.text = L10n.t(activity, "새 버전 %s 다운로드 중… %s%% (%s / %s MB)", rel.tag, pct, mbGot, mbTot)
                                     }
                                 }
                             }
                         }
                     }
-                    if (total > 0 && got != total) error("다운로드가 중간에 끊겼습니다")
+                    if (total > 0 && got != total) error(L10n.t(activity, "다운로드가 중간에 끊겼습니다"))
                 } finally {
                     c.disconnect()
                 }
@@ -211,10 +211,10 @@ object Updater {
                         apk.delete()
                         Diag.log("update download failed: ${result.exceptionOrNull()}")
                         AlertDialog.Builder(activity)
-                            .setTitle("Maestro's Beats 업데이트")
-                            .setMessage("업데이트를 다운로드하지 못했습니다.\n${result.exceptionOrNull()?.message ?: ""}")
-                            .setPositiveButton("다시 시도") { _, _ -> check(activity, manual = true) }
-                            .setNegativeButton("닫기", null)
+                            .setTitle(L10n.t(activity, "Maestro's Beats 업데이트"))
+                            .setMessage(L10n.t(activity, "업데이트를 다운로드하지 못했습니다.\n%s", result.exceptionOrNull()?.message ?: ""))
+                            .setPositiveButton(L10n.t(activity, "다시 시도")) { _, _ -> check(activity, manual = true) }
+                            .setNegativeButton(L10n.t(activity, "닫기"), null)
                             .show()
                     }
                 }
@@ -226,13 +226,13 @@ object Updater {
         if (!canInstall(activity) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             pendingApk = apk
             AlertDialog.Builder(activity)
-                .setTitle("앱 설치 권한 필요")
-                .setMessage("자동 업데이트를 설치하려면 '알 수 없는 앱 설치' 권한을 한 번만 허용해 주세요.\n허용 후 돌아오면 설치가 바로 시작됩니다.")
-                .setPositiveButton("권한 설정 열기") { _, _ ->
+                .setTitle(L10n.t(activity, "앱 설치 권한 필요"))
+                .setMessage(L10n.t(activity, "자동 업데이트를 설치하려면 '알 수 없는 앱 설치' 권한을 한 번만 허용해 주세요.\n허용 후 돌아오면 설치가 바로 시작됩니다."))
+                .setPositiveButton(L10n.t(activity, "권한 설정 열기")) { _, _ ->
                     val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${activity.packageName}"))
                     runCatching { activity.startActivity(intent) }
                 }
-                .setNegativeButton("취소") { _, _ -> pendingApk = null }
+                .setNegativeButton(L10n.t(activity, "취소")) { _, _ -> pendingApk = null }
                 .show()
             return
         }

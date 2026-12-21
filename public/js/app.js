@@ -1,10 +1,10 @@
 // Maestro's Beats app controller: screens, free play (built-in + imported songs), modes, results, ranking, settings.
 import { ANALYZER_VERSION, LEVELS, LEVEL_DEFAULTS, analyze, generateChart } from './analyzer.js';
-import { unlockAudio, suspendAudio, resumeAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic } from './audio.js';
+import { unlockAudio, suspendAudio, resumeAudio, decodeAudio, toAnalysisSamples, waveformPeaks, setVolumes, AudioClock, scheduleClick, getCtx, setHapticBridge, hasHaptics, haptic, setHitKind, loadHitSounds, playHit } from './audio.js';
 import { Game, JUDGE, laneColors, keyLabel, LEVEL_SPEED, baseTempoRate, scrollSpeedBpm, effectiveScrollBpm } from './game.js';
 import { arrangeSong, spliceBuffer } from './arrange.js';
 import { bgm } from './bgm.js';
-import { t, lang, LANGS, localizeStory, localizeCatalog } from './i18n.js';
+import { t, LANGS, detectLang, localizeStory, localizeCatalog } from './i18n.js';
 import { loadSettings, saveSettings, defaultLevelSettings, loadBests, saveBest, putSong, getSong, deleteSong, listSongs } from './store.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -84,6 +84,7 @@ function persist() { saveSettings(S.settings); }
 
 function applyVolumes() {
   try { setVolumes(S.settings.musicVolume, S.settings.hitSound ? S.settings.hitVolume : 0); } catch { /* audio not ready */ }
+  setHitKind(S.settings.hitKind);
   bgm.setVolume(S.settings.bgmVolume);
 }
 
@@ -353,7 +354,7 @@ $('#btnFree').addEventListener('click', () => { show('home'); renderLibrary(); }
 $('#homeBack').addEventListener('click', () => show('title'));
 // language: saved, then the page reloads so every screen (and the story text) comes back in it
 $('#sLang').addEventListener('change', (e) => {
-  S.settings.lang = e.target.value;
+  S.settings.lang = e.target.value === 'auto' ? '' : e.target.value; // '' = follow the device language
   persist();
   setTimeout(() => location.reload(), 300); // let the save reach the save file first
 });
@@ -1071,8 +1072,9 @@ function openSettings() {
 
 function renderSettings() {
   const sl = $('#sLang');
-  if (!sl.options.length) sl.innerHTML = Object.entries(LANGS).map(([k, name]) => `<option value="${k}">${name}</option>`).join('');
-  sl.value = lang();
+  // "auto" follows the device language (and is what a fresh install uses); the name in brackets is what that resolves to
+  if (!sl.options.length) sl.innerHTML = `<option value="auto">${t('기기 언어 따르기')} (${LANGS[detectLang('')]})</option>` + Object.entries(LANGS).map(([k, name]) => `<option value="${k}">${name}</option>`).join('');
+  sl.value = LANGS[S.settings.lang] ? S.settings.lang : 'auto';
   $$('#settingsModal .tab').forEach(b => b.classList.toggle('active', b.dataset.tab === String(setTab)));
   $('#tabGeneral').hidden = setTab !== 'general';
   $('#tabLevel').hidden = setTab === 'general';
@@ -1086,6 +1088,7 @@ function renderSettings() {
     setRange('#sDim', s.bgDim, v => `${Math.round(v * 100)}%`);
     setRange('#sCover', s.laneCover, v => `${Math.round(v * 100)}%`);
     $('#sHitOn').checked = s.hitSound;
+    segSet('#sHitKind', s.hitKind);
     const canBuzz = hasHaptics();
     $('#hapticField').hidden = !(isTouch() || NATIVE);
     $('#hapticNote').textContent = canBuzz ? '' : t('이 기기는 진동을 지원하지 않습니다');
@@ -1120,6 +1123,16 @@ bindRange('#sHit', 'hitVolume', v => `${Math.round(v * 100)}%`);
 bindRange('#sDim', 'bgDim', v => `${Math.round(v * 100)}%`);
 bindRange('#sCover', 'laneCover', v => `${Math.round(v * 100)}%`);
 $('#sHitOn').addEventListener('change', (e) => { S.settings.hitSound = e.target.checked; persist(); applyVolumes(); });
+$('#sHitKind').addEventListener('click', async (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  S.settings.hitKind = b.dataset.v;
+  persist();
+  segSet('#sHitKind', S.settings.hitKind);
+  await unlockAudio();
+  applyVolumes();
+  playHit(); // preview
+});
 $('#sHaptic').addEventListener('change', (e) => { S.settings.haptics = e.target.checked; persist(); if (e.target.checked) haptic(S.settings.hapticStrength); });
 $('#sHapticStrength').addEventListener('click', (e) => {
   const b = e.target.closest('button');
@@ -1288,6 +1301,7 @@ window.addEventListener('keydown', (e) => {
 // initial
 $$('input[type=range]').forEach(r => r.addEventListener('input', () => fillRange(r)));
 applyVolumes();
+loadHitSounds();
 if ($('#title').classList.contains('active')) bgm.play('title');
 checkServer();
 renderLibrary();

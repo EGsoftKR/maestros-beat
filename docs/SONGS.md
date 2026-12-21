@@ -111,6 +111,7 @@ node tools/render-midi.mjs songs-src/midi/<곡>.mid <출력이름>
 - 스토리 전체의 채보 밀도 표는 `node tools/story-difficulty.mjs [--md]`로 뽑습니다(`docs/EPISODES.md`).
 - MIDI 출처는 라이선스가 명시된 곳만 씁니다: Mutopia(곡마다 Public Domain / CC 표기), 직접 입력한 악보. 출처 불명 MIDI 사이트와 CC BY-SA MIDI는 쓰지 않습니다.
 - 크레딧에는 조판자(Mutopia maintainer)와 사운드폰트 라이선스(MuseScore_General: MIT, FluidR3 by Frank Wen)를 표기합니다.
+- 타격음 샘플(`public/assets/sfx/`)도 같은 사운드폰트의 타악기를 `node tools/make-hit-sounds.mjs`로 렌더한 것입니다(MIT).
 - 원본 MIDI·LilyPond 소스는 `songs-src/midi/`에 보관합니다.
 
 ## 하이라이트 편집본

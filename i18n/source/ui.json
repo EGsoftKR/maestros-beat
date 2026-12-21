@@ -110,6 +110,9 @@
   "그래도 세로로 하기": {
     "where": "app.js"
   },
+  "기기 언어 따르기": {
+    "where": "app.js"
+  },
   "난이도": {
     "where": "index.html"
   },
@@ -129,6 +132,9 @@
     "where": "index.html"
   },
   "노트가 소리보다 먼저 오면 <b>+</b>, 늦게 오면 <b>−</b>. 블루투스 이어폰은 보통 +150~250ms.": {
+    "where": "index.html"
+  },
+  "누르면 들어볼 수 있습니다": {
     "where": "index.html"
   },
   "다시 시작": {
@@ -204,6 +210,9 @@
     "where": "index.html"
   },
   "롱노트": {
+    "where": "index.html"
+  },
+  "림": {
     "where": "index.html"
   },
   "먼저 난이도를 골라 주세요.": {
@@ -287,6 +296,9 @@
   "스토리 전체에 적용됩니다. 언제든 바꿀 수 있어요.": {
     "where": "index.html"
   },
+  "스틱": {
+    "where": "index.html"
+  },
   "스펙트럼 분석": {
     "where": "index.html"
   },
@@ -358,6 +370,9 @@
   },
   "온셋 검출 · 격자 스냅 중…": {
     "where": "app.js"
+  },
+  "우드블록": {
+    "where": "index.html"
   },
   "음악 볼륨": {
     "where": "index.html"
@@ -494,6 +509,9 @@
   "클라라 (Clara)": {
     "where": "index.html"
   },
+  "클라베스": {
+    "where": "index.html"
+  },
   "클리어 {n}": {
     "where": "story.js"
   },
@@ -507,6 +525,9 @@
     "where": "index.html"
   },
   "타격음 볼륨": {
+    "where": "index.html"
+  },
+  "타격음 종류": {
     "where": "index.html"
   },
   "타이밍 분포 <small>빠름 ← → 느림</small>": {

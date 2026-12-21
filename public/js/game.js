@@ -10,6 +10,8 @@ export const JUDGE = {
 };
 const WEIGHT = { perfect: 1, great: 0.7, good: 0.35, miss: 0 };
 const JUDGE_COLOR = { perfect: '#7df9ff', great: '#8dff9a', good: '#ffd166', miss: '#ff5c7a' };
+const LOST_RGB = [0.62, 0.34, 0.40]; // missed / dropped hold notes: washed-out red
+const LOST_HEX = '#9e5766';
 const JUDGE_TEXT = { perfect: 'PERFECT', great: 'GREAT', good: 'GOOD', miss: 'MISS' };
 
 export function gradeOf(acc, counts) {
@@ -147,6 +149,7 @@ export class Game {
     this.errors = [];
     this.pressed = new Array(this.K).fill(false);
     this.pressFx = new Array(this.K).fill(-9);
+    this.breakFx = new Array(this.K).fill(-9999); // when a hold in this lane was last dropped
     this.holdLane = new Array(this.K).fill(null);
     this.fx = []; this.particles = [];
     this.judgeFx = null; this.comboFx = -9;
@@ -407,8 +410,17 @@ export class Game {
     n.tail = j;
     n.done = true;
     this.applyJudge(j, n.lane);
-    if (j === 'miss') this.judgeFx = { j, t0: performance.now(), fs: '' };
-    else this.burst(n.lane, 'perfect', true);
+    if (j === 'miss') {
+      // let go (or paused) in the middle of a hold whose head was hit: say so, flash the lane, and keep
+      // the unplayed rest of the note on screen, greyed out, so the player sees what was lost
+      const dropped = !!n.head && n.head !== 'miss';
+      if (dropped) {
+        n.brokeAt = this.gameTime();
+        this.breakFx[n.lane] = performance.now();
+        this.fx.push({ x: this.hwX + (n.lane + 0.5) * this.laneW, y: this.hitY, t0: performance.now(), col: JUDGE_COLOR.miss, rgb: parseHex(JUDGE_COLOR.miss), soft: false });
+      }
+      this.judgeFx = { j, t0: performance.now(), fs: '', label: dropped ? 'BREAK' : '' };
+    } else this.burst(n.lane, 'perfect', true);
   }
 
   applyJudge(j, lane) {
@@ -658,6 +670,8 @@ export class Game {
         const c = this.colorsRGB[l];
         gl.quad(hwX + l * laneW + 1, hitY - beamH, laneW - 2, beamH, c[0], c[1], c[2], a, 3);
       }
+      const br = 1 - (now - this.breakFx[l]) / 380; // dropped hold: the lane flashes red
+      if (br > 0) gl.quad(hwX + l * laneW + 1, hitY - beamH, laneW - 2, beamH, 1.0, 0.30, 0.42, 0.55 * br, 3);
     }
 
     // ---- lane separators
@@ -702,9 +716,10 @@ export class Game {
     for (let i = this.drawFrom; i < notes.length; i++) {
       const n = notes[i];
       if (n.t > tTop + 0.1) break;
-      if (n.done && !(n.d > 0 && n.holding)) continue;
+      const lost = n.d > 0 && (n.head === 'miss' || n.tail === 'miss'); // missed / dropped holds stay visible
+      if (n.done && !lost && !(n.d > 0 && n.holding)) continue;
       let x = hwX + n.lane * laneW;
-      const c = this.colorsRGB[n.lane];
+      const c = lost ? LOST_RGB : this.colorsRGB[n.lane];
       let yHead = hitY - (n.t - t) * pps;
       if (this.failT0) {
         const age = (now - this.failT0) / 1000;
@@ -712,18 +727,21 @@ export class Game {
         x += Math.sin(n.seed * 40) * 90 * age;
       }
       if (n.d > 0) {
-        const yEnd = hitY - (n.t + n.d - t) * pps + (yHead - (hitY - (n.t - t) * pps));
+        const fall = yHead - (hitY - (n.t - t) * pps);
+        const yEnd = hitY - (n.t + n.d - t) * pps + fall;
         if (n.holding) yHead = hitY;
-        const missed = n.head === 'miss' || n.tail === 'miss';
-        const top = Math.max(yEnd, -20), bot = Math.min(yHead, H + 20);
+        // a dropped hold keeps only the part that had not been played yet; it scrolls on past the line
+        const yCut = n.brokeAt !== undefined ? hitY - (n.brokeAt - t) * pps + fall : yHead;
+        const top = Math.max(yEnd, -20), bot = Math.min(yCut, H + 20);
         if (bot > top) {
-          const a = missed ? 0.12 : n.holding ? 0.52 : 0.34;
+          const a = lost ? 0.26 : n.holding ? 0.52 : 0.34;
           const bx = x + bOff;
           // hold body + crisp side borders
-          gl.quad(bx, top, bw, bot - top, c[0], c[1], c[2], a, 3);
-          const ba = missed ? 0.15 : 0.48;
+          gl.quad(bx, top, bw, bot - top, c[0], c[1], c[2], a, lost ? 0 : 3);
+          const ba = lost ? 0.5 : 0.48;
           gl.quad(bx, top, 1.5, bot - top, c[0], c[1], c[2], ba, 0);
           gl.quad(bx + bw - 1.5, top, 1.5, bot - top, c[0], c[1], c[2], ba, 0);
+          if (n.brokeAt !== undefined && yCut <= H + 20) gl.quad(bx - 3, bot - 3, bw + 6, 3, 1.0, 0.36, 0.48, 0.95, 0); // where it was dropped
           if (n.holding && hi) {
             gl.quad(bx, top, bw, 2.5, 1, 1, 1, 0.25 + 0.15 * Math.sin(now / 60), 0);
           }
@@ -731,17 +749,17 @@ export class Game {
             const x2 = hwX + n.slideTo * laneW + (x - (hwX + n.lane * laneW));
             const cx1 = x + laneW / 2, cx2 = x2 + laneW / 2;
             const left = Math.min(cx1, cx2) - bw / 2, right = Math.max(cx1, cx2) + bw / 2;
-            const c2 = this.colorsRGB[n.slideTo];
-            gl.quad(left, yEnd - nh * 0.42, right - left, nh * 0.84, (c[0] + c2[0]) * 0.5, (c[1] + c2[1]) * 0.5, (c[2] + c2[2]) * 0.5, missed ? 0.18 : 0.82, 1);
+            const c2 = lost ? LOST_RGB : this.colorsRGB[n.slideTo];
+            gl.quad(left, yEnd - nh * 0.42, right - left, nh * 0.84, (c[0] + c2[0]) * 0.5, (c[1] + c2[1]) * 0.5, (c[2] + c2[2]) * 0.5, lost ? 0.4 : 0.82, 1);
             // bright center bar marker showing slide hand-over
-            gl.quad((cx1 + cx2) * 0.5 - 10, yEnd - 1.5, 20, 3, 1, 1, 1, missed ? 0.2 : 0.85, 0);
-          } else {
-            gl.quad(x + pad, yEnd - nh * 0.275, nw, nh * 0.55, c[0], c[1], c[2], missed ? 0.3 : 0.85, 1);
+            gl.quad((cx1 + cx2) * 0.5 - 10, yEnd - 1.5, 20, 3, 1, 1, 1, lost ? 0.2 : 0.85, 0);
+          } else if (yEnd > -20) {
+            gl.quad(x + pad, yEnd - nh * 0.275, nw, nh * 0.55, c[0], c[1], c[2], lost ? 0.5 : 0.85, 1);
           }
         }
         if (n.slideFrom === undefined) {
           if (!n.holding && !n.head) gl.quad(x + pad, yHead - nh * 0.5, nw, nh, c[0], c[1], c[2], 1, 1);
-          else if (n.head === 'miss') gl.quad(x + pad, yHead - nh * 0.5, nw, nh, c[0], c[1], c[2], 0.25, 1);
+          else if (n.head === 'miss') gl.quad(x + pad, yHead - nh * 0.5, nw, nh, c[0], c[1], c[2], 0.45, 1);
         }
       } else {
         if (yHead < -nh || yHead > H + nh) continue;
@@ -820,7 +838,7 @@ export class Game {
 
     // Dirty signature: skip redrawing 2D text overlay completely when nothing text-related changed!
     const sig = showFail ? `fail:${Math.round(now / 16)}`
-      : `${showCombo ? this.combo : 0}|${comboAge < 0.2 ? Math.round(comboAge * 40) : 9}|${showJudge ? `${this.judgeFx.j}:${this.judgeFx.fs}:${Math.round(jAge * 30)}` : 0}|${showReady ? ((this.notes[0].t - t) > 1.2 ? 'R' : 'G') : ''}|${showKeys ? this.pressed.join('') : ''}|${showLife ? 1 : 0}`;
+      : `${showCombo ? this.combo : 0}|${comboAge < 0.2 ? Math.round(comboAge * 40) : 9}|${showJudge ? `${this.judgeFx.j}:${this.judgeFx.fs}:${this.judgeFx.label || ''}:${Math.round(jAge * 30)}` : 0}|${showReady ? ((this.notes[0].t - t) > 1.2 ? 'R' : 'G') : ''}|${showKeys ? this.pressed.join('') : ''}|${showLife ? 1 : 0}`;
     if (sig === this.lastHudSig) return;
     this.lastHudSig = sig;
 
@@ -871,7 +889,7 @@ export class Game {
       g.textAlign = 'center'; g.textBaseline = 'middle';
       g.font = `700 ${Math.round(Math.min(34, hwW * 0.11))}px "Chakra Petch", system-ui, sans-serif`;
       g.fillStyle = JUDGE_COLOR[j];
-      g.fillText(JUDGE_TEXT[j], 0, 0);
+      g.fillText(this.judgeFx.label || JUDGE_TEXT[j], 0, 0);
       if (this.global.fastSlow && this.judgeFx.fs) {
         g.font = '600 12px "Chakra Petch", system-ui, sans-serif';
         g.fillStyle = this.judgeFx.fs === 'FAST' ? '#6ecbff' : '#ff9d6e';
@@ -943,10 +961,11 @@ export class Game {
       const x = hwX + l * laneW;
       const age = (now - this.pressFx[l]) / 1000;
       const a = this.pressed[l] ? 0.34 : Math.max(0, 0.34 - age * 1.8);
-      if (a > 0) {
+      const br = 1 - (now - this.breakFx[l]) / 380;
+      if (a > 0 || br > 0) {
         const bg = g.createLinearGradient(0, hitY, 0, hitY - H * 0.55);
-        bg.addColorStop(0, hexA(this.colors[l], a));
-        bg.addColorStop(1, hexA(this.colors[l], 0));
+        bg.addColorStop(0, br > 0 ? `rgba(255,77,107,${0.55 * br})` : hexA(this.colors[l], a));
+        bg.addColorStop(1, br > 0 ? 'rgba(255,77,107,0)' : hexA(this.colors[l], 0));
         g.fillStyle = bg;
         g.fillRect(x + 1, hitY - H * 0.55, laneW - 2, H * 0.55);
       }
@@ -975,9 +994,10 @@ export class Game {
     for (let i = this.drawFrom; i < notes.length; i++) {
       const n = notes[i];
       if (n.t > tTop + 0.1) break;
-      if (n.done && !(n.d > 0 && n.holding)) continue;
+      const lost = n.d > 0 && (n.head === 'miss' || n.tail === 'miss');
+      if (n.done && !lost && !(n.d > 0 && n.holding)) continue;
       let x = hwX + n.lane * laneW;
-      const col = this.colors[n.lane];
+      const col = lost ? LOST_HEX : this.colors[n.lane];
       let yHead = hitY - (n.t - t) * pps;
       if (this.failT0) {
         const age = (now - this.failT0) / 1000;
@@ -986,21 +1006,24 @@ export class Game {
         x += Math.sin(n.seed * 40) * 90 * age;
       }
       if (n.d > 0) {
-        const yEnd = hitY - (n.t + n.d - t) * pps + (yHead - (hitY - (n.t - t) * pps));
+        const fall = yHead - (hitY - (n.t - t) * pps);
+        const yEnd = hitY - (n.t + n.d - t) * pps + fall;
         if (n.holding) yHead = hitY;
-        const missed = n.head === 'miss' || n.tail === 'miss';
-        const top = Math.max(yEnd, -20), bot = Math.min(yHead, H + 20);
+        const missed = lost;
+        const yCut = n.brokeAt !== undefined ? hitY - (n.brokeAt - t) * pps + fall : yHead;
+        const top = Math.max(yEnd, -20), bot = Math.min(yCut, H + 20);
         if (bot > top) {
           const bodyG = g.createLinearGradient(0, top, 0, bot);
-          const a = missed ? 0.1 : n.holding ? 0.5 : 0.32;
+          const a = missed ? 0.3 : n.holding ? 0.5 : 0.32;
           bodyG.addColorStop(0, hexA(col, a * 0.55));
           bodyG.addColorStop(1, hexA(col, a));
           g.fillStyle = bodyG;
           const bw = laneW * 0.52, bx = x + (laneW - bw) / 2;
           g.fillRect(bx, top, bw, bot - top);
-          g.strokeStyle = hexA(col, missed ? 0.15 : 0.45);
+          g.strokeStyle = hexA(col, missed ? 0.55 : 0.45);
           g.lineWidth = 1;
           g.strokeRect(bx + 0.5, top, bw - 1, bot - top);
+          if (n.brokeAt !== undefined) { g.fillStyle = 'rgba(255,92,122,0.95)'; g.fillRect(bx - 3, bot - 3, bw + 6, 3); }
           if (n.holding && hi) {
             g.fillStyle = hexA('#ffffff', 0.22 + 0.15 * Math.sin(now / 60));
             g.fillRect(bx, top, bw, 2);
@@ -1150,7 +1173,7 @@ export class Game {
         g.textAlign = 'center'; g.textBaseline = 'middle';
         g.font = `700 ${Math.round(Math.min(34, hwW * 0.11))}px "Chakra Petch", system-ui, sans-serif`;
         g.fillStyle = JUDGE_COLOR[j];
-        g.fillText(JUDGE_TEXT[j], 0, 0);
+        g.fillText(this.judgeFx.label || JUDGE_TEXT[j], 0, 0);
         if (this.global.fastSlow && this.judgeFx.fs) {
           g.font = '600 12px "Chakra Petch", system-ui, sans-serif';
           g.fillStyle = this.judgeFx.fs === 'FAST' ? '#6ecbff' : '#ff9d6e';

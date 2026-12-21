@@ -31,6 +31,7 @@ export function defaultSettings() {
     bgmVolume: 0.5, // title / story map / dialogue music
     hitSound: true,
     hitVolume: 0.35,
+    hitKind: 'rim', // which percussion sample the taps play (audio.js HIT_KINDS)
     haptics: true,
     hapticStrength: 2,
     effects: 'high',
