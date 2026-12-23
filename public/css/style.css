@@ -775,3 +775,6 @@ body.playing { overflow: hidden; overscroll-behavior: none; }
 .tutor-hint { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 4; max-width: min(84vw, 460px); padding: 9px 16px; border-radius: 14px; background: rgba(12,10,26,.82); border: 1px solid rgba(255,207,107,.5); color: #ffe6ad; font-weight: 600; font-size: 15px; text-align: center; pointer-events: none; }
 @media (max-height: 520px) and (orientation: landscape) { .tutor-hint { top: 58px; font-size: 13.5px; padding: 6px 12px; } }
 #btnTutorial { align-self: center; }
+
+.exit-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+.exit-actions .btn { flex: 1; }

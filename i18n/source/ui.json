@@ -86,6 +86,12 @@
   "게임 종료": {
     "where": "index.html"
   },
+  "게임을 종료할까요?": {
+    "where": "index.html"
+  },
+  "계속하기": {
+    "where": "index.html"
+  },
   "계속하기 <kbd>Esc</kbd>": {
     "where": "index.html"
   },
@@ -473,6 +479,9 @@
   "정확도 <b>{v}%</b>": {
     "where": "app.js"
   },
+  "종료": {
+    "where": "index.html"
+  },
   "주파수 대역별 에너지 변화 계산 중…": {
     "where": "app.js"
   },
@@ -486,6 +495,9 @@
     "where": "index.html"
   },
   "진동 피드백": {
+    "where": "index.html"
+  },
+  "진행 상황은 저장되어 있습니다.": {
     "where": "index.html"
   },
   "차트": {

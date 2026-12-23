@@ -1,0 +1,19 @@
+{
+  "name": "maestros-beats-toss",
+  "version": "1.0.18",
+  "description": "Apps in Toss build of Maestro's Beats",
+  "scripts": {
+    "build": "node build.mjs && ait build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@apps-in-toss/web-framework": "^3.13.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}

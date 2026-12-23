@@ -6,10 +6,10 @@
   <em>클래식 명곡을 당신의 비트로 깨우는 스토리 리듬게임 · Android / Windows / macOS</em>
 </p>
 
-## 다운로드 (v1.0.17)
+## 다운로드 (v1.0.18)
 
-- **Android APK (직접 다운로드)**: [`MaestrosBeats-1.0.17-android.apk`](https://github.com/EGsoftKR/maestros-beat/releases/download/v1.0.17/MaestrosBeats-1.0.17-android.apk) (Android 9.0 이상)
-- **전체 릴리스 페이지**: [GitHub Releases (`v1.0.17`)](https://github.com/EGsoftKR/maestros-beat/releases/tag/v1.0.17)
+- **Android APK (직접 다운로드)**: [`MaestrosBeats-1.0.18-android.apk`](https://github.com/EGsoftKR/maestros-beat/releases/download/v1.0.18/MaestrosBeats-1.0.18-android.apk) (Android 9.0 이상)
+- **전체 릴리스 페이지**: [GitHub Releases (`v1.0.18`)](https://github.com/EGsoftKR/maestros-beat/releases/tag/v1.0.18)
 
 > Android 기기에서 APK를 내려받은 뒤 실행하고, "알 수 없는 앱 설치" 허용 안내가 나오면 허용해 설치하세요.
 
@@ -56,6 +56,7 @@
 | `public/bgm/` | 메뉴·스토리 BGM (수록곡 발췌 루프) |
 | `desktop/` | Electron 데스크톱 셸과 내장 로컬 서버 |
 | `android/` | Android WebView 앱 셸 및 APK 빌드 스크립트 (`./android/build.sh`) |
+| `toss/` | 앱인토스 미니앱 빌드 (`npm run build` → `.ait`) |
 | `songs-src/`, `tools/` | 악보(MIDI) → 음원·분석 데이터 렌더 도구 |
 | `docs/` | 스토리 바이블, 에피소드 선곡, 수록곡 기준, 라이선스 원문 |
 | `test/` | 수록곡 검사, 분석 정확도, E2E 테스트 |
@@ -75,6 +76,17 @@
 ```bash
 ./android/build.sh    # dist/MaestrosBeats-<버전>-android.apk
 ```
+
+### 앱인토스 미니앱
+
+```bash
+cd toss
+npm install
+npm run build         # toss/maestros-beats.ait (콘솔에 올리는 파일)
+node ../test/toss-smoke.mjs   # 번들 부팅·저장·재생 스모크 테스트
+```
+
+번들 한도(비압축 100MB) 때문에 스토리에 쓰는 40곡만 96kbps로 다시 인코딩해 담습니다(전곡 버전은 제외). `toss/bridge.src.js`가 Android 셸과 같은 `MaestroNative` 인터페이스를 토스 SDK로 구현합니다(저장, 가로 전환, 햅틱, 뒤로가기와 종료 확인). 앱 이름은 `AIT_APP_NAME` 환경 변수로 바꿀 수 있고 콘솔에 등록한 값과 같아야 합니다.
 
 ### 데스크톱 앱
 

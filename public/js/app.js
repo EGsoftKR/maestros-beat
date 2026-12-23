@@ -109,6 +109,8 @@ async function sha(bytes) {
 }
 
 const NATIVE = window.MaestroNative || null;
+// Apps in Toss does not allow a mini-app to open outside sites.
+const NO_LINKS = window.MAESTRO_SHELL === 'toss';
 
 async function api(path, body) {
   if (NATIVE) {
@@ -273,8 +275,8 @@ function renderCredits() {
   $('#creditsField').hidden = !catalog.length;
   $('#creditsCount').textContent = t('{n}곡', { n: catalog.filter(c => !c.variantOf).length });
   $('#credits').innerHTML = catalog.filter(c => !c.variantOf).map(c => `<li><b>${esc(c.title)}</b> — ${esc(c.artist)}<br>
-    ${c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license)}
-    ${c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${t('출처')}</a>` : ''}${c.attribution ? `<br>${esc(c.attribution)}` : ''}</li>`).join('');
+    ${c.licenseUrl && !NO_LINKS ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license)}
+    ${c.sourceUrl ? (NO_LINKS ? `<br><small>${esc(c.sourceUrl)}</small>` : ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${t('출처')}</a>`) : ''}${c.attribution ? `<br>${esc(c.attribution)}` : ''}</li>`).join('');
 }
 
 async function playBuiltin(file) {
@@ -1404,6 +1406,13 @@ window.__mbBack = () => {
   if ($('#song').classList.contains('active')) { show('home'); renderLibrary(); return true; }
   if ($('#home').classList.contains('active')) { show('title'); return true; }
   return false;
+};
+
+// Shells that must ask before leaving (Apps in Toss) call this when back is pressed at the title.
+window.__mbConfirmExit = (onYes) => {
+  $('#exitModal').hidden = false;
+  $('#exitNo').onclick = () => { $('#exitModal').hidden = true; };
+  $('#exitYes').onclick = () => { $('#exitModal').hidden = true; onYes(); };
 };
 
 // debug handle (read-only use from devtools)
